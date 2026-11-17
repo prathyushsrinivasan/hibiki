@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ja-hello",
+    "language": "ja",
+    "text": "こんにちは",
+    "reading": "Konnichiwa",
+    "meaning": "Hello",
+    "category": "Everyday essentials",
+    "url": "/audio/ja-hello.wav",
+    "author": "Spesco",
+    "source": "https://commons.wikimedia.org/wiki/File:Ja-konnichiwa.ogg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "originalFile": "File:Ja-konnichiwa.ogg",
+    "note": "Human recording · Wikimedia Commons · PCM conversion"
+  },
+  {
+    "id": "zh-hello",
+    "language": "zh",
+    "text": "你好",
+    "reading": "Nǐ hǎo",
+    "meaning": "Hello",
+    "category": "Everyday essentials",
+    "url": "/audio/zh-hello.wav",
+    "author": "Speaker: Luilui6666\nRecorder: Luilui6666",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BD%A0%E5%A5%BD.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "originalFile": "File:LL-Q9192 (cmn)-Luilui6666-你好.wav",
+    "note": "Human recording · Wikimedia Commons"
+  },
+  {
+    "id": "zh-rain",
+    "language": "zh",
+    "text": "下雨",
+    "reading": "Xià yǔ",
+    "meaning": "To rain",
+    "category": "Everyday essentials",
+    "url": "/audio/zh-rain.wav",
+    "author": "Sjors Provoost",
+    "source": "https://commons.wikimedia.org/wiki/File:Zh-xi%C3%A0y%C7%94.ogg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "originalFile": "File:Zh-xiàyǔ.ogg",
+    "note": "Human recording · Wikimedia Commons · PCM conversion"
+  }
+]
