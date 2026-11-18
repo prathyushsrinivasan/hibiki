@@ -394,6 +394,7 @@ summary:focus-visible {
 }
 .progress-stats strong small {
   font-size: 14px;
+  color: #53654f;
 }
 .section-feedback {
   padding: 12px 0;
@@ -479,6 +480,55 @@ meter {
 }
 .trim-waveform label {
   margin: 8px 0;
+}
+.trim-visual {
+  position: relative;
+}
+.trim-handle {
+  position: absolute;
+  top: 0;
+  width: 44px;
+  height: 90px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  touch-action: none;
+  border-inline: 2px solid #193e33;
+  background: #fffefa99;
+  color: #193e33;
+  font-size: 22px;
+  border-radius: 5px;
+}
+.trim-handle:focus-visible {
+  outline: 3px solid #193e33;
+  outline-offset: 2px;
+}
+.accent-pattern {
+  margin-block: 16px;
+  padding: 14px;
+  border: 1px solid #d5dfc7;
+  border-radius: 8px;
+}
+.mora-pattern {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.mora-pattern > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 36px;
+  padding: 6px;
+  color: #193e33;
+}
+.mora-high {
+  border-top: 3px solid #35704e;
+}
+.mora-low {
+  border-bottom: 3px solid #35704e;
 }
 .trim-fields label,
 .form-field,

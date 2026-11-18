@@ -9,7 +9,12 @@ The Commons recordings retain their individual CC BY or CC BY-SA licenses.
 
 The Japanese `ja-thanks` playback WAV has a 60 Hz background-hum notch applied.
 Its original OGA remains unchanged here; its CC BY-SA 3.0 license and credit remain
-attached to the playback version. Other playback versions are PCM conversions.
+attached to the playback version. Individual sentence playback versions are PCM
+conversions. The two exchanges are assembled from attributed Tatoeba recordings,
+with edge silence trimmed and 0.4-second gaps between turns. Their source clip
+IDs and processing are recorded in `exchange-attribution.json`; source MP3s
+remain unchanged here. Both turns retain their original noncommercial audio and
+text credits in the in-app guide.
 
 To refresh prepared playback assets, start the development server, run an asset
 fetch script when needed, and then run `node scripts/convert-bundled.mjs` with

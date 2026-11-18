@@ -8,6 +8,8 @@ try {
   const page = await browser.newPage();
   await page.goto(process.env.BASE_URL || "http://127.0.0.1:5189/");
   for (const clip of samples) {
+    // Composite exercises are rebuilt by assemble-exchanges.ts from their sources.
+    if (clip.segments?.length) continue;
     const next = "/audio/" + clip.id + ".wav";
     const prepared = await access("public" + next).then(() => true).catch(() => false);
     if (prepared && clip.url.endsWith(".wav") && !force) continue;

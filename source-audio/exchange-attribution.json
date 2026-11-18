@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ja-exchange-reassurance",
+    "originalClipIds": [
+      "ja-sentence-1684",
+      "ja-sentence-12210"
+    ],
+    "sources": [
+      {
+        "text": "心配しないで。",
+        "url": "https://tatoeba.org/en/sentences/show/4734",
+        "author": "yomi"
+      },
+      {
+        "text": "本当にありがとう。",
+        "url": "https://tatoeba.org/en/sentences/show/81557",
+        "author": "yomi"
+      }
+    ],
+    "license": "CC BY-NC 4.0",
+    "processing": "Assembled practice exchange from independently recorded human turns; silence trimmed and a 0.4-second turn gap added. Noncommercial audio."
+  },
+  {
+    "id": "zh-exchange-married",
+    "originalClipIds": [
+      "zh-sentence-988877",
+      "zh-sentence-988883"
+    ],
+    "sources": [
+      {
+        "text": "您成家了吗？",
+        "url": "https://tatoeba.org/en/sentences/show/413061",
+        "author": "GlossaMatik"
+      },
+      {
+        "text": "当然是的。",
+        "url": "https://tatoeba.org/en/sentences/show/421347",
+        "author": "GlossaMatik"
+      }
+    ],
+    "license": "CC BY-NC 4.0",
+    "processing": "Assembled practice exchange from independently recorded human turns; silence trimmed and a 0.4-second turn gap added. Noncommercial audio."
+  }
+]

@@ -293,6 +293,32 @@ export function compare(
     const difference =
       differences.reduce((v, x) => v + Math.abs(x), 0) / differences.length;
     const signed = differences.reduce((v, x) => v + x, 0) / differences.length;
+    const voicedPairs = pairs.flatMap(([i, j]) => {
+      const original = sample(a, i),
+        learner = sample(b, j);
+      return original !== null && learner !== null
+        ? [{ original, learner }]
+        : [];
+    });
+    const edge = Math.max(1, Math.floor(voicedPairs.length / 3));
+    const movement = (key: "original" | "learner") =>
+      median(voicedPairs.slice(-edge).map((pair) => pair[key])) -
+      median(voicedPairs.slice(0, edge).map((pair) => pair[key]));
+    const originalMovement = movement("original"),
+      learnerMovement = movement("learner");
+    const directionalNote =
+      originalMovement > 0.8 && learnerMovement < -0.8
+        ? "The reference rises while your pitch falls here."
+        : originalMovement < -0.8 && learnerMovement > 0.8
+          ? "The reference falls while your pitch rises here."
+          : originalMovement > 0.8 && Math.abs(learnerMovement) < 0.4
+            ? "The reference rises while your pitch stays fairly level here."
+            : originalMovement < -0.8 && Math.abs(learnerMovement) < 0.4
+              ? "The reference falls while your pitch stays fairly level here."
+              : Math.abs(originalMovement) < 0.4 &&
+                  Math.abs(learnerMovement) > 1.2
+                ? `The reference stays fairly level while your pitch ${learnerMovement > 0 ? "rises" : "falls"} here.`
+                : null;
     feedback.push({
       start: (bucket * reference.duration) / buckets,
       end: ((bucket + 1) * reference.duration) / buckets,
@@ -303,13 +329,14 @@ export function compare(
       ),
       difference,
       note:
-        difference < 1.5
+        directionalNote ??
+        (difference < 1.5
           ? "Pitch movement is close here."
           : Math.abs(signed) < 1
             ? "Listen for the rise and fall in this section."
             : signed > 0
               ? "Your relative pitch is higher here."
-              : "Your relative pitch is lower here.",
+              : "Your relative pitch is lower here."),
     });
   }
   const avg = error / count,

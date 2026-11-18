@@ -218,7 +218,11 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
   const todayAttempts = useMemo(
-    () => attempts.filter((a) => new Date(a.date).toLocaleDateString() === day),
+    () =>
+      attempts.filter(
+        (a) =>
+          a.saved !== false && new Date(a.date).toLocaleDateString() === day,
+      ),
     [attempts, day],
   );
   const clipAttempts = useMemo(
@@ -226,7 +230,7 @@ export default function App() {
     [attempts, selected],
   );
   const best = clipAttempts.reduce(
-      (v, a) => Math.max(v, a.result?.overall ?? 0),
+      (v, a) => (a.saved === false ? v : Math.max(v, a.result?.overall ?? 0)),
       0,
     ),
     dailyGoal = goal;
@@ -235,17 +239,7 @@ export default function App() {
       ? todayAttempts.reduce((n, a) => n + a.analysis.duration, 0) / 60
       : todayAttempts.length;
   useEffect(() => {
-    Promise.all([all<Clip>("clips"), all<Attempt>("attempts")])
-      .then(([saved, history]) => {
-        setClips([...nativeClips, ...saved]);
-        setAttempts(history.sort((a, b) => b.date - a.date));
-        setStorageReady(true);
-      })
-      .catch(() =>
-        setError(
-          "Device storage is unavailable. You can still practice, but new recordings may not be saved.",
-        ),
-      );
+    void refreshStorage();
   }, []);
   useEffect(() => {
     try {
@@ -403,7 +397,15 @@ export default function App() {
         all<Attempt>("attempts"),
       ]);
       setClips([...nativeClips, ...saved]);
-      setAttempts(history.sort((a, b) => b.date - a.date));
+      setAttempts((current) => {
+        const merged = new Map(history.map((a) => [a.id, a]));
+        // Preserve unsaved takes and saves completed while the read was in flight.
+        for (const attempt of current)
+          if (!merged.has(attempt.id)) merged.set(attempt.id, attempt);
+        return [...merged.values()].sort(
+          (a, b) => b.date - a.date || b.id.localeCompare(a.id),
+        );
+      });
       setStorageReady(true);
       setError("");
     } catch (error) {
@@ -431,6 +433,7 @@ export default function App() {
         ),
       );
       setStatus("Attempt saved on this device.");
+      setError("");
     } catch (error) {
       setError(storageMessage(error));
     }
@@ -691,6 +694,16 @@ export default function App() {
         reading: uploadReading.trim(),
         meaning: uploadMeaning.trim(),
         category: "Your collection",
+        tags: [
+          ...new Set(
+            uploadTags
+              .split(",")
+              .map((tag) => tag.trim())
+              .filter(Boolean),
+          ),
+        ],
+        difficulty: uploadDifficulty,
+        revision: crypto.randomUUID(),
         blob: encodeWav(uploadBuffer, trimStart, trimEnd),
         duration: trimEnd - trimStart,
         note: "Imported by you · saved on this device",
@@ -730,7 +743,7 @@ export default function App() {
     try {
       if (
         !window.confirm(
-          `Delete ?${clip.text}? and all its attempts? Export a backup first if you want to keep them.`,
+          `Delete “${clip.text}” and all its attempts? Export a backup first if you want to keep them.`,
         )
       )
         return;

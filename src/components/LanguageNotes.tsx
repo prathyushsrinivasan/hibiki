@@ -1,4 +1,5 @@
 import type { Clip } from "../storage";
+import { accentPatterns, moraPitch } from "../languagePatterns";
 const notes: Record<
   string,
   { text: string; units: { text: string; reading: string; note: string }[] }
@@ -15,7 +16,7 @@ const notes: Record<
     ],
   },
   "ja-thanks": {
-    text: "Five morae: あ・り・が・と・う is five written kana but the long とう occupies two morae, giving five beats in total. Listen to the accent drop and keep the long ending.",
+    text: "Five morae: あ・り・が・と・う. The long とう occupies two morae. Listen to the accent drop and keep the long ending.",
     units: [
       { text: "あり", reading: "ari", note: "Listen to the start." },
       {
@@ -65,7 +66,9 @@ export default function LanguageNotes({
   onPlay: (start: number, end: number, name: string) => void;
 }) {
   const note = notes[clip.id];
-  if (!note && !clip.annotation) return null;
+  const patterns = accentPatterns[clip.id] ?? [];
+  if (!note && !clip.annotation && !patterns.length && !clip.segments?.length)
+    return null;
   return (
     <details className="language-notes">
       <summary>
@@ -74,6 +77,74 @@ export default function LanguageNotes({
           : "Tones in this phrase"}
       </summary>
       <p>{clip.annotation || note?.text}</p>
+      {!!patterns.length && (
+        <div className="accent-patterns">
+          <p>
+            Tokyo citation patterns: H = high, L = low; ↓ marks a lexical drop.
+            [0] has no lexical drop. Sentence intonation and dialect may differ.
+          </p>
+          {patterns.map((pattern) => (
+            <div className="accent-pattern" key={pattern.word}>
+              <strong lang="ja">
+                {pattern.word} [{pattern.drop}]
+              </strong>
+              <div
+                className="mora-pattern"
+                aria-label={`${pattern.word}: ${pattern.morae.map((mora, i) => `${mora} ${moraPitch(i, pattern.drop)}${i + 1 === pattern.drop ? ", drop" : ""}`).join(", ")}`}
+              >
+                {pattern.morae.map((mora, i) => (
+                  <span
+                    key={i}
+                    className={
+                      moraPitch(i, pattern.drop) === "H"
+                        ? "mora-high"
+                        : "mora-low"
+                    }
+                    aria-hidden="true"
+                  >
+                    <b lang="ja">
+                      {mora}
+                      {i + 1 === pattern.drop ? "↓" : ""}
+                    </b>
+                    <small>{moraPitch(i, pattern.drop)}</small>
+                  </span>
+                ))}
+              </div>
+              <p>{pattern.context}</p>
+              {pattern.lookup && (
+                <a
+                  href={`https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:${encodeURIComponent(pattern.lookup)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Check {pattern.lookup} in OJAD
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {!!clip.segments?.length && (
+        <div className="syllable-list">
+          {clip.segments.map((segment, i) => (
+            <button
+              className="syllable-button"
+              key={i}
+              onClick={() =>
+                onPlay(
+                  Math.max(0, Math.min(segment.start, duration - 0.05)),
+                  Math.min(segment.end, duration),
+                  `turn-${i}`,
+                )
+              }
+            >
+              <strong lang={clip.language}>{segment.text}</strong>
+              <span>{segment.reading}</span>
+              <small>{segment.note}</small>
+            </button>
+          ))}
+        </div>
+      )}
       {note && (
         <>
           <div className="syllable-list">

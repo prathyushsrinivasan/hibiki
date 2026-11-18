@@ -7,6 +7,7 @@ import json, pathlib, urllib.request, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SELECTION = {
+    12210: ("Hontō ni arigatō.", "Thank you so much.", "Beginner"),
     1682: ("Nani shiteru no?", "What are you doing?", "Beginner"),
     1684: ("Shinpai shinaide.", "Don't worry.", "Beginner"),
     1685: ("Hontō?", "Really?", "Beginner"),

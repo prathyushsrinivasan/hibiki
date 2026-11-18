@@ -97,7 +97,7 @@
     "textLicense": "CC BY 2.0 FR",
     "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
     "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
-    "annotation": "Listen for the sentence's rhythm and phrase ending. Practice a short section first, then the complete sentence."
+    "annotation": "Listen for the early drop in nani and the light casual question ending no. Give the syllables in shiteru their own space without stretching the final vowel."
   },
   {
     "id": "ja-sentence-1684",
@@ -117,7 +117,7 @@
     "textLicense": "CC BY 2.0 FR",
     "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
     "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
-    "annotation": "Listen for the sentence's rhythm and phrase ending. Practice a short section first, then the complete sentence."
+    "annotation": "Shinpai has no lexical drop in the Tokyo citation form. Keep the nasal n as a full beat, then follow the request shinaide as a second pitch phrase."
   },
   {
     "id": "ja-sentence-1685",
@@ -137,7 +137,7 @@
     "textLicense": "CC BY 2.0 FR",
     "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
     "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
-    "annotation": "Listen for the sentence's rhythm and phrase ending. Practice a short section first, then the complete sentence."
+    "annotation": "Honto has four morae and two long vowels. Its citation form has no lexical drop; this surprised question adds expressive intonation."
   },
   {
     "id": "ja-sentence-1686",
@@ -157,7 +157,7 @@
     "textLicense": "CC BY 2.0 FR",
     "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
     "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
-    "annotation": "Listen for the sentence's rhythm and phrase ending. Practice a short section first, then the complete sentence."
+    "annotation": "Isoide has four beats. Listen for the drop after the second beat, so, and keep the two i sounds separate."
   },
   {
     "id": "ja-sentence-1688",
@@ -177,7 +177,7 @@
     "textLicense": "CC BY 2.0 FR",
     "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
     "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
-    "annotation": "Listen for the sentence's rhythm and phrase ending. Practice a short section first, then the complete sentence."
+    "annotation": "Break the polite question into nanika / onomi ni / narimasu ka. Listen for the early drop in nani and the pitch reset at the polite verb phrase."
   },
   {
     "id": "ja-sentence-1690",
@@ -197,7 +197,7 @@
     "textLicense": "CC BY 2.0 FR",
     "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
     "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
-    "annotation": "Listen for the sentence's rhythm and phrase ending. Practice a short section first, then the complete sentence."
+    "annotation": "Hitoban drops after the second mora, to. Keep the final nasal beat, then practice tomete / moraitain dakedo with the soft request ending."
   },
   {
     "id": "ja-sentence-12196",
@@ -217,7 +217,7 @@
     "textLicense": "CC BY 2.0 FR",
     "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
     "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
-    "annotation": "Listen for the sentence's rhythm and phrase ending. Practice a short section first, then the complete sentence."
+    "annotation": "Work in three groups: reizoko no naka no mono wa / nandemo gojiyu ni / meshiagatte kudasai. Keep long vowels and the doubled consonant in meshiagatte, while following the accent drops shown below."
   },
   {
     "id": "ja-sentence-12197",
@@ -237,6 +237,322 @@
     "textLicense": "CC BY 2.0 FR",
     "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
     "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
-    "annotation": "Listen for the sentence's rhythm and phrase ending. Practice a short section first, then the complete sentence."
+    "annotation": "Ryoko contains three morae: ryo / ko / o. It has no lexical drop in isolation. Keep the long vowel and follow the sentence reset into tanoshikatta desu ka."
+  },
+  {
+    "id": "zh-sentence-988877",
+    "language": "zh",
+    "text": "您成家了吗？",
+    "reading": "Nín chéngjiā le ma?",
+    "meaning": "Are you married?",
+    "difficulty": "Beginner",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-988877.wav",
+    "annotation": "Le and ma are neutral syllables. Keep the question particle light rather than giving it a full lexical tone.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/413061",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-988880",
+    "language": "zh",
+    "text": "请坐一下。",
+    "reading": "Qǐng zuò yīxià.",
+    "meaning": "Please sit down for a moment.",
+    "difficulty": "Beginner",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-988880.wav",
+    "annotation": "Yī becomes rising yí before fourth-tone xià: yíxià (2 + 4). Qǐng is usually low before fourth-tone zuò, without a full final rise.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/415599",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-988881",
+    "language": "zh",
+    "text": "你想吃什么？",
+    "reading": "Nǐ xiǎng chī shénme?",
+    "meaning": "What would you like to eat?",
+    "difficulty": "Intermediate",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-988881.wav",
+    "annotation": "Nǐ + xiǎng is a 3 + 3 sequence: the first normally rises as ní. Keep me neutral in shénme, and listen for the high level tone on chī.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/419672",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-988883",
+    "language": "zh",
+    "text": "当然是的。",
+    "reading": "Dāngrán shì de.",
+    "meaning": "Of course.",
+    "difficulty": "Beginner",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-988883.wav",
+    "annotation": "Dāng is high and level; rán rises; shì falls. De is neutral and shorter than the preceding full-tone syllables.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/421347",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-988886",
+    "language": "zh",
+    "text": "请您原谅。",
+    "reading": "Qǐng nín yuánliàng.",
+    "meaning": "Please forgive me.",
+    "difficulty": "Intermediate",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-988886.wav",
+    "annotation": "Qǐng is a low third tone before rising nín. Link the two rising syllables nín and yuán, then finish with falling liàng.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/426430",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-988895",
+    "language": "zh",
+    "text": "门票多少钱？",
+    "reading": "Ménpiào duōshao qián?",
+    "meaning": "How much are the tickets?",
+    "difficulty": "Intermediate",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-988895.wav",
+    "annotation": "Mén rises and piào falls. In duōshao, shao is commonly neutral. Qián has a rising lexical tone even though this is a question.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/457644",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-992919",
+    "language": "zh",
+    "text": "我想去滑冰场。",
+    "reading": "Wǒ xiǎng qù huábīngchǎng.",
+    "meaning": "I want to go to the skating rink.",
+    "difficulty": "Intermediate",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-992919.wav",
+    "annotation": "Wǒ + xiǎng (3 + 3) normally starts wó xiǎng. Listen for the contrast between rising huá and level bīng, followed by the low or dipping final chǎng.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/10269029",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-992925",
+    "language": "zh",
+    "text": "你堂兄叫什么名字？",
+    "reading": "Nǐ tángxiōng jiào shénme míngzi?",
+    "meaning": "What is your older male cousin's name?",
+    "difficulty": "Advanced",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-992925.wav",
+    "annotation": "Keep me and zi neutral in shénme and míngzi. The longer phrase alternates rising táng, level xiōng, and falling jiào; avoid turning every question syllable into a rise.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/10457801",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-992931",
+    "language": "zh",
+    "text": "让我为你做这件事！",
+    "reading": "Ràng wǒ wèi nǐ zuò zhè jiàn shì!",
+    "meaning": "Let me do this for you!",
+    "difficulty": "Advanced",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-992931.wav",
+    "annotation": "Wǒ and nǐ are usually low before fourth tones. Wèi, zuò, zhè, jiàn and shì all fall, but sentence emphasis changes their height and strength.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/10460408",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "zh-sentence-992955",
+    "language": "zh",
+    "text": "我今天不想起床。",
+    "reading": "Wǒ jīntiān bù xiǎng qǐchuáng.",
+    "meaning": "I don't want to get out of bed today.",
+    "difficulty": "Advanced",
+    "category": "Conversation practice",
+    "tags": ["sentence", "tone", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-sentence-992955.wav",
+    "annotation": "Bù keeps fourth tone before third-tone xiǎng. Xiǎng + qǐ is a 3 + 3 sequence and commonly begins rising xiáng; qǐ remains low before rising chuáng.",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/10548825",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+  },
+  {
+    "id": "ja-sentence-12210",
+    "language": "ja",
+    "text": "本当にありがとう。",
+    "reading": "Hontō ni arigatō.",
+    "meaning": "Thank you so much.",
+    "category": "Conversation practice",
+    "difficulty": "Beginner",
+    "tags": ["sentence", "conversation", "noncommercial-audio"],
+    "url": "/audio/ja-sentence-12210.wav",
+    "author": "yomi",
+    "source": "https://tatoeba.org/en/sentences/show/81557",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "tommy_san",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
+    "annotation": "Connect honto ni to arigato. Keep both long vowels of honto and the two-beat final vowel of arigato; listen for the drop after ri."
+  },
+  {
+    "id": "ja-exchange-reassurance",
+    "language": "ja",
+    "text": "心配しないで。 / 本当にありがとう。",
+    "reading": "Shinpai shinaide. / Hontō ni arigatō.",
+    "meaning": "Don't worry. / Thank you so much.",
+    "category": "Short exchanges",
+    "difficulty": "Intermediate",
+    "tags": ["exchange", "conversation", "noncommercial-audio"],
+    "url": "/audio/ja-exchange-reassurance.wav",
+    "author": "yomi",
+    "source": "https://tatoeba.org/en/sentences/show/4734",
+    "sources": [
+      {
+        "text": "心配しないで。",
+        "url": "https://tatoeba.org/en/sentences/show/4734",
+        "author": "yomi"
+      },
+      {
+        "text": "本当にありがとう。",
+        "url": "https://tatoeba.org/en/sentences/show/81557",
+        "author": "yomi"
+      }
+    ],
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "Swift, tommy_san",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Assembled practice exchange from independently recorded human turns; silence trimmed and a 0.4-second turn gap added. Noncommercial audio.",
+    "annotation": "Two separately recorded turns assembled for practice: reassurance, then thanks. 心配 [0] has no lexical drop; ありがとう [2] drops after り. Keep each speaker's rhythm and the pause between turns.",
+    "segments": [
+      {
+        "text": "心配しないで。",
+        "reading": "Shinpai shinaide.",
+        "start": 0,
+        "end": 1.024,
+        "note": "Turn 1: Don't worry."
+      },
+      {
+        "text": "本当にありがとう。",
+        "reading": "Hontō ni arigatō.",
+        "start": 1.424,
+        "end": 2.528,
+        "note": "Turn 2: Thank you so much."
+      }
+    ]
+  },
+  {
+    "id": "zh-exchange-married",
+    "language": "zh",
+    "text": "您成家了吗？ / 当然是的。",
+    "reading": "Nín chéngjiā le ma? / Dāngrán shì de.",
+    "meaning": "Are you married? / Of course.",
+    "category": "Short exchanges",
+    "difficulty": "Intermediate",
+    "tags": ["exchange", "conversation", "noncommercial-audio"],
+    "url": "/audio/zh-exchange-married.wav",
+    "author": "GlossaMatik",
+    "source": "https://tatoeba.org/en/sentences/show/413061",
+    "sources": [
+      {
+        "text": "您成家了吗？",
+        "url": "https://tatoeba.org/en/sentences/show/413061",
+        "author": "GlossaMatik"
+      },
+      {
+        "text": "当然是的。",
+        "url": "https://tatoeba.org/en/sentences/show/421347",
+        "author": "GlossaMatik"
+      }
+    ],
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "GlossaMatik",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Assembled practice exchange from independently recorded human turns; silence trimmed and a 0.4-second turn gap added. Noncommercial audio.",
+    "annotation": "Two separately recorded turns assembled for practice: a polite question, then an affirmative reply. Le, ma and de are neutral syllables; keep them light. Contrast rising rán with falling shì in the reply.",
+    "segments": [
+      {
+        "text": "您成家了吗？",
+        "reading": "Nín chéngjiā le ma?",
+        "start": 0,
+        "end": 1.024,
+        "note": "Turn 1: Are you married?"
+      },
+      {
+        "text": "当然是的。",
+        "reading": "Dāngrán shì de.",
+        "start": 1.424,
+        "end": 2.228,
+        "note": "Turn 2: Of course."
+      }
+    ]
   }
 ]

@@ -7,8 +7,9 @@ export function reviewQueue(
   const latest = new Map<string, Attempt>();
   for (const attempt of attempts)
     if (
-      !latest.has(attempt.clipId) ||
-      latest.get(attempt.clipId)!.date < attempt.date
+      attempt.saved !== false &&
+      (!latest.has(attempt.clipId) ||
+        latest.get(attempt.clipId)!.date < attempt.date)
     )
       latest.set(attempt.clipId, attempt);
   const priorities = new Map(
@@ -34,7 +35,8 @@ export function practiceStats(attempts: Attempt[], now = new Date()) {
     );
     const next = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
     const entries = attempts.filter(
-      (a) => a.date >= day.getTime() && a.date < next.getTime(),
+      (a) =>
+        a.saved !== false && a.date >= day.getTime() && a.date < next.getTime(),
     );
     return {
       date: day,

@@ -181,6 +181,7 @@ export default function UploadDialog({
         <label>
           Difficulty
           <select
+            aria-label="Difficulty"
             value={uploadDifficulty}
             onChange={(e) =>
               setUploadDifficulty(

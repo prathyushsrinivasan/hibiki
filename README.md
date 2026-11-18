@@ -1,5 +1,7 @@
 # Hibiki
 
+Work status: [done and remaining checklist](STATUS.md).
+
 A private, installable Japanese and Mandarin speaking-practice studio. Listen to
 a human voice, record or import your own attempt, compare pitch and pace, and
 revisit your progress. Processing and storage stay in the browser.
@@ -22,8 +24,12 @@ clipping guidance, whole-clip or section loops, seeking, actual-time and
 normalized chart views, replayable local feedback, and past-attempt overlays.
 The phone layout keeps listen/record controls above the bottom navigation.
 
-The library includes 13 attributed human recordings, from short words to longer
-sentences. Browse by favorite, tag, level, duration, or review priority. Imports
+The library includes 26 attributed practice clips in Japanese and Mandarin,
+from short words to longer sentences and two assembled exchanges. The exchanges
+combine independently recorded human turns, with separate replay buttons and
+source credits. Japanese notes show mora-by-mora high/low citation patterns;
+Mandarin notes explain lexical tones, neutral syllables, and contextual changes.
+Browse by favorite, tag, level, duration, or review priority. Imports
 accept browser-decodable audio up to 40 MB and ten minutes, with a 0.3–30 second
 selection. The waveform editor supports range handles, numeric boundaries,
 previews, and quiet-edge snapping. Editing a trim saves a new passage so the
@@ -39,8 +45,10 @@ microphone, goal, and favorite preferences persist locally.
 
 Settings includes a timed microphone check, input-device selection, backup and
 restore, storage estimates, and a browser persistence request. Failed saves stay
-visibly **unsaved** and can be retried or downloaded individually. Backups are
-versioned JSON files containing imported clips, recordings, full pitch analyses,
+visibly **unsaved** and can be retried or downloaded individually.
+Unsaved attempts remain available through storage refreshes. Daily goals,
+activity, trends, best scores, and review scheduling advance only after a save
+succeeds. Backups are versioned JSON files containing imported clips, recordings, full pitch analyses,
 metadata, and preferences. Restore validates the entire file before one atomic
 merge; matching IDs are replaced. Keep backups under 128 MB. Clearing browser
 data removes local material; browser persistence is not a replacement for a
@@ -129,3 +137,9 @@ further expansion. With the development server running, set `BASE_URL` before
 conversion if it is not on port 5189. `npm run assets:prepare` validates prepared
 WAVs and regenerates content hashes and durations; normal builds run it
 automatically. Running or building the app never needs those external sources.
+
+`python scripts/add-mandarin.py` prepares the Mandarin sentence pack with its
+original API evidence. After converting sources to WAV, run
+`node --experimental-strip-types scripts/assemble-exchanges.ts` to reproduce the
+two exchange exercises. Each exchange retains the authors, licenses, original
+source links, turn boundaries, and an explicit assembly note.

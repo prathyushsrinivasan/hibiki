@@ -30,17 +30,19 @@ function PitchChart({
           ? analysis.points.map((p) => p.hz)
           : semitones(analysis)
         : [];
-    const center = median(live.flatMap((p) => (p.hz ? [p.hz] : []))) || 180;
     return {
       r: values(reference),
       a: values(attempt),
       b: values(baseline),
-      l: live.map((p) =>
-        p.hz ? (absolute ? p.hz : 12 * Math.log2(p.hz / center)) : null,
-      ),
     };
-  }, [reference, attempt, baseline, live, absolute]);
-  const { r, a, b, l } = contours;
+  }, [reference, attempt, baseline, absolute]);
+  const l = useMemo(() => {
+    const center = median(live.flatMap((p) => (p.hz ? [p.hz] : []))) || 180;
+    return live.map((p) =>
+      p.hz ? (absolute ? p.hz : 12 * Math.log2(p.hz / center)) : null,
+    );
+  }, [live, absolute]);
+  const { r, a, b } = contours;
   const values = [...r, ...a, ...b, ...l].filter(
     (v): v is number => v !== null,
   );

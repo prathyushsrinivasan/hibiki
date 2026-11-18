@@ -11,6 +11,7 @@ export type Clip = {
   local?: boolean;
   author?: string;
   source?: string;
+  sources?: { text: string; url: string; author: string }[];
   license?: string;
   licenseUrl?: string;
   note?: string;
@@ -144,6 +145,9 @@ function db(): Promise<IDBDatabase> {
         req.result.close();
         dbPromise = null;
       };
+      req.result.onclose = () => {
+        dbPromise = null;
+      };
       resolve(req.result);
     };
     req.onerror = () => {
@@ -179,9 +183,10 @@ export async function all<T>(store: Store): Promise<T[]> {
   return new Promise((resolve, reject) => {
     const tx = d.transaction(store),
       req = tx.objectStore(store).getAll();
-    req.onsuccess = () => resolve(req.result);
+    tx.oncomplete = () => resolve(req.result);
     req.onerror = () => reject(req.error);
-    tx.onabort = () => reject(tx.error);
+    tx.onabort = () =>
+      reject(tx.error ?? new Error("Storage transaction was cancelled."));
   });
 }
 export async function get<T>(store: Store, id: string): Promise<T | undefined> {
@@ -189,9 +194,10 @@ export async function get<T>(store: Store, id: string): Promise<T | undefined> {
   return new Promise((resolve, reject) => {
     const tx = d.transaction(store),
       req = tx.objectStore(store).get(id);
-    req.onsuccess = () => resolve(req.result);
+    tx.oncomplete = () => resolve(req.result);
     req.onerror = () => reject(req.error);
-    tx.onabort = () => reject(tx.error);
+    tx.onabort = () =>
+      reject(tx.error ?? new Error("Storage transaction was cancelled."));
   });
 }
 type StoredAudio = { blob?: Blob; bytes?: ArrayBuffer; type?: string };
@@ -313,7 +319,6 @@ export async function attemptPage(
     req.onsuccess = () => {
       const cursor = req.result;
       if (!cursor || values.length >= limit) {
-        resolve(values);
         return;
       }
       const value = cursor.value as Attempt;
@@ -325,7 +330,9 @@ export async function attemptPage(
       cursor.continue();
     };
     req.onerror = () => reject(req.error);
-    tx.onabort = () => reject(tx.error);
+    tx.oncomplete = () => resolve(values);
+    tx.onabort = () =>
+      reject(tx.error ?? new Error("Storage transaction was cancelled."));
   });
 }
 export async function cacheAnalysis(

@@ -114,6 +114,7 @@ export function usePlayback(
         if (generation.current !== token) return;
         play(URL.createObjectURL(value), name, { ...options, owned: true });
       } catch (error) {
+        if (generation.current !== token) return;
         settings.current.onError(
           error instanceof Error
             ? error.message

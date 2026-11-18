@@ -76,6 +76,14 @@ export default function Guide({
               {c.license}
             </a>
           </p>
+          {c.sources?.map((source) => (
+            <p key={source.url}>
+              {source.author} ·{" "}
+              <a href={source.url} target="_blank" rel="noreferrer">
+                {source.text}
+              </a>
+            </p>
+          ))}
           {c.textLicense && (
             <p>
               Text: {c.textAuthor} |{" "}

@@ -6,6 +6,161 @@ test.beforeEach(async ({ page }) => {
   await visit(page);
 });
 
+test("unavailable database initialization can be retried without reloading", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const original = IDBFactory.prototype.open;
+    let failed = false;
+    IDBFactory.prototype.open = function (
+      ...args: Parameters<IDBFactory["open"]>
+    ) {
+      if (!failed) {
+        failed = true;
+        throw new DOMException("Storage denied", "SecurityError");
+      }
+      return original.apply(this, args);
+    };
+  });
+  await page.reload();
+  const retry = page.getByRole("button", {
+    name: "Retry storage",
+    exact: true,
+  });
+  await expect(retry).toBeVisible();
+  await retry.click();
+  await expect(retry).toHaveCount(0);
+  await ready(page);
+  await importAttempt(page);
+  await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
+test("read transactions reject if they abort after request success", async ({
+  page,
+}) => {
+  await importAttempt(page);
+  const messages = await page.evaluate(async () => {
+    const { all, get } = await import("/src/storage.ts");
+    const originalAll = IDBObjectStore.prototype.getAll,
+      originalGet = IDBObjectStore.prototype.get;
+    IDBObjectStore.prototype.getAll = function (
+      ...args: Parameters<IDBObjectStore["getAll"]>
+    ) {
+      const request = originalAll.apply(this, args),
+        tx = this.transaction;
+      request.addEventListener("success", () => tx.abort());
+      return request;
+    };
+    IDBObjectStore.prototype.get = function (
+      ...args: Parameters<IDBObjectStore["get"]>
+    ) {
+      const request = originalGet.apply(this, args),
+        tx = this.transaction;
+      request.addEventListener("success", () => tx.abort());
+      return request;
+    };
+    try {
+      return await Promise.all(
+        [all("attempts"), get("clips", "missing")].map((promise) =>
+          promise.then(
+            () => "incorrectly resolved",
+            (error) => error.message,
+          ),
+        ),
+      );
+    } finally {
+      IDBObjectStore.prototype.getAll = originalAll;
+      IDBObjectStore.prototype.get = originalGet;
+    }
+  });
+  expect(messages).toEqual([
+    "Storage transaction was cancelled.",
+    "Storage transaction was cancelled.",
+  ]);
+});
+
+test("waveform handles support dragging and keyboard selection", async ({
+  page,
+}) => {
+  await page
+    .getByRole("button", { name: "Add your audio", exact: true })
+    .click();
+  await page.locator(".file-drop input").setInputFiles(clipFile);
+  const handle = page.getByRole("slider", {
+    name: "Trim start handle",
+    exact: true,
+  });
+  await expect(handle).toBeVisible();
+  await handle.focus();
+  await page.keyboard.press("Shift+ArrowRight");
+  await expect(page.getByLabel("Start (seconds)", { exact: true })).toHaveValue(
+    "0.1",
+  );
+  const box = (await handle.boundingBox())!,
+    visual = (await page.locator(".trim-visual").boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(
+    visual.x + visual.width * 0.25,
+    box.y + box.height / 2,
+    { steps: 5 },
+  );
+  await page.mouse.up();
+  expect(
+    Number(
+      await page.getByLabel("Start (seconds)", { exact: true }).inputValue(),
+    ),
+  ).toBeGreaterThan(0.1);
+  const accessibility = await new AxeBuilder({ page })
+    .include(".modal")
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    accessibility.violations.filter(
+      (violation) =>
+        violation.impact === "serious" || violation.impact === "critical",
+    ),
+  ).toEqual([]);
+});
+
+test("both languages include progressive sentences and replayable exchanges", async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const original = HTMLMediaElement.prototype.play;
+    (window as any).playedSections = [];
+    HTMLMediaElement.prototype.play = function () {
+      (window as any).playedSections.push(this.dataset.name);
+      return original.call(this);
+    };
+  });
+  for (const language of ["ja", "zh"]) {
+    await page
+      .getByLabel("Practice language", { exact: true })
+      .selectOption(language);
+    await ready(page);
+    await page
+      .getByRole("button", { name: "Audio library", exact: true })
+      .click();
+    await page.getByLabel("Search audio", { exact: true }).fill("exchange");
+    await expect(page.locator(".library-card")).toHaveCount(1);
+    await page
+      .locator(".library-card")
+      .getByRole("button", { name: "Practice", exact: true })
+      .click();
+    await ready(page);
+    await page.locator(".language-notes summary").click();
+    await expect(page.locator(".language-notes .syllable-button")).toHaveCount(
+      2,
+    );
+    await page.locator(".language-notes .syllable-button").first().click();
+    await expect
+      .poll(() => page.evaluate(() => (window as any).playedSections.at(-1)))
+      .toBe("turn-0");
+    await expect(page.getByRole("alert")).toHaveCount(0);
+  }
+});
+
 test("late microphone permission results cannot keep a cancelled stream alive", async ({
   page,
   context,
@@ -286,10 +441,36 @@ test("failed writes stay visibly unsaved, retry saves without duplicating", asyn
   });
   await importAttempt(page);
   await expect(page.getByRole("alert")).toContainText("unsaved");
+  await expect(page.locator(".daily-card")).toContainText("0 of 5");
   await page.getByRole("button", { name: "My progress", exact: true }).click();
   await expect(page.locator(".history-panel .aside-title")).toContainText(
     "0 saved recordings",
   );
+  await expect(page.locator(".history-row")).toContainText("Unsaved");
+  await expect(page.locator(".trend-card").first()).toContainText(
+    "0 attempts this week",
+  );
+  await expect(page.locator(".progress-stats")).toContainText("0.0");
+  // Restore triggers a storage refresh; session-only takes must survive it.
+  await page
+    .getByRole("button", { name: "Practice settings", exact: true })
+    .click();
+  page.once("dialog", (dialog) => dialog.accept());
+  await page
+    .locator('input[type=file][accept="application/json,.json"]')
+    .setInputFiles({
+      name: "empty.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({ app: "hibiki", format: 1, clips: [], attempts: [] }),
+      ),
+    });
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: "Restored 0 clips and 0 recordings" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
   await expect(page.locator(".history-row")).toContainText("Unsaved");
   await page.evaluate(() => (window as any).restorePut());
   await page.getByRole("button", { name: "Retry save", exact: true }).click();
@@ -297,6 +478,11 @@ test("failed writes stay visibly unsaved, retry saves without duplicating", asyn
     "1 saved recordings",
   );
   await expect(page.locator(".history-row")).toHaveCount(1);
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Practice studio", exact: true })
+    .click();
+  await expect(page.locator(".daily-card")).toContainText("1 of 5");
 });
 test("microphone countdown cancellation stops tracks and a fresh recording works", async ({
   page,
@@ -363,6 +549,7 @@ test("import, favorite, edit metadata, and re-trim preserve the original", async
     .getByLabel("Phrase or title", { exact: false })
     .fill("Renamed clip");
   await page.getByLabel("Tags", { exact: true }).fill("travel, greeting");
+  await page.getByLabel("Difficulty", { exact: true }).selectOption("Advanced");
   await page
     .getByRole("button", { name: "Save clip changes", exact: true })
     .click();
@@ -374,6 +561,12 @@ test("import, favorite, edit metadata, and re-trim preserve the original", async
   await page
     .getByRole("button", { name: "Edit Renamed clip", exact: true })
     .click();
+  await expect(page.getByLabel("Tags", { exact: true })).toHaveValue(
+    "travel, greeting",
+  );
+  await expect(page.getByLabel("Difficulty", { exact: true })).toHaveValue(
+    "Advanced",
+  );
   await expect(
     page.getByLabel("Selection start", { exact: true }),
   ).toBeVisible();
@@ -520,6 +713,15 @@ test("dialog focus stays inside, returns on Escape, and views have no serious ac
 }) => {
   for (const name of ["Practice studio", "Audio library", "My progress"]) {
     await page.getByRole("button", { name, exact: true }).click();
+    await expect(
+      page.locator(
+        name === "Practice studio"
+          ? ".studio-grid"
+          : name === "Audio library"
+            ? ".library-toolbar"
+            : ".progress-stats",
+      ),
+    ).toBeVisible();
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();

@@ -50,5 +50,57 @@
   "ja-sentence-12197": {
     "hash": "1c5c43d3de27ab7a",
     "duration": 2.22
+  },
+  "zh-sentence-988877": {
+    "hash": "d35bccfa7c51b909",
+    "duration": 1.5673125
+  },
+  "zh-sentence-988880": {
+    "hash": "ebeba54f74fb949e",
+    "duration": 1.3583125
+  },
+  "zh-sentence-988881": {
+    "hash": "63c26adcbc85327b",
+    "duration": 1.3583125
+  },
+  "zh-sentence-988883": {
+    "hash": "93fb22e11e84b3ad",
+    "duration": 1.4105625
+  },
+  "zh-sentence-988886": {
+    "hash": "1a4aaf1f3675b909",
+    "duration": 1.5150625
+  },
+  "zh-sentence-988895": {
+    "hash": "2cd6851604c0ff8b",
+    "duration": 1.6718125
+  },
+  "zh-sentence-992919": {
+    "hash": "33128946c9300553",
+    "duration": 1.6195625
+  },
+  "zh-sentence-992925": {
+    "hash": "1e2eb9c98790aac3",
+    "duration": 1.8024375
+  },
+  "zh-sentence-992931": {
+    "hash": "e4472f2a6c63e5dd",
+    "duration": 1.9069375
+  },
+  "zh-sentence-992955": {
+    "hash": "55f42c59646c5635",
+    "duration": 1.7763125
+  },
+  "ja-sentence-12210": {
+    "hash": "c4a2b5d2ea6cae5d",
+    "duration": 1.779875
+  },
+  "ja-exchange-reassurance": {
+    "hash": "03a508b7d412487f",
+    "duration": 2.528
+  },
+  "zh-exchange-married": {
+    "hash": "764c46d3f8eab04a",
+    "duration": 2.228
   }
 }

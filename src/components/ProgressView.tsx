@@ -94,9 +94,9 @@ function ProgressView(p: Props) {
   }
   const days = practiceStats(attempts),
     saved = attempts.filter((a) => a.saved !== false),
-    totalSeconds = attempts.reduce((n, a) => n + a.analysis.duration, 0);
-  const series = [...attempts].reverse().slice(-20),
-    scored = attempts.filter((a) => a.result),
+    totalSeconds = saved.reduce((n, a) => n + a.analysis.duration, 0);
+  const series = [...saved].reverse().slice(-20),
+    scored = saved.filter((a) => a.result),
     best = scored.reduce((v, a) => Math.max(v, a.result!.overall), 0);
   const phrases = [
     ...new Map(
@@ -237,12 +237,12 @@ function ProgressView(p: Props) {
           )}
         </section>
       </div>
-      {phrase !== "all" && attempts.length > 0 && (
+      {phrase !== "all" && saved.length > 0 && (
         <div className="comparison-history">
           <h3>Hear your progress</h3>
           {[
-            ["First", attempts.at(-1)],
-            ["Latest", attempts[0]],
+            ["First", saved.at(-1)],
+            ["Latest", saved[0]],
             [
               "Best",
               [...scored].sort(
