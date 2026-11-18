@@ -1,0 +1,32 @@
+Physical-device validation remains pending. Record the device, OS version,
+browser version, date, and observed result for each check below. Automated WebKit
+and Chromium checks are useful regressions, not proof of native Safari or
+physical microphone behavior.
+
+| Device/browser | Built-in mic | Wired headset | Bluetooth | Installed PWA | Offline | Interruptions |
+|---|---|---|---|---|---|---|
+| iPhone / Safari | Pending | Pending | Pending | Pending | Pending | Pending |
+| Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
+
+1. Open the HTTPS build, allow the microphone, and run the input check. Confirm
+   that normal speech moves the meter and excessive gain shows clipping advice.
+2. Listen, cancel during permission/countdown, record again, and stop. Verify
+   that the browser microphone indicator clears after every cancellation/stop.
+3. Test each microphone/headset. Disconnect it during capture, reconnect, and
+   confirm the app recovers or offers an understandable error and a retry.
+4. Interrupt playback/recording with an incoming call, an alarm, backgrounding,
+   screen lock, and a change of audio output. Confirm resources stop and retries
+   do not leave a second microphone session running.
+5. Compare two different speakers, quiet speech, and a phrase with pauses.
+   Check that uncertain pitch stays as gaps and the live chart retains pauses.
+6. Import WAV and platform-native M4A/WebM, preview a trimmed selection, edit its
+   metadata, and re-trim it. Confirm the original history remains accessible.
+7. Install from Safari's Share → Add to Home Screen or Chrome's install menu.
+   Confirm safe-area spacing and sticky controls in portrait and landscape.
+8. Wait for the offline-ready message, enable airplane mode, reload the installed
+   app, switch languages, and open library, history, settings, and bundled clips.
+9. Export a backup, restore it into a fresh browser profile, and reopen a past
+   comparison. Test storage-denied/private mode and verify failures say unsaved.
+10. Leave an older tab open during an update. Accept the update while idle,
+    verify saved audio survives, and check that capture cannot be interrupted by
+    an automatic application reload.

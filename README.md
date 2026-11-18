@@ -1,76 +1,131 @@
 # Hibiki
 
-A mobile-first, installable speaking practice app for Japanese and Mandarin Chinese. Listen to a human recording, shadow it, and compare the pitch movement and speaking pace of your own voice.
+A private, installable Japanese and Mandarin speaking-practice studio. Listen to
+a human voice, record or import your own attempt, compare pitch and pace, and
+revisit your progress. Processing and storage stay in the browser.
 
-## Run locally
-
-Requires Node.js 22.18+ (tested on Node 24).
+Use Node.js 24, then:
 
 ```powershell
-cd hibiki
 npm ci
 npm run dev
 ```
 
-Open the printed localhost URL. Microphone recording works on localhost or HTTPS. Opening an HTTP LAN address on a phone does not provide a secure microphone context; use the hosted HTTPS app for phone recording.
+Microphone capture needs HTTPS or localhost. An HTTP LAN address on a phone is
+not a secure microphone context. `npm run build` creates static hosting output in
+`dist/`; no server API, accounts, or cloud services are required. Existing private
+Sites hosting identity remains in `.openai/hosting.json`. These changes do not
+publish a new deployment.
+
+The studio supports pitch-preserving speed controls, live input levels and
+clipping guidance, whole-clip or section loops, seeking, actual-time and
+normalized chart views, replayable local feedback, and past-attempt overlays.
+The phone layout keeps listen/record controls above the bottom navigation.
+
+The library includes 13 attributed human recordings, from short words to longer
+sentences. Browse by favorite, tag, level, duration, or review priority. Imports
+accept browser-decodable audio up to 40 MB and ten minutes, with a 0.3–30 second
+selection. The waveform editor supports range handles, numeric boundaries,
+previews, and quiet-edge snapping. Editing a trim saves a new passage so the
+original clip and history remain available. Imported attempts are limited to
+20 MB and 60 seconds. Engines without Web Audio can still use supported PCM WAV
+files through the local fallback decoder.
+
+Progress includes a weekly activity view, pitch/pace trends, per-phrase
+first/latest/best comparisons, practice time, and a paginated journal. Review
+sessions prioritize new material and overdue or difficult phrases. Daily goals
+can measure attempts or minutes of speech. Playback, chart, voice-range,
+microphone, goal, and favorite preferences persist locally.
+
+Settings includes a timed microphone check, input-device selection, backup and
+restore, storage estimates, and a browser persistence request. Failed saves stay
+visibly **unsaved** and can be retried or downloaded individually. Backups are
+versioned JSON files containing imported clips, recordings, full pitch analyses,
+metadata, and preferences. Restore validates the entire file before one atomic
+merge; matching IDs are replaced. Keep backups under 128 MB. Clearing browser
+data removes local material; browser persistence is not a replacement for a
+backup.
+
+Audio and full pitch arrays are stored separately from lightweight journal
+summaries and load on demand. Database version 3 migrates earlier recordings and
+clips without dropping their audio. Date/ID and clip indexes support stable
+pagination, including attempts with identical timestamps. Clip deletion removes
+related recordings and analyses in the same transaction.
+
+Offline pitch analysis runs in a cancellable Web Worker at 16 kHz after filtered
+resampling. YIN detects periodic voice within the chosen range; relative pitch
+centers each voice on its median. Silence and uncertain frames stay as gaps.
+Banded dynamic time warping allows limited local timing differences, while the
+ratio of active durations supplies a separate pace score. The combined estimate
+weights pitch shape at 75% and pace at 25%.
+
+These are practice heuristics, not validated language assessments. They do not
+recognize words or evaluate articulation, lexical correctness, or fluency.
+Directional feedback and language notes help guide listening; their replay
+boundaries are approximate and are not phoneme alignment. Music, noise,
+overlapping speakers, vocal fry, and unusual registers affect results. Changing
+the scoring algorithm can change scores; old saved results are retained, while
+opening a past attempt recalculates its comparison against the current reference.
+
+Production precaches every app chunk, both analysis workers, playback WAVs,
+local font subsets, and install icons. The interface reports offline readiness
+and available updates. Static assets use cache-first loading; navigation falls
+back to the cached shell after a network timeout. Cache revisions hash content,
+audio byte ranges support seeking, and one previous shell is retained for older
+tabs. Originals in `source-audio/` are not included in the shipped offline cache.
+
+Run the checks with:
 
 ```powershell
 npm test
-npm run build
-npm run preview
+npm run check
+npx playwright install webkit
+npm run test:all-browsers
 ```
 
-The production output is in `dist/`. It can be hosted on any HTTPS static host. `.openai/hosting.json` retains this app's private Sites identity.
+`npm run test:browser`, `npm run test:mobile`, and `npm run test:offline` run
+individual projects. Playwright starts its own development and production
+servers on strict ports, so no manually running server is needed. Set `BASE_URL`
+or `OFFLINE_BASE_URL` to use an existing server instead. Local Chromium checks use
+installed Google Chrome; CI installs Chromium and WebKit. Reports, traces,
+screenshots, and failed-test videos go to `playwright-report/`, `test-results/`,
+and `artifacts/`. CI also runs unit tests and formatting checks. TypeScript rejects
+unused source imports, variables, and parameters.
 
-## Use it
+Unit checks cover real bundled speech, low/high pitch, noise rejection, multiple
+sample rates, vocal-register invariance, local alignment, pace differences,
+silence trimming, replay bounds, WAV encoding, review ordering, and calendar
+activity. Browser checks cover recording/cancellation, dynamic looping, failed
+saves, backup round-trips and validation, atomic deletion rollback, version-one
+migration, indexed pagination, past comparisons, settings, keyboard/modal
+behavior, accessibility, WebKit phone layouts, and production offline operation.
 
-1. Choose Japanese or Mandarin.
-2. Listen to the original, optionally looping or slowing playback without shifting pitch.
-3. Start recording. There is a short countdown; tap again to stop.
-4. Compare the original and your recording visually and with A/B playback. Retry as often as you like.
-5. Open the audio library to add your own audio and trim a 0.3–30 second passage from a source under ten minutes and 40 MB. Supported formats depend on the browser's audio decoder.
+Physical iOS/Android microphones, Bluetooth, audio interruptions, and home-screen
+installation still need hands-on validation. Use [DEVICE_TESTING.md](DEVICE_TESTING.md).
+Emulation does not establish physical-device compatibility.
 
-The app includes three attributed human recordings: Japanese こんにちは, Mandarin 你好, and Mandarin 下雨. The library is intentionally a small starter set; longer conversations, podcast passages, and other material can be imported. All bundled playback assets use PCM WAV for broad browser support. Original downloaded OGG files are retained for provenance and tests.
+The implementation map for the original review is in
+[IMPLEMENTATION.md](IMPLEMENTATION.md). Components live in `src/components/`;
+audio algorithms, workers, playback/recording hooks, storage, backups, and review
+logic have separate modules. `npm run format` formats source and tests.
 
-On iPhone, open the hosted URL in Safari and choose **Share → Add to Home Screen**. On Android, use the browser's **Install app / Add to Home screen** action. Desktop Chromium browsers also support app installation. This is a progressive web app; no App Store or native application package is included.
+Each bundled recording retains its own license, author, and source link in
+`src/samples.json` and the in-app guide. Commons recordings use their individual
+CC BY/CC BY-SA licenses. **The additional Tatoeba sentence recordings use
+CC BY-NC 4.0 audio and require noncommercial use.** Their text has separate
+CC BY 2.0 FR attribution. The app's code and each recording's terms are separate.
+Original metadata is retained in `source-audio/tatoeba-attribution.json`.
 
-## Audio comparison
+The `ja-thanks` playback WAV has 60 Hz background hum reduced; this processing
+is disclosed in its note and its unchanged original remains in `source-audio/`.
+Other playback assets are PCM conversions. Local DM Sans and Manrope subsets
+retain their OFL notices in `public/fonts/`; Japanese/Chinese use device fonts.
 
-- Web Audio decodes and mixes the source to mono; pitch analysis runs locally at 16 kHz.
-- YIN estimates the fundamental frequency for 64 ms frames at 20 ms intervals in a 65–550 Hz range.
-- Silence and uncertain frames remain gaps. Leading and trailing quiet are trimmed from the comparison and playback. Isolated octave jumps are suppressed.
-- Relative mode centers each voice on its median frequency and displays semitones. Absolute mode displays actual hertz.
-- Pitch shape is compared at normalized phrase positions, with penalties for voiced/unvoiced mismatches. Pace is scored separately from the ratio of active durations.
-- The combined estimate weights pitch shape at 75% and pace at 25%. This is a practice heuristic, not a validated assessment. It cannot verify words or assess articulation, lexical correctness, or fluency. Different accents, microphone quality, music, overlapping speakers, creaky voice, and voices outside the supported range affect results.
-- Japanese practice concerns pitch accent and intonation; Mandarin practice concerns lexical tones and intonation. No phoneme alignment, transcript recognition, or syllable-level tone labeling is implemented.
-
-## Storage and privacy
-
-Microphone audio, imported clips, and attempts are processed in the browser and stored in IndexedDB. Audio is never uploaded to an application server. The chosen language is stored in localStorage. There is no account system or cross-device sync. Clearing browser storage deletes saved material; download important recordings as WAV. Storage failures are reported without discarding a visible comparison.
-
-The production service worker caches the app shell and bundled audio for offline use after a successful initial load. Browser storage may be evicted. Fonts use Google Fonts with system fallbacks; the audio pipeline does not use an external service.
-
-## Verification
-
-`npm test` exercises low/high pitch detection, silence rejection, vocal-register invariance, contour and pace differences, silence trimming, and WAV encoding.
-
-With the development server running on port 5173, `npm run test:browser` uses an installed Google Chrome and Playwright to check reference playback, a 100% identical-audio comparison, persisted history, clip upload/deletion, microphone recording through Chromium's synthetic audio device, Mandarin playback, mobile layout, modal behavior, and progress deletion. Screenshots go to `artifacts/`. The microphone test uses synthetic input; physical microphone quality and real iOS/Android devices require hands-on verification.
-
-## Source layout
-
-- `src/App.tsx`: practice studio, library, progress, recording, upload controls.
-- `src/audio.ts`: YIN detection, silence trimming, comparison, PCM WAV encoding.
-- `src/storage.ts`: IndexedDB storage for clips and attempts.
-- `src/samples.json`: audio metadata, attribution, source and license links.
-- `public/sw.js` and `scripts/prepare-offline.mjs`: production offline shell.
-- `scripts/`: asset provenance and preparation helpers. Asset discovery is not required to run or build the app. Wikimedia can rate-limit downloads; bundled files do not depend on its availability at runtime.
-
-## Audio licensing
-
-Built-in recordings retain their own Creative Commons licenses. Full artist, source, and license links appear in the app guide and `src/samples.json`. WAV assets are format conversions with no editorial changes. The audio's Creative Commons licensing is separate from the app's source code.
-
-| Recording | Credit | License |
-| --- | --- | --- |
-| [こんにちは](https://commons.wikimedia.org/wiki/File:Ja-konnichiwa.ogg) | Spesco | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [你好](https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BD%A0%E5%A5%BD.wav) | Luilui6666 (speaker and recorder) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [下雨](https://commons.wikimedia.org/wiki/File:Zh-xi%C3%A0y%C7%94.ogg) | Sjors Provoost | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+Optional preparation helpers are `scripts/expand-library.py`,
+`scripts/add-sentences.py`, and `scripts/convert-bundled.mjs`. The Python download
+helpers use the standard library. Downloads check individual source licenses;
+missing or restricted files are skipped, and source rate limits may prevent
+further expansion. With the development server running, set `BASE_URL` before
+conversion if it is not on port 5189. `npm run assets:prepare` validates prepared
+WAVs and regenerates content hashes and durations; normal builds run it
+automatically. Running or building the app never needs those external sources.

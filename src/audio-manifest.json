@@ -1,0 +1,54 @@
+{
+  "ja-hello": {
+    "hash": "9260fb71eace0303",
+    "duration": 1.439625
+  },
+  "zh-hello": {
+    "hash": "4c874c2b1030cc27",
+    "duration": 1.0533333333333332
+  },
+  "zh-rain": {
+    "hash": "451b76b28973dc78",
+    "duration": 0.7385416666666667
+  },
+  "ja-thanks": {
+    "hash": "fff2a16cc071e056",
+    "duration": 1.25
+  },
+  "zh-thanks": {
+    "hash": "32203f5435150cbe",
+    "duration": 1.35
+  },
+  "ja-sentence-1682": {
+    "hash": "349cac88a2877729",
+    "duration": 1.529875
+  },
+  "ja-sentence-1684": {
+    "hash": "6a59a083cc4cf4d9",
+    "duration": 1.629875
+  },
+  "ja-sentence-1685": {
+    "hash": "8c7d75bc599b1c1a",
+    "duration": 1.379875
+  },
+  "ja-sentence-1686": {
+    "hash": "9aa16c3b55200348",
+    "duration": 1.379875
+  },
+  "ja-sentence-1688": {
+    "hash": "047422d124f5cc82",
+    "duration": 2.32
+  },
+  "ja-sentence-1690": {
+    "hash": "f003aa3ed94fabf6",
+    "duration": 2
+  },
+  "ja-sentence-12196": {
+    "hash": "e8b12c05182a0396",
+    "duration": 4.17
+  },
+  "ja-sentence-12197": {
+    "hash": "1c5c43d3de27ab7a",
+    "duration": 2.22
+  }
+}

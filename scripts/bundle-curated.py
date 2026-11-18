@@ -10,11 +10,11 @@ for id,lang,text,reading,meaning,title in entries:
  if any(s['id']==id for s in samples):continue
  page=pages.get('File:'+title);info=page.get('imageinfo',[{}])[0] if page else {}
  if not info.get('url'):print('missing:',title.encode('ascii','backslashreplace'));continue
- url=info['url'].split('?')[0];ext=url.rsplit('.',1)[1];path=root/'public/audio'/(id+'.'+ext)
+ url=info['url'].split('?')[0];ext=url.rsplit('.',1)[1];path=root/'source-audio'/(id+'.'+ext)
  try:path.write_bytes(urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(url,safe=':/%'),headers=headers)).read())
  except Exception:
   transcode=url.replace('/commons/','/commons/transcoded/')+'/'+url.rsplit('/',1)[1]+'.mp3'
-  path=root/'public/audio'/(id+'.mp3')
+  path=root/'source-audio'/(id+'.mp3')
   try:path.write_bytes(urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(transcode,safe=':/%'),headers=headers)).read())
   except Exception as e: print('failed:',title.encode('ascii','backslashreplace'),str(e));continue
  meta=info['extmetadata']

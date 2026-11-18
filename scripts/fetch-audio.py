@@ -1,6 +1,6 @@
 import urllib.request, urllib.parse, json, re, pathlib, concurrent.futures
 root = pathlib.Path(__file__).resolve().parents[1]
-out = root/'public'/'audio'; out.mkdir(parents=True, exist_ok=True)
+out = root/'source-audio'; out.mkdir(parents=True, exist_ok=True)
 headers={'User-Agent':'HibikiLanguagePractice/1.0 (educational audio attribution)'}
 queries=[('ja-hello','ja','こんにちは','Konnichiwa','Hello','Japanese pronunciation konnichiwa'),('ja-thanks','ja','ありがとう','Arigatō','Thank you','Japanese pronunciation arigatou'),('ja-morning','ja','おはよう','Ohayō','Good morning','Japanese pronunciation ohayou'),('ja-sorry','ja','すみません','Sumimasen','Excuse me','Japanese pronunciation sumimasen'),('zh-hello','zh','你好','Nǐ hǎo','Hello','Mandarin pronunciation 你好 filetype:audio'),('zh-thanks','zh','谢谢','Xièxie','Thank you','Mandarin pronunciation 谢谢 filetype:audio'),('zh-bye','zh','再见','Zàijiàn','Goodbye','Mandarin pronunciation 再见 filetype:audio'),('zh-love','zh','爱','Ài','Love','Mandarin pronunciation 爱 filetype:audio')]
 def get(q):

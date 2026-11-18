@@ -1,222 +1,80 @@
-import { useEffect, useRef, useState } from "react";
 import {
-  AudioLines,
-  ArrowDownToLine,
   ArrowRight,
-  BookOpen,
+  AudioLines,
   ChartNoAxesCombined,
-  Check,
   ChevronDown,
   CircleHelp,
-  Clock3,
-  Ear,
   Flame,
-  Headphones,
   Library,
-  LoaderCircle,
   Mic,
   Pause,
   Play,
   Plus,
-  Repeat2,
-  Search,
+  Settings2,
   ShieldCheck,
-  Sparkles,
   Square,
-  Trash2,
-  Upload,
-  Volume2,
   X,
 } from "lucide-react";
-import {
-  analyzeAudio,
-  compare,
-  decodeAudio,
-  detectPitch,
-  encodeWav,
-  median,
-  semitones,
-} from "./audio";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { Analysis, Comparison } from "./audio";
-import { all, put, remove } from "./storage";
-import type { Attempt, Clip } from "./storage";
+import { compare, decodeAudio, encodeWav } from "./audio";
+import audioManifest from "./audio-manifest.json";
+import Dialog from "./components/Dialog";
+import OfflineStatus from "./components/OfflineStatus";
+import { stringArray, usePreference } from "./preferences";
 import samples from "./samples.json";
+import type { Attempt, Clip } from "./storage";
+import { all, put, remove } from "./storage";
 
-const nativeClips = samples as Clip[];
-const fmt = (n: number) => `${n.toFixed(1)}s`;
-const shortDate = (n: number) =>
-  new Date(n).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-function Wave({
-  values,
-  active = false,
-}: {
-  values?: number[];
-  active?: boolean;
-}) {
-  const bars =
-    values ??
-    Array.from(
-      { length: 65 },
-      (_, i) => 0.14 + Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)) * 0.7,
-    );
-  const peak = Math.max(...bars, 0.001);
-  return (
-    <div className={`wave ${active ? "wave-active" : ""}`} aria-hidden="true">
-      {bars.map((v, i) => (
-        <i
-          key={i}
-          style={{
-            height: `${Math.max(8, Math.min(100, (v / peak) * 92))}%`,
-            animationDelay: `${i * 19}ms`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-function PitchChart({
-  reference,
-  attempt,
-  live,
-  absolute,
-  cursor,
-}: {
-  reference: Analysis | null;
-  attempt: Analysis | null;
-  live: number[];
-  absolute: boolean;
-  cursor: number;
-}) {
-  const [compact, setCompact] = useState(() => window.innerWidth <= 760);
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 760px)"),
-      update = () => setCompact(query.matches);
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  const width = compact ? 450 : 870,
-    left = compact ? 48 : 52,
-    right = width - 28,
-    plot = right - left;
-  const r = reference
-      ? absolute
-        ? reference.points.map((p) => p.hz)
-        : semitones(reference)
-      : [],
-    a = attempt
-      ? absolute
-        ? attempt.points.map((p) => p.hz)
-        : semitones(attempt)
-      : [];
-  const values = [...r, ...a].filter((v): v is number => v !== null),
-    lo = absolute
-      ? Math.max(50, Math.floor(Math.min(...values, 100) / 50) * 50)
-      : -10,
-    hi = absolute ? Math.ceil(Math.max(...values, 300) / 50) * 50 : 10;
-  const maxTime = Math.max(reference?.duration ?? 2, attempt?.duration ?? 0);
-  const path = (arr: (number | null)[], duration: number) => {
-    let d = "",
-      open = false;
-    arr.forEach((v, i) => {
-      if (v === null) {
-        open = false;
-        return;
-      }
-      const x =
-          left +
-          (((i / Math.max(1, arr.length - 1)) * duration) / maxTime) * plot,
-        y = 170 - ((v - lo) / (hi - lo)) * 140;
-      d += `${open ? "L" : "M"}${x.toFixed(1)},${Math.max(15, Math.min(186, y)).toFixed(1)} `;
-      open = true;
-    });
-    return d;
-  };
-  return (
-    <div className="pitch-chart">
-      <svg
-        viewBox={`0 0 ${width} 221`}
-        role="img"
-        aria-label="Pitch over time. Green is the reference speaker and orange is your recording."
-      >
-        {[0, 1, 2, 3, 4].map((i) => (
-          <g key={i}>
-            <line
-              x1={left}
-              x2={right}
-              y1={30 + i * 35}
-              y2={30 + i * 35}
-              stroke="#e7eae3"
-              strokeDasharray="3 5"
-            />
-            <text x={left - 13} y={34 + i * 35} textAnchor="end">
-              {Math.round(hi - ((hi - lo) * i) / 4)}
-              {absolute ? "" : " st"}
-            </text>
-          </g>
-        ))}
-        {[0, 1, 2, 3, 4].map((i) => (
-          <text key={i} x={left + (i * plot) / 4} y="208" textAnchor="middle">
-            {((maxTime * i) / 4).toFixed(1)}s
-          </text>
-        ))}
-        {reference && (
-          <path
-            d={path(r, reference.duration)}
-            fill="none"
-            stroke="#4a8063"
-            strokeWidth="3.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        )}
-        {attempt && (
-          <path
-            d={path(a, attempt.duration)}
-            fill="none"
-            stroke="#d98260"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        )}
-        {!!live.length && (
-          <path
-            d={path(
-              live.map((v) => (absolute ? v : 12 * Math.log2(v / (median(live) || 180)))),
-              Math.min(maxTime, live.length * 0.075),
-            )}
-            fill="none"
-            stroke="#d98260"
-            strokeWidth="3"
-          />
-        )}
-        {cursor > 0 && (
-          <line
-            x1={left + Math.min(1, cursor / maxTime) * plot}
-            x2={left + Math.min(1, cursor / maxTime) * plot}
-            y1="20"
-            y2="185"
-            stroke="#193e33"
-            strokeWidth="1.5"
-          />
-        )}
-      </svg>
-      {!reference && (
-        <div className="chart-placeholder">
-          <AudioLines size={28} />
-          <span>Select a clip to see its pitch contour</span>
-        </div>
-      )}
-    </div>
-  );
-}
+import type { VoiceRange } from "./analysisClient";
+import { ANALYSIS_VERSION, analyzeInWorker } from "./analysisClient";
+import { downloadBlob } from "./backup";
+import { probeDuration } from "./media";
+import { reviewQueue } from "./practice";
+import {
+  attemptSummary,
+  cacheAnalysis,
+  cachedAnalysis,
+  deleteClipAndAttempts,
+  getAttemptAnalysis,
+  getAttemptBlob,
+  getClipBlob,
+  storageMessage,
+} from "./storage";
+import { usePlayback } from "./usePlayback";
+import { useRecorder } from "./useRecorder";
+
+const LibraryView = lazy(() => import("./components/LibraryView"));
+const ProgressView = lazy(() => import("./components/ProgressView"));
+const Settings = lazy(() => import("./components/Settings"));
+const PracticeStudio = lazy(() => import("./components/PracticeStudio"));
+const UploadDialog = lazy(() => import("./components/UploadDialog"));
+const Guide = lazy(() => import("./components/Guide"));
+
+const bundledAssets: Record<string, { hash: string; duration: number }> =
+  audioManifest;
+const nativeClips: Clip[] = (samples as Clip[]).map((clip) => ({
+  ...clip,
+  revision: bundledAssets[clip.id]?.hash,
+  duration: bundledAssets[clip.id]?.duration,
+}));
 export default function App() {
-  const [view, setView] = useState<"practice" | "library" | "progress">(
-    "practice",
+  const [view, setView] = useState<"practice" | "library" | "progress">(() =>
+    location.hash === "#library"
+      ? "library"
+      : location.hash === "#progress"
+        ? "progress"
+        : "practice",
   );
+  useEffect(() => {
+    history.replaceState(null, "", `#${view}`);
+  }, [view]);
   const [language, setLanguage] = useState<"ja" | "zh">(() => {
-    try { return localStorage.getItem("hibiki-language") === "zh" ? "zh" : "ja"; }
-    catch { return "ja"; }
+    try {
+      return localStorage.getItem("hibiki-language") === "zh" ? "zh" : "ja";
+    } catch {
+      return "ja";
+    }
   });
   const [clips, setClips] = useState<Clip[]>(nativeClips),
     [attempts, setAttempts] = useState<Attempt[]>([]);
@@ -231,20 +89,85 @@ export default function App() {
   const [loading, setLoading] = useState(true),
     [error, setError] = useState(""),
     [status, setStatus] = useState(""),
-    [playing, setPlaying] = useState(""),
-    [cursor, setCursor] = useState(0),
-    [speed, setSpeed] = useState(1),
-    [loop, setLoop] = useState(false),
-    [absolute, setAbsolute] = useState(false);
-  const [recordState, setRecordState] = useState<
-      "idle" | "requesting" | "countdown" | "recording" | "analyzing"
-    >("idle"),
-    [countdown, setCountdown] = useState(3),
-    [elapsed, setElapsed] = useState(0),
-    [live, setLive] = useState<number[]>([]);
-  const [modal, setModal] = useState<"upload" | "help" | null>(null),
-    [search, setSearch] = useState(""),
-    [filter, setFilter] = useState<"all" | "native" | "mine">("all");
+    [importing, setImporting] = useState(false);
+  const [speed, setSpeed] = usePreference(
+    "speed",
+    1,
+    (v): v is number => typeof v === "number" && [0.6, 0.8, 1].includes(v),
+  );
+  const [loop, setLoop] = usePreference(
+    "loop",
+    false,
+    (v): v is boolean => typeof v === "boolean",
+  );
+  const [absolute, setAbsolute] = usePreference(
+    "absolute",
+    false,
+    (v): v is boolean => typeof v === "boolean",
+  );
+  const [normalized, setNormalized] = usePreference(
+    "normalized",
+    true,
+    (v): v is boolean => typeof v === "boolean",
+  );
+  const [voiceRange, setVoiceRange] = usePreference<VoiceRange>(
+    "voice-range",
+    "wide",
+    (v): v is VoiceRange => ["wide", "low", "high"].includes(v as string),
+  );
+  const [deviceId, setDeviceId] = usePreference(
+    "microphone",
+    "",
+    (v): v is string => typeof v === "string",
+  );
+  const [goal, setGoal] = usePreference(
+    "goal",
+    5,
+    (v): v is number => typeof v === "number" && v >= 1 && v <= 120,
+  );
+  const [goalMode, setGoalMode] = usePreference<"attempts" | "minutes">(
+    "goal-mode",
+    "attempts",
+    (v): v is "attempts" | "minutes" => v === "attempts" || v === "minutes",
+  );
+  const [favorites, setFavorites] = usePreference<string[]>(
+    "favorites",
+    [],
+    stringArray,
+  );
+  const [baseline, setBaseline] = useState<Analysis | null>(null);
+  const [reload, setReload] = useState(0);
+  const [referenceClip, setReferenceClip] = useState("");
+  const [pendingAttempt, setPendingAttempt] = useState<Attempt | null>(null);
+  const [editing, setEditing] = useState<Clip | null>(null);
+  const [uploadTags, setUploadTags] = useState("");
+  const [uploadDifficulty, setUploadDifficulty] =
+    useState<NonNullable<Clip["difficulty"]>>("Beginner");
+  const [welcomeDismissed, setWelcomeDismissed] = usePreference(
+    "welcome-dismissed",
+    false,
+    (v): v is boolean => typeof v === "boolean",
+  );
+  const [queueIds, setQueueIds] = useState<string[]>([]);
+  const [queueIndex, setQueueIndex] = useState(0);
+  const [sectionStart, setSectionStart] = useState(0),
+    [sectionEnd, setSectionEnd] = useState(0);
+  const [storageReady, setStorageReady] = useState(false);
+  const {
+    audioRef,
+    playing,
+    cursor,
+    play: startPlayback,
+    playBlob,
+    stopAudio,
+    seek,
+  } = usePlayback(speed, loop, setError);
+  useEffect(() => {
+    stopAudio();
+  }, [view, stopAudio]);
+  const [modal, setModal] = useState<"upload" | "help" | "settings" | null>(
+    null,
+  );
   const [file, setFile] = useState<File | null>(null),
     [uploadBuffer, setUploadBuffer] = useState<AudioBuffer | null>(null),
     [uploadBusy, setUploadBusy] = useState(false),
@@ -254,37 +177,69 @@ export default function App() {
     [uploadMeaning, setUploadMeaning] = useState(""),
     [trimStart, setTrimStart] = useState(0),
     [trimEnd, setTrimEnd] = useState(0);
-  const audioRef = useRef<HTMLAudioElement | null>(null),
-    recorderRef = useRef<MediaRecorder | null>(null),
-    streamRef = useRef<MediaStream | null>(null),
-    liveContext = useRef<AudioContext | null>(null),
-    session = useRef(0),
+  const session = useRef(0),
     loadId = useRef(0),
-    timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-  const busy = recordState !== "idle";
-  const visibleClips = clips.filter(
-    (c) =>
-      c.language === language &&
-      (filter === "all" || (filter === "mine" ? !!c.blob : !c.blob)) &&
-      `${c.text} ${c.reading} ${c.meaning}`
-        .toLowerCase()
-        .includes(search.toLowerCase()),
+    modalOpener = useRef<HTMLElement | null>(null);
+  const {
+    recordState,
+    countdown,
+    elapsed,
+    live,
+    level,
+    clipping,
+    record: startRecording,
+  } = useRecorder({
+    duration: reference?.duration ?? 2,
+    deviceId,
+    range: voiceRange,
+    beforeRecord: () => {
+      stopAudio();
+      setError("");
+      setStatus("");
+    },
+    onError: setError,
+    onTake: processTake,
+  });
+  const busy = recordState !== "idle" || importing;
+  const queuedClips = useMemo(
+    () =>
+      reviewQueue(
+        clips.filter((c) => c.language === language),
+        attempts,
+      ),
+    [clips, language, attempts],
   );
-  const today = new Date().toLocaleDateString(),
-    todayAttempts = attempts.filter(
-      (a) => new Date(a.date).toLocaleDateString() === today,
-    ),
-    clipAttempts = attempts.filter((a) => a.clipId === selected?.id);
+  const [day, setDay] = useState(() => new Date().toLocaleDateString());
+  useEffect(() => {
+    const timer = setInterval(
+      () => setDay(new Date().toLocaleDateString()),
+      60000,
+    );
+    return () => clearInterval(timer);
+  }, []);
+  const todayAttempts = useMemo(
+    () => attempts.filter((a) => new Date(a.date).toLocaleDateString() === day),
+    [attempts, day],
+  );
+  const clipAttempts = useMemo(
+    () => attempts.filter((a) => a.clipId === selected?.id),
+    [attempts, selected],
+  );
   const best = clipAttempts.reduce(
       (v, a) => Math.max(v, a.result?.overall ?? 0),
       0,
     ),
-    dailyGoal = 5;
+    dailyGoal = goal;
+  const todayValue =
+    goalMode === "minutes"
+      ? todayAttempts.reduce((n, a) => n + a.analysis.duration, 0) / 60
+      : todayAttempts.length;
   useEffect(() => {
     Promise.all([all<Clip>("clips"), all<Attempt>("attempts")])
       .then(([saved, history]) => {
         setClips([...nativeClips, ...saved]);
         setAttempts(history.sort((a, b) => b.date - a.date));
+        setStorageReady(true);
       })
       .catch(() =>
         setError(
@@ -293,48 +248,84 @@ export default function App() {
       );
   }, []);
   useEffect(() => {
-    try { localStorage.setItem("hibiki-language", language); } catch { /* Practice remains available without preferences. */ }
+    try {
+      localStorage.setItem("hibiki-language", language);
+    } catch {
+      /* Practice remains available without preferences. */
+    }
   }, [language]);
   useEffect(() => {
     if (!selected) return;
     const id = ++loadId.current;
     let objectUrl = "";
+    const controller = new AbortController();
     setLoading(true);
     setReference(null);
+    setReferenceClip("");
     setRecorded(null);
     setResult(null);
     setTakeUrl("");
     setRefUrl("");
     setError("");
     setStatus("");
-    setCursor(0);
-    audioRef.current?.pause();
-    setPlaying("");
+    stopAudio();
+    setBaseline(null);
+    baselineJob.current++;
     (async () => {
       try {
-        const response = selected.blob ? null : await fetch(selected.url!);
-        if (response && !response.ok)
-          throw Error("Audio file could not be loaded.");
-        const blob = selected.blob ?? (await response!.blob()),
-          buffer = await decodeAudio(blob);
-        const analysis = await analyzeAudio(buffer);
-        if (id !== loadId.current) return;
-        if (analysis.voiced < 8)
-          throw Error(
-            "This clip has too little clear speech to analyze. Try a cleaner voice recording.",
+        const revision = `${ANALYSIS_VERSION}:${voiceRange}:${selected.revision ?? selected.url ?? selected.id}`;
+        const cached = await cachedAnalysis(selected.id, revision).catch(
+          () => null,
+        );
+        let analysis: Analysis, playbackBlob: Blob;
+        if (cached?.blob) {
+          analysis = cached.analysis;
+          playbackBlob = cached.blob;
+        } else {
+          const response =
+            selected.blob || selected.local
+              ? null
+              : await fetch(selected.url!, { signal: controller.signal });
+          if (response && !response.ok)
+            throw Error("Audio file could not be loaded.");
+          const blob =
+            selected.blob || selected.local
+              ? await getClipBlob(selected)
+              : await response!.blob();
+          const buffer = await decodeAudio(blob);
+          analysis = await analyzeInWorker(
+            buffer,
+            0,
+            buffer.duration,
+            voiceRange,
+            controller.signal,
           );
-        objectUrl = URL.createObjectURL(
-          encodeWav(
+          if (analysis.voiced < 8)
+            throw new Error(
+              "This clip has too little clear speech. Try a cleaner recording or another voice range.",
+            );
+          playbackBlob = encodeWav(
             buffer,
             analysis.offset ?? 0,
             Math.min(
               buffer.duration,
               (analysis.offset ?? 0) + analysis.duration,
             ),
-          ),
-        );
+          );
+          void cacheAnalysis(
+            selected.id,
+            revision,
+            analysis,
+            playbackBlob,
+          ).catch(() => {});
+        }
+        if (id !== loadId.current || controller.signal.aborted) return;
+        objectUrl = URL.createObjectURL(playbackBlob);
         setRefUrl(objectUrl);
         setReference(analysis);
+        setReferenceClip(selected.id);
+        setSectionStart(0);
+        setSectionEnd(analysis.duration);
       } catch (e) {
         if (id === loadId.current)
           setError(
@@ -347,262 +338,229 @@ export default function App() {
       }
     })();
     return () => {
+      controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [selected]);
+  }, [selected, voiceRange, reload, stopAudio]);
   useEffect(
     () => () => {
       if (takeUrl) URL.revokeObjectURL(takeUrl);
     },
     [takeUrl],
   );
-  useEffect(
-    () => () => {
-      session.current++;
-      loadId.current++;
-      timers.current.forEach(clearTimeout);
-      recorderRef.current?.state === "recording" && recorderRef.current.stop();
-      streamRef.current?.getTracks().forEach((t) => t.stop());
-      void liveContext.current?.close();
-      audioRef.current?.pause();
-    },
-    [],
-  );
   useEffect(() => {
-    if (!modal) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !uploadBusy) setModal(null);
-    };
-    document.addEventListener("keydown", handler);
-    const previous = document.activeElement as HTMLElement;
-    const modalNode = document.querySelector<HTMLElement>(".modal");
-    modalNode?.focus();
-    const trap = (e: KeyboardEvent) => {
-      if (e.key !== "Tab") return;
-      const nodes = modalNode?.querySelectorAll<HTMLElement>(
-        "button:not(:disabled),input:not(:disabled),select,a[href]",
-      );
-      if (!nodes?.length) return;
-      const first = nodes[0],
-        last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", trap);
+    if (
+      !pendingAttempt ||
+      !reference ||
+      referenceClip !== pendingAttempt.clipId
+    )
+      return;
+    const a = pendingAttempt;
+    let cancelled = false;
+    void Promise.all([getAttemptBlob(a), getAttemptAnalysis(a)])
+      .then(([blob, analysis]) => {
+        if (cancelled) return;
+        stopAudio();
+        setRecorded(analysis);
+        setTakeUrl(URL.createObjectURL(blob));
+        setResult(compare(reference, analysis));
+        setStatus(
+          "Past attempt opened. Comparison recalculated against this reference.",
+        );
+        setPendingAttempt(null);
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          setError(error.message);
+          setPendingAttempt(null);
+        }
+      });
     return () => {
-      document.removeEventListener("keydown", handler);
-      document.removeEventListener("keydown", trap);
-      previous?.focus();
+      cancelled = true;
     };
-  }, [modal, uploadBusy]);
-  function choose(clip: Clip) {
+  }, [pendingAttempt, reference, referenceClip, stopAudio]);
+  const baselineJob = useRef(0);
+  async function loadBaseline(id: string) {
+    const job = ++baselineJob.current,
+      attempt = clipAttempts.find((a) => a.id === id);
+    if (!attempt) {
+      setBaseline(null);
+      return;
+    }
+    try {
+      const analysis = await getAttemptAnalysis(attempt);
+      if (job === baselineJob.current) setBaseline(analysis);
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : "Could not load pitch data.",
+      );
+    }
+  }
+  async function refreshStorage() {
+    try {
+      const [saved, history] = await Promise.all([
+        all<Clip>("clips"),
+        all<Attempt>("attempts"),
+      ]);
+      setClips([...nativeClips, ...saved]);
+      setAttempts(history.sort((a, b) => b.date - a.date));
+      setStorageReady(true);
+      setError("");
+    } catch (error) {
+      setStorageReady(false);
+      setError(storageMessage(error));
+    }
+  }
+  function openAttempt(attempt: Attempt) {
+    const clip = clips.find((c) => c.id === attempt.clipId);
+    if (!clip) {
+      setError(
+        "This clip is no longer in your library. Restore the clip from a backup.",
+      );
+      return;
+    }
+    choose(clip);
+    setPendingAttempt(attempt);
+  }
+  async function retrySave(attempt: Attempt) {
+    try {
+      await put("attempts", attempt);
+      setAttempts((v) =>
+        v.map((a) =>
+          a.id === attempt.id ? attemptSummary({ ...a, saved: true }) : a,
+        ),
+      );
+      setStatus("Attempt saved on this device.");
+    } catch (error) {
+      setError(storageMessage(error));
+    }
+  }
+  async function editClip(clip: Clip) {
+    if (!clip.blob && !clip.local) return;
+    setEditing(clip);
+    setUploadBusy(true);
+    setUploadError("");
+    setModal("upload");
+    try {
+      const blob = await getClipBlob(clip);
+      const buffer = await decodeAudio(blob);
+      setFile(new File([blob], `${clip.text}.wav`, { type: "audio/wav" }));
+      setUploadBuffer(buffer);
+      setTrimStart(0);
+      setTrimEnd(buffer.duration);
+      setUploadTitle(clip.text);
+      setUploadReading(clip.reading);
+      setUploadMeaning(clip.meaning);
+      setUploadTags((clip.tags ?? []).join(", "));
+      setUploadDifficulty(clip.difficulty ?? "Beginner");
+    } catch (error) {
+      setUploadError(
+        error instanceof Error ? error.message : "Could not edit this clip.",
+      );
+    } finally {
+      setUploadBusy(false);
+    }
+  }
+  function startQueue() {
+    const ids = queuedClips.map((c) => c.id);
+    setQueueIds(ids);
+    setQueueIndex(0);
+    if (ids.length) choose(queuedClips[0], true);
+  }
+  function nextQueue() {
+    const index = queueIndex + 1;
+    if (index >= queueIds.length) {
+      setQueueIds([]);
+      setStatus(
+        "Review session complete. Come back tomorrow for another round.",
+      );
+      return;
+    }
+    setQueueIndex(index);
+    const clip = clips.find((c) => c.id === queueIds[index]);
+    if (clip) choose(clip, true);
+  }
+  useEffect(() => {
+    if (modal !== "upload") {
+      setUploadBuffer(null);
+      setFile(null);
+      setEditing(null);
+    }
+  }, [modal]);
+  function newImport() {
+    stopAudio();
+    setEditing(null);
+    setUploadBuffer(null);
+    setFile(null);
+    setUploadTitle("");
+    setUploadReading("");
+    setUploadMeaning("");
+    setUploadTags("");
+    setUploadDifficulty("Beginner");
+    setUploadError("");
+    setModal("upload");
+  }
+  function choose(clip: Clip, keepQueue = false) {
     if (busy) return;
+    if (!keepQueue) {
+      setQueueIds([]);
+      setQueueIndex(0);
+    }
+    session.current++;
+    if (clip !== selected) {
+      setLoading(true);
+      setReference(null);
+      setReferenceClip("");
+    }
     setSelected(clip);
     setLanguage(clip.language);
     setView("practice");
   }
   function changeLanguage(lang: "ja" | "zh") {
     if (busy) return;
+    setQueueIds([]);
+    setQueueIndex(0);
     setLanguage(lang);
     const clip = clips.find((c) => c.language === lang);
-    if (clip) setSelected(clip);
-  }
-  function stopAudio() {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.onended = null;
-      audio.pause();
+    if (clip && clip !== selected) {
+      setLoading(true);
+      setReference(null);
+      setReferenceClip("");
+      setSelected(clip);
     }
-    setPlaying("");
-    setCursor(0);
   }
   function play(url: string, name: string, then?: () => void) {
-    if (!url || busy) return;
-    if (playing === name) {
-      stopAudio();
-      return;
-    }
-    stopAudio();
-    const audio = new Audio(url);
-    audio.playbackRate = speed;
-    audio.preservesPitch = true;
-    audioRef.current = audio;
-    audio.ontimeupdate = () => setCursor(audio.currentTime);
-    audio.onended = () => {
-      setPlaying("");
-      setCursor(0);
-      if (then) then();
-      else if (loop && name === "reference") {
-        audio.currentTime = 0;
-        void audio
-          .play()
-          .then(() => setPlaying(name))
-          .catch(() => setPlaying(""));
-      }
-    };
-    setPlaying(name);
-    void audio.play().catch(() => {
-      setPlaying("");
-      setError("Playback was blocked. Tap Listen to try again.");
-    });
+    if (!busy) startPlayback(url, name, { then });
   }
   function comparePlayback() {
-    if (!takeUrl) return;
-    play(refUrl, "comparison", () => {
-      const audio = new Audio(takeUrl);
-      audio.playbackRate = speed;
-      audioRef.current = audio;
-      setPlaying("your comparison");
-      audio.onended = () => {
-        setPlaying("");
-        setCursor(0);
-      };
-      audio.ontimeupdate = () => setCursor(audio.currentTime);
-      void audio.play().catch(() => setPlaying(""));
-    });
-  }
-  function clearRecordResources() {
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    streamRef.current = null;
-    void liveContext.current?.close();
-    liveContext.current = null;
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
-  }
-  async function record() {
-    if (recordState === "requesting" || recordState === "countdown") {
-      session.current++;
-      clearRecordResources();
-      setRecordState("idle");
-      return;
-    }
-    if (recordState === "recording") {
-      recorderRef.current?.stop();
-      return;
-    }
-    if (busy || !reference) return;
-    stopAudio();
-    setError("");
-    setStatus("");
-    setRecordState("requesting");
-    const token = ++session.current;
-    try {
-      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
-        throw Error(
-          "Recording needs a supported browser on HTTPS or localhost. You can also import a recording below.",
-        );
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-        },
+    if (takeUrl && !busy)
+      startPlayback(refUrl, "comparison", {
+        then: () => startPlayback(takeUrl, "your comparison"),
       });
-      if (token !== session.current) {
-        stream.getTracks().forEach((t) => t.stop());
-        return;
-      }
-      streamRef.current = stream;
-      const type = [
-        "audio/webm;codecs=opus",
-        "audio/mp4",
-        "audio/webm",
-        "audio/ogg;codecs=opus",
-      ].find((t) => MediaRecorder.isTypeSupported(t));
-      const recorder = new MediaRecorder(
-        stream,
-        type ? { mimeType: type } : undefined,
-      );
-      recorderRef.current = recorder;
-      const chunks: BlobPart[] = [];
-      recorder.ondataavailable = (e) => {
-        if (e.data.size) chunks.push(e.data);
-      };
-      recorder.onerror = () => {
-        clearRecordResources();
-        setRecordState("idle");
-        setError("The microphone stopped unexpectedly. Try recording again.");
-      };
-      recorder.onstop = () => {
-        clearRecordResources();
-        if (token === session.current)
-          void processTake(new Blob(chunks, { type: recorder.mimeType }));
-      };
-      setRecordState("countdown");
-      for (let i = 3; i > 0; i--) {
-        setCountdown(i);
-        await new Promise<void>((resolve) => {
-          timers.current.push(setTimeout(resolve, 700));
-        });
-        if (token !== session.current) {
-          clearRecordResources();
-          return;
-        }
-      }
-      const ctx = new AudioContext();
-      liveContext.current = ctx;
-      await ctx.resume();
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 2048;
-      ctx.createMediaStreamSource(stream).connect(analyser);
-      const data = new Float32Array(analyser.fftSize);
-      setLive([]);
-      setRecorded(null);
-      setResult(null);
-      setRecordState("recording");
-      setElapsed(0);
-      recorder.start();
-      const start = performance.now();
-      const tick = () => {
-        if (recorder.state !== "recording") return;
-        setElapsed((performance.now() - start) / 1000);
-        analyser.getFloatTimeDomainData(data);
-        const hz = detectPitch(data, ctx.sampleRate);
-        if (hz) setLive((v) => [...v.slice(-500), hz]);
-        timers.current.push(setTimeout(tick, 75));
-      };
-      tick();
-      timers.current.push(
-        setTimeout(
-          () => {
-            if (recorder.state === "recording") recorder.stop();
-          },
-          Math.min(45000, (reference.duration * 2 + 3) * 1000),
-        ),
-      );
-    } catch (e) {
-      if (token !== session.current) return;
-      clearRecordResources();
-      setRecordState("idle");
-      const name = e instanceof DOMException ? e.name : "";
-      setError(
-        name === "NotAllowedError"
-          ? "Microphone access was declined. Enable it in your browser’s site settings, or import a recording."
-          : name === "NotFoundError"
-            ? "No microphone was found. Connect one or import a recording."
-            : e instanceof Error
-              ? e.message
-              : "Could not start the microphone.",
-      );
-    }
   }
-  async function processTake(blob: Blob) {
-    setRecordState("analyzing");
-    setLive([]);
+  function record() {
+    if (reference && !importing) void startRecording();
+  }
+  async function processTake(blob: Blob, signal?: AbortSignal) {
     const token = session.current;
     try {
       if (blob.size < 100)
         throw Error("That recording was empty. Please try again.");
+      const duration = await probeDuration(blob, signal);
+      if (duration !== null && duration > 60)
+        throw new Error("Use an attempt under 60 seconds.");
+      if (signal?.aborted) return;
       const buffer = await decodeAudio(blob);
       if (buffer.duration > 60)
         throw Error("Use a recording under 60 seconds for each attempt.");
-      const analysis = await analyzeAudio(buffer);
-      if (token !== session.current) return;
+      const analysis = await analyzeInWorker(
+        buffer,
+        0,
+        buffer.duration,
+        voiceRange,
+        signal,
+      );
+      if (token !== session.current || signal?.aborted) return;
       const trimmedBlob = encodeWav(
         buffer,
         analysis.offset ?? 0,
@@ -627,14 +585,17 @@ export default function App() {
         blob: trimmedBlob,
         analysis,
         result: score,
+        saved: false,
+        version: ANALYSIS_VERSION,
       };
-      setAttempts((v) => [attempt, ...v]);
       try {
         await put("attempts", attempt);
+        setAttempts((v) => [attemptSummary({ ...attempt, saved: true }), ...v]);
         setStatus("Attempt saved on this device.");
-      } catch {
+      } catch (error) {
+        setAttempts((v) => [{ ...attempt, saved: false }, ...v]);
         setError(
-          "Your comparison is ready, but device storage is full. This attempt was not saved.",
+          `Your comparison is ready. This attempt is unsaved. ${storageMessage(error)}`,
         );
       }
     } catch (e) {
@@ -643,8 +604,6 @@ export default function App() {
           ? e.message
           : "This audio format could not be decoded. Try a WAV, MP3, M4A, or WebM file.",
       );
-    } finally {
-      setRecordState("idle");
     }
   }
   async function importTake(file: File | undefined) {
@@ -655,11 +614,17 @@ export default function App() {
       return;
     }
     session.current++;
-    await processTake(file);
+    setImporting(true);
+    try {
+      await processTake(file);
+    } finally {
+      setImporting(false);
+    }
   }
   async function openFile(file: File | undefined) {
     if (!file) return;
     setUploadError("");
+    setEditing(null);
     setUploadBuffer(null);
     setFile(file);
     setUploadBusy(true);
@@ -669,6 +634,11 @@ export default function App() {
       return;
     }
     try {
+      const duration = await probeDuration(file);
+      if (duration !== null && duration > 600)
+        throw new Error(
+          "Choose a source under 10 minutes, then trim a short passage.",
+        );
       const buffer = await decodeAudio(file);
       if (buffer.duration < 0.3)
         throw Error(
@@ -710,7 +680,12 @@ export default function App() {
     setUploadError("");
     try {
       const clip: Clip = {
-        id: crypto.randomUUID(),
+        id:
+          editing &&
+          trimStart === 0 &&
+          Math.abs(trimEnd - uploadBuffer.duration) < 0.001
+            ? editing.id
+            : crypto.randomUUID(),
         language,
         text: uploadTitle.trim() || file.name.replace(/\.[^.]+$/, ""),
         reading: uploadReading.trim(),
@@ -720,15 +695,22 @@ export default function App() {
         duration: trimEnd - trimStart,
         note: "Imported by you · saved on this device",
       };
-      const analysis = await analyzeAudio(uploadBuffer, trimStart, trimEnd);
+      const analysis = await analyzeInWorker(
+        uploadBuffer,
+        trimStart,
+        trimEnd,
+        voiceRange,
+      );
       if (analysis.voiced < 8)
         throw Error(
           "No clear speech was detected in this selection. Adjust the trim or choose a cleaner recording.",
         );
       await put("clips", clip);
-      setClips((v) => [...v, clip]);
+      const storedClip = { ...clip, blob: undefined, local: true };
+      setClips((v) => [...v.filter((c) => c.id !== clip.id), storedClip]);
+      setEditing(null);
       setModal(null);
-      choose(clip);
+      choose(storedClip);
       setFile(null);
       setUploadBuffer(null);
       setUploadTitle("");
@@ -746,9 +728,13 @@ export default function App() {
   }
   async function deleteClip(clip: Clip) {
     try {
-      await remove("clips", clip.id);
-      const related = attempts.filter((a) => a.clipId === clip.id);
-      for (const a of related) await remove("attempts", a.id);
+      if (
+        !window.confirm(
+          `Delete ?${clip.text}? and all its attempts? Export a backup first if you want to keep them.`,
+        )
+      )
+        return;
+      await deleteClipAndAttempts(clip.id);
       setAttempts((v) => v.filter((a) => a.clipId !== clip.id));
       setClips((v) => v.filter((c) => c.id !== clip.id));
       if (selected.id === clip.id)
@@ -761,6 +747,9 @@ export default function App() {
   }
   async function deleteAttempt(id: string) {
     try {
+      if (!window.confirm("Delete this recording? This cannot be undone."))
+        return;
+      stopAudio();
       await remove("attempts", id);
       setAttempts((v) => v.filter((a) => a.id !== id));
     } catch {
@@ -784,1095 +773,453 @@ export default function App() {
     },
   ];
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <a
-          className="brand"
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            if (!busy) setView("practice");
-          }}
-        >
-          <span className="brand-icon">
-            <AudioLines size={26} />
-          </span>
-          hibiki<span className="brand-dot">.</span>
-        </a>
-        <div className="workspace-label">YOUR LISTENING SPACE</div>
-        <nav>
+    <Suspense
+      fallback={
+        <div className="app-loading" role="status">
+          Opening your studio...
+        </div>
+      }
+    >
+      <div
+        className="app-shell"
+        onClickCapture={(event) => {
+          if (!modal) {
+            const node = (event.target as Element).closest<HTMLElement>(
+              "button,a,input",
+            );
+            if (node) modalOpener.current = node;
+          }
+        }}
+      >
+        <aside className="sidebar">
+          <a
+            className="brand"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              if (!busy) setView("practice");
+            }}
+          >
+            <span className="brand-icon">
+              <AudioLines size={26} />
+            </span>
+            hibiki<span className="brand-dot">.</span>
+          </a>
+          <div className="workspace-label">YOUR LISTENING SPACE</div>
+          <nav>
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                disabled={busy}
+                aria-current={view === item.id ? "page" : undefined}
+                className={`nav-item ${view === item.id ? "selected" : ""}`}
+                onClick={() => setView(item.id)}
+              >
+                <item.icon size={20} />
+                {item.label}
+                {view === item.id && <span className="nav-dot" />}
+              </button>
+            ))}
+          </nav>
+          <div className="sidebar-bottom">
+            <div className="daily-card">
+              <div>
+                <span className="daily-icon">
+                  <Flame size={18} />
+                </span>
+                <strong>A little, every day.</strong>
+              </div>
+              <p>
+                {Math.min(Math.floor(todayValue), dailyGoal)} of {dailyGoal}{" "}
+                daily {goalMode}
+              </p>
+              <div className="goal-track">
+                <i
+                  style={{
+                    width: `${Math.min(100, (todayValue / dailyGoal) * 100)}%`,
+                  }}
+                />
+              </div>
+              <small>
+                {todayValue >= dailyGoal
+                  ? "Daily goal complete. Nice work!"
+                  : "Small repetitions. Real progress."}
+              </small>
+            </div>
+            <button className="help-button" onClick={() => setModal("help")}>
+              <CircleHelp size={18} /> A guide to shadowing{" "}
+              <ArrowRight size={16} />
+            </button>
+            <div className="device-note">
+              <span className="avatar">Y</span>
+              <div>
+                <strong>Your personal studio</strong>
+                <span>
+                  <i /> Saved on this device
+                </span>
+              </div>
+            </div>
+          </div>
+        </aside>
+        <div className="main-shell">
+          <header className="topbar">
+            <div className="breadcrumb">
+              Your workspace <span>/</span>{" "}
+              <strong>
+                {view === "practice"
+                  ? "Practice studio"
+                  : view === "library"
+                    ? "Audio library"
+                    : "My progress"}
+              </strong>
+            </div>
+            <div className="topbar-right">
+              <button
+                className="icon-button"
+                aria-label="Practice settings"
+                disabled={busy}
+                onClick={() => setModal("settings")}
+              >
+                <Settings2 size={20} />
+              </button>
+              <span className="local-badge">
+                <ShieldCheck size={14} /> Private by design
+              </span>
+              <label className="language-picker">
+                <span>{language === "ja" ? "🇯🇵" : "🇨🇳"}</span>
+                <select
+                  aria-label="Practice language"
+                  value={language}
+                  disabled={busy}
+                  onChange={(e) =>
+                    changeLanguage(e.target.value as "ja" | "zh")
+                  }
+                >
+                  <option value="ja">Japanese</option>
+                  <option value="zh">Mandarin</option>
+                </select>
+                <ChevronDown size={14} />
+              </label>
+            </div>
+          </header>
+          <OfflineStatus busy={busy} />
+          <main>
+            <div className="page-heading">
+              <div>
+                <div className="eyebrow">
+                  <span /> LISTEN CLOSELY. SPEAK NATURALLY.
+                </div>
+                <h1>
+                  {view === "practice" ? (
+                    <>
+                      Find your voice<span>.</span>
+                    </>
+                  ) : view === "library" ? (
+                    <>
+                      A world to listen to<span>.</span>
+                    </>
+                  ) : (
+                    <>
+                      Every repetition counts<span>.</span>
+                    </>
+                  )}
+                </h1>
+                <p>
+                  {view === "practice"
+                    ? "Let your ears lead. Your voice will follow."
+                    : view === "library"
+                      ? "Real voices. Small moments. Make them your own."
+                      : "Notice the small improvements. Keep showing up."}
+                </p>
+              </div>
+              <button
+                className="button secondary upload-top"
+                disabled={busy}
+                onClick={newImport}
+              >
+                <Plus size={17} /> Add your audio
+              </button>
+            </div>
+            {!welcomeDismissed && view === "practice" && (
+              <section className="welcome-card" aria-label="Getting started">
+                <div>
+                  <strong>Your first phrase, in three steps</strong>
+                  <p>
+                    1. Listen to the original. 2. Record your voice. 3. Compare
+                    the rises and falls.
+                  </p>
+                  <p>
+                    Scores describe pitch and pace, not word accuracy. Use
+                    headphones for the clearest comparison.
+                  </p>
+                </div>
+                <div className="welcome-actions">
+                  <button
+                    className="button secondary"
+                    onClick={() => setModal("settings")}
+                  >
+                    Check microphone
+                  </button>
+                  <button
+                    className="button primary"
+                    onClick={() => setWelcomeDismissed(true)}
+                  >
+                    Got it
+                  </button>
+                </div>
+              </section>
+            )}
+            {error && (
+              <div role="alert" className="error-banner">
+                <CircleHelp size={18} />
+                <span>{error}</span>
+                <button aria-label="Dismiss error" onClick={() => setError("")}>
+                  <X size={16} />
+                </button>
+                {!storageReady && (
+                  <button
+                    className="button secondary"
+                    onClick={() => void refreshStorage()}
+                  >
+                    Retry storage
+                  </button>
+                )}
+                {!reference && (
+                  <button
+                    className="button secondary"
+                    onClick={() => setReload((n) => n + 1)}
+                  >
+                    Retry clip
+                  </button>
+                )}
+              </div>
+            )}
+            {view === "practice" && (
+              <PracticeStudio
+                {...{
+                  queueIds,
+                  queueIndex,
+                  busy,
+                  nextQueue,
+                  setQueueIds,
+                  startQueue,
+                  selected,
+                  language,
+                  loading,
+                  reference,
+                  best,
+                  setModal,
+                  playing,
+                  refUrl,
+                  play,
+                  cursor,
+                  speed,
+                  setSpeed,
+                  audioRef,
+                  loop,
+                  setLoop,
+                  sectionStart,
+                  setSectionStart,
+                  sectionEnd,
+                  setSectionEnd,
+                  startPlayback,
+                  seek,
+                  absolute,
+                  setAbsolute,
+                  normalized,
+                  setNormalized,
+                  clipAttempts,
+                  loadBaseline,
+                  baseline,
+                  recorded,
+                  live,
+                  result,
+                  recordState,
+                  countdown,
+                  elapsed,
+                  record,
+                  importing,
+                  level,
+                  clipping,
+                  takeUrl,
+                  comparePlayback,
+                  downloadTake,
+                  importTake,
+                  status,
+                  clips,
+                  choose,
+                  setView,
+                }}
+              />
+            )}
+            {view === "library" && (
+              <LibraryView
+                clips={clips}
+                language={language}
+                attempts={attempts}
+                favorites={favorites}
+                onFavorite={(id) =>
+                  setFavorites((v) =>
+                    v.includes(id) ? v.filter((x) => x !== id) : [...v, id],
+                  )
+                }
+                onChoose={choose}
+                onPreview={(clip) => {
+                  if (clip.blob || clip.local)
+                    void playBlob(getClipBlob(clip), clip.id);
+                  else play(clip.url!, clip.id);
+                }}
+                onEdit={(clip) => void editClip(clip)}
+                onDelete={(clip) => void deleteClip(clip)}
+                onImport={newImport}
+                onGuide={() => setModal("help")}
+              />
+            )}
+            {view === "progress" && (
+              <ProgressView
+                attempts={attempts}
+                goal={goal}
+                goalMode={goalMode}
+                onPlay={(a) => void playBlob(getAttemptBlob(a), a.id)}
+                onOpen={openAttempt}
+                onDownload={(a) => {
+                  void getAttemptBlob(a)
+                    .then((blob) => downloadBlob(blob, `hibiki-${a.id}.wav`))
+                    .catch((e) => setError(e.message));
+                }}
+                onDelete={(id) => void deleteAttempt(id)}
+                onRetrySave={(a) => void retrySave(a)}
+                onStart={() => setView("practice")}
+                onSettings={() => setModal("settings")}
+              />
+            )}
+          </main>
+        </div>
+        {view === "practice" && !modal && (
+          <div className="mobile-record-bar">
+            <button
+              className="button secondary"
+              disabled={!refUrl || busy}
+              onClick={() => play(refUrl, "reference")}
+            >
+              {playing === "reference" ? (
+                <Pause size={18} />
+              ) : (
+                <Play size={18} />
+              )}
+              Listen
+            </button>
+            <button
+              className={`button record-button ${recordState === "recording" ? "stop-button" : ""}`}
+              disabled={
+                loading ||
+                !reference ||
+                recordState === "analyzing" ||
+                importing
+              }
+              onClick={record}
+            >
+              {recordState === "recording" ? (
+                <Square size={18} />
+              ) : (
+                <Mic size={18} />
+              )}{" "}
+              {recordState === "recording"
+                ? `Stop | ${elapsed.toFixed(1)}s`
+                : recordState === "countdown"
+                  ? `Cancel | ${countdown}`
+                  : recordState === "requesting"
+                    ? "Cancel"
+                    : recordState === "analyzing" || importing
+                      ? "Analyzing..."
+                      : "Record"}
+            </button>
+          </div>
+        )}
+        <nav className="mobile-nav" aria-label="Mobile navigation">
           {navItems.map((item) => (
             <button
-              key={item.id}
               disabled={busy}
-              className={`nav-item ${view === item.id ? "selected" : ""}`}
+              key={item.id}
+              aria-current={view === item.id ? "page" : undefined}
+              className={view === item.id ? "active" : ""}
               onClick={() => setView(item.id)}
             >
-              <item.icon size={20} />
-              {item.label}
-              {view === item.id && <span className="nav-dot" />}
+              <item.icon size={21} />
+              <span>
+                {item.id === "practice"
+                  ? "Practice"
+                  : item.id === "library"
+                    ? "Library"
+                    : "Progress"}
+              </span>
             </button>
           ))}
         </nav>
-        <div className="sidebar-bottom">
-          <div className="daily-card">
-            <div>
-              <span className="daily-icon">
-                <Flame size={18} />
-              </span>
-              <strong>A little, every day.</strong>
-            </div>
-            <p>
-              {Math.min(todayAttempts.length, dailyGoal)} of {dailyGoal} daily
-              attempts
-            </p>
-            <div className="goal-track">
-              <i
-                style={{
-                  width: `${Math.min(100, (todayAttempts.length / dailyGoal) * 100)}%`,
+        {modal && (
+          <Dialog
+            returnFocus={modalOpener.current}
+            busy={uploadBusy}
+            onClose={() => {
+              stopAudio();
+              setModal(null);
+            }}
+          >
+            {modal === "settings" ? (
+              <Settings
+                attempts={attempts}
+                builtInIds={nativeClips.map((c) => c.id)}
+                goal={goal}
+                setGoal={setGoal}
+                goalMode={goalMode}
+                setGoalMode={setGoalMode}
+                range={voiceRange}
+                setRange={setVoiceRange}
+                deviceId={deviceId}
+                setDeviceId={setDeviceId}
+                onRestore={refreshStorage}
+              />
+            ) : modal === "upload" ? (
+              <UploadDialog
+                {...{
+                  editing,
+                  file,
+                  uploadBusy,
+                  uploadBuffer,
+                  uploadError,
+                  uploadTitle,
+                  uploadReading,
+                  uploadMeaning,
+                  uploadTags,
+                  uploadDifficulty,
+                  trimStart,
+                  trimEnd,
+                  language,
+                  openFile,
+                  saveUpload,
+                  changeLanguage,
+                  setUploadTitle,
+                  setUploadReading,
+                  setUploadMeaning,
+                  setUploadTags,
+                  setUploadDifficulty,
+                  setTrimStart,
+                  setTrimEnd,
+                  playBlob,
                 }}
               />
-            </div>
-            <small>
-              {todayAttempts.length >= dailyGoal
-                ? "Daily goal complete. Nice work!"
-                : "Small repetitions. Real progress."}
-            </small>
-          </div>
-          <button className="help-button" onClick={() => setModal("help")}>
-            <CircleHelp size={18} /> A guide to shadowing{" "}
-            <ArrowRight size={16} />
-          </button>
-          <div className="device-note">
-            <span className="avatar">Y</span>
-            <div>
-              <strong>Your personal studio</strong>
-              <span>
-                <i /> Saved on this device
-              </span>
-            </div>
-          </div>
-        </div>
-      </aside>
-      <div className="main-shell">
-        <header className="topbar">
-          <div className="breadcrumb">
-            Your workspace <span>/</span>{" "}
-            <strong>
-              {view === "practice"
-                ? "Practice studio"
-                : view === "library"
-                  ? "Audio library"
-                  : "My progress"}
-            </strong>
-          </div>
-          <div className="topbar-right">
-            <span className="local-badge">
-              <ShieldCheck size={14} /> Private by design
-            </span>
-            <label className="language-picker">
-              <span>{language === "ja" ? "🇯🇵" : "🇨🇳"}</span>
-              <select
-                aria-label="Practice language"
-                value={language}
-                disabled={busy}
-                onChange={(e) => changeLanguage(e.target.value as "ja" | "zh")}
-              >
-                <option value="ja">Japanese</option>
-                <option value="zh">Mandarin</option>
-              </select>
-              <ChevronDown size={14} />
-            </label>
-          </div>
-        </header>
-        <main>
-          <div className="page-heading">
-            <div>
-              <div className="eyebrow">
-                <span /> LISTEN CLOSELY. SPEAK NATURALLY.
-              </div>
-              <h1>
-                {view === "practice" ? (
-                  <>
-                    Find your voice<span>.</span>
-                  </>
-                ) : view === "library" ? (
-                  <>
-                    A world to listen to<span>.</span>
-                  </>
-                ) : (
-                  <>
-                    Every repetition counts<span>.</span>
-                  </>
-                )}
-              </h1>
-              <p>
-                {view === "practice"
-                  ? "Let your ears lead. Your voice will follow."
-                  : view === "library"
-                    ? "Real voices. Small moments. Make them your own."
-                    : "Notice the small improvements. Keep showing up."}
-              </p>
-            </div>
-            <button
-              className="button secondary upload-top"
-              disabled={busy}
-              onClick={() => setModal("upload")}
-            >
-              <Plus size={17} /> Add your audio
-            </button>
-          </div>
-          {error && (
-            <div role="alert" className="error-banner">
-              <CircleHelp size={18} />
-              <span>{error}</span>
-              <button aria-label="Dismiss error" onClick={() => setError("")}>
-                <X size={16} />
-              </button>
-            </div>
-          )}
-          {view === "practice" && (
-            <>
-              <div className="studio-grid">
-                <section className="practice-main">
-                  <div className="phrase-card">
-                    <div className="phrase-top">
-                      <span className="tag">
-                        <i /> EVERYDAY ESSENTIALS
-                      </span>
-                      <span className="clip-number">
-                        {selected?.blob
-                          ? "YOUR AUDIO"
-                          : `${language === "ja" ? "日本語" : "普通话"} · HUMAN RECORDING`}
-                      </span>
-                    </div>
-                    <div className="phrase-content">
-                      <div>
-                        <h2 lang={language}>{selected?.text}</h2>
-                        {selected?.reading && (
-                          <p className="romanization">{selected.reading}</p>
-                        )}
-                        <p className="translation">
-                          {selected?.meaning || "Your own listening material"}
-                        </p>
-                      </div>
-                      <div className="phrase-decoration" aria-hidden="true">
-                        <span>響</span>
-                        <i />
-                        <i />
-                      </div>
-                    </div>
-                    <div className="phrase-footer">
-                      <span>
-                        <Headphones size={15} />
-                        {loading
-                          ? "Preparing audio…"
-                          : reference
-                            ? `${fmt(reference.duration)} · ${language === "ja" ? "Pitch & intonation" : "Tone & intonation"}`
-                            : "Audio unavailable"}
-                      </span>
-                      {best > 0 ? (
-                        <span className="best">
-                          <Sparkles size={14} /> Personal best: {best}%
-                        </span>
-                      ) : (
-                        <span>One phrase. As many tries as you need.</span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="audio-card">
-                    <div className="section-label">
-                      <span className="step-number">01</span>
-                      <h3>Listen & absorb</h3>
-                      <span className="tiny-label">THE ORIGINAL</span>
-                    </div>
-                    <div className="audio-player">
-                      <button
-                        className="round-play"
-                        aria-label={
-                          playing === "reference"
-                            ? "Pause reference"
-                            : "Play reference"
-                        }
-                        disabled={!refUrl || busy || loading}
-                        onClick={() => play(refUrl, "reference")}
-                      >
-                        {loading ? (
-                          <LoaderCircle className="spin" size={21} />
-                        ) : playing === "reference" ? (
-                          <Pause size={20} fill="currentColor" />
-                        ) : (
-                          <Play size={20} fill="currentColor" />
-                        )}
-                      </button>
-                      <Wave
-                        values={reference?.waveform}
-                        active={playing === "reference"}
-                      />
-                      <span className="audio-duration">
-                        {reference ? fmt(reference.duration) : "—"}
-                      </span>
-                    </div>
-                    <div className="player-footer">
-                      <p>Listen for the melody, not just the words.</p>
-                      <div className="player-options">
-                        <label>
-                          <span className="sr-only">Playback speed</span>
-                          <select
-                            value={speed}
-                            disabled={busy}
-                            onChange={(e) => {
-                              const v = Number(e.target.value);
-                              setSpeed(v);
-                              if (audioRef.current)
-                                audioRef.current.playbackRate = v;
-                            }}
-                          >
-                            <option value="0.6">0.6× speed</option>
-                            <option value="0.8">0.8× speed</option>
-                            <option value="1">1× speed</option>
-                          </select>
-                        </label>
-                        <button
-                          className={loop ? "option active" : "option"}
-                          aria-label="Loop reference audio"
-                          aria-pressed={loop}
-                          onClick={() => setLoop(!loop)}
-                        >
-                          <Repeat2 size={17} />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="comparison-card">
-                    <div className="section-label">
-                      <span className="step-number">02</span>
-                      <h3>See the melody</h3>
-                      <button
-                        className="info-button"
-                        aria-label="About pitch comparison"
-                        onClick={() => setModal("help")}
-                      >
-                        <CircleHelp size={16} />
-                      </button>
-                      <label className="chart-mode">
-                        <input
-                          type="checkbox"
-                          checked={absolute}
-                          onChange={(e) => setAbsolute(e.target.checked)}
-                        />{" "}
-                        Absolute Hz
-                      </label>
-                    </div>
-                    <div className="chart-legend">
-                      <span>
-                        <i className="reference-dot" />
-                        Original voice
-                      </span>
-                      <span>
-                        <i className="attempt-dot" />
-                        {recorded
-                          ? "Your voice"
-                          : "Your voice will appear here"}
-                      </span>
-                      <span className="chart-unit">
-                        {absolute
-                          ? "FREQUENCY · Hz"
-                          : "RELATIVE PITCH · SEMITONES"}
-                      </span>
-                    </div>
-                    <PitchChart
-                      reference={reference}
-                      attempt={recorded}
-                      live={live}
-                      absolute={absolute}
-                      cursor={cursor}
-                    />
-                    <div className="chart-caption">
-                      <AudioLines size={15} />
-                      <span>
-                        {recorded
-                          ? "Compare the rises, falls, and pauses. Each voice is centered on its own median pitch."
-                          : "Follow the green line. Notice where the speaker’s voice rises and falls."}
-                      </span>
-                    </div>
-                  </div>
-                  <div
-                    className={`record-card ${recordState === "recording" ? "is-recording" : ""}`}
-                  >
-                    <div className="section-label">
-                      <span className="step-number">03</span>
-                      <h3>Make it yours</h3>
-                      {recordState === "recording" && (
-                        <span className="recording-indicator">
-                          <i /> RECORDING {elapsed.toFixed(1)}s
-                        </span>
-                      )}
-                    </div>
-                    <div className="record-content">
-                      <div>
-                        <strong>
-                          {recordState === "requesting"
-                            ? "Connecting your microphone…"
-                            : recordState === "countdown"
-                              ? `Get ready… ${countdown}`
-                              : recordState === "recording"
-                                ? "You’re on. Follow the rhythm."
-                                : recordState === "analyzing"
-                                  ? "Finding the shape of your voice…"
-                                  : recorded
-                                    ? "Listen back. Notice. Try again."
-                                    : "Your turn. Echo what you heard."}
-                        </strong>
-                        <p>
-                          {recordState === "recording" ? (
-                            "Tap stop when you finish."
-                          ) : (
-                            <>
-                              Match the pace and pitch movement.{" "}
-                              <span>Headphones help.</span>
-                            </>
-                          )}
-                        </p>
-                      </div>
-                      <button
-                        className={`button record-button ${recordState === "recording" ? "stop-button" : ""}`}
-                        disabled={
-                          loading || !reference || recordState === "analyzing"
-                        }
-                        onClick={() => void record()}
-                      >
-                        {recordState === "recording" ? (
-                          <Square size={17} fill="currentColor" />
-                        ) : busy ? (
-                          <LoaderCircle className="spin" size={18} />
-                        ) : (
-                          <Mic size={18} />
-                        )}{" "}
-                        {recordState === "recording"
-                          ? "Stop recording"
-                          : recordState === "requesting"
-                            ? "Cancel"
-                          : recordState === "countdown"
-                            ? `Cancel (${countdown})`
-                            : recordState === "analyzing"
-                              ? "Analyzing…"
-                              : recorded
-                                ? "Record again"
-                                : "Start recording"}
-                      </button>
-                    </div>
-                    {takeUrl && (
-                      <div className="take-actions">
-                        <button
-                          disabled={busy}
-                          onClick={() => play(takeUrl, "your take")}
-                        >
-                          <Volume2 size={16} />
-                          {playing === "your take"
-                            ? "Stop playback"
-                            : "Hear your voice"}
-                        </button>
-                        <button disabled={busy} onClick={comparePlayback}>
-                          <Repeat2 size={16} />
-                          Compare A → B
-                        </button>
-                        <button
-                          disabled={busy}
-                          onClick={downloadTake}
-                          aria-label="Download your recording"
-                        >
-                          <ArrowDownToLine size={16} />
-                        </button>
-                      </div>
-                    )}
-                    <div className="record-footnote">
-                      <ShieldCheck size={13} />
-                      <span>Audio stays on your device.</span>
-                      <label
-                        className={
-                          busy ? "text-button disabled" : "text-button"
-                        }
-                      >
-                        Import an attempt
-                        <input
-                          type="file"
-                          accept="audio/*,.m4a,.webm"
-                          disabled={busy || !reference}
-                          onChange={(e) => {
-                            void importTake(e.target.files?.[0]);
-                            e.target.value = "";
-                          }}
-                        />
-                      </label>
-                    </div>
-                  </div>
-                  {result && (
-                    <div className="result-card" role="status">
-                      <div className="result-heading">
-                        <span className="score-circle">
-                          {result.overall}
-                          <small>%</small>
-                        </span>
-                        <div>
-                          <span className="eyebrow">
-                            YOUR LATEST COMPARISON
-                          </span>
-                          <h3>
-                            {result.overall >= 85
-                              ? "The melody is coming together."
-                              : result.overall >= 60
-                                ? "You’re finding the shape."
-                                : "A little closer with every listen."}
-                          </h3>
-                          <p>
-                            {result.pace > 1.15
-                              ? "Try speaking a little faster to match the original."
-                              : result.pace < 0.85
-                                ? "Give the phrase more room. Try a slightly slower pace."
-                                : result.pitch < 75
-                                  ? "Listen once more for the biggest rise or fall."
-                                  : "Keep listening for the small rises, falls, and pauses."}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="score-details">
-                        <span>
-                          Pitch shape <strong>{result.pitch}%</strong>
-                        </span>
-                        <span>
-                          Speaking pace <strong>{result.timing}%</strong>
-                        </span>
-                        <span>
-                          Your duration{" "}
-                          <strong>
-                            {recorded ? fmt(recorded.duration) : "—"}
-                          </strong>
-                        </span>
-                      </div>
-                      <small>
-                        A practice estimate of pitch and timing. It does not
-                        assess words, pronunciation, or fluency.
-                      </small>
-                    </div>
-                  )}
-                  {status && (
-                    <p className="save-status" role="status">
-                      <Check size={14} />
-                      {status}
-                    </p>
-                  )}
-                </section>
-                <aside className="studio-aside">
-                  <div className="session-card">
-                    <div className="aside-title">
-                      <h3>In your rotation</h3>
-                      <BookOpen size={17} />
-                    </div>
-                    <p>A few everyday sounds to start with.</p>
-                    <div className="rotation-list">
-                      {clips
-                        .filter((c) => c.language === language)
-                        .slice(0, 4)
-                        .map((clip, i) => (
-                          <button
-                            key={clip.id}
-                            disabled={busy}
-                            onClick={() => choose(clip)}
-                            className={
-                              selected?.id === clip.id
-                                ? "rotation-item current"
-                                : "rotation-item"
-                            }
-                          >
-                            <span className="rotation-index">
-                              {selected?.id === clip.id ? (
-                                <AudioLines size={17} />
-                              ) : (
-                                String(i + 1).padStart(2, "0")
-                              )}
-                            </span>
-                            <span>
-                              <strong lang={language}>{clip.text}</strong>
-                              <small>
-                                {clip.meaning || clip.reading || "Your audio"}
-                              </small>
-                            </span>
-                            {selected?.id === clip.id ? (
-                              <span className="now-dot" />
-                            ) : (
-                              <Play size={13} />
-                            )}
-                          </button>
-                        ))}
-                    </div>
-                    <button
-                      className="browse-link"
-                      disabled={busy}
-                      onClick={() => setView("library")}
-                    >
-                      Explore audio library <ArrowRight size={16} />
-                    </button>
-                  </div>
-                  <div className="tip-card">
-                    <span className="tip-icon">
-                      <Ear size={24} />
-                    </span>
-                    <span className="eyebrow">A NOTE FOR YOUR PRACTICE</span>
-                    <h3>Borrow the melody.</h3>
-                    <p>
-                      Before you say the words, try humming the phrase. Feel its
-                      rhythm. Then let the words follow.
-                    </p>
-                    <div className="tip-lines" aria-hidden="true">
-                      <svg viewBox="0 0 220 40">
-                        <path
-                          d="M0 29 Q25 30 43 16 T80 21 T120 12 T160 24 T220 8"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        />
-                        <path
-                          d="M0 34 Q25 35 43 21 T80 26 T120 17 T160 29 T220 13"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1"
-                          opacity=".25"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="session-mini">
-                    <span>
-                      <Clock3 size={16} /> THIS PHRASE
-                    </span>
-                    <div>
-                      <strong>{clipAttempts.length}</strong>
-                      <p>
-                        practice{" "}
-                        {clipAttempts.length === 1 ? "attempt" : "attempts"}
-                      </p>
-                    </div>
-                    <small>
-                      {clipAttempts.length
-                        ? "You’re building familiarity, one listen at a time."
-                        : "Your first attempt is a fresh beginning."}
-                    </small>
-                  </div>
-                </aside>
-              </div>
-              <div className="studio-footer">
-                <span className="mini-brand">
-                  <AudioLines size={16} /> A listening practice, not a
-                  perfection test.
-                </span>
-                <button onClick={() => setModal("help")}>
-                  How it works <ArrowRight size={14} />
-                </button>
-              </div>
-            </>
-          )}
-          {view === "library" && (
-            <>
-              <div className="library-toolbar">
-                <div className="filter-tabs">
-                  {(["all", "native", "mine"] as const).map((f) => (
-                    <button
-                      key={f}
-                      className={filter === f ? "active" : ""}
-                      onClick={() => setFilter(f)}
-                    >
-                      {f === "all"
-                        ? "All audio"
-                        : f === "native"
-                          ? "Native recordings"
-                          : "My uploads"}
-                    </button>
-                  ))}
-                </div>
-                <label className="search-box">
-                  <Search size={17} />
-                  <input
-                    aria-label="Search audio"
-                    placeholder="Find a word or phrase…"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </label>
-              </div>
-              <div className="library-grid">
-                {visibleClips.map((clip, i) => (
-                  <article className="library-card" key={clip.id}>
-                    <div className="library-card-top">
-                      <span className="tag">
-                        {clip.blob ? "YOUR COLLECTION" : "NATIVE RECORDING"}
-                      </span>
-                      {clip.blob ? (
-                        <button
-                          aria-label={`Delete ${clip.text} and its attempts`}
-                          className="delete-button"
-                          onClick={() => void deleteClip(clip)}
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      ) : (
-                        <span className="library-index">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                      )}
-                    </div>
-                    <h2 lang={language}>{clip.text}</h2>
-                    <p className="romanization">{clip.reading}</p>
-                    <p>{clip.meaning || "Your imported audio"}</p>
-                    <div className="library-card-bottom">
-                      <span>
-                        <Headphones size={14} />
-                        {clip.blob ? "On your device" : "Human voice"}
-                      </span>
-                      <button
-                        className="button secondary"
-                        onClick={() => choose(clip)}
-                      >
-                        Practice <ArrowRight size={15} />
-                      </button>
-                    </div>
-                  </article>
-                ))}
-                <button className="add-card" onClick={() => setModal("upload")}>
-                  <span>
-                    <Plus size={24} />
-                  </span>
-                  <strong>Your world. Your material.</strong>
-                  <p>
-                    Bring a clip from a conversation,
-                    <br />
-                    podcast, or favorite scene.
-                  </p>
-                  <span className="text-button">
-                    Import audio <ArrowRight size={14} />
-                  </span>
-                </button>
-              </div>
-              {!visibleClips.length && (
-                <div className="empty-inline">
-                  No clips match this search. Try another phrase or add your own
-                  audio.
-                </div>
-              )}
-              <div className="source-note">
-                <ShieldCheck size={17} />
-                <p>
-                  Built-in recordings are from Wikimedia Commons. Source and
-                  license details are in{" "}
-                  <button onClick={() => setModal("help")}>
-                    the app guide
-                  </button>
-                  . Your uploads stay on this device.
-                </p>
-              </div>
-            </>
-          )}
-          {view === "progress" && (
-            <>
-              <div className="progress-stats">
-                <div>
-                  <span>
-                    <Mic size={18} /> TOTAL ATTEMPTS
-                  </span>
-                  <strong>{attempts.length}</strong>
-                  <p>Every try is time well spent.</p>
-                </div>
-                <div>
-                  <span>
-                    <Sparkles size={18} /> BEST COMPARISON
-                  </span>
-                  <strong>
-                    {attempts.length
-                      ? Math.max(
-                          ...attempts.map((a) => a.result?.overall ?? 0),
-                        ) + "%"
-                      : "—"}
-                  </strong>
-                  <p>Your closest pitch and pace match.</p>
-                </div>
-                <div>
-                  <span>
-                    <Flame size={18} /> TODAY’S PRACTICE
-                  </span>
-                  <strong>
-                    {todayAttempts.length}
-                    <small> / 5</small>
-                  </strong>
-                  <p>A small daily goal. A lasting habit.</p>
-                </div>
-              </div>
-              <div className="history-panel">
-                <div className="aside-title">
-                  <h3>Your practice journal</h3>
-                  <span>{attempts.length} saved recordings</span>
-                </div>
-                {!attempts.length ? (
-                  <div className="empty-state">
-                    <span>
-                      <AudioLines size={35} />
-                    </span>
-                    <h3>Your voice belongs here.</h3>
-                    <p>
-                      Record your first phrase and start a little collection of
-                      progress.
-                    </p>
-                    <button
-                      className="button primary"
-                      onClick={() => setView("practice")}
-                    >
-                      Start practicing <ArrowRight size={16} />
-                    </button>
-                  </div>
-                ) : (
-                  <div className="history-list">
-                    {attempts.map((a) => (
-                      <div className="history-row" key={a.id}>
-                        <span className="history-lang">
-                          {a.language === "ja" ? "日" : "中"}
-                        </span>
-                        <div>
-                          <strong>{a.clipText}</strong>
-                          <small>
-                            {shortDate(a.date)} · {fmt(a.analysis.duration)} ·{" "}
-                            {new Date(a.date).toLocaleTimeString(undefined, {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}
-                          </small>
-                        </div>
-                        <span className="history-score">
-                          {a.result?.overall ?? "—"}
-                          <small>% match</small>
-                        </span>
-                        <button
-                          className="icon-button"
-                          aria-label={`Play attempt for ${a.clipText}`}
-                          onClick={() => {
-                            const url = URL.createObjectURL(a.blob);
-                            play(url, a.id);
-                            const current = audioRef.current;
-                            if (current)
-                              current.addEventListener(
-                                "ended",
-                                () => URL.revokeObjectURL(url),
-                                { once: true },
-                              );
-                          }}
-                        >
-                          <Play size={17} />
-                        </button>
-                        <button
-                          className="icon-button delete-button"
-                          aria-label={`Delete attempt for ${a.clipText}`}
-                          onClick={() => void deleteAttempt(a.id)}
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <div className="source-note">
-                <ShieldCheck size={17} />
-                <p>
-                  Your journal is stored in this browser on this device.
-                  Download recordings you want to keep before clearing browser
-                  data.
-                </p>
-              </div>
-            </>
-          )}
-        </main>
-      </div>
-      <nav className="mobile-nav" aria-label="Mobile navigation">
-        {navItems.map((item) => (
-          <button
-            disabled={busy}
-            key={item.id}
-            className={view === item.id ? "active" : ""}
-            onClick={() => setView(item.id)}
-          >
-            <item.icon size={21} />
-            <span>
-              {item.id === "practice"
-                ? "Practice"
-                : item.id === "library"
-                  ? "Library"
-                  : "Progress"}
-            </span>
-          </button>
-        ))}
-      </nav>
-      {modal && (
-        <div
-          className="modal-backdrop"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget && !uploadBusy) setModal(null);
-          }}
-        >
-          <section
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-            tabIndex={-1}
-          >
-            <button
-              className="modal-close icon-button"
-              disabled={uploadBusy}
-              aria-label="Close dialog"
-              onClick={() => setModal(null)}
-            >
-              <X size={21} />
-            </button>
-            {modal === "upload" ? (
-              <>
-                <span className="modal-illustration">
-                  <Upload size={27} />
-                </span>
-                <div className="eyebrow">BUILD YOUR LISTENING COLLECTION</div>
-                <h2 id="modal-title">Bring your own sounds.</h2>
-                <p>
-                  Choose a clear voice recording, then take a small piece to
-                  practice. No upload to a server is needed.
-                </p>
-                <label className="file-drop">
-                  <Upload size={24} />
-                  <strong>{file?.name || "Choose an audio file"}</strong>
-                  <span>MP3, M4A, WAV, OGG, WebM · up to 40 MB</span>
-                  <input
-                    type="file"
-                    disabled={uploadBusy}
-                    accept="audio/*,.m4a,.webm"
-                    onChange={(e) => void openFile(e.target.files?.[0])}
-                  />
-                </label>
-                {uploadBusy && !uploadBuffer && (
-                  <p className="processing">
-                    <LoaderCircle size={16} className="spin" /> Opening your
-                    audio…
-                  </p>
-                )}
-                {uploadBuffer && (
-                  <>
-                    <div className="trim-fields">
-                      <label>
-                        Start (seconds)
-                        <input
-                          type="number"
-                          min="0"
-                          max={uploadBuffer.duration}
-                          step="0.1"
-                          value={trimStart}
-                          onChange={(e) => setTrimStart(Number(e.target.value))}
-                        />
-                      </label>
-                      <label>
-                        End (seconds)
-                        <input
-                          type="number"
-                          min="0.3"
-                          max={uploadBuffer.duration}
-                          step="0.1"
-                          value={trimEnd}
-                          onChange={(e) => setTrimEnd(Number(e.target.value))}
-                        />
-                      </label>
-                    </div>
-                    <div className="trim-preview">
-                      <span>
-                        Source: {fmt(uploadBuffer.duration)} · selection:{" "}
-                        {fmt(trimEnd - trimStart)}
-                      </span>
-                      <button
-                        disabled={
-                          uploadBusy ||
-                          trimEnd - trimStart < 0.3 ||
-                          trimStart < 0 ||
-                          trimEnd > uploadBuffer.duration ||
-                          trimEnd - trimStart > 30
-                        }
-                        onClick={() => {
-                          const url = URL.createObjectURL(
-                            encodeWav(
-                              uploadBuffer,
-                              Math.max(0, trimStart),
-                              Math.min(uploadBuffer.duration, trimEnd),
-                            ),
-                          );
-                          play(url, "trim preview");
-                          audioRef.current?.addEventListener(
-                            "ended",
-                            () => URL.revokeObjectURL(url),
-                            { once: true },
-                          );
-                        }}
-                      >
-                        <Play size={14} /> Preview selection
-                      </button>
-                    </div>
-                  </>
-                )}
-                <label className="form-field">
-                  Language
-                  <select
-                    value={language}
-                    disabled={uploadBusy}
-                    onChange={(e) =>
-                      changeLanguage(e.target.value as "ja" | "zh")
-                    }
-                  >
-                    <option value="ja">Japanese</option>
-                    <option value="zh">Mandarin Chinese</option>
-                  </select>
-                </label>
-                <label className="form-field">
-                  Phrase or title <span>optional</span>
-                  <input
-                    placeholder={
-                      language === "ja"
-                        ? "e.g. おはようございます"
-                        : "e.g. 早上好"
-                    }
-                    value={uploadTitle}
-                    onChange={(e) => setUploadTitle(e.target.value)}
-                  />
-                </label>
-                <div className="trim-fields">
-                  <label>
-                    Reading <span>optional</span>
-                    <input
-                      placeholder="Romanization or pinyin"
-                      value={uploadReading}
-                      onChange={(e) => setUploadReading(e.target.value)}
-                    />
-                  </label>
-                  <label>
-                    Translation <span>optional</span>
-                    <input
-                      placeholder="What does it mean?"
-                      value={uploadMeaning}
-                      onChange={(e) => setUploadMeaning(e.target.value)}
-                    />
-                  </label>
-                </div>
-                {uploadError && (
-                  <div className="error-banner" role="alert">
-                    {uploadError}
-                  </div>
-                )}
-                <button
-                  className="button primary full-width"
-                  disabled={!uploadBuffer || uploadBusy}
-                  onClick={() => void saveUpload()}
-                >
-                  {uploadBusy ? (
-                    <LoaderCircle className="spin" size={17} />
-                  ) : (
-                    <Plus size={17} />
-                  )}{" "}
-                  Add to my library
-                </button>
-                <small className="modal-footnote">
-                  Pick a 0.3–30 second passage. Use audio you have permission to
-                  use.
-                </small>
-              </>
             ) : (
-              <>
-                <span className="modal-illustration">
-                  <Ear size={28} />
-                </span>
-                <div className="eyebrow">A SMALL GUIDE</div>
-                <h2 id="modal-title">Listen. Echo. Notice.</h2>
-                <p>
-                  Shadowing is a listening practice. Start with one short phrase
-                  and make its rhythm familiar.
-                </p>
-                <ol className="guide-steps">
-                  <li>
-                    <strong>Listen a few times.</strong>
-                    <p>
-                      Use slow playback to notice the melody, then return to 1×
-                      before matching the pace.
-                    </p>
-                  </li>
-                  <li>
-                    <strong>Record the same phrase.</strong>
-                    <p>
-                      Use headphones and a quiet room. Follow the speaker’s pace
-                      and pitch movement.
-                    </p>
-                  </li>
-                  <li>
-                    <strong>Compare, then repeat.</strong>
-                    <p>
-                      Green is the original; orange is your voice. Gaps
-                      represent unvoiced speech or uncertain pitch. Relative
-                      pitch centers each voice on its median; Absolute Hz shows
-                      the actual frequency.
-                    </p>
-                  </li>
-                </ol>
-                <div className="guide-note">
-                  <strong>A useful mirror, not an exam.</strong>
-                  <p>
-                    The estimate compares pitch shape and duration using local
-                    signal processing. It cannot tell whether you said the
-                    correct words or assess pronunciation. Short, clean speech
-                    works best; music and overlapping voices can distort the
-                    graph.
-                  </p>
-                  <p>
-                    Japanese practice focuses on pitch accent and intonation.
-                    Mandarin practice focuses on lexical tones and intonation.
-                    Listen to the actual speaker: accents and context vary.
-                  </p>
-                </div>
-                <h3 className="credits-heading">Make room for a daily practice</h3>
-                <p>On iPhone, open this app in Safari and choose Share → Add to Home Screen. On Android or desktop, choose Install app from your browser’s menu.</p>
-                <h3 className="credits-heading">Audio credits</h3>
-                {nativeClips.map((c) => (
-                  <div className="credit" key={c.id}>
-                    <strong>{c.text}</strong>
-                    <p>
-                      {c.author} ·{" "}
-                      <a href={c.source} target="_blank" rel="noreferrer">
-                        Original recording
-                      </a>{" "}
-                      ·{" "}
-                      <a href={c.licenseUrl} target="_blank" rel="noreferrer">
-                        {c.license}
-                      </a>
-                    </p>
-                    <small>
-                      Original audio bundled without content edits. Playback is
-                      decoded locally; graphs are computed from the recording.
-                    </small>
-                  </div>
-                ))}
-                <p className="privacy-note">
-                  <ShieldCheck size={16} /> Your recordings, uploads, and
-                  progress stay in this browser. They do not sync across
-                  devices.
-                </p>
-                <button
-                  className="button primary full-width"
-                  onClick={() => setModal(null)}
-                >
-                  Let’s practice <ArrowRight size={16} />
-                </button>
-              </>
+              <Guide
+                nativeClips={nativeClips}
+                onClose={() => {
+                  stopAudio();
+                  setModal(null);
+                }}
+              />
             )}
-          </section>
-        </div>
-      )}
-    </div>
+          </Dialog>
+        )}
+      </div>
+    </Suspense>
   );
 }

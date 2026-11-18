@@ -1,3 +1,4 @@
+import { decodePcmWav } from "./wav.ts";
 export type PitchPoint = { t: number; hz: number | null; rms: number };
 export type Analysis = {
   points: PitchPoint[];
@@ -13,6 +14,15 @@ export type Comparison = {
   overall: number;
   error: number;
   pace: number;
+  alignment?: [number, number][];
+  sections?: {
+    start: number;
+    end: number;
+    attemptStart: number;
+    attemptEnd: number;
+    difference: number;
+    note: string;
+  }[];
 };
 export function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
@@ -22,6 +32,7 @@ export function median(values: number[]): number {
 export function detectPitch(
   frame: Float32Array,
   sampleRate: number,
+  range: [number, number] = [55, 800],
 ): number | null {
   let energy = 0,
     mean = 0;
@@ -31,9 +42,9 @@ export function detectPitch(
   }
   if (Math.sqrt(energy / frame.length) < 0.009) return null;
   mean /= frame.length;
-  const minLag = Math.floor(sampleRate / 550),
+  const minLag = Math.floor(sampleRate / range[1]),
     maxLag = Math.min(
-      Math.floor(sampleRate / 65),
+      Math.floor(sampleRate / range[0]),
       Math.floor(frame.length / 2) - 1,
     );
   const diff = new Float32Array(maxLag + 1),
@@ -54,20 +65,38 @@ export function detectPitch(
   }
   let tau = minLag;
   for (; tau < maxLag; tau++)
-    if (diff[tau] < 0.15) {
+    if (diff[tau] < 0.2) {
       while (tau + 1 <= maxLag && diff[tau + 1] < diff[tau]) tau++;
       break;
     }
-  if (tau >= maxLag || diff[tau] > 0.25) return null;
+  if (tau >= maxLag) {
+    tau = minLag;
+    for (let lag = minLag + 1; lag < maxLag; lag++)
+      if (diff[lag] < diff[tau]) tau = lag;
+  }
+  if (tau >= maxLag || diff[tau] > 0.3) return null;
   const a = diff[tau - 1],
     b = diff[tau],
     c = diff[tau + 1] ?? b;
   const offset = a - 2 * b + c ? (a - c) / (2 * (a - 2 * b + c)) : 0;
   const hz = sampleRate / (tau + offset);
-  return hz >= 65 && hz <= 550 ? hz : null;
+  return hz >= range[0] && hz <= range[1] ? hz : null;
 }
 export async function decodeAudio(blob: Blob): Promise<AudioBuffer> {
-  const context = new AudioContext();
+  const Constructor =
+    globalThis.AudioContext ??
+    (
+      globalThis as typeof globalThis & {
+        webkitAudioContext?: typeof AudioContext;
+      }
+    ).webkitAudioContext;
+  if (!Constructor) return decodePcmWav(await blob.arrayBuffer());
+  let context: AudioContext;
+  try {
+    context = new Constructor({ sampleRate: 16000 });
+  } catch {
+    context = new Constructor();
+  }
   try {
     return await context.decodeAudioData(await blob.arrayBuffer());
   } finally {
@@ -78,7 +107,16 @@ export async function analyzeAudio(
   buffer: AudioBuffer,
   from = 0,
   to = buffer.duration,
+  range: [number, number] = [55, 800],
 ): Promise<Analysis> {
+  if (
+    !Number.isFinite(from) ||
+    !Number.isFinite(to) ||
+    from < 0 ||
+    to <= from ||
+    to > buffer.duration + 0.001
+  )
+    throw new Error("Invalid audio selection.");
   const rate = 16000,
     start = Math.floor(from * buffer.sampleRate),
     end = Math.min(buffer.length, Math.floor(to * buffer.sampleRate));
@@ -88,15 +126,28 @@ export async function analyzeAudio(
     for (let i = start; i < end; i++)
       input[i - start] += channel[i] / buffer.numberOfChannels;
   }
-  // Linear resampling is sufficient for voice fundamental frequency analysis.
+  // Windowed-sinc low-pass resampling avoids aliasing when reducing 44.1/48 kHz audio.
   const signal = new Float32Array(
     Math.floor((input.length * rate) / buffer.sampleRate),
   );
+  const cutoff = Math.min(1, rate / buffer.sampleRate) * 0.9;
   for (let i = 0; i < signal.length; i++) {
-    const p = (i * buffer.sampleRate) / rate,
-      j = Math.floor(p),
-      f = p - j;
-    signal[i] = (input[j] ?? 0) * (1 - f) + (input[j + 1] ?? 0) * f;
+    const position = (i * buffer.sampleRate) / rate,
+      center = Math.floor(position);
+    let value = 0,
+      weight = 0;
+    for (let k = -12; k <= 12; k++) {
+      const j = center + k;
+      if (j < 0 || j >= input.length) continue;
+      const distance = position - j,
+        x = Math.PI * cutoff * distance;
+      const coefficient =
+        (Math.abs(x) < 1e-8 ? 1 : Math.sin(x) / x) *
+        (0.5 + 0.5 * Math.cos((Math.PI * distance) / 13));
+      value += input[j] * coefficient;
+      weight += coefficient;
+    }
+    signal[i] = weight ? value / weight : 0;
   }
   const frameSize = 1024,
     hop = 320,
@@ -107,7 +158,7 @@ export async function analyzeAudio(
     for (const v of frame) e += v * v;
     raw.push({
       t: i / rate,
-      hz: detectPitch(frame, rate),
+      hz: detectPitch(frame, rate, range),
       rms: Math.sqrt(e / frameSize),
     });
     if (raw.length % 35 === 0)
@@ -139,8 +190,16 @@ export async function analyzeAudio(
   }
   const pitches = points.flatMap((p) => (p.hz ? [p.hz] : []));
   const waveform = Array.from({ length: 150 }, (_, i) => {
-    const a = Math.floor((i * signal.length) / 150),
-      b = Math.floor(((i + 1) * signal.length) / 150);
+    const activeStart = Math.floor(origin * rate),
+      activeEnd =
+        first >= 0
+          ? Math.min(
+              signal.length,
+              Math.floor((raw[last].t + frameSize / rate) * rate),
+            )
+          : signal.length;
+    const a = activeStart + Math.floor((i * (activeEnd - activeStart)) / 150),
+      b = activeStart + Math.floor(((i + 1) * (activeEnd - activeStart)) / 150);
     let max = 0;
     for (let j = a; j < b; j++) max = Math.max(max, Math.abs(signal[j]));
     return max;
@@ -169,18 +228,90 @@ export function compare(
     return null;
   const a = semitones(reference),
     b = semitones(attempt);
+  const n = 100;
+  const sample = (values: (number | null)[], i: number) =>
+    values[Math.min(values.length - 1, Math.floor((i * values.length) / n))] ??
+    null;
+  const grid = Array.from({ length: n + 1 }, () =>
+    new Float64Array(n + 1).fill(Infinity),
+  );
+  const direction = Array.from({ length: n + 1 }, () => new Uint8Array(n + 1));
+  grid[0][0] = 0;
+  for (let i = 1; i <= n; i++)
+    for (let j = Math.max(1, i - 8); j <= Math.min(n, i + 8); j++) {
+      const x = sample(a, i - 1),
+        y = sample(b, j - 1);
+      const cost =
+        x === null || y === null
+          ? x === y
+            ? 0
+            : 5
+          : Math.min(12, Math.abs(x - y));
+      const choices = [
+        grid[i - 1][j - 1],
+        grid[i - 1][j] + 0.6,
+        grid[i][j - 1] + 0.6,
+      ];
+      const best = choices.indexOf(Math.min(...choices));
+      grid[i][j] = cost + choices[best];
+      direction[i][j] = best;
+    }
+  const alignment: [number, number][] = [];
+  let row = n,
+    col = n;
+  while (row > 0 && col > 0) {
+    alignment.push([row - 1, col - 1]);
+    const dir = direction[row][col];
+    if (dir !== 2) row--;
+    if (dir !== 1) col--;
+  }
+  alignment.reverse();
   let error = 0,
     count = 0,
     missing = 0;
-  for (let i = 0; i < 100; i++) {
-    const x = a[Math.min(a.length - 1, Math.floor((i * a.length) / 100))],
-      y = b[Math.min(b.length - 1, Math.floor((i * b.length) / 100))];
+  for (const [i, j] of alignment) {
+    const x = sample(a, i),
+      y = sample(b, j);
     if (x !== null && y !== null) {
-      error += Math.min(Math.abs(x - y), 12);
+      error += Math.min(12, Math.abs(x - y));
       count++;
-    } else if ((x === null) !== (y === null)) missing++;
+    } else if (x !== y) missing++;
   }
   if (count < 15) return null;
+  const feedback: NonNullable<Comparison["sections"]> = [];
+  const buckets = Math.min(6, Math.max(1, Math.ceil(reference.duration / 0.5)));
+  for (let bucket = 0; bucket < buckets; bucket++) {
+    const pairs = alignment.filter(
+      ([i]) => i >= (bucket * n) / buckets && i < ((bucket + 1) * n) / buckets,
+    );
+    const differences = pairs.flatMap(([i, j]) => {
+      const x = sample(a, i),
+        y = sample(b, j);
+      return x !== null && y !== null ? [y - x] : [];
+    });
+    if (differences.length < 4) continue;
+    const difference =
+      differences.reduce((v, x) => v + Math.abs(x), 0) / differences.length;
+    const signed = differences.reduce((v, x) => v + x, 0) / differences.length;
+    feedback.push({
+      start: (bucket * reference.duration) / buckets,
+      end: ((bucket + 1) * reference.duration) / buckets,
+      attemptStart: (pairs[0][1] * attempt.duration) / n,
+      attemptEnd: Math.min(
+        attempt.duration,
+        ((pairs[pairs.length - 1][1] + 1) * attempt.duration) / n,
+      ),
+      difference,
+      note:
+        difference < 1.5
+          ? "Pitch movement is close here."
+          : Math.abs(signed) < 1
+            ? "Listen for the rise and fall in this section."
+            : signed > 0
+              ? "Your relative pitch is higher here."
+              : "Your relative pitch is lower here.",
+    });
+  }
   const avg = error / count,
     pitch = Math.max(
       0,
@@ -194,6 +325,8 @@ export function compare(
     overall: Math.round(pitch * 0.75 + timing * 0.25),
     error: avg,
     pace,
+    alignment,
+    sections: feedback.sort((a, b) => b.difference - a.difference),
   };
 }
 export function encodeWav(
@@ -201,6 +334,14 @@ export function encodeWav(
   from = 0,
   to = buffer.duration,
 ): Blob {
+  if (
+    !Number.isFinite(from) ||
+    !Number.isFinite(to) ||
+    from < 0 ||
+    to <= from ||
+    to > buffer.duration + 0.001
+  )
+    throw new Error("Invalid WAV selection.");
   const start = Math.floor(from * buffer.sampleRate),
     length =
       Math.min(buffer.length, Math.floor(to * buffer.sampleRate)) - start;
