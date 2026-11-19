@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { VoiceRange } from "../analysisClient";
 import { downloadBlob, exportBackup, importBackup } from "../backup";
 import type { Attempt } from "../storage";
+import { backgroundEvent, isNative } from "../native";
 type Props = {
   attempts: Attempt[];
   builtInIds: string[];
@@ -41,6 +42,17 @@ export default function Settings(p: Props) {
     setChecking(false);
     setLevel(0);
   }
+  useEffect(() => {
+    const hidden = () => {
+      if (document.hidden) stop();
+    };
+    window.addEventListener(backgroundEvent, stop);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      window.removeEventListener(backgroundEvent, stop);
+      document.removeEventListener("visibilitychange", hidden);
+    };
+  }, []);
   useEffect(() => {
     void navigator.storage
       ?.estimate()
@@ -209,7 +221,7 @@ export default function Settings(p: Props) {
       </fieldset>
       <fieldset>
         <legend>Backup and device storage</legend>
-        <p>{usage || "Your recordings stay in this browser."}</p>
+        <p>{usage || "Your recordings stay on this device."}</p>
         <p>
           Backups contain your imported clips, recordings, progress, and
           settings. Restore merges matching IDs and replaces their saved
@@ -223,12 +235,16 @@ export default function Settings(p: Props) {
               setBusy(true);
               setMessage("Preparing backup…");
               void exportBackup(p.attempts)
-                .then((blob) => {
-                  downloadBlob(
+                .then(async (blob) => {
+                  await downloadBlob(
                     blob,
                     `hibiki-backup-${new Date().toISOString().slice(0, 10)}.json`,
                   );
-                  setMessage("Backup downloaded. Keep it somewhere safe.");
+                  setMessage(
+                    isNative
+                      ? "File handed to Android. Finish saving it in the app you selected."
+                      : "Backup downloaded. Keep it somewhere safe.",
+                  );
                 })
                 .catch((e) => setMessage(e.message))
                 .finally(() => setBusy(false));
@@ -266,22 +282,24 @@ export default function Settings(p: Props) {
               }}
             />
           </label>
-          <button
-            className="button secondary"
-            onClick={() => {
-              void (
-                navigator.storage?.persist?.() ?? Promise.resolve(false)
-              ).then((granted) =>
-                setMessage(
-                  granted
-                    ? "Browser persistence granted. Keep backups as well."
-                    : "The browser did not grant persistence. Export important recordings.",
-                ),
-              );
-            }}
-          >
-            Keep storage on this device
-          </button>
+          {!isNative && (
+            <button
+              className="button secondary"
+              onClick={() => {
+                void (
+                  navigator.storage?.persist?.() ?? Promise.resolve(false)
+                ).then((granted) =>
+                  setMessage(
+                    granted
+                      ? "Browser persistence granted. Keep backups as well."
+                      : "The browser did not grant persistence. Export important recordings.",
+                  ),
+                );
+              }}
+            >
+              Keep storage on this device
+            </button>
+          )}
         </div>
       </fieldset>
       {message && (

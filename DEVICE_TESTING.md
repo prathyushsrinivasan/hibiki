@@ -7,6 +7,7 @@ physical microphone behavior.
 |---|---|---|---|---|---|---|
 | iPhone / Safari | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
+| Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
 1. Open the HTTPS build, allow the microphone, and run the input check. Confirm
    that normal speech moves the meter and excessive gain shows clipping advice.
@@ -30,3 +31,24 @@ physical microphone behavior.
 10. Leave an older tab open during an update. Accept the update while idle,
     verify saved audio survives, and check that capture cannot be interrupted by
     an automatic application reload.
+
+For the Android APK, also check:
+
+1. Build/install using `ANDROID.md`. Launch for the first time in airplane mode;
+   both language libraries and bundled playback must work without visiting a site.
+2. Allow, deny, and permanently deny microphone permission. Verify the Settings
+   check and Practice request access consistently, stop all microphone tracks,
+   and recover after permission is enabled in Android Settings.
+3. Back closes dialogs before leaving a view; busy imports remain protected.
+   Back during a countdown/recording cancels it. Back from Library/Progress opens
+   Practice; Back from Practice minimizes the app.
+4. Background during permission request, countdown, recording, playback, and
+   microphone check. Verify no microphone remains active, a captured partial
+   recording is finalized, and resuming does not restart capture or playback.
+5. Export WAV and JSON through the Android share chooser, including cancellation
+   and repeated exports. Save a backup in another app and restore it with the
+   system picker. Confirm recordings can be imported from device storage.
+6. Check status/navigation bars, display cutouts, keyboard, rotation, and system
+   light/dark mode. Practice controls must remain visible and reachable.
+7. Update with an APK signed by the same key. Verify saved practice survives and
+   the new UI is shown. Check that uninstall/clear-data removes app-local data.

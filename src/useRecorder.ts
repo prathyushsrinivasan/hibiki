@@ -3,6 +3,7 @@ import type { VoiceRange } from "./analysisClient";
 import { voiceRanges } from "./analysisClient";
 import type { PitchPoint } from "./audio";
 import { detectPitch } from "./audio";
+import { backgroundEvent, isNative } from "./native";
 export type RecordState =
   | "idle"
   | "requesting"
@@ -75,7 +76,9 @@ export function useRecorder(options: {
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
         throw new Error(
-          "Recording needs HTTPS or localhost and a browser with microphone support. You can import an attempt instead.",
+          isNative
+            ? "Recording is unavailable. Update Android System WebView, or import an attempt instead."
+            : "Recording needs HTTPS or localhost and a browser with microphone support. You can import an attempt instead.",
         );
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
@@ -245,7 +248,9 @@ export function useRecorder(options: {
       const name = error instanceof DOMException ? error.name : "";
       current.current.onError(
         name === "NotAllowedError"
-          ? "Microphone access was declined. Enable it in your browser settings, or import an attempt."
+          ? isNative
+            ? "Microphone access was declined. Enable Microphone in Android Settings > Apps > Hibiki > Permissions, or import an attempt."
+            : "Microphone access was declined. Enable it in your browser settings, or import an attempt."
           : name === "NotFoundError"
             ? "No microphone was found. Connect one or import an attempt."
             : error instanceof Error
@@ -255,6 +260,27 @@ export function useRecorder(options: {
       cancel();
     }
   }
+  useEffect(() => {
+    const background = () => {
+      const run = active.current;
+      if (!run) return;
+      if (run.recorder?.state === "recording") {
+        run.recorder.stop();
+        // Release capture now; the final data/stop events may run later when
+        // Android resumes this WebView.
+        release();
+      } else if (!run.recorder) cancel();
+    };
+    const hidden = () => {
+      if (document.hidden) background();
+    };
+    window.addEventListener(backgroundEvent, background);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      window.removeEventListener(backgroundEvent, background);
+      document.removeEventListener("visibilitychange", hidden);
+    };
+  }, []);
   useEffect(
     () => () => {
       const run = active.current;

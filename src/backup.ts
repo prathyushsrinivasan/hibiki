@@ -1,4 +1,5 @@
 import type { Attempt, Clip } from "./storage";
+import { isNative } from "./native";
 import {
   all,
   getAttemptAnalysis,
@@ -14,7 +15,12 @@ function base64(blob: Blob): Promise<string> {
     reader.readAsDataURL(blob);
   });
 }
-export function downloadBlob(blob: Blob, filename: string) {
+export async function downloadBlob(blob: Blob, filename: string) {
+  if (isNative) {
+    const { exportNativeFile } = await import("./nativeExport");
+    await exportNativeFile(blob, filename);
+    return;
+  }
   const url = URL.createObjectURL(blob),
     link = document.createElement("a");
   link.href = url;

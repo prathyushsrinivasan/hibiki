@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#193e33</color>
+    <color name="hibiki_background">#f8f9f5</color>
+    <color name="colorPrimary">#193e33</color>
+    <color name="colorPrimaryDark">#193e33</color>
+    <color name="colorAccent">#3d603b</color>
+</resources>

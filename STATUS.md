@@ -6,6 +6,14 @@ implementation map is in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
 ## Done
 
+### Android app
+
+- [x] Add a Capacitor 8 Android project with bundled lessons, offline workers, microphone permissions, Hibiki launcher icons, and a splash screen.
+- [x] Handle Android Back navigation, foreground/background audio cleanup, file sharing for WAV/JSON exports, and native-specific storage guidance.
+- [x] Add reproducible APK build scripts, Android build/lint CI, setup documentation, and native device acceptance checks.
+- [x] Install the Android SDK after license approval, compile and lint the debug APK, and verify its signature and bundled content. Local output: `artifacts/hibiki-debug.apk`.
+- [x] Cover native Back, countdown/check cancellation, immediate microphone release with completed recording analysis, and chunked binary exports with four simulated bridge regressions.
+
 ### Reliability
 
 - [x] 1. Apply Loop changes to audio already playing.
@@ -62,7 +70,7 @@ implementation map is in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
 ## Left
 
-- [ ] 40. Test on physical iPhone/Safari and Android/Chrome devices.
+- [ ] 40. Test on physical iPhone/Safari, Android/Chrome, and installed Hibiki APK devices.
   - [ ] Built-in and wired microphones, permission denial, cancellation, and repeated recording.
   - [ ] Bluetooth microphones and audio routing/disconnection/reconnection.
   - [ ] Calls, alarms, backgrounding, screen lock, and other interruptions.
@@ -77,7 +85,8 @@ browser emulation does not replace these checks.
 ## Verification completed
 
 - 19 unit/audio tests passed.
-- 23 Playwright checks passed across Chromium, WebKit phone emulation, and the production offline build.
+- 27 Playwright checks passed across Chromium, the simulated Android bridge, WebKit phone emulation, and the production offline build.
+- Android `assembleDebug` and `lintDebug` passed with JDK 21, SDK 36, and Build Tools 35.0.0. APK signature verified; package `app.hibiki.studio`, version `1.0.0`, minimum Android 7 (API 24). The APK includes all 26 WAV lessons and both audio workers.
 - TypeScript, production build/asset validation, formatting, and Git whitespace checks passed.
 - Mobile trim and pitch-pattern layouts were visually inspected at 390 × 844, with no horizontal overflow.
 

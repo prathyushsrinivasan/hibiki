@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hibiki</string>
+    <string name="title_activity_main">Hibiki</string>
+    <string name="package_name">app.hibiki.studio</string>
+    <string name="custom_url_scheme">app.hibiki.studio</string>
+</resources>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { backgroundEvent } from "./native";
 export type PlaybackOptions = {
   start?: number;
   end?: number;
@@ -138,5 +139,16 @@ export function usePlayback(
     if (audioRef.current) audioRef.current.playbackRate = speed;
   }, [speed]);
   useEffect(() => stopAudio, [stopAudio]);
+  useEffect(() => {
+    const hidden = () => {
+      if (document.hidden) stopAudio();
+    };
+    window.addEventListener(backgroundEvent, stopAudio);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      window.removeEventListener(backgroundEvent, stopAudio);
+      document.removeEventListener("visibilitychange", hidden);
+    };
+  }, [stopAudio]);
   return { audioRef, playing, cursor, play, playBlob, stopAudio, seek };
 }

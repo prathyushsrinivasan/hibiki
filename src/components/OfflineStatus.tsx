@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
+import { isNative } from "../native";
 export default function OfflineStatus({ busy }: { busy: boolean }) {
   const [offline, setOffline] = useState(!navigator.onLine),
-    [ready, setReady] = useState(false),
+    [ready, setReady] = useState(isNative),
     [update, setUpdate] = useState<ServiceWorker | null>(null),
     [failed, setFailed] = useState(false);
   useEffect(() => {
+    // Android loads the complete installed bundle; a service worker could keep
+    // serving an older app shell after an APK update.
+    if (isNative) return;
     let disposed = false,
       reloading = false,
       registration: ServiceWorkerRegistration | undefined;

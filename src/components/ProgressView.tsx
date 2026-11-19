@@ -355,7 +355,7 @@ function ProgressView(p: Props) {
         )}
       </section>
       <p className="source-note">
-        Recordings stay in this browser. Export a backup to keep your collection
+        Recordings stay on this device. Export a backup to keep your collection
         or move it to another device.
       </p>
     </>

@@ -1,5 +1,6 @@
 import { ArrowRight, Ear, ShieldCheck } from "lucide-react";
 import type { Clip } from "../storage";
+import { isNative } from "../native";
 export default function Guide({
   nativeClips,
   onClose,
@@ -58,9 +59,9 @@ export default function Guide({
       </div>
       <h3 className="credits-heading">Make room for a daily practice</h3>
       <p>
-        On iPhone, open this app in Safari and choose Share → Add to Home
-        Screen. On Android or desktop, choose Install app from your browser’s
-        menu.
+        {isNative
+          ? "Hibiki is installed on your phone. Lessons and pitch analysis work offline. Export a backup before uninstalling or clearing app data."
+          : "On iPhone, open this app in Safari and choose Share → Add to Home Screen. On Android or desktop, choose Install app from your browser’s menu."}
       </p>
       <h3 className="credits-heading">Audio credits</h3>
       {nativeClips.map((c) => (
@@ -100,7 +101,7 @@ export default function Guide({
       ))}
       <p className="privacy-note">
         <ShieldCheck size={16} /> Your recordings, uploads, and progress stay in
-        this browser. They do not sync across devices.
+        this device. They do not sync across devices.
       </p>
       <button
         className="button primary full-width"

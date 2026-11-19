@@ -31,6 +31,7 @@ import { ANALYSIS_VERSION, analyzeInWorker } from "./analysisClient";
 import { downloadBlob } from "./backup";
 import { probeDuration } from "./media";
 import { reviewQueue } from "./practice";
+import { useNativeApp } from "./native";
 import {
   attemptSummary,
   cacheAnalysis,
@@ -188,6 +189,7 @@ export default function App() {
     level,
     clipping,
     record: startRecording,
+    cancel: cancelRecording,
   } = useRecorder({
     duration: reference?.duration ?? 2,
     deviceId,
@@ -201,6 +203,25 @@ export default function App() {
     onTake: processTake,
   });
   const busy = recordState !== "idle" || importing;
+  useNativeApp(() => {
+    const dialog = document.querySelector("dialog[open]");
+    if (dialog) {
+      dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
+      return true;
+    }
+    if (recordState !== "idle") {
+      cancelRecording();
+      stopAudio();
+      return true;
+    }
+    if (importing) return true;
+    if (view !== "practice") {
+      setView("practice");
+      return true;
+    }
+    stopAudio();
+    return false;
+  });
   const queuedClips = useMemo(
     () =>
       reviewQueue(
@@ -771,10 +792,12 @@ export default function App() {
   }
   function downloadTake() {
     if (!takeUrl) return;
-    const link = document.createElement("a");
-    link.href = takeUrl;
-    link.download = `hibiki-${selected.id}-${Date.now()}.wav`;
-    link.click();
+    void fetch(takeUrl)
+      .then((response) => response.blob())
+      .then((blob) =>
+        downloadBlob(blob, `hibiki-${selected.id}-${Date.now()}.wav`),
+      )
+      .catch((error) => setError(error.message));
   }
   const navItems = [
     { id: "practice" as const, label: "Practice studio", icon: AudioLines },

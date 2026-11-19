@@ -2,9 +2,13 @@
 
 Work status: [done and remaining checklist](STATUS.md).
 
-A private, installable Japanese and Mandarin speaking-practice studio. Listen to
+Android app: [build, install, and device notes](ANDROID.md). `npm run android:apk`
+builds an installable APK with the bundled lessons and offline practice engine.
+The Android app uses the shared interface inside Capacitor's native runtime.
+
+An Android and web app for private Japanese and Mandarin speaking practice. Listen to
 a human voice, record or import your own attempt, compare pitch and pace, and
-revisit your progress. Processing and storage stay in the browser.
+revisit your progress. Processing and storage stay on your device.
 
 Use Node.js 24, then:
 
