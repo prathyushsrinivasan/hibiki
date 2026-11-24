@@ -1,0 +1,11 @@
+{
+  "revision": "6f87be4",
+  "bytes": {
+    "total": 13924074,
+    "audio": 13026794,
+    "fonts": 86160,
+    "code": 806215,
+    "other": 4905,
+    "codeGzip": 193781
+  }
+}

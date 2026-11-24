@@ -57,6 +57,9 @@ test("guided learning supports a phone session, pausing, and resuming across lan
     .getByRole("button", { name: "Start today’s session", exact: true })
     .click();
   await expect(page.locator(".card-word-front h2")).toHaveText("こんにちは");
+  await page
+    .getByRole("button", { name: "Reveal sentence", exact: true })
+    .click();
   await page.getByRole("button", { name: "Show reading", exact: true }).click();
   await expect(page.locator(".card-example-reading")).toContainText(
     "Konnichiwa",
@@ -69,7 +72,7 @@ test("guided learning supports a phone session, pausing, and resuming across lan
       ),
     ).toBe(true);
   }
-  await page.locator(".card-speaking > summary").click();
+  await expect(page.locator(".sentence-practice")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Repeat sentence", exact: true }),
   ).toBeEnabled();

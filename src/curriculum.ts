@@ -1,4 +1,5 @@
 import frequencyPack from "./frequencyPack.ts";
+import { additions, mixedSets, teachingParts } from "./mixedVocabulary.ts";
 export type LearningLanguage = "ja" | "zh";
 export type Word = {
   id: string;
@@ -16,6 +17,8 @@ export type Word = {
   dictionaryId?: string;
   kana?: string;
   tones?: number[];
+  partOfSpeech?: string;
+  curated?: boolean;
 };
 export type Expression = {
   id: string;
@@ -344,6 +347,63 @@ export const wordSets: WordSet[] = [
 words.push(...(frequencyPack.words as Word[]));
 expressions.push(...(frequencyPack.expressions as Expression[]));
 wordSets.push(...(frequencyPack.wordSets as WordSet[]));
+
+for (const [
+  id,
+  text,
+  reading,
+  meaning,
+  partOfSpeech,
+  sentence,
+  form,
+] of additions) {
+  const clipId = `ja-frequency-${sentence}`;
+  words.push({
+    id: `ja-extra-${id}`,
+    language: "ja",
+    text,
+    reading,
+    meaning,
+    clipId,
+    exampleClipId: clipId,
+    partOfSpeech,
+    curated: true,
+    dictionarySource:
+      "https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project",
+    note:
+      form !== text
+        ? `The sentence uses ${form}, a form of ${text}.`
+        : undefined,
+  });
+  const example = expressions.find(
+    (expression) => expression.clipId === clipId,
+  )!;
+  example.wordIds.push(`ja-extra-${id}`);
+}
+for (const word of words) word.partOfSpeech ??= teachingParts[word.id];
+// Put mixed teaching sets after the starter sets, while preserving ranked packs.
+wordSets.splice(
+  5,
+  0,
+  ...mixedSets.map(
+    (set): WordSet => ({
+      ...set,
+      wordIds: [...set.wordIds],
+      subtitle: "Actions, descriptions, and connecting words",
+      description:
+        "Mix verbs, adjectives, adverbs, and other useful words in native sentences.",
+      expressionIds: [
+        ...new Set(
+          set.wordIds.map(
+            (id) =>
+              expressions.find((expression) => expression.wordIds.includes(id))!
+                .id,
+          ),
+        ),
+      ],
+    }),
+  ),
+);
 
 export const wordById = new Map(words.map((word) => [word.id, word]));
 export const expressionById = new Map(

@@ -22,12 +22,7 @@ async function compareAndReveal(
   page: Page,
   file = "public/audio/ja-context-greeting.wav",
 ) {
-  if (
-    !(await page
-      .locator(".card-speaking")
-      .evaluate((e) => (e as HTMLDetailsElement).open))
-  )
-    await page.locator(".card-speaking > summary").click();
+  await expect(page.locator(".sentence-practice")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Repeat sentence", exact: true }),
   ).toBeEnabled();
@@ -103,6 +98,9 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
     .getByRole("button", { name: "Study First connections", exact: true })
     .click();
   await expect(page.locator(".card-word-front h2")).toHaveText("你");
+  await page
+    .getByRole("button", { name: "Pitch / tone pattern", exact: true })
+    .click();
   await expect(page.locator(".tone-context")).toContainText("nǐ → ní ↗");
   await compareAndReveal(page, "public/audio/zh-context-well-thanks.wav");
   await page.getByRole("button", { name: /^Good/ }).click();
@@ -161,7 +159,6 @@ test("real recording cancellation releases the microphone and leaves the meaning
   page,
 }) => {
   await start(page);
-  await page.locator(".card-speaking > summary").click();
   await page
     .getByRole("button", { name: "Repeat sentence", exact: true })
     .click();
@@ -268,10 +265,13 @@ test("a compact card can be reviewed without requesting the microphone", async (
   await start(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".mobile-nav button")).toHaveCount(3);
-  expect(
-    await page.locator("main").evaluate((element) => element.scrollHeight),
-  ).toBeLessThan(1000);
-  await expect(page.locator(".sentence-practice")).toHaveCount(0);
+  await expect(page.locator(".sentence-practice")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Repeat sentence", exact: true })
+    .scrollIntoViewIfNeeded();
+  await expect(
+    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+  ).toBeInViewport();
   await page.getByRole("button", { name: "Show meaning", exact: true }).click();
   await page.getByRole("button", { name: /^Good/ }).click();
   await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
@@ -309,6 +309,21 @@ test("each frequency expansion has playable native context and no fabricated iso
     await expect(
       page.getByRole("button", { name: "Stop sentence audio", exact: true }),
     ).toBeVisible();
+    if (language === "ja") {
+      const pattern = page.getByRole("button", {
+        name: "Pitch / tone pattern",
+        exact: true,
+      });
+      await expect(pattern).toHaveAttribute("aria-expanded", "true");
+      await page
+        .getByRole("button", { name: "Stop sentence audio", exact: true })
+        .click();
+      await expect(pattern).toHaveAttribute("aria-expanded", "false");
+      await pattern.click();
+      await expect(
+        page.locator(".native-pitch-contour .pitch-chart"),
+      ).toBeVisible();
+    }
     await page
       .getByRole("button", { name: "Show meaning", exact: true })
       .click();
@@ -318,4 +333,143 @@ test("each frequency expansion has playable native context and no fabricated iso
       .getByRole("button", { name: "Save and exit", exact: true })
       .click();
   }
+});
+
+test("listening keeps sentence help hidden and first playback opens then closes prosody", async ({
+  page,
+}) => {
+  await start(page);
+  await expect(
+    page.locator(".card-example-text, .card-example-reading, .card-back"),
+  ).toHaveCount(0);
+  const pattern = page.getByRole("button", {
+    name: "Pitch / tone pattern",
+    exact: true,
+  });
+  await expect(pattern).toHaveAttribute("aria-expanded", "false");
+  await page
+    .getByRole("button", { name: "Listen to native sentence", exact: true })
+    .click();
+  await expect(pattern).toHaveAttribute("aria-expanded", "true");
+  await expect(
+    page.locator(".card-example-text, .card-example-reading, .card-back"),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", {
+      name: "Listen to native sentence",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(pattern).toHaveAttribute("aria-expanded", "false");
+  await pattern.click();
+  await expect(page.locator(".word-prosody")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Reveal sentence", exact: true })
+    .click();
+  await expect(page.locator(".card-example-text")).toBeVisible();
+  await expect(page.locator(".card-example-reading")).toBeVisible();
+  await expect(page.locator(".card-back")).toHaveCount(0);
+});
+
+test("session defaults can be disabled and preferences survive reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /I know a little/ }).click();
+  await page
+    .getByRole("button", { name: "Start learning", exact: true })
+    .click();
+  await page.locator(".learning-preferences > summary").click();
+  await expect(page.locator(".learning-preferences")).toContainText(
+    "Neither changes your saved progress or word order",
+  );
+  await page
+    .getByRole("button", { name: "Start today’s session", exact: true })
+    .click();
+  await expect(page.locator(".sentence-practice")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Reveal sentence", exact: true })
+    .click();
+  await expect(page.locator(".card-example-reading")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show reading", exact: true }).click();
+  await expect(page.locator(".card-example-reading")).toBeVisible();
+  await page.locator(".session-options > summary").click();
+  await page
+    .getByRole("checkbox", { name: "Show speaking practice", exact: true })
+    .uncheck();
+  await page
+    .getByRole("checkbox", {
+      name: "Open pitch / tone on first playback",
+      exact: true,
+    })
+    .uncheck();
+  await page.reload();
+  await expect(page.locator(".card-word-front h2")).toHaveText("こんにちは");
+  await expect(page.locator(".sentence-practice")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Listen to native sentence", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Pitch / tone pattern", exact: true }),
+  ).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("button", { name: "Show meaning", exact: true }).click();
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
+});
+
+test("quiet and clipped imports give actionable recording quality feedback", async ({
+  page,
+}) => {
+  await start(page);
+  const samples = 16000;
+  const wav = (amplitude: number) => {
+    const data = Buffer.alloc(44 + samples * 2);
+    data.write("RIFF");
+    data.writeUInt32LE(data.length - 8, 4);
+    data.write("WAVEfmt ", 8);
+    data.writeUInt32LE(16, 16);
+    data.writeUInt16LE(1, 20);
+    data.writeUInt16LE(1, 22);
+    data.writeUInt32LE(16000, 24);
+    data.writeUInt32LE(32000, 28);
+    data.writeUInt16LE(2, 32);
+    data.writeUInt16LE(16, 34);
+    data.write("data", 36);
+    data.writeUInt32LE(samples * 2, 40);
+    for (let i = 0; i < samples; i++)
+      data.writeInt16LE(
+        Math.round(
+          Math.max(
+            -1,
+            Math.min(1, amplitude * Math.sin((i * Math.PI * 2 * 180) / 16000)),
+          ) * 32767,
+        ),
+        44 + i * 2,
+      );
+    return data;
+  };
+  await expect(
+    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+  ).toBeEnabled();
+  await page
+    .getByLabel("Import a sentence recording", { exact: true })
+    .setInputFiles({
+      name: "quiet.wav",
+      mimeType: "audio/wav",
+      buffer: wav(0.001),
+    });
+  await expect(
+    page.getByRole("status", { name: "Recording quality", exact: true }),
+  ).toContainText("too quiet");
+  await expect(page.locator(".card-comparison")).toHaveCount(0);
+  await page
+    .getByLabel("Import a sentence recording", { exact: true })
+    .setInputFiles({
+      name: "clipped.wav",
+      mimeType: "audio/wav",
+      buffer: wav(1.8),
+    });
+  await expect(
+    page.getByRole("status", { name: "Recording quality", exact: true }),
+  ).toContainText("clipping");
 });

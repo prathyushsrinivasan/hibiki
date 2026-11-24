@@ -1,4 +1,6 @@
 import type { Word } from "../curriculum";
+import NativePitchContour from "./NativePitchContour";
+import type { VoiceRange } from "../analysisClient";
 import {
   accentDescription,
   accentLevels,
@@ -8,16 +10,27 @@ import {
   toneNames,
 } from "../prosody";
 
-export default function WordProsody({ word }: { word: Word }) {
+export default function WordProsody({
+  word,
+  sentenceUrl,
+  range = "wide",
+}: {
+  word: Word;
+  sentenceUrl?: string;
+  range?: VoiceRange;
+}) {
   if (word.language === "ja") {
     const pattern = japaneseAccents[word.id];
-    if (!pattern)
+    if (!pattern) {
+      if (sentenceUrl)
+        return <NativePitchContour url={sentenceUrl} range={range} />;
       return (
         <p className="learning-muted">
           Listen to the native sentence for pitch and rhythm. A verified word
           accent diagram is not available for this entry.
         </p>
       );
+    }
     const labels = [...pattern.morae, "が"];
     const levels = accentLevels(pattern.morae, pattern.drop, true);
     const x = (index: number) => 30 + index * 48;

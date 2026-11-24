@@ -14,6 +14,12 @@ jobs:
       - run: npm test
       - run: npm run format:check
       - run: npm run test:all-browsers
+      - run: npm run size >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-size-report
+          path: artifacts/size-report.json
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

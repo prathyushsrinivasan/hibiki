@@ -1,0 +1,1238 @@
+{
+  "dialogues": [
+    {
+      "id": "greeting",
+      "topic": "Greetings",
+      "goal": "Greet someone and check how they are.",
+      "english": [
+        "Good morning. How are you?",
+        "I'm well. Thank you."
+      ],
+      "ja": [
+        "おはようございます。お元気ですか。",
+        "元気です。ありがとうございます。"
+      ],
+      "zh": [
+        "早上好。您最近怎么样？",
+        "我很好，谢谢。"
+      ]
+    },
+    {
+      "id": "introduction",
+      "topic": "Introductions",
+      "goal": "Introduce yourself and respond politely.",
+      "english": [
+        "My name is Lin. Nice to meet you.",
+        "Nice to meet you too."
+      ],
+      "ja": [
+        "リンと申します。よろしくお願いします。",
+        "こちらこそ、よろしくお願いします。"
+      ],
+      "zh": [
+        "我叫林。很高兴认识你。",
+        "我也很高兴认识你。"
+      ]
+    },
+    {
+      "id": "origin",
+      "topic": "Introductions",
+      "goal": "Ask where someone is from.",
+      "english": [
+        "Where are you from?",
+        "I'm from India."
+      ],
+      "ja": [
+        "ご出身はどちらですか。",
+        "インド出身です。"
+      ],
+      "zh": [
+        "你是哪里人？",
+        "我来自印度。"
+      ]
+    },
+    {
+      "id": "language",
+      "topic": "Language support",
+      "goal": "Explain what language you are learning.",
+      "english": [
+        "Are you studying this language?",
+        "Yes. I practice a little every day."
+      ],
+      "ja": [
+        "この言語を勉強していますか。",
+        "はい。毎日少しずつ練習しています。"
+      ],
+      "zh": [
+        "你在学这门语言吗？",
+        "是的。我每天练习一点。"
+      ]
+    },
+    {
+      "id": "slow-down",
+      "topic": "Language support",
+      "goal": "Ask someone to speak more slowly.",
+      "english": [
+        "Could you speak a little more slowly?",
+        "Of course. I'll say it slowly."
+      ],
+      "ja": [
+        "もう少しゆっくり話していただけますか。",
+        "もちろんです。ゆっくり話しますね。"
+      ],
+      "zh": [
+        "你能说慢一点吗？",
+        "当然可以。我慢慢说。"
+      ]
+    },
+    {
+      "id": "repeat",
+      "topic": "Language support",
+      "goal": "Ask to hear a sentence again.",
+      "english": [
+        "Could you say that again?",
+        "Yes. Please listen once more."
+      ],
+      "ja": [
+        "もう一度言っていただけますか。",
+        "はい。もう一度聞いてください。"
+      ],
+      "zh": [
+        "你能再说一遍吗？",
+        "可以。请再听一遍。"
+      ]
+    },
+    {
+      "id": "meaning",
+      "topic": "Language support",
+      "goal": "Ask what an unfamiliar word means.",
+      "english": [
+        "What does this word mean?",
+        "It means friend."
+      ],
+      "ja": [
+        "この言葉はどういう意味ですか。",
+        "友達という意味です。"
+      ],
+      "zh": [
+        "这个词是什么意思？",
+        "意思是朋友。"
+      ]
+    },
+    {
+      "id": "understood",
+      "topic": "Clarification",
+      "goal": "Confirm that you understood a request.",
+      "english": [
+        "Do you understand?",
+        "Yes, I understand now."
+      ],
+      "ja": [
+        "分かりましたか。",
+        "はい、分かりました。"
+      ],
+      "zh": [
+        "你明白了吗？",
+        "明白了，我现在懂了。"
+      ]
+    },
+    {
+      "id": "thanks",
+      "topic": "Social courtesy",
+      "goal": "Thank someone for their help.",
+      "english": [
+        "Thank you for helping me.",
+        "You're welcome. I'm glad I could help."
+      ],
+      "ja": [
+        "手伝ってくださって、ありがとうございます。",
+        "どういたしまして。お役に立ててうれしいです。"
+      ],
+      "zh": [
+        "谢谢你帮我。",
+        "不客气。能帮上忙我很高兴。"
+      ]
+    },
+    {
+      "id": "apology",
+      "topic": "Social courtesy",
+      "goal": "Apologise for being late.",
+      "english": [
+        "I'm sorry I'm late.",
+        "It's all right. I've only just arrived too."
+      ],
+      "ja": [
+        "遅れてすみません。",
+        "大丈夫です。私も今来たところです。"
+      ],
+      "zh": [
+        "对不起，我来晚了。",
+        "没关系，我也刚到。"
+      ]
+    },
+    {
+      "id": "time",
+      "topic": "Time and schedules",
+      "goal": "Ask the current time.",
+      "english": [
+        "What time is it now?",
+        "It's half past three."
+      ],
+      "ja": [
+        "今、何時ですか。",
+        "三時半です。"
+      ],
+      "zh": [
+        "现在几点？",
+        "现在三点半。"
+      ]
+    },
+    {
+      "id": "appointment",
+      "topic": "Time and schedules",
+      "goal": "Check the time of an appointment.",
+      "english": [
+        "What time is tomorrow's appointment?",
+        "It's at ten in the morning."
+      ],
+      "ja": [
+        "明日の予約は何時ですか。",
+        "午前十時です。"
+      ],
+      "zh": [
+        "明天的预约是几点？",
+        "上午十点。"
+      ]
+    },
+    {
+      "id": "availability",
+      "topic": "Plans",
+      "goal": "Ask whether someone is free.",
+      "english": [
+        "Are you free this Saturday?",
+        "Yes, I'm free in the afternoon."
+      ],
+      "ja": [
+        "今度の土曜日はお時間がありますか。",
+        "はい、午後なら空いています。"
+      ],
+      "zh": [
+        "这周六你有空吗？",
+        "有，下午有空。"
+      ]
+    },
+    {
+      "id": "invitation",
+      "topic": "Plans",
+      "goal": "Invite someone for lunch.",
+      "english": [
+        "Would you like to have lunch together?",
+        "Yes, I'd love to."
+      ],
+      "ja": [
+        "一緒にお昼ご飯を食べませんか。",
+        "はい、ぜひ。"
+      ],
+      "zh": [
+        "要不要一起吃午饭？",
+        "好啊，我很愿意。"
+      ]
+    },
+    {
+      "id": "decline",
+      "topic": "Plans",
+      "goal": "Decline an invitation politely.",
+      "english": [
+        "Can you come tomorrow?",
+        "I'm sorry, I have plans tomorrow."
+      ],
+      "ja": [
+        "明日、来られますか。",
+        "すみません、明日は予定があります。"
+      ],
+      "zh": [
+        "你明天能来吗？",
+        "不好意思，我明天有安排。"
+      ]
+    },
+    {
+      "id": "meeting-place",
+      "topic": "Plans",
+      "goal": "Agree on a place to meet.",
+      "english": [
+        "Where shall we meet?",
+        "Let's meet in front of the station."
+      ],
+      "ja": [
+        "どこで待ち合わせましょうか。",
+        "駅の前で会いましょう。"
+      ],
+      "zh": [
+        "我们在哪里见面？",
+        "在车站前面见吧。"
+      ]
+    },
+    {
+      "id": "train",
+      "topic": "Transport",
+      "goal": "Check where a train is going.",
+      "english": [
+        "Does this train go to the airport?",
+        "Yes. You don't need to change trains."
+      ],
+      "ja": [
+        "この電車は空港に行きますか。",
+        "はい。乗り換えは必要ありません。"
+      ],
+      "zh": [
+        "这趟列车去机场吗？",
+        "去，不用换车。"
+      ]
+    },
+    {
+      "id": "bus",
+      "topic": "Transport",
+      "goal": "Find the right bus stop.",
+      "english": [
+        "Where is the bus stop?",
+        "It's across the street."
+      ],
+      "ja": [
+        "バス停はどこですか。",
+        "道の向こう側にあります。"
+      ],
+      "zh": [
+        "公交车站在哪里？",
+        "在马路对面。"
+      ]
+    },
+    {
+      "id": "taxi",
+      "topic": "Transport",
+      "goal": "Tell a taxi driver your destination.",
+      "english": [
+        "Please take me to this address.",
+        "All right. Please fasten your seat belt."
+      ],
+      "ja": [
+        "この住所までお願いします。",
+        "分かりました。シートベルトを締めてください。"
+      ],
+      "zh": [
+        "请带我去这个地址。",
+        "好的，请系好安全带。"
+      ]
+    },
+    {
+      "id": "ticket",
+      "topic": "Transport",
+      "goal": "Buy a one-way ticket.",
+      "english": [
+        "I'd like one one-way ticket.",
+        "What is your destination?"
+      ],
+      "ja": [
+        "片道切符を一枚お願いします。",
+        "どちらまでですか。"
+      ],
+      "zh": [
+        "我想买一张单程票。",
+        "您要去哪里？"
+      ]
+    },
+    {
+      "id": "directions",
+      "topic": "Directions",
+      "goal": "Ask how to reach a station.",
+      "english": [
+        "How do I get to the station?",
+        "Go straight, then turn left."
+      ],
+      "ja": [
+        "駅にはどう行けばいいですか。",
+        "まっすぐ行って、左に曲がってください。"
+      ],
+      "zh": [
+        "去车站怎么走？",
+        "一直走，然后向左拐。"
+      ]
+    },
+    {
+      "id": "distance",
+      "topic": "Directions",
+      "goal": "Ask how far away a place is.",
+      "english": [
+        "Is the supermarket far from here?",
+        "No. It's about five minutes on foot."
+      ],
+      "ja": [
+        "スーパーはここから遠いですか。",
+        "いいえ。歩いて五分くらいです。"
+      ],
+      "zh": [
+        "超市离这里远吗？",
+        "不远，走路大约五分钟。"
+      ]
+    },
+    {
+      "id": "lost",
+      "topic": "Directions",
+      "goal": "Ask for help when you are lost.",
+      "english": [
+        "I'm lost. Could you help me?",
+        "Of course. Where would you like to go?"
+      ],
+      "ja": [
+        "道に迷ってしまいました。助けていただけますか。",
+        "もちろんです。どこに行きたいですか。"
+      ],
+      "zh": [
+        "我迷路了。你能帮帮我吗？",
+        "当然可以。你想去哪里？"
+      ]
+    },
+    {
+      "id": "hotel-check-in",
+      "topic": "Accommodation",
+      "goal": "Check in using a reservation name.",
+      "english": [
+        "I have a reservation under the name Lin.",
+        "Welcome. May I see your passport?"
+      ],
+      "ja": [
+        "リンという名前で予約しています。",
+        "いらっしゃいませ。パスポートを拝見できますか。"
+      ],
+      "zh": [
+        "我用林这个名字预订了房间。",
+        "欢迎光临。可以看一下您的护照吗？"
+      ]
+    },
+    {
+      "id": "hotel-check-out",
+      "topic": "Accommodation",
+      "goal": "Ask about the checkout time.",
+      "english": [
+        "What time is checkout?",
+        "Please check out by eleven."
+      ],
+      "ja": [
+        "チェックアウトは何時ですか。",
+        "十一時までにお願いします。"
+      ],
+      "zh": [
+        "几点退房？",
+        "请在十一点之前退房。"
+      ]
+    },
+    {
+      "id": "restaurant-seats",
+      "topic": "Eating out",
+      "goal": "Ask for a table for two.",
+      "english": [
+        "Do you have a table for two?",
+        "Yes. Please come this way."
+      ],
+      "ja": [
+        "二人ですが、席はありますか。",
+        "はい。こちらへどうぞ。"
+      ],
+      "zh": [
+        "有两个人的座位吗？",
+        "有，请这边走。"
+      ]
+    },
+    {
+      "id": "restaurant-order",
+      "topic": "Eating out",
+      "goal": "Order a meal and a drink.",
+      "english": [
+        "I'll have this and a cup of tea, please.",
+        "Certainly. Would you like hot tea?"
+      ],
+      "ja": [
+        "これと、お茶を一杯お願いします。",
+        "かしこまりました。温かいお茶でよろしいですか。"
+      ],
+      "zh": [
+        "我要这个，再来一杯茶。",
+        "好的，您要热茶吗？"
+      ]
+    },
+    {
+      "id": "vegetarian",
+      "topic": "Food preferences",
+      "goal": "Ask whether a dish contains meat.",
+      "english": [
+        "Does this dish contain meat?",
+        "No, it's made with vegetables."
+      ],
+      "ja": [
+        "この料理に肉は入っていますか。",
+        "いいえ、野菜で作っています。"
+      ],
+      "zh": [
+        "这道菜里有肉吗？",
+        "没有，是用蔬菜做的。"
+      ]
+    },
+    {
+      "id": "allergy",
+      "topic": "Food needs",
+      "goal": "Communicate an allergy and request an ingredient check.",
+      "english": [
+        "I have a peanut allergy. Could you check the ingredients?",
+        "I'll check with the kitchen."
+      ],
+      "ja": [
+        "ピーナッツのアレルギーがあります。材料を確認していただけますか。",
+        "厨房に確認します。"
+      ],
+      "zh": [
+        "我对花生过敏。可以帮我确认一下配料吗？",
+        "我去问一下厨房。"
+      ]
+    },
+    {
+      "id": "bill",
+      "topic": "Eating out",
+      "goal": "Ask for the bill.",
+      "english": [
+        "Could I have the bill, please?",
+        "Certainly. Please pay at the counter."
+      ],
+      "ja": [
+        "お会計をお願いします。",
+        "はい。レジでお支払いください。"
+      ],
+      "zh": [
+        "请结账。",
+        "好的，请到收银台付款。"
+      ]
+    },
+    {
+      "id": "payment",
+      "topic": "Shopping",
+      "goal": "Check whether card payment is available.",
+      "english": [
+        "Can I pay by card?",
+        "Yes, you can."
+      ],
+      "ja": [
+        "カードで払えますか。",
+        "はい、お使いいただけます。"
+      ],
+      "zh": [
+        "可以刷卡吗？",
+        "可以。"
+      ]
+    },
+    {
+      "id": "price",
+      "topic": "Shopping",
+      "goal": "Ask the price of an item.",
+      "english": [
+        "How much is this?",
+        "It's fifty."
+      ],
+      "ja": [
+        "これはいくらですか。",
+        "五十円です。"
+      ],
+      "zh": [
+        "这个多少钱？",
+        "五十块钱。"
+      ],
+      "english_ja": [
+        "How much is this?",
+        "It's fifty yen."
+      ],
+      "english_zh": [
+        "How much is this?",
+        "It's fifty yuan."
+      ]
+    },
+    {
+      "id": "size",
+      "topic": "Shopping",
+      "goal": "Request a larger size.",
+      "english": [
+        "Do you have a larger size?",
+        "Yes. Would you like to try it on?"
+      ],
+      "ja": [
+        "もう少し大きいサイズはありますか。",
+        "はい。試着なさいますか。"
+      ],
+      "zh": [
+        "有大一点的尺码吗？",
+        "有。您要试穿一下吗？"
+      ]
+    },
+    {
+      "id": "return",
+      "topic": "Shopping",
+      "goal": "Ask to return an item.",
+      "english": [
+        "I'd like to return this.",
+        "Do you have the receipt?"
+      ],
+      "ja": [
+        "これを返品したいのですが。",
+        "レシートはお持ちですか。"
+      ],
+      "zh": [
+        "我想退这个。",
+        "您有小票吗？"
+      ]
+    },
+    {
+      "id": "opening-hours",
+      "topic": "Shopping",
+      "goal": "Ask when a shop closes.",
+      "english": [
+        "What time do you close?",
+        "We close at eight in the evening."
+      ],
+      "ja": [
+        "何時に閉まりますか。",
+        "夜八時に閉まります。"
+      ],
+      "zh": [
+        "你们几点关门？",
+        "晚上八点关门。"
+      ]
+    },
+    {
+      "id": "weather",
+      "topic": "Weather",
+      "goal": "Talk about the weather and a practical plan.",
+      "english": [
+        "It looks like rain.",
+        "Yes. I'll take an umbrella."
+      ],
+      "ja": [
+        "雨が降りそうですね。",
+        "そうですね。傘を持っていきます。"
+      ],
+      "zh": [
+        "好像要下雨了。",
+        "是啊，我带把伞。"
+      ]
+    },
+    {
+      "id": "weekend",
+      "topic": "Leisure",
+      "goal": "Ask about weekend plans.",
+      "english": [
+        "What are you going to do this weekend?",
+        "I'm going to see a movie with a friend."
+      ],
+      "ja": [
+        "週末は何をする予定ですか。",
+        "友達と映画を見に行きます。"
+      ],
+      "zh": [
+        "你周末打算做什么？",
+        "我打算和朋友去看电影。"
+      ]
+    },
+    {
+      "id": "wifi",
+      "topic": "Technology",
+      "goal": "Ask for the Wi-Fi password.",
+      "english": [
+        "What's the Wi-Fi password?",
+        "It's written on this card."
+      ],
+      "ja": [
+        "ワイファイのパスワードは何ですか。",
+        "このカードに書いてあります。"
+      ],
+      "zh": [
+        "无线网络的密码是什么？",
+        "写在这张卡片上。"
+      ]
+    },
+    {
+      "id": "charging",
+      "topic": "Technology",
+      "goal": "Ask permission to charge a phone.",
+      "english": [
+        "May I charge my phone here?",
+        "Yes. Please use that outlet."
+      ],
+      "ja": [
+        "ここで携帯を充電してもいいですか。",
+        "はい。そちらのコンセントを使ってください。"
+      ],
+      "zh": [
+        "我可以在这里给手机充电吗？",
+        "可以，请用那个插座。"
+      ]
+    },
+    {
+      "id": "lost-phone",
+      "topic": "Lost property",
+      "goal": "Ask whether someone has seen a lost phone.",
+      "english": [
+        "Have you seen a black phone?",
+        "No, but let's ask at the front desk."
+      ],
+      "ja": [
+        "黒い携帯を見かけませんでしたか。",
+        "見ていませんが、受付で聞いてみましょう。"
+      ],
+      "zh": [
+        "你看到一部黑色手机了吗？",
+        "没有，不过我们去前台问问吧。"
+      ]
+    },
+    {
+      "id": "work",
+      "topic": "Work",
+      "goal": "Ask what someone does for work.",
+      "english": [
+        "What kind of work do you do?",
+        "I work for a software company."
+      ],
+      "ja": [
+        "どんなお仕事をしていますか。",
+        "ソフトウェアの会社で働いています。"
+      ],
+      "zh": [
+        "你做什么工作？",
+        "我在一家软件公司工作。"
+      ]
+    },
+    {
+      "id": "email",
+      "topic": "Work",
+      "goal": "Confirm whether an email arrived.",
+      "english": [
+        "Did you receive my email?",
+        "Yes. I'll reply this afternoon."
+      ],
+      "ja": [
+        "私のメールは届きましたか。",
+        "はい。今日の午後に返信します。"
+      ],
+      "zh": [
+        "你收到我的邮件了吗？",
+        "收到了。我今天下午回复你。"
+      ]
+    },
+    {
+      "id": "deadline",
+      "topic": "Work",
+      "goal": "Ask when a task needs to be finished.",
+      "english": [
+        "When does this need to be finished?",
+        "Please finish it by Friday."
+      ],
+      "ja": [
+        "これはいつまでに終わらせればいいですか。",
+        "金曜日までにお願いします。"
+      ],
+      "zh": [
+        "这个需要什么时候完成？",
+        "请在星期五之前完成。"
+      ]
+    },
+    {
+      "id": "study-help",
+      "topic": "Study",
+      "goal": "Ask a classmate for help understanding an exercise.",
+      "english": [
+        "I don't understand this question. Can you help me?",
+        "Sure. Let's look at it together."
+      ],
+      "ja": [
+        "この問題が分かりません。手伝ってもらえますか。",
+        "もちろんです。一緒に見てみましょう。"
+      ],
+      "zh": [
+        "我不明白这道题。你能帮我吗？",
+        "当然可以，我们一起看看吧。"
+      ]
+    },
+    {
+      "id": "hobby",
+      "topic": "Leisure",
+      "goal": "Ask about someone's hobbies.",
+      "english": [
+        "What do you like doing in your free time?",
+        "I like reading and taking walks."
+      ],
+      "ja": [
+        "暇なときは何をするのが好きですか。",
+        "読書と散歩が好きです。"
+      ],
+      "zh": [
+        "你有空的时候喜欢做什么？",
+        "我喜欢看书和散步。"
+      ]
+    },
+    {
+      "id": "movie-opinion",
+      "topic": "Opinions",
+      "goal": "Ask for an opinion about a film.",
+      "english": [
+        "What did you think of the movie?",
+        "It was interesting, but a little long."
+      ],
+      "ja": [
+        "映画はどうでしたか。",
+        "面白かったですが、少し長かったです。"
+      ],
+      "zh": [
+        "你觉得这部电影怎么样？",
+        "很有意思，不过有点长。"
+      ]
+    },
+    {
+      "id": "music",
+      "topic": "Leisure",
+      "goal": "Talk about music preferences.",
+      "english": [
+        "What kind of music do you like?",
+        "I often listen to jazz."
+      ],
+      "ja": [
+        "どんな音楽が好きですか。",
+        "よくジャズを聞きます。"
+      ],
+      "zh": [
+        "你喜欢什么样的音乐？",
+        "我经常听爵士乐。"
+      ]
+    },
+    {
+      "id": "family",
+      "topic": "Family",
+      "goal": "Ask about siblings.",
+      "english": [
+        "Do you have any brothers or sisters?",
+        "Yes, I have one younger sister."
+      ],
+      "ja": [
+        "兄弟はいますか。",
+        "はい、妹が一人います。"
+      ],
+      "zh": [
+        "你有兄弟姐妹吗？",
+        "有，我有一个妹妹。"
+      ]
+    },
+    {
+      "id": "feeling",
+      "topic": "Feelings",
+      "goal": "Ask how someone is feeling and offer a break.",
+      "english": [
+        "Are you tired?",
+        "A little. Let's take a short break."
+      ],
+      "ja": [
+        "疲れていますか。",
+        "少し疲れています。ちょっと休みましょう。"
+      ],
+      "zh": [
+        "你累了吗？",
+        "有点累了。我们休息一下吧。"
+      ]
+    },
+    {
+      "id": "clinic",
+      "topic": "Appointments",
+      "goal": "Ask whether a clinic appointment is needed.",
+      "english": [
+        "Do I need an appointment?",
+        "Yes. Please call in advance."
+      ],
+      "ja": [
+        "予約は必要ですか。",
+        "はい。事前にお電話ください。"
+      ],
+      "zh": [
+        "需要预约吗？",
+        "需要，请提前打电话。"
+      ]
+    },
+    {
+      "id": "repair",
+      "topic": "Home",
+      "goal": "Report a broken appliance and ask for a check.",
+      "english": [
+        "The air conditioner isn't working.",
+        "I'll come and check it this afternoon."
+      ],
+      "ja": [
+        "エアコンが動きません。",
+        "今日の午後、確認に伺います。"
+      ],
+      "zh": [
+        "空调坏了。",
+        "我今天下午过来看看。"
+      ]
+    },
+    {
+      "id": "noise",
+      "topic": "Home",
+      "goal": "Ask a neighbour to lower the volume.",
+      "english": [
+        "Could you turn the volume down a little?",
+        "I'm sorry. I'll turn it down now."
+      ],
+      "ja": [
+        "音を少し小さくしていただけますか。",
+        "すみません。今、小さくします。"
+      ],
+      "zh": [
+        "可以把声音调小一点吗？",
+        "不好意思，我现在就调小。"
+      ]
+    },
+    {
+      "id": "groceries",
+      "topic": "Everyday errands",
+      "goal": "Check whether an everyday item is available.",
+      "english": [
+        "Do you have any eggs?",
+        "Yes. They're next to the milk."
+      ],
+      "ja": [
+        "卵はありますか。",
+        "はい。牛乳の隣にあります。"
+      ],
+      "zh": [
+        "有鸡蛋吗？",
+        "有，在牛奶旁边。"
+      ]
+    },
+    {
+      "id": "quantity",
+      "topic": "Everyday errands",
+      "goal": "Ask how many items are needed.",
+      "english": [
+        "How many do you need?",
+        "Three, please."
+      ],
+      "ja": [
+        "いくつ必要ですか。",
+        "三つお願いします。"
+      ],
+      "zh": [
+        "你需要几个？",
+        "请给我三个。"
+      ]
+    },
+    {
+      "id": "preference",
+      "topic": "Preferences",
+      "goal": "Choose between two drinks.",
+      "english": [
+        "Would you like tea or coffee?",
+        "Tea, please. No sugar."
+      ],
+      "ja": [
+        "お茶とコーヒー、どちらがいいですか。",
+        "お茶をお願いします。砂糖は入れないでください。"
+      ],
+      "zh": [
+        "你要茶还是咖啡？",
+        "请给我茶，不加糖。"
+      ]
+    },
+    {
+      "id": "experience",
+      "topic": "Experiences",
+      "goal": "Ask whether someone has visited a place before.",
+      "english": [
+        "Have you been here before?",
+        "Yes, this is my second visit."
+      ],
+      "ja": [
+        "ここに来たことがありますか。",
+        "はい、今回で二回目です。"
+      ],
+      "zh": [
+        "你以前来过这里吗？",
+        "来过，这是第二次。"
+      ]
+    },
+    {
+      "id": "comparison",
+      "topic": "Comparisons",
+      "goal": "Compare two options by price.",
+      "english": [
+        "Which one is cheaper?",
+        "This one is cheaper, but that one is larger."
+      ],
+      "ja": [
+        "どちらのほうが安いですか。",
+        "こちらのほうが安いですが、そちらのほうが大きいです。"
+      ],
+      "zh": [
+        "哪个更便宜？",
+        "这个更便宜，不过那个更大。"
+      ]
+    },
+    {
+      "id": "suggestion",
+      "topic": "Suggestions",
+      "goal": "Suggest changing a plan because of the weather.",
+      "english": [
+        "It's raining. Shall we stay inside?",
+        "Good idea. Let's have some tea."
+      ],
+      "ja": [
+        "雨が降っています。中にいましょうか。",
+        "いいですね。お茶を飲みましょう。"
+      ],
+      "zh": [
+        "下雨了，我们待在里面吧？",
+        "好主意。我们喝点茶吧。"
+      ]
+    },
+    {
+      "id": "permission",
+      "topic": "Permission",
+      "goal": "Ask whether photography is allowed.",
+      "english": [
+        "May I take a photo here?",
+        "Yes, but please don't use the flash."
+      ],
+      "ja": [
+        "ここで写真を撮ってもいいですか。",
+        "はい。ただし、フラッシュは使わないでください。"
+      ],
+      "zh": [
+        "这里可以拍照吗？",
+        "可以，不过请不要用闪光灯。"
+      ]
+    },
+    {
+      "id": "goodbye",
+      "topic": "Farewells",
+      "goal": "End a conversation warmly.",
+      "english": [
+        "It was nice talking with you. See you again.",
+        "Likewise. Have a good day."
+      ],
+      "ja": [
+        "お話しできてよかったです。またお会いしましょう。",
+        "こちらこそ。よい一日を。"
+      ],
+      "zh": [
+        "很高兴和你聊天。下次见。",
+        "我也是。祝你今天愉快。"
+      ]
+    }
+  ],
+  "prosody": {
+    "ja": [
+      {
+        "target": "Short and long vowels: aunt / grandmother",
+        "text": "おばさん ／ おばあさん",
+        "instruction": "Record each word separately, then in a short sentence. Compare the length of あ without speeding up the rest."
+      },
+      {
+        "target": "Short and long vowels: uncle / grandfather",
+        "text": "おじさん ／ おじいさん",
+        "instruction": "Keep the extra い audible. Prepare separate native reference recordings before scoring."
+      },
+      {
+        "target": "Single and double consonants",
+        "text": "きて ／ きって",
+        "instruction": "Compare the closure before て. Listen for the extra timing unit in the second item."
+      },
+      {
+        "target": "Single and double consonants in sentences",
+        "text": "ここに来てください。 ／ 切手をください。",
+        "instruction": "Practice the two whole sentences; avoid reducing the consonant timing difference."
+      },
+      {
+        "target": "Nasal timing",
+        "text": "みな ／ みんな",
+        "instruction": "Compare the additional nasal timing. Use clear, separately recorded references."
+      },
+      {
+        "target": "Small kana and mora timing",
+        "text": "びよういん ／ びょういん",
+        "instruction": "Contrast a beauty salon and a hospital. Check reading, vowel length, and timing in the chosen reference."
+      },
+      {
+        "target": "Word accent in context: bridge and chopsticks",
+        "text": "橋を渡ります。 ／ 箸を使います。",
+        "instruction": "Use verified reference recordings for the chosen dialect. Observe the word and following particle; do not invent fixed accent labels."
+      },
+      {
+        "target": "Word accent in context: rain and candy",
+        "text": "雨が降っています。 ／ 飴を食べます。",
+        "instruction": "Compare native contours in full context. Verify the regional accent before adding any H/L diagram."
+      },
+      {
+        "target": "Accent after a word boundary",
+        "text": "花が咲いています。 ／ 鼻が痛いです。",
+        "instruction": "Listen through が rather than stopping at the noun. Verify the reference dialect and pattern."
+      },
+      {
+        "target": "Question and statement endings",
+        "text": "明日行きます。 ／ 明日行きますか。",
+        "instruction": "Compare the actual sentence-final contours in the references. Do not assume every question has the same rise."
+      },
+      {
+        "target": "Confirmation with ね",
+        "text": "今日は寒いですね。",
+        "instruction": "Practice a friendly confirmation. Compare pacing and the ending with a neutral statement."
+      },
+      {
+        "target": "New information with よ",
+        "text": "もう始まりますよ。",
+        "instruction": "Echo the reference's information emphasis and ending, then compare a version without よ."
+      },
+      {
+        "target": "Polite requests",
+        "text": "もう一度お願いします。",
+        "instruction": "Keep the request clear and gentle. Compare pauses and the length of お願いします."
+      },
+      {
+        "target": "Phrase groups in longer requests",
+        "text": "すみません、駅までの道を教えていただけますか。",
+        "instruction": "Practice one phrase group at a time, then connect them. Preserve pauses in the pitch graph."
+      },
+      {
+        "target": "Focus and contrast",
+        "text": "今日は行きますが、明日は行きません。",
+        "instruction": "Use a native reference that clearly contrasts today and tomorrow; compare relative prominence."
+      },
+      {
+        "target": "Negative and past endings",
+        "text": "行きます。 ／ 行きません。 ／ 行きました。",
+        "instruction": "Listen to the whole ending. Keep the word stem consistent while changing the grammatical ending."
+      },
+      {
+        "target": "Enumeration and finality",
+        "text": "パンと、卵と、牛乳を買います。",
+        "instruction": "Hear how the speaker groups a list and marks the final item. Use the reference rather than a universal contour rule."
+      },
+      {
+        "target": "Casual and polite delivery",
+        "text": "何をしていますか。 ／ 何してるの。",
+        "instruction": "Compare register, contractions, and timing with separate native recordings. Keep both meanings linked."
+      },
+      {
+        "target": "Backchannels",
+        "text": "そうですか。 ／ そうですね。 ／ なるほど。",
+        "instruction": "Collect several native responses in context. Compare interested, thoughtful, and neutral delivery."
+      },
+      {
+        "target": "Emotion without losing word timing",
+        "text": "本当にありがとうございます。",
+        "instruction": "Compare neutral and warm native versions. Keep the segments and timing clear while following the overall intonation."
+      }
+    ],
+    "zh": [
+      {
+        "target": "Four lexical tones",
+        "text": "妈 ／ 麻 ／ 马 ／ 骂",
+        "instruction": "Prepare one native recording per word. Compare high-level, rising, low/dipping, and falling reference contours."
+      },
+      {
+        "target": "First and second tones",
+        "text": "八 ／ 拔",
+        "instruction": "Contrast the two reference contours without forcing your voice to the speaker's absolute frequency."
+      },
+      {
+        "target": "Second and fourth tones",
+        "text": "麻 ／ 骂",
+        "instruction": "Compare the direction and timing of the rise versus the fall."
+      },
+      {
+        "target": "Second and third tones",
+        "text": "鱼 ／ 雨",
+        "instruction": "Use clear native word recordings, then short sentence contexts. Inspect low or dipping portions without filling unvoiced gaps."
+      },
+      {
+        "target": "Third and fourth tones",
+        "text": "买 ／ 卖",
+        "instruction": "Compare the lexical contrast in a shopping context, using separate native references."
+      },
+      {
+        "target": "Third-tone sequence",
+        "text": "你好。",
+        "instruction": "Compare dictionary nǐ hǎo with the connected native delivery. Add contextual tone notes after reference review."
+      },
+      {
+        "target": "Third tone before a non-third tone",
+        "text": "我吃饭。",
+        "instruction": "Listen for the actual low-tone realization in connected speech rather than requiring a full citation dip."
+      },
+      {
+        "target": "Longer third-tone sequences",
+        "text": "我想买点水果。",
+        "instruction": "Review grouping and sandhi with a native speaker. Do not mechanically change every third tone the same way."
+      },
+      {
+        "target": "不 before a fourth tone",
+        "text": "不是。 ／ 不去。",
+        "instruction": "Compare the citation reading of 不 with these native phrase recordings. Mark the contextual change explicitly."
+      },
+      {
+        "target": "不 in a question pattern",
+        "text": "你去不去？",
+        "instruction": "Listen for the actual stress and tone of 不 in the native question instead of copying an isolated-word recording."
+      },
+      {
+        "target": "一 in different environments",
+        "text": "一个 ／ 一天 ／ 一起",
+        "instruction": "Prepare each expression separately and review the contextual pronunciation of 一."
+      },
+      {
+        "target": "Neutral tone after a stressed syllable",
+        "text": "妈妈 ／ 谢谢",
+        "instruction": "Compare the duration and prominence of the second syllable with a verified native reference."
+      },
+      {
+        "target": "Neutral tone and a lexical contrast",
+        "text": "东西 ／ 东西方向",
+        "instruction": "Check the intended meaning and native pronunciation in each context before adding tone labels."
+      },
+      {
+        "target": "Question particle 吗",
+        "text": "你今天有空吗？",
+        "instruction": "Follow the native sentence contour while preserving lexical tones. Do not replace all tones with one question rise."
+      },
+      {
+        "target": "Sentence-final 呢 and 吧",
+        "text": "你呢？ ／ 我们走吧。",
+        "instruction": "Compare the role and delivery of each particle using a short exchange, not isolated syllables alone."
+      },
+      {
+        "target": "Two-syllable tone combinations",
+        "text": "今天 ／ 学习 ／ 水果 ／ 现在",
+        "instruction": "Use these as a starter matrix of tone combinations. Verify each word reading and compare syllable timing."
+      },
+      {
+        "target": "Numbers in a practical phrase",
+        "text": "三点半。 ／ 十五块。",
+        "instruction": "Practice a time and a price with native references. Preserve syllable distinctions while following connected rhythm."
+      },
+      {
+        "target": "Focus in a correction",
+        "text": "我说的是明天，不是今天。",
+        "instruction": "Collect a native corrective reading. Compare prominence on tomorrow and today without discarding lexical tone shapes."
+      },
+      {
+        "target": "Phrase groups in a polite request",
+        "text": "不好意思，请问车站怎么走？",
+        "instruction": "Practice the opening and the request separately, then join them with the reference's pause pattern."
+      },
+      {
+        "target": "Emotion and connected tone",
+        "text": "真的太谢谢你了！",
+        "instruction": "Compare a neutral thank-you and a warmer native delivery. Use the reference as guidance rather than interpreting emotion as a different lexical tone."
+      }
+    ]
+  }
+}

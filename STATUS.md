@@ -7,6 +7,21 @@ implementation map is in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
 ## Current simplification and content update
 
+November 24 follow-up: [CHANGE_REQUESTS.md](CHANGE_REQUESTS.md) records the
+listen-first session, visible optional speaking, automatic prosody, clearer
+preferences, mixed vocabulary, recording-quality feedback, and audio API research.
+Current counts are 232 words (124 Japanese, 108 Mandarin) in 28 sets, with the
+same 192 bundled WAVs. Builds now report payload growth; see [APP_SIZE.md](APP_SIZE.md).
+The earlier simplification decisions below are implementation history; the
+follow-up supersedes the collapsed speaking controls and the 216-word count.
+
+Follow-up validation: 35 unit/audio/content tests and 41 browser checks passed,
+with 18 focused learning/mobile/offline checks repeated after the final session
+refinements. TypeScript, production build, formatting, and whitespace checks
+passed. Android debug compilation and lint passed with JDK 21; the 16.61 MiB APK
+signature verifies and all 225 production files match the final web build.
+Physical-device testing remains pending.
+
 - [x] Reduce navigation to Learn, Words, and Progress; keep the detailed studio as a secondary tool.
 - [x] Remove decorative heroes, repeated slogans, the phrase queue, attempt/minute goals, library favorites/filter toolbars, score trends, and obsolete quiz code/styles.
 - [x] Make recording optional before meaning reveal; collapse prosody, speaking, and advanced comparison tools.

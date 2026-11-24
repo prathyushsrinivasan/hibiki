@@ -2,10 +2,12 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  ChevronDown,
   Headphones,
   Layers3,
   Search,
   Sprout,
+  SlidersHorizontal,
   Volume2,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -21,6 +23,7 @@ import {
   dueWords,
   learningEvidence,
   recommendedSet,
+  startLesson,
   wordMemory,
 } from "../learning";
 import type { LearningState } from "../learning";
@@ -163,6 +166,10 @@ export default function LearningHub(p: Props) {
   const [expandedWord, setExpandedWord] = useState("");
   const due = dueWords(p.state, p.language, p.now);
   const recommended = recommendedSet(p.state, p.language, p.now);
+  const preview =
+    p.state.active ??
+    startLesson(p.state, recommended.id, p.now, "preview", due.length > 0)
+      .active!;
   const ownSets = wordSets.filter((set) => set.language === p.language);
   const knownWords = words.filter((word) => word.language === p.language);
   const visibleWords = knownWords.filter(
@@ -193,7 +200,9 @@ export default function LearningHub(p: Props) {
             >
               <Sprout size={21} />
               <strong>I’m starting out</strong>
-              <span>Show readings and meaning support.</span>
+              <span>
+                Listen first, then show the sentence with its reading.
+              </span>
             </button>
             <button
               aria-pressed={level === "some"}
@@ -201,7 +210,10 @@ export default function LearningHub(p: Props) {
             >
               <Headphones size={21} />
               <strong>I know a little</strong>
-              <span>Let me listen before revealing help.</span>
+              <span>
+                Listen first, then reveal the sentence. Readings stay hidden
+                until you ask.
+              </span>
             </button>
           </div>
         </fieldset>
@@ -258,7 +270,10 @@ export default function LearningHub(p: Props) {
         </button>
       )}
       <details className="learning-preferences">
-        <summary>Learning preferences</summary>
+        <summary>
+          <SlidersHorizontal size={18} /> Learning preferences{" "}
+          <ChevronDown size={17} />
+        </summary>
         <div>
           <label>
             Starting point
@@ -292,8 +307,9 @@ export default function LearningHub(p: Props) {
           </button>
         </div>
         <p className="learning-muted">
-          Your next session uses up to this many words. Sets may contain fewer
-          words.
+          Both starting points begin with listening. Starting out shows the
+          reading when you reveal a sentence; I know a little keeps it hidden
+          until you ask. Neither changes your saved progress or word order.
         </p>
       </details>
       {p.browse && p.state.active && (
@@ -321,6 +337,7 @@ export default function LearningHub(p: Props) {
       {tab === "today" && (
         <section className="today-session" aria-label="Today’s learning">
           <div>
+            <span className="learning-kicker">A FEW WORDS. A REAL VOICE.</span>
             <h2>
               {p.state.active
                 ? "Continue your session"
@@ -345,6 +362,22 @@ export default function LearningHub(p: Props) {
               }{" "}
               of {p.state.onboarding?.dailyWords ?? 3} words today ·{" "}
               {due.length} due for review
+            </p>
+            <div
+              className="session-preview"
+              lang={p.language}
+              aria-label="Words in your next session"
+            >
+              {preview.steps
+                .slice(preview.index)
+                .map((step) => step.targetId)
+                .slice(0, p.state.onboarding?.dailyWords ?? 3)
+                .map((id) => (
+                  <span key={id}>{wordById.get(id)?.text}</span>
+                ))}
+            </div>
+            <p className="session-flow">
+              Listen → Reveal → Try saying it → Remember
             </p>
           </div>
           <div className="today-actions">
@@ -372,11 +405,7 @@ export default function LearningHub(p: Props) {
         <>
           <div className="learning-section-heading">
             <div>
-              <span className="learning-kicker">COMMON WORDS IN CONTEXT</span>
               <h2>Word sets</h2>
-              <p className="learning-muted">
-                Build on common words through full sentences and real voices.
-              </p>
             </div>
             <Layers3 size={26} />
           </div>
@@ -446,7 +475,12 @@ export default function LearningHub(p: Props) {
                     <strong>{word.text}</strong>
                     <small>{word.reading}</small>
                   </span>
-                  <span>{word.meaning}</span>
+                  <span>
+                    {word.meaning}
+                    {word.partOfSpeech && (
+                      <small className="word-part">{word.partOfSpeech}</small>
+                    )}
+                  </span>
                   <span className="learning-pill">
                     {memory.seen && memory.due <= p.now
                       ? "Due for review"

@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "created": "2026-11-24",
+  "purpose": "editorial content catalogue; not app-ready lessons",
+  "total_records": 6160,
+  "counts": {
+    "Japanese vocabulary": 2000,
+    "Japanese sentences": 1000,
+    "Mandarin vocabulary": 2000,
+    "Mandarin sentences": 1000,
+    "Japanese dialogues": 60,
+    "Japanese prosody": 20,
+    "Mandarin dialogues": 60,
+    "Mandarin prosody": 20
+  },
+  "teaching_group_counts": {
+    "Japanese vocabulary": {
+      "verb": 582,
+      "adjective": 369,
+      "adverb": 283,
+      "function word": 89,
+      "expression": 27,
+      "verbal noun": 150,
+      "noun / other": 500
+    },
+    "Mandarin vocabulary": {
+      "verb candidate": 924,
+      "descriptive word": 150,
+      "adverb / modifier": 144,
+      "function word": 155,
+      "expression": 3,
+      "other / needs categorisation": 624
+    }
+  },
+  "existing_vocabulary_matches": {
+    "Japanese vocabulary": 109,
+    "Mandarin vocabulary": 108
+  },
+  "sentence_topic_counts": {
+    "Japanese sentences": {
+      "greetings and introductions": 49,
+      "understanding and clarification": 49,
+      "food and drink": 49,
+      "shopping and payment": 49,
+      "travel and transport": 49,
+      "directions and places": 49,
+      "home and chores": 49,
+      "work and appointments": 49,
+      "study and language": 49,
+      "family and relationships": 48,
+      "time and routines": 48,
+      "weather and seasons": 47,
+      "health and feelings": 47,
+      "hobbies and entertainment": 47,
+      "technology and communication": 46,
+      "plans and invitations": 46,
+      "help and requests": 46,
+      "opinions and decisions": 46,
+      "nature and animals": 46,
+      "descriptions and comparisons": 46,
+      "everyday conversation": 46
+    },
+    "Mandarin sentences": {
+      "greetings and introductions": 49,
+      "understanding and clarification": 49,
+      "food and drink": 49,
+      "shopping and payment": 49,
+      "travel and transport": 49,
+      "directions and places": 49,
+      "home and chores": 49,
+      "work and appointments": 49,
+      "study and language": 49,
+      "family and relationships": 48,
+      "time and routines": 48,
+      "weather and seasons": 47,
+      "health and feelings": 47,
+      "hobbies and entertainment": 47,
+      "technology and communication": 46,
+      "plans and invitations": 46,
+      "help and requests": 46,
+      "opinions and decisions": 46,
+      "nature and animals": 46,
+      "descriptions and comparisons": 46,
+      "everyday conversation": 46
+    }
+  },
+  "sources": [
+    {
+      "file": "jmdict.gz",
+      "url": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
+      "attribution": "EDRDG JMdict contributors",
+      "license": "CC BY-SA 4.0",
+      "license_reference": "https://www.edrdg.org/edrdg/licence.html",
+      "sha256": "8bac55a4fd3ea2b103348ced2098a61165a73aaea45754e6535057c71d7b14fa",
+      "bytes": 10612416
+    },
+    {
+      "file": "cedict.gz",
+      "url": "https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz",
+      "attribution": "CC-CEDICT contributors / MDBG",
+      "license": "CC BY-SA 4.0",
+      "license_reference": "https://cc-cedict.org/editor/editor.php?handler=Download",
+      "sha256": "dbb9d79208dec5149c73834c10ec7cb21cf3cd96d7f8b2a7b53d701a3bdcece8",
+      "bytes": 3987142
+    },
+    {
+      "file": "frequency-ja.txt",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ja/ja_full.txt",
+      "attribution": "FrequencyWords / OpenSubtitles 2018",
+      "license": "CC BY-SA 4.0",
+      "license_reference": "https://github.com/hermitdave/FrequencyWords",
+      "sha256": "581dd106a134ff9f2706e23cde9fe95cd24d96ead6357cd3bd3bba9e166a764e",
+      "bytes": 402792
+    },
+    {
+      "file": "frequency-zh.txt",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/zh_cn/zh_cn_full.txt",
+      "attribution": "FrequencyWords / OpenSubtitles 2018",
+      "license": "CC BY-SA 4.0",
+      "license_reference": "https://github.com/hermitdave/FrequencyWords",
+      "sha256": "0a34556e278008539273e07bda10baca9e2b9637cff2ff3ca9cd93782571abbd",
+      "bytes": 8307909
+    },
+    {
+      "file": "sentences-ja.zip",
+      "url": "https://www.manythings.org/anki/jpn-eng.zip",
+      "attribution": "Tatoeba sentence owners / ManyThings selection",
+      "license": "CC BY 2.0 FR",
+      "license_reference": "https://www.manythings.org/anki/",
+      "sha256": "af9e98121df9ce9c8a258bf81033905cb38f31bbc26432f3354d8ace316f20ee",
+      "bytes": 4810358
+    },
+    {
+      "file": "sentences-zh.zip",
+      "url": "https://www.manythings.org/anki/cmn-eng.zip",
+      "attribution": "Tatoeba sentence owners / ManyThings selection",
+      "license": "CC BY 2.0 FR",
+      "license_reference": "https://www.manythings.org/anki/",
+      "sha256": "d606361aa7312dcdfb15ef4fc51cb1e7ed8bc2dc608a7b192626cd36e8403106",
+      "bytes": 1386340
+    }
+  ],
+  "preparation": {
+    "script": "scripts/create-content-catalogue.py",
+    "requirements": "scripts/catalogue-requirements.txt",
+    "outputs": "CSV files use UTF-8 with BOM for spreadsheet compatibility",
+    "new_audio_bytes": 0,
+    "app_bundle_bytes_added": 0
+  }
+}

@@ -1,7 +1,7 @@
 # Hibiki for Android
 
 Hibiki has an installable Android app using Capacitor 8. It packages the word-card
-learning flow, 25 word sets with 216 words, all attributed context clips, 16 isolated human word
+learning flow, 28 word sets with 232 words, all attributed context clips, 16 isolated human word
 recordings, fonts, audio workers, and local storage inside
 the APK. It does not load a hosted website and works offline from its first
 launch. The interface uses React inside Android System WebView; the Android

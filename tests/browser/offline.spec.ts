@@ -94,7 +94,7 @@ test("guided word learning, audio, and saved lesson position work offline", asyn
   await expect(
     page.getByRole("button", { name: "Stop word audio", exact: true }),
   ).toBeVisible();
-  await page.locator(".card-speaking > summary").click();
+  await expect(page.locator(".sentence-practice")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Repeat sentence", exact: true }),
   ).toBeEnabled();

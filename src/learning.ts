@@ -222,7 +222,7 @@ export function startLesson(
   state: LearningState,
   setId: string,
   now = Date.now(),
-  sessionId = crypto.randomUUID(),
+  sessionId: string = crypto.randomUUID(),
   reviewOnly = false,
 ): LearningState {
   const set = setById.get(setId);

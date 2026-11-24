@@ -8,6 +8,8 @@ import { attemptSummary, put } from "../storage";
 import type { Attempt, Clip } from "../storage";
 import { useRecorder } from "../useRecorder";
 import PitchChart from "./PitchChart";
+import { recordingQuality } from "../recordingQuality";
+import type { RecordingQuality } from "../recordingQuality";
 
 type Props = {
   clip: Clip;
@@ -15,13 +17,14 @@ type Props = {
   deviceId: string;
   onStop: () => void;
   onAttempt: (attempt: Attempt) => void;
-  onCompared: (attempt: Attempt) => void;
+  onCompared: (attempt: Attempt | null) => void;
   onBusyChange: (busy: boolean) => void;
   playing: string;
   onAttemptListen: (blob: Blob, id: string) => void;
 };
 export default function SentencePractice(p: Props) {
   const [reference, setReference] = useState<Analysis | null>(null);
+  const [quality, setQuality] = useState<RecordingQuality | null>(null);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [loading, setLoading] = useState(true),
     [importing, setImporting] = useState(false);
@@ -80,6 +83,7 @@ export default function SentencePractice(p: Props) {
     beforeRecord: () => {
       p.onStop();
       setError("");
+      setQuality(null);
     },
     onError: setError,
     onTake: processTake,
@@ -107,6 +111,8 @@ export default function SentencePractice(p: Props) {
     }
   }
   async function processTake(blob: Blob, signal?: AbortSignal) {
+    setAttempt(null);
+    p.onCompared(null);
     const token = generation.current;
     if (!reference)
       throw new Error("Wait for the native example to finish loading.");
@@ -123,6 +129,10 @@ export default function SentencePractice(p: Props) {
       signal,
     );
     if (signal?.aborted || token !== generation.current) return;
+    const quality = recordingQuality(buffer, analysis);
+    setQuality(quality);
+    if (quality.kind === "quiet" || quality.kind === "insufficient")
+      throw new Error(quality.message);
     const result = compare(reference, analysis);
     if (!result)
       throw new Error(
@@ -151,7 +161,7 @@ export default function SentencePractice(p: Props) {
         <span>03</span>
         <h3>Repeat the sentence.</h3>
       </div>
-      <p>Echo the native speaker, then compare how your pitch and pace move.</p>
+      <p>Optional: repeat, then compare your pitch and pace.</p>
       <div className="inline-record-controls">
         <button
           className={`button ${recorder.recordState === "recording" ? "stop-button" : "primary"}`}
@@ -193,6 +203,8 @@ export default function SentencePractice(p: Props) {
               e.target.value = "";
               if (!file) return;
               p.onStop();
+              setQuality(null);
+              setError("");
               setImporting(true);
               const controller = new AbortController();
               importedAnalysis.current = controller;
@@ -231,6 +243,15 @@ export default function SentencePractice(p: Props) {
         </div>
       )}
       {loading && <p role="status">Preparing the sentence for comparison…</p>}
+      {quality && (
+        <p
+          role="status"
+          aria-label="Recording quality"
+          className={`recording-quality quality-${quality.kind}`}
+        >
+          {quality.message}
+        </p>
+      )}
       {error && (
         <div className="card-audio-error" role="alert">
           <p>{error}</p>

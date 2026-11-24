@@ -58,9 +58,11 @@ test("every starter word has its own human audio and a distinct complete context
   const clips = new Map(samples.map((clip: { id: string }) => [clip.id, clip]));
   assert.equal(
     Object.keys(audio).length,
-    words.filter((word) => !word.frequencyRank).length,
+    words.filter((word) => !word.frequencyRank && !word.curated).length,
   );
-  for (const word of words.filter((word) => !word.frequencyRank)) {
+  for (const word of words.filter(
+    (word) => !word.frequencyRank && !word.curated,
+  )) {
     const isolated = audio[word.id];
     assert.equal(isolated.kind, "human");
     assert.match(isolated.source, /^https:\/\//);
@@ -190,7 +192,9 @@ test("review sessions only contain due words in the chosen language", () => {
   ]);
 });
 test("pitch diagrams preserve mora count and distinguish a final drop from heiban", () => {
-  for (const word of words.filter((word) => !word.frequencyRank)) {
+  for (const word of words.filter(
+    (word) => !word.frequencyRank && !word.curated,
+  )) {
     if (word.language === "ja") {
       const pattern = japaneseAccents[word.id];
       assert.ok(pattern);

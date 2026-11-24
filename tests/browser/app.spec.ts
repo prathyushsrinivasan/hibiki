@@ -414,7 +414,7 @@ test("exact audio scores 100 and history can be reopened and overlaid", async ({
   await importAttempt(page);
   await expect(page.locator(".score-circle")).toContainText("100");
   await expect(
-    page.getByText("Attempt saved on this device.", { exact: true }),
+    page.getByText(/^Attempt saved on this device\. Recording level/),
   ).toBeVisible();
   await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(page.locator(".history-row")).toHaveCount(1);

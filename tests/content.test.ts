@@ -14,6 +14,40 @@ const validation = JSON.parse(
   read("source-audio/frequency-audio-validation.json").toString(),
 );
 
+test("mixed sets include verbs, adjectives, and adverbs backed by existing native context", () => {
+  for (const set of wordSets.filter((set) =>
+    ["ja-actions", "ja-describe", "zh-actions"].includes(set.id),
+  )) {
+    const selected = set.wordIds.map(
+      (id) => words.find((word) => word.id === id)!,
+    );
+    for (const part of ["verb", "adjective", "adverb"])
+      assert.ok(
+        selected.some((word) => word.partOfSpeech === part),
+        `${set.id}: ${part}`,
+      );
+    for (const word of selected) {
+      assert.ok(
+        pack.clips.some(
+          (clip: { id: string }) => clip.id === word.exampleClipId,
+        ),
+      );
+      assert.ok(
+        expressions.some(
+          (e) => e.clipId === word.exampleClipId && e.wordIds.includes(word.id),
+        ),
+      );
+    }
+  }
+  for (const word of words.filter((word) => word.curated)) {
+    const clip = pack.clips.find(
+      (clip: { id: string }) => clip.id === word.exampleClipId,
+    );
+    const form = word.note?.match(/uses (.+), a form/)?.[1] ?? word.text;
+    assert.ok(clip.text.includes(form), `${word.text}: ${form}`);
+  }
+});
+
 test("each language adds 100 distinct frequency-ranked words with complete contextual recordings", () => {
   for (const language of ["ja", "zh"]) {
     const additions = words.filter(
@@ -27,7 +61,7 @@ test("each language adds 100 distinct frequency-ranked words with complete conte
           .filter((word) => word.language === language)
           .map((word) => word.text),
       ).size,
-      108,
+      language === "ja" ? 124 : 108,
     );
     assert.equal(
       wordSets.filter(

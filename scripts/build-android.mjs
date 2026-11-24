@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, copyFileSync } from "node:fs";
+import { existsSync, mkdirSync, copyFileSync, statSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -51,3 +51,6 @@ copyFileSync(
   output,
 );
 console.log(`Installable debug APK: ${output}`);
+console.log(
+  `APK download size: ${(statSync(output).size / 1048576).toFixed(2)} MiB (${statSync(output).size} bytes). Installed storage is device-dependent.`,
+);

@@ -17,6 +17,7 @@ import {
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { Analysis, Comparison } from "./audio";
 import { compare, decodeAudio, encodeWav } from "./audio";
+import { recordingQuality } from "./recordingQuality";
 import audioManifest from "./audio-manifest.json";
 import Dialog from "./components/Dialog";
 import OfflineStatus from "./components/OfflineStatus";
@@ -545,6 +546,7 @@ export default function App() {
         signal,
       );
       if (token !== session.current || signal?.aborted) return;
+      const quality = recordingQuality(buffer, analysis);
       const trimmedBlob = encodeWav(
         buffer,
         analysis.offset ?? 0,
@@ -554,10 +556,13 @@ export default function App() {
       setTakeUrl(URL.createObjectURL(trimmedBlob));
       const score = reference ? compare(reference, analysis) : null;
       setResult(score);
-      if (!score) {
-        setStatus(
-          "Not enough clear, voiced speech to compare. Move closer to your microphone and try again.",
-        );
+      if (
+        !score ||
+        quality.kind === "quiet" ||
+        quality.kind === "insufficient"
+      ) {
+        setResult(null);
+        setStatus(quality.message);
         return;
       }
       const attempt: Attempt = {
@@ -575,7 +580,7 @@ export default function App() {
       try {
         await put("attempts", attempt);
         setAttempts((v) => [attemptSummary({ ...attempt, saved: true }), ...v]);
-        setStatus("Attempt saved on this device.");
+        setStatus(`Attempt saved on this device. ${quality.message}`);
       } catch (error) {
         setAttempts((v) => [{ ...attempt, saved: false }, ...v]);
         setError(
@@ -872,11 +877,6 @@ export default function App() {
               </button>
             ))}
           </nav>
-          <div className="sidebar-bottom">
-            <button className="help-button" onClick={() => setModal("help")}>
-              <CircleHelp size={18} /> Help and sources
-            </button>
-          </div>
         </aside>
         <div className="main-shell">
           <header className="topbar">
@@ -894,6 +894,15 @@ export default function App() {
               hibiki.
             </a>
             <div className="topbar-right">
+              <button
+                className="help-button topbar-help"
+                aria-label="Help and sources"
+                disabled={busy || learning.saving}
+                onClick={() => setModal("help")}
+              >
+                <CircleHelp size={18} />
+                <span>Help and sources</span>
+              </button>
               <button
                 className="icon-button"
                 aria-label="Practice settings"

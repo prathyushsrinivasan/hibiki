@@ -14,15 +14,20 @@ device. No account, server API, or generated speech is required.
 
 Cards include a complete native sentence and word audio where an isolated
 recording exists. **Show meaning is available without recording.** Speaking
-practice is optional and opens inside the card. Again, Hard, Good, and Easy
+practice is optional and visible inside the card by default. Again, Hard, Good, and Easy
 schedule recall independently of acoustic scores. Sessions prioritize due words,
 advance through unseen words, and share one word limit. Japanese and Mandarin
 retain separate paused sessions across reloads and backups.
 
-Pitch/tone diagrams and speaking controls are disclosures. Japanese accent
-diagrams appear only for entries with verified references; unverified patterns
-are not invented. Mandarin diagrams show dictionary tones; connected speech can
-change their realization.
+Sentence text, reading, and meaning start hidden until explicitly revealed.
+Starting out shows the reading with the revealed sentence; I know a little keeps
+the reading hidden until requested. Both preserve the word and its reading on
+the card front. The pitch/tone panel opens for the first audio playback on each
+card, closes when playback stops, and can be reopened. Japanese accent diagrams
+use verified references; other Japanese entries show a measured native sentence
+contour. Mandarin diagrams show dictionary tones and contextual guidance.
+Session options persist switches for speaking controls and automatic prosody.
+No microphone is requested until the user chooses to record.
 
 More practice options opens the detailed audio tools. Playback speed, looping,
 recording/importing, and pitch feedback remain. Absolute Hz, time normalization,
@@ -36,11 +41,21 @@ editing, and atomic deletion. Trimming preserves the original. Source limits:
 
 ## Vocabulary and recording sources
 
-**216 words: 108 Japanese and 108 Mandarin, in 25 sets.** Each language adds 100
+**232 words: 124 Japanese and 108 Mandarin, in 28 sets.** Each language adds 100
 frequency-ranked entries beyond its original eight starter words/chunks. Every
 addition has a gloss, reading aid, original frequency rank/count, dictionary
 attribution, and a complete native sentence with bundled human audio. Some
-sentences illustrate multiple words.
+sentences illustrate multiple words. Another 16 curated Japanese verbs,
+adjectives, and adverbs reuse those existing native sentences. Three mixed
+vocabulary sets combine actions, descriptions, and connecting words in both
+languages. Teaching part-of-speech labels describe the selected sense, rather
+than every grammatical use. These additions live in `src/mixedVocabulary.ts`.
+
+[Audio-source research](AUDIO_SOURCES.md) compares anime/drama discovery and other
+audio APIs. [App size](APP_SIZE.md) explains the per-build payload/growth report.
+The [content catalogue](IDEAS.md#content-catalogue) adds 6,160 planning entries
+across both languages in Excel and CSV, with source credits and preparation
+status. It is separate from the 232 words currently shipped in the app.
 
 Selection follows [FrequencyWords / OpenSubtitles 2018](https://github.com/hermitdave/FrequencyWords)
 token ranks, constrained to dictionary headwords with suitable licensed native
@@ -106,6 +121,11 @@ Builds validate local assets and create `dist/`. Production precaches app chunks
 both analysis workers, every bundled WAV, fonts, and install icons. Offline audio
 supports byte ranges. The interface reports readiness/updates. Microphone capture
 requires localhost or HTTPS.
+
+Recording/import feedback checks quiet input, signal clipping, and sufficient
+detected speech. Quiet or insufficient input asks for another take; a clipped
+take includes a warning alongside any comparison. These checks do not certify
+noise-free audio or recognize what was said.
 
 Playwright starts development/production servers on strict ports automatically.
 `BASE_URL` and `OFFLINE_BASE_URL` can target existing servers. Individual projects:

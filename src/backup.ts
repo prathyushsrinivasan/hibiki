@@ -262,6 +262,8 @@ export async function importBackup(
     "goal-mode",
     "favorites",
     "welcome-dismissed",
+    "session-speaking",
+    "session-prosody",
   ]) {
     const value = data.preferences?.[`hibiki-${key}`];
     if (typeof value === "string" && value.length < 100000)
