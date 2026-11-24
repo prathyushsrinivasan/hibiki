@@ -29,3 +29,17 @@ To refresh prepared playback assets, start the development server, run an asset
 fetch script when needed, and then run `node scripts/convert-bundled.mjs` with
 `BASE_URL` pointing to that server. `npm run assets:prepare` validates attribution
 and builds deterministic content hashes and duration metadata.
+
+The frequency expansion is described in `frequency-attribution.json`: 100 new
+words per language, with original subtitle ranks/counts, dictionary entries,
+sentence and English translation authors, source hashes, and native-language
+profile evidence. Complete native recordings are by Mizu, GlossaMatik, and
+zhoucantd and retain CC BY-NC 4.0 terms. Text remains CC BY 2.0 FR; adapted
+translations retain original wording, attribution, and correction notes.
+FrequencyWords, JMdict/EDRDG, and CC-CEDICT extracts retain CC BY-SA 4.0 terms.
+No new isolated words are claimed: additions use full sentence recordings.
+Preparation: `python scripts/prepare-frequency-pack.py --download`, followed by
+`node scripts/convert-frequency-audio.mjs` with the dev server running.
+`frequency-audio-validation.json` records full PCM hashes, durations, and voiced
+frames. Reading aids are generated from text, not synthesized audio. Original
+source datasets cache under the ignored `artifacts/content-cache/` directory.

@@ -69,6 +69,7 @@ test("guided learning supports a phone session, pausing, and resuming across lan
       ),
     ).toBe(true);
   }
+  await page.locator(".card-speaking > summary").click();
   await expect(
     page.getByRole("button", { name: "Repeat sentence", exact: true }),
   ).toBeEnabled();
@@ -99,7 +100,7 @@ test("guided learning supports a phone session, pausing, and resuming across lan
     .getByLabel("Practice language", { exact: true })
     .selectOption("ja");
   await page
-    .getByRole("button", { name: "Resume lesson", exact: true })
+    .getByRole("button", { name: "Continue your session", exact: true })
     .click();
   await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
 });

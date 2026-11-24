@@ -5,6 +5,22 @@ original review items 1–39 are implemented.
 Item 40 requires hands-on testing with physical phones. The detailed
 implementation map is in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
+## Current simplification and content update
+
+- [x] Reduce navigation to Learn, Words, and Progress; keep the detailed studio as a secondary tool.
+- [x] Remove decorative heroes, repeated slogans, the phrase queue, attempt/minute goals, library favorites/filter toolbars, score trends, and obsolete quiz code/styles.
+- [x] Make recording optional before meaning reveal; collapse prosody, speaking, and advanced comparison tools.
+- [x] Add 100 frequency-ranked vocabulary items per language, full licensed native human sentence audio, dictionary/frequency provenance, and per-source credits.
+- [x] Advance through unseen words in ten-word sets while respecting a single word limit including due reviews.
+
+The checklist below records earlier implementation history. Features intentionally
+removed or simplified above are superseded by this update.
+
+Local validation: 32 unit/content tests and 38 browser/mobile/offline cases passed
+(including focused reruns after updating navigation selectors). Production build,
+formatting, Android debug compilation, lint, and APK signature verification passed.
+Every packaged production file matches `dist/`; all 192 WAVs are included.
+
 ## Done
 
 ### Words, expressions, context, and practice
@@ -12,7 +28,7 @@ implementation map is in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 - [x] Make Learn the default entry point, with support preferences, a word goal, recommended sessions, word-set browsing, and a searchable personal word collection.
 - [x] Add stable word and expression identities across five curated starter sets: three Japanese and two Mandarin, covering 16 common-use words/chunks, each with an isolated human recording and a separate native sentence example.
 - [x] Replace the quiz stages with Anki-style cards: word audio, pitch/tone visual, native sentence, inline recording/comparison, meaning reveal, and Again/Hard/Good/Easy ratings.
-- [x] Reveal meanings after delivery comparison, keep acoustic estimates separate from recall ratings, and retain a microphone-trouble fallback without awarding recorded imitation evidence.
+- [x] Allow meaning reveal without recording and keep acoustic estimates separate from recall ratings; only saved recordings award imitation evidence.
 - [x] Save each step and its evidence atomically; resume paused lessons, keep completed-step evidence when ending early, and prevent stale tabs from overwriting newer learning progress.
 - [x] Add due-word review and daily recommendations, with intervals that grow across days and earlier re-exposure after a miss or supported retrieval.
 - [x] Save sentence repetitions in the existing recording journal; retain microphone choice, worker-based analysis, source credits, and replayable pitch feedback on cards.
@@ -21,11 +37,13 @@ implementation map is in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 - [x] Migrate to database version 4 without dropping existing audio, include learning state in validated atomic backup merges, and support older backups without learning data.
 - [x] Verify guided learning, resumed sessions, failed-save retries, backup behavior, mobile layouts, accessibility, and production offline audio/lesson operation.
 
-The starter vocabulary is curated for common use rather than corpus-ranked.
-Curriculum expansion and corpus-backed prioritization remain content work.
-Card ratings use learner judgments; the acoustic estimate compares pitch and pace
-and does not assess lexical or phoneme accuracy. All 45 bundled playback assets
-(29 library/context clips plus 16 isolated words) are human recordings.
+The original starter words remain curated. The additional 200 words follow
+OpenSubtitles 2018 ranks, constrained by dictionary and licensed native audio
+coverage (Japanese ranks through 920; Mandarin through 1020). There are 216 words
+in 25 sets, 176 library/context clips, and 16 isolated starter recordings.
+New entries use complete sentence audio; verified Japanese accent diagrams are
+not invented for entries without references. Reading aids are generated from
+text. Card ratings track self-assessed recall; audio estimates describe delivery.
 
 ### Android app
 

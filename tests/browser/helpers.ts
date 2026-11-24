@@ -1,4 +1,11 @@
 import { expect, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+export const frequencyPack = JSON.parse(
+  readFileSync(
+    new URL("../../src/frequency-pack.json", import.meta.url),
+    "utf8",
+  ),
+) as typeof import("../../src/frequency-pack.json");
 export const clipFile = "public/audio/ja-hello.wav";
 export async function ready(page: Page) {
   await expect(page.locator(".record-card .record-button")).toBeEnabled();
@@ -15,7 +22,13 @@ export async function importAttempt(page: Page) {
     .setInputFiles(clipFile);
   await expect(page.locator(".result-card")).toBeVisible();
 }
+export async function openLibrary(page: Page) {
+  await page.getByRole("button", { name: "Words", exact: true }).click();
+  await page.getByRole("button", { name: "Your audio", exact: true }).click();
+  await expect(page.locator(".library-toolbar")).toBeVisible();
+}
 export async function uploadClip(page: Page, title = "My practice clip") {
+  await openLibrary(page);
   await page
     .getByRole("button", { name: "Add your audio", exact: true })
     .click();

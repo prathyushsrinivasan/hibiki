@@ -1,0 +1,4 @@
+Janome==0.5.2
+jieba==0.42.1
+pykakasi==2.3.0
+pypinyin==0.55.0

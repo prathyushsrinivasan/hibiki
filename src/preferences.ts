@@ -23,5 +23,3 @@ export function usePreference<T>(
   }, [key, value]);
   return [value, setValue] as const;
 }
-export const stringArray = (v: unknown): v is string[] =>
-  Array.isArray(v) && v.every((x) => typeof x === "string");

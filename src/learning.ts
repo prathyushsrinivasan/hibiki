@@ -244,7 +244,15 @@ export function startLesson(
   if (!reviewOnly) {
     const selectedWords = set.wordIds
       .filter((id) => !due.some((word) => word.id === id))
-      .slice(0, state.onboarding?.dailyWords ?? 3);
+      .sort(
+        (a, b) =>
+          Number(wordMemory(state.events, a).seen) -
+          Number(wordMemory(state.events, b).seen),
+      )
+      .slice(
+        0,
+        Math.max(0, (state.onboarding?.dailyWords ?? 3) - steps.length),
+      );
     steps.push(
       ...selectedWords.map(
         (id): LessonStep => ({ kind: "card", targetId: id }),
@@ -338,23 +346,6 @@ export function advanceLesson(
         ]
       : state.sessions,
   };
-}
-
-export function recognitionOptions(wordId: string, seed: string) {
-  const word = wordById.get(wordId)!;
-  const hash = [...seed].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
-  const distractors = words.filter(
-    (w) => w.language === word.language && w.meaning !== word.meaning,
-  );
-  const choices = [
-    word.meaning,
-    ...Array.from(
-      { length: Math.min(2, distractors.length) },
-      (_, i) => distractors[(hash + i) % distractors.length].meaning,
-    ),
-  ];
-  const offset = hash % choices.length;
-  return [...choices.slice(offset), ...choices.slice(0, offset)];
 }
 
 export function learningEvidence(

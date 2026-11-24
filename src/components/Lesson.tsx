@@ -36,6 +36,7 @@ type Props = {
     expressionId: string,
   ) => void;
   onAttempt: (attempt: Attempt) => void;
+  onMorePractice: (clip: Clip) => void;
   onExit: () => void;
   onBusyChange: (busy: boolean) => void;
   onAttemptListen: (blob: Blob, id: string) => void;
@@ -75,11 +76,12 @@ function WordCard(p: Props) {
     (c) => c.id === (word.exampleClipId ?? word.clipId),
   )!;
   const example = [...expressionById.values()].find(
-    (e) => e.clipId === clip.id,
+    (e) => e.clipId === clip.id && e.wordIds.includes(word.id),
   );
   const audio = isolated[word.id];
   const [revealed, setRevealed] = useState(false),
     [attempt, setAttempt] = useState<Attempt | null>(null);
+  const [practiceOpen, setPracticeOpen] = useState(false);
   const [recordingBusy, setRecordingBusy] = useState(false),
     [showReading, setShowReading] = useState(
       p.state.onboarding?.level === "starting",
@@ -91,48 +93,39 @@ function WordCard(p: Props) {
   }, [p.onStop]);
   return (
     <article className="lesson-card word-study-card">
-      <div className="card-word-heading">
-        <span className="learning-kicker">
-          {step.review ? "SPACED REVIEW" : "ONE WORD, IN CONTEXT"}
-        </span>
-        <span className="learning-pill">
-          {word.language === "ja"
-            ? "Japanese · pitch accent"
-            : "Mandarin · tones"}
-        </span>
-      </div>
       <div className="card-word-front">
         <h2 tabIndex={-1} ref={titleRef} lang={word.language}>
           {word.text}
         </h2>
         <span>{word.reading}</span>
       </div>
-      <div className="card-isolated">
-        <div className="card-step-title">
-          <span>01</span>
-          <h3>Listen to the word.</h3>
+      {audio && (
+        <div className="card-isolated">
+          <div className="card-step-title">
+            <span>01</span>
+            <h3>Listen to the word.</h3>
+          </div>
+          <button
+            className="button secondary"
+            disabled={recordingBusy}
+            onClick={() => p.onWordListen(audio.url, word.id)}
+          >
+            <Volume2 size={18} />
+            {p.playing === `word:${word.id}`
+              ? "Stop word audio"
+              : "Listen to word"}
+          </button>
+          <small>Isolated human recording</small>
         </div>
-        <button
-          className="button secondary"
-          disabled={recordingBusy}
-          onClick={() => p.onWordListen(audio.url, word.id)}
-        >
-          <Volume2 size={18} />
-          {p.playing === `word:${word.id}`
-            ? "Stop word audio"
-            : "Listen to word"}
-        </button>
-        <small>Isolated human recording</small>
-      </div>
-      <WordProsody word={word} />
+      )}
+      <details className="card-prosody">
+        <summary>Pitch / tone pattern</summary>
+        <WordProsody word={word} />
+      </details>
       <section
         className="card-native-example"
         aria-label="Native sentence example"
       >
-        <div className="card-step-title">
-          <span>02</span>
-          <h3>Hear it in a sentence.</h3>
-        </div>
         <p lang={word.language} className="card-example-text">
           {clip.text}
         </p>
@@ -156,48 +149,15 @@ function WordCard(p: Props) {
             : "Listen to native sentence"}
         </button>
       </section>
-      <SentencePractice
-        clip={clip}
-        range={p.range}
-        deviceId={p.deviceId}
-        onStop={p.onStop}
-        onAttempt={p.onAttempt}
-        onCompared={setAttempt}
-        onAttemptListen={p.onAttemptListen}
-        playing={p.playing}
-        onBusyChange={(busy) => {
-          setRecordingBusy(busy);
-          p.onBusyChange(busy);
-        }}
-      />
       {!revealed && (
         <div className="card-reveal">
           <button
             className="button primary"
-            disabled={recordingBusy || !attempt?.result}
+            disabled={recordingBusy}
             onClick={() => setRevealed(true)}
           >
             <Eye size={18} /> Show meaning
           </button>
-          <p>
-            {attempt?.result
-              ? "Compare your delivery above, then reveal the meaning."
-              : "Repeat the example first. Your delivery feedback appears before the meaning."}
-          </p>
-          <details>
-            <summary>Having microphone trouble?</summary>
-            <p>
-              You can reveal the card without recording. It won’t count as
-              recorded speaking practice.
-            </p>
-            <button
-              className="learning-link"
-              disabled={recordingBusy}
-              onClick={() => setRevealed(true)}
-            >
-              Reveal without recording
-            </button>
-          </details>
         </div>
       )}
       {revealed && (
@@ -236,18 +196,62 @@ function WordCard(p: Props) {
           </div>
         </section>
       )}
+      <details
+        className="card-speaking"
+        open={practiceOpen}
+        onToggle={(event) => setPracticeOpen(event.currentTarget.open)}
+      >
+        <summary>Speaking practice (optional)</summary>
+        {practiceOpen && (
+          <SentencePractice
+            clip={clip}
+            range={p.range}
+            deviceId={p.deviceId}
+            onStop={p.onStop}
+            onAttempt={p.onAttempt}
+            onCompared={setAttempt}
+            onAttemptListen={p.onAttemptListen}
+            playing={p.playing}
+            onBusyChange={(busy) => {
+              setRecordingBusy(busy);
+              p.onBusyChange(busy);
+            }}
+          />
+        )}
+        <button
+          className="learning-link"
+          disabled={recordingBusy}
+          onClick={() => p.onMorePractice(clip)}
+        >
+          More practice options
+        </button>
+      </details>
       <details className="lesson-credits">
         <summary>Audio sources and credits</summary>
-        <p>
-          <strong>Isolated word:</strong> {audio.author} ·{" "}
-          <a href={audio.source} target="_blank" rel="noreferrer">
-            Source
-          </a>{" "}
-          ·{" "}
-          <a href={audio.licenseUrl} target="_blank" rel="noreferrer">
-            {audio.license}
-          </a>
-        </p>
+        {word.frequencyRank && (
+          <p>
+            OpenSubtitles frequency rank {word.frequencyRank}.{" "}
+            <a href={word.dictionarySource} target="_blank" rel="noreferrer">
+              Dictionary source · CC BY-SA 4.0
+            </a>{" "}
+            ·{" "}
+            <a href={word.frequencySource} target="_blank" rel="noreferrer">
+              Frequency source · CC BY-SA 4.0
+            </a>
+          </p>
+        )}
+        {audio && (
+          <p>
+            <strong>Isolated word:</strong> {audio.author} ·{" "}
+            <a href={audio.source} target="_blank" rel="noreferrer">
+              Source
+            </a>{" "}
+            ·{" "}
+            <a href={audio.licenseUrl} target="_blank" rel="noreferrer">
+              {audio.license}
+            </a>
+          </p>
+        )}
         <p>
           <strong>Native sentence:</strong> {clip.author} ·{" "}
           <a href={clip.source} target="_blank" rel="noreferrer">

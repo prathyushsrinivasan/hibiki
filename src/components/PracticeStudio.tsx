@@ -1,12 +1,8 @@
 import {
   ArrowDownToLine,
-  ArrowRight,
   AudioLines,
-  BookOpen,
   Check,
   CircleHelp,
-  Clock3,
-  Ear,
   Headphones,
   LoaderCircle,
   Mic,
@@ -14,7 +10,6 @@ import {
   Play,
   Repeat2,
   ShieldCheck,
-  Sparkles,
   Square,
   Volume2,
 } from "lucide-react";
@@ -30,17 +25,11 @@ const fmt = (n: number) => `${n.toFixed(1)}s`;
 const shortDate = (n: number) =>
   new Date(n).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 type Props = {
-  queueIds: string[];
-  queueIndex: number;
   busy: boolean;
-  nextQueue: () => void;
-  setQueueIds: (v: string[]) => void;
-  startQueue: () => void;
   selected: Clip;
   language: "ja" | "zh";
   loading: boolean;
   reference: Analysis | null;
-  best: number;
   setModal: (v: "help" | null) => void;
   playing: string;
   refUrl: string;
@@ -79,22 +68,13 @@ type Props = {
   downloadTake: () => void;
   importTake: (file: File | undefined) => Promise<void>;
   status: string;
-  clips: Clip[];
-  choose: (clip: Clip) => void;
-  setView: (v: "library") => void;
 };
 export default function PracticeStudio({
-  queueIds,
-  queueIndex,
   busy,
-  nextQueue,
-  setQueueIds,
-  startQueue,
   selected,
   language,
   loading,
   reference,
-  best,
   setModal,
   playing,
   refUrl,
@@ -133,54 +113,9 @@ export default function PracticeStudio({
   downloadTake,
   importTake,
   status,
-  clips,
-  choose,
-  setView,
 }: Props) {
   return (
     <>
-      <div className="review-session">
-        <div>
-          <strong>
-            {queueIds.length
-              ? `Review ${queueIndex + 1} of ${queueIds.length}`
-              : "A little practice, chosen for you"}
-          </strong>
-          <p>
-            {queueIds.length
-              ? "Listen, record, then move to the next phrase."
-              : "Start with new phrases, then revisit older or difficult ones."}
-          </p>
-        </div>
-        {queueIds.length ? (
-          <div>
-            <button
-              disabled={busy}
-              className="button primary"
-              onClick={nextQueue}
-            >
-              {queueIndex + 1 === queueIds.length
-                ? "Finish session"
-                : "Next phrase"}
-            </button>
-            <button
-              disabled={busy}
-              className="button secondary"
-              onClick={() => setQueueIds([])}
-            >
-              End session
-            </button>
-          </div>
-        ) : (
-          <button
-            disabled={busy}
-            className="button secondary"
-            onClick={startQueue}
-          >
-            Start review
-          </button>
-        )}
-      </div>
       <div className="studio-grid">
         <section className="practice-main">
           <div className="phrase-card">
@@ -204,11 +139,6 @@ export default function PracticeStudio({
                   {selected?.meaning || "Your own listening material"}
                 </p>
               </div>
-              <div className="phrase-decoration" aria-hidden="true">
-                <span>響</span>
-                <i />
-                <i />
-              </div>
             </div>
             <LanguageNotes
               clip={selected}
@@ -226,13 +156,6 @@ export default function PracticeStudio({
                     ? `${fmt(reference.duration)} · ${language === "ja" ? "Pitch & intonation" : "Tone & intonation"}`
                     : "Audio unavailable"}
               </span>
-              {best > 0 ? (
-                <span className="best">
-                  <Sparkles size={14} /> Personal best: {best}%
-                </span>
-              ) : (
-                <span>One phrase. As many tries as you need.</span>
-              )}
             </div>
           </div>
           <div className="audio-card">
@@ -327,7 +250,7 @@ export default function PracticeStudio({
             </div>
             {reference && (
               <details className="section-loop">
-                <summary>Loop a difficult section</summary>
+                <summary>Advanced section loop</summary>
                 <div className="trim-fields">
                   <label>
                     From (seconds)
@@ -388,6 +311,9 @@ export default function PracticeStudio({
               >
                 <CircleHelp size={16} />
               </button>
+            </div>
+            <details className="advanced-options">
+              <summary>Advanced comparison options</summary>
               <label className="chart-mode">
                 <input
                   type="checkbox"
@@ -396,36 +322,36 @@ export default function PracticeStudio({
                 />{" "}
                 Absolute Hz
               </label>
-            </div>
-            <div className="chart-controls">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={normalized}
-                  onChange={(e) => setNormalized(e.target.checked)}
-                />{" "}
-                Fit both voices to phrase length
-              </label>
-              <label>
-                Past attempt
-                <select
-                  aria-label="Past attempt overlay"
-                  onChange={(e) => void loadBaseline(e.target.value)}
-                >
-                  <option value="">None</option>
-                  {clipAttempts.map((a, i) => (
-                    <option key={a.id} value={a.id}>
-                      {i === 0
-                        ? "Latest"
-                        : i === clipAttempts.length - 1
-                          ? "First"
-                          : "Attempt"}{" "}
-                      | {shortDate(a.date)} | {a.result?.overall ?? "-"}%
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
+              <div className="chart-controls">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={normalized}
+                    onChange={(e) => setNormalized(e.target.checked)}
+                  />{" "}
+                  Fit both voices to phrase length
+                </label>
+                <label>
+                  Past attempt
+                  <select
+                    aria-label="Past attempt overlay"
+                    onChange={(e) => void loadBaseline(e.target.value)}
+                  >
+                    <option value="">None</option>
+                    {clipAttempts.map((a, i) => (
+                      <option key={a.id} value={a.id}>
+                        {i === 0
+                          ? "Latest"
+                          : i === clipAttempts.length - 1
+                            ? "First"
+                            : "Attempt"}{" "}
+                        | {shortDate(a.date)} | {a.result?.overall ?? "-"}%
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+            </details>
             <div className="chart-legend">
               <span>
                 <i className="reference-dot" />
@@ -689,110 +615,6 @@ export default function PracticeStudio({
             </p>
           )}
         </section>
-        <aside className="studio-aside">
-          <div className="session-card">
-            <div className="aside-title">
-              <h3>In your rotation</h3>
-              <BookOpen size={17} />
-            </div>
-            <p>A few everyday sounds to start with.</p>
-            <div className="rotation-list">
-              {clips
-                .filter((c) => c.language === language)
-                .slice(0, 4)
-                .map((clip, i) => (
-                  <button
-                    key={clip.id}
-                    disabled={busy}
-                    onClick={() => choose(clip)}
-                    className={
-                      selected?.id === clip.id
-                        ? "rotation-item current"
-                        : "rotation-item"
-                    }
-                  >
-                    <span className="rotation-index">
-                      {selected?.id === clip.id ? (
-                        <AudioLines size={17} />
-                      ) : (
-                        String(i + 1).padStart(2, "0")
-                      )}
-                    </span>
-                    <span>
-                      <strong lang={language}>{clip.text}</strong>
-                      <small>
-                        {clip.meaning || clip.reading || "Your audio"}
-                      </small>
-                    </span>
-                    {selected?.id === clip.id ? (
-                      <span className="now-dot" />
-                    ) : (
-                      <Play size={13} />
-                    )}
-                  </button>
-                ))}
-            </div>
-            <button
-              className="browse-link"
-              disabled={busy}
-              onClick={() => setView("library")}
-            >
-              Explore audio library <ArrowRight size={16} />
-            </button>
-          </div>
-          <div className="tip-card">
-            <span className="tip-icon">
-              <Ear size={24} />
-            </span>
-            <span className="eyebrow">A NOTE FOR YOUR PRACTICE</span>
-            <h3>Borrow the melody.</h3>
-            <p>
-              Before you say the words, try humming the phrase. Feel its rhythm.
-              Then let the words follow.
-            </p>
-            <div className="tip-lines" aria-hidden="true">
-              <svg viewBox="0 0 220 40">
-                <path
-                  d="M0 29 Q25 30 43 16 T80 21 T120 12 T160 24 T220 8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M0 34 Q25 35 43 21 T80 26 T120 17 T160 29 T220 13"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                  opacity=".25"
-                />
-              </svg>
-            </div>
-          </div>
-          <div className="session-mini">
-            <span>
-              <Clock3 size={16} /> THIS PHRASE
-            </span>
-            <div>
-              <strong>{clipAttempts.length}</strong>
-              <p>
-                practice {clipAttempts.length === 1 ? "attempt" : "attempts"}
-              </p>
-            </div>
-            <small>
-              {clipAttempts.length
-                ? "You’re building familiarity, one listen at a time."
-                : "Your first attempt is a fresh beginning."}
-            </small>
-          </div>
-        </aside>
-      </div>
-      <div className="studio-footer">
-        <span className="mini-brand">
-          <AudioLines size={16} /> A listening practice, not a perfection test.
-        </span>
-        <button onClick={() => setModal("help")}>
-          How it works <ArrowRight size={14} />
-        </button>
       </div>
     </>
   );

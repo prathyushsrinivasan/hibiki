@@ -11,6 +11,13 @@ import {
 export default function WordProsody({ word }: { word: Word }) {
   if (word.language === "ja") {
     const pattern = japaneseAccents[word.id];
+    if (!pattern)
+      return (
+        <p className="learning-muted">
+          Listen to the native sentence for pitch and rhythm. A verified word
+          accent diagram is not available for this entry.
+        </p>
+      );
     const labels = [...pattern.morae, "が"];
     const levels = accentLevels(pattern.morae, pattern.drop, true);
     const x = (index: number) => 30 + index * 48;
@@ -83,7 +90,20 @@ export default function WordProsody({ word }: { word: Word }) {
       </div>
     );
   }
-  const pattern = mandarinTones[word.id];
+  const pattern =
+    mandarinTones[word.id] ??
+    (word.tones && {
+      syllables: word.reading.split(/\s+/),
+      tones: word.tones,
+      characters: [...word.text],
+    });
+  if (!pattern)
+    return (
+      <p className="learning-muted">
+        Dictionary reading: {word.reading}. Listen for contextual tone changes
+        in the sentence.
+      </p>
+    );
   const paths: Record<number, string> = {
     0: "M20,45 L60,45",
     1: "M15,18 L85,18",

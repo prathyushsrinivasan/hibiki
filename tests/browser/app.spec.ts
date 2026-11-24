@@ -1,6 +1,13 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { clipFile, importAttempt, ready, uploadClip, visit } from "./helpers";
+import {
+  openLibrary,
+  clipFile,
+  importAttempt,
+  ready,
+  uploadClip,
+  visit,
+} from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await visit(page);
@@ -82,6 +89,7 @@ test("read transactions reject if they abort after request success", async ({
 test("waveform handles support dragging and keyboard selection", async ({
   page,
 }) => {
+  await openLibrary(page);
   await page
     .getByRole("button", { name: "Add your audio", exact: true })
     .click();
@@ -139,9 +147,7 @@ test("both languages include progressive sentences and replayable exchanges", as
       .getByLabel("Practice language", { exact: true })
       .selectOption(language);
     await ready(page);
-    await page
-      .getByRole("button", { name: "Audio library", exact: true })
-      .click();
+    await openLibrary(page);
     await page.getByLabel("Search audio", { exact: true }).fill("exchange");
     await expect(page.locator(".library-card")).toHaveCount(1);
     await page
@@ -222,7 +228,7 @@ test("history audio URLs are released on stop and navigation", async ({
       revoke(url);
     };
   });
-  await page.getByRole("button", { name: "My progress", exact: true }).click();
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
   await page.getByRole("button", { name: /^Play attempt/ }).click();
   await expect
     .poll(() => page.evaluate(() => (window as any).audioUrls.length))
@@ -239,9 +245,7 @@ test("history audio URLs are released on stop and navigation", async ({
   await expect
     .poll(() => page.evaluate(() => (window as any).audioUrls.length))
     .toBe(2);
-  await page
-    .getByRole("button", { name: "Audio library", exact: true })
-    .click();
+  await openLibrary(page);
   await expect
     .poll(() =>
       page.evaluate(() =>
@@ -254,10 +258,11 @@ test("history audio URLs are released on stop and navigation", async ({
 test("upload, settings, and guide dialogs meet serious accessibility checks", async ({
   page,
 }) => {
+  await openLibrary(page);
   for (const name of [
     "Add your audio",
     "Practice settings",
-    "About pitch comparison",
+    "Help and sources",
   ]) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
@@ -325,7 +330,7 @@ test("version-one recordings migrate without losing audio or pitch data", async 
     });
   });
   await visit(page);
-  await page.getByRole("button", { name: "My progress", exact: true }).click();
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(page.locator(".history-row")).toHaveCount(1);
   await page.locator(".history-open").click();
   await ready(page);
@@ -368,7 +373,7 @@ test("journal pages handle more than thirty recordings with equal timestamps", a
   });
   await page.reload();
   await ready(page);
-  await page.getByRole("button", { name: "My progress", exact: true }).click();
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(page.locator(".history-row")).toHaveCount(30);
   await page
     .getByRole("button", { name: "Show 30 more recordings", exact: true })
@@ -411,16 +416,17 @@ test("exact audio scores 100 and history can be reopened and overlaid", async ({
   await expect(
     page.getByText("Attempt saved on this device.", { exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "My progress", exact: true }).click();
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(page.locator(".history-row")).toHaveCount(1);
   await page.locator(".history-open").click();
   await ready(page);
   await expect(page.locator(".result-card")).toBeVisible();
+  await page.getByText("Advanced comparison options", { exact: true }).click();
   await page.getByLabel("Past attempt overlay").selectOption({ index: 1 });
   await expect(page.locator(".pitch-chart path")).toHaveCount(3);
   await page.reload();
   await ready(page);
-  await page.getByRole("button", { name: "My progress", exact: true }).click();
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(page.locator(".history-row")).toHaveCount(1);
 });
 test("failed writes stay visibly unsaved, retry saves without duplicating", async ({
@@ -441,16 +447,11 @@ test("failed writes stay visibly unsaved, retry saves without duplicating", asyn
   });
   await importAttempt(page);
   await expect(page.getByRole("alert")).toContainText("unsaved");
-  await expect(page.locator(".daily-card")).toContainText("0 of 5");
-  await page.getByRole("button", { name: "My progress", exact: true }).click();
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(page.locator(".history-panel .aside-title")).toContainText(
     "0 saved recordings",
   );
   await expect(page.locator(".history-row")).toContainText("Unsaved");
-  await expect(page.locator(".trend-card").first()).toContainText(
-    "0 attempts this week",
-  );
-  await expect(page.locator(".progress-stats")).toContainText("0.0");
   // Restore triggers a storage refresh; session-only takes must survive it.
   await page
     .getByRole("button", { name: "Practice settings", exact: true })
@@ -479,10 +480,8 @@ test("failed writes stay visibly unsaved, retry saves without duplicating", asyn
   );
   await expect(page.locator(".history-row")).toHaveCount(1);
   await expect(page.getByRole("alert")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Practice studio", exact: true })
-    .click();
-  await expect(page.locator(".daily-card")).toContainText("1 of 5");
+  await page.locator(".history-open").click();
+  await ready(page);
 });
 test("microphone countdown cancellation stops tracks and a fresh recording works", async ({
   page,
@@ -529,18 +528,13 @@ test("microphone countdown cancellation stops tracks and a fresh recording works
   ).toBeEnabled();
   await expect(page.getByRole("alert")).toHaveCount(0);
 });
-test("import, favorite, edit metadata, and re-trim preserve the original", async ({
+test("import, edit metadata, and re-trim preserve the original", async ({
   page,
 }) => {
   await uploadClip(page);
-  await page
-    .getByRole("button", { name: "Audio library", exact: true })
-    .click();
+  await openLibrary(page);
   await page.getByRole("button", { name: "My uploads", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Favorite My practice clip", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Favorites", exact: true }).click();
+
   await expect(page.locator(".library-card")).toHaveCount(1);
   await page
     .getByRole("button", { name: "Edit My practice clip", exact: true })
@@ -554,9 +548,7 @@ test("import, favorite, edit metadata, and re-trim preserve the original", async
     .getByRole("button", { name: "Save clip changes", exact: true })
     .click();
   await ready(page);
-  await page
-    .getByRole("button", { name: "Audio library", exact: true })
-    .click();
+  await openLibrary(page);
   await page.getByRole("button", { name: "My uploads", exact: true }).click();
   await page
     .getByRole("button", { name: "Edit Renamed clip", exact: true })
@@ -575,9 +567,7 @@ test("import, favorite, edit metadata, and re-trim preserve the original", async
     .getByRole("button", { name: "Save as a new passage", exact: true })
     .click();
   await ready(page);
-  await page
-    .getByRole("button", { name: "Audio library", exact: true })
-    .click();
+  await openLibrary(page);
   await page.getByRole("button", { name: "My uploads", exact: true }).click();
   await expect(page.locator(".library-card")).toHaveCount(2);
 });
@@ -586,9 +576,7 @@ test("clip deletion is confirmed and rolls back when a related delete aborts", a
 }) => {
   await uploadClip(page);
   await importAttempt(page);
-  await page
-    .getByRole("button", { name: "Audio library", exact: true })
-    .click();
+  await openLibrary(page);
   await page.getByRole("button", { name: "My uploads", exact: true }).click();
   page.once("dialog", (d) => d.dismiss());
   await page
@@ -622,7 +610,7 @@ test("clip deletion is confirmed and rolls back when a related delete aborts", a
   await page.reload();
   await page.getByRole("button", { name: "My uploads", exact: true }).click();
   await expect(page.locator(".library-card")).toHaveCount(1);
-  await page.getByRole("button", { name: "My progress", exact: true }).click();
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(page.locator(".history-row")).toHaveCount(1);
 });
 test("backup round-trip restores clips, audio and attempts into an empty device", async ({
@@ -656,7 +644,7 @@ test("backup round-trip restores clips, audio and attempts into an empty device"
   await fresh
     .getByRole("button", { name: "Close dialog", exact: true })
     .click();
-  await fresh.getByRole("button", { name: "My progress", exact: true }).click();
+  await fresh.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(fresh.locator(".history-row")).toHaveCount(1);
   await fresh.locator(".history-open").click();
   await ready(fresh);
@@ -681,46 +669,28 @@ test("malformed backups cannot replace existing material", async ({ page }) => {
     page.getByRole("status").filter({ hasText: "cannot replace a built-in" }),
   ).toBeVisible();
 });
-test("goals and chart settings persist, review queue advances", async ({
+test("advanced chart settings persist without a second review queue", async ({
   page,
 }) => {
-  await page
-    .getByRole("button", { name: "Practice settings", exact: true })
-    .click();
-  await page.getByLabel("Goal", { exact: true }).fill("10");
-  await page.getByLabel("Measure", { exact: true }).selectOption("minutes");
-  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+  await page.getByText("Advanced comparison options", { exact: true }).click();
   await page.getByLabel("Absolute Hz", { exact: true }).check();
   await page.reload();
   await ready(page);
+  await page.getByText("Advanced comparison options", { exact: true }).click();
   await expect(page.getByLabel("Absolute Hz", { exact: true })).toBeChecked();
-  await expect(page.locator(".daily-card")).toContainText("10 daily minutes");
-  await page.getByRole("button", { name: "Start review", exact: true }).click();
-  await expect(page.locator(".review-session")).toContainText("Review 1 of");
-  await ready(page);
-  await page.getByRole("button", { name: "Next phrase", exact: true }).click();
-  await expect(page.locator(".review-session")).toContainText("Review 2 of");
+  await expect(page.locator(".review-session")).toHaveCount(0);
   await page
     .getByLabel("Practice language", { exact: true })
     .selectOption("zh");
   await ready(page);
-  await expect(
-    page.getByRole("button", { name: "Start review", exact: true }),
-  ).toBeVisible();
 });
 test("dialog focus stays inside, returns on Escape, and views have no serious accessibility violations", async ({
   page,
 }) => {
-  for (const name of ["Practice studio", "Audio library", "My progress"]) {
+  for (const name of ["Words", "Progress"]) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(
-      page.locator(
-        name === "Practice studio"
-          ? ".studio-grid"
-          : name === "Audio library"
-            ? ".library-toolbar"
-            : ".progress-stats",
-      ),
+      page.locator(name === "Words" ? ".learning-tabs" : ".history-panel"),
     ).toBeVisible();
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])

@@ -6,10 +6,6 @@ import { backgroundEvent, isNative } from "../native";
 type Props = {
   attempts: Attempt[];
   builtInIds: string[];
-  goal: number;
-  setGoal: (v: number) => void;
-  goalMode: "attempts" | "minutes";
-  setGoalMode: (v: "attempts" | "minutes") => void;
   range: VoiceRange;
   setRange: (v: VoiceRange) => void;
   deviceId: string;
@@ -134,37 +130,6 @@ export default function Settings(p: Props) {
   return (
     <div className="settings-panel">
       <h2 id="modal-title">Your practice settings</h2>
-      <fieldset>
-        <legend>Daily goal</legend>
-        <div className="trim-fields">
-          <label>
-            Goal
-            <input
-              type="number"
-              min="1"
-              max="120"
-              value={p.goal}
-              onChange={(e) => {
-                const n = Number(e.target.value);
-                if (n >= 1 && n <= 120) p.setGoal(n);
-              }}
-            />
-          </label>
-          <label>
-            Measure
-            <select
-              aria-label="Measure"
-              value={p.goalMode}
-              onChange={(e) =>
-                p.setGoalMode(e.target.value as Props["goalMode"])
-              }
-            >
-              <option value="attempts">Attempts</option>
-              <option value="minutes">Minutes of speech</option>
-            </select>
-          </label>
-        </div>
-      </fieldset>
       <fieldset>
         <legend>Microphone and voice</legend>
         <label className="form-field">

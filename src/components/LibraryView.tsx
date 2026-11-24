@@ -1,21 +1,9 @@
-import {
-  ArrowRight,
-  Heart,
-  Pencil,
-  Play,
-  Plus,
-  Search,
-  Trash2,
-} from "lucide-react";
-import { memo, useMemo, useState } from "react";
-import { reviewQueue } from "../practice";
-import type { Attempt, Clip } from "../storage";
+import { ArrowRight, Pencil, Play, Search, Trash2 } from "lucide-react";
+import { memo, useEffect, useMemo, useState } from "react";
+import type { Clip } from "../storage";
 type Props = {
   clips: Clip[];
   language: "ja" | "zh";
-  attempts: Attempt[];
-  favorites: string[];
-  onFavorite: (id: string) => void;
   onChoose: (clip: Clip) => void;
   onPreview: (clip: Clip) => void;
   onEdit: (clip: Clip) => void;
@@ -24,139 +12,48 @@ type Props = {
   onGuide: () => void;
 };
 function LibraryView(p: Props) {
-  const [search, setSearch] = useState(""),
-    [filter, setFilter] = useState("all"),
-    [sort, setSort] = useState("review"),
-    [difficulty, setDifficulty] = useState("all"),
-    [tag, setTag] = useState("all");
-  const available = p.clips.filter((c) => c.language === p.language);
-  const tags = [...new Set(available.flatMap((c) => c.tags ?? []))];
+  const [search, setSearch] = useState("");
+  const [uploadsOnly, setUploadsOnly] = useState(false);
+  const [limit, setLimit] = useState(20);
+  useEffect(() => setLimit(20), [search, uploadsOnly, p.language]);
   const clips = useMemo(() => {
     const query = search.normalize("NFKC").toLocaleLowerCase().trim();
-    const result = p.clips.filter(
+    return p.clips.filter(
       (c) =>
         c.language === p.language &&
-        (filter === "all" ||
-          (filter === "mine" && !!(c.blob || c.local)) ||
-          (filter === "native" && !(c.blob || c.local)) ||
-          (filter === "favorite" && p.favorites.includes(c.id))) &&
-        (difficulty === "all" || (c.difficulty ?? "Beginner") === difficulty) &&
-        (tag === "all" || c.tags?.includes(tag)) &&
+        (!uploadsOnly || c.local || c.blob) &&
         `${c.text} ${c.reading} ${c.meaning} ${c.category} ${(c.tags ?? []).join(" ")}`
           .normalize("NFKC")
           .toLocaleLowerCase()
           .includes(query),
     );
-    if (sort === "review") return reviewQueue(result, p.attempts);
-    return result.sort((a, b) =>
-      sort === "duration"
-        ? (a.duration ?? Infinity) - (b.duration ?? Infinity)
-        : a.text.localeCompare(b.text, p.language),
-    );
-  }, [
-    p.clips,
-    p.language,
-    p.attempts,
-    p.favorites,
-    search,
-    filter,
-    sort,
-    difficulty,
-    tag,
-  ]);
+  }, [p.clips, p.language, search, uploadsOnly]);
   return (
     <>
       <div className="library-toolbar">
-        <div className="filter-tabs" aria-label="Audio collection">
-          {[
-            ["all", "All audio"],
-            ["native", "Built-in audio"],
-            ["mine", "My uploads"],
-            ["favorite", "Favorites"],
-          ].map(([value, label]) => (
-            <button
-              key={value}
-              aria-pressed={filter === value}
-              className={filter === value ? "active" : ""}
-              onClick={() => setFilter(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <button
+          className="button secondary"
+          aria-pressed={uploadsOnly}
+          onClick={() => setUploadsOnly(!uploadsOnly)}
+        >
+          My uploads
+        </button>
         <label className="search-box">
           <Search size={18} />
           <input
             aria-label="Search audio"
-            placeholder="Find a phrase, reading, or tag…"
+            placeholder="Find a phrase or reading…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </label>
       </div>
-      <div className="library-selects">
-        <label>
-          Sort
-          <select value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="review">Due for review</option>
-            <option value="title">Title</option>
-            <option value="duration">Shortest first</option>
-          </select>
-        </label>
-        <label>
-          Level
-          <select
-            value={difficulty}
-            onChange={(e) => setDifficulty(e.target.value)}
-          >
-            <option value="all">All levels</option>
-            {["Beginner", "Intermediate", "Advanced"].map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Tag
-          <select value={tag} onChange={(e) => setTag(e.target.value)}>
-            <option value="all">All tags</option>
-            {tags.map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
-        </label>
-        <span>{clips.length} clips</span>
-      </div>
       <div className="library-grid">
-        {clips.map((clip) => (
+        {clips.slice(0, limit).map((clip) => (
           <article className="library-card" key={clip.id}>
-            <div className="library-card-top">
-              <span className="tag">
-                {clip.blob || clip.local
-                  ? "YOUR COLLECTION"
-                  : "HUMAN RECORDING"}
-              </span>
-              <button
-                className="icon-button"
-                aria-label={`Favorite ${clip.text}`}
-                aria-pressed={p.favorites.includes(clip.id)}
-                onClick={() => p.onFavorite(clip.id)}
-              >
-                <Heart
-                  size={18}
-                  fill={p.favorites.includes(clip.id) ? "currentColor" : "none"}
-                />
-              </button>
-            </div>
             <h2 lang={p.language}>{clip.text}</h2>
             <p className="romanization">{clip.reading}</p>
             <p>{clip.meaning || "Your imported audio"}</p>
-            <div className="clip-tags">
-              <span>{clip.difficulty ?? "Beginner"}</span>
-              {clip.duration && <span>{clip.duration.toFixed(1)}s</span>}
-              {clip.tags?.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
             <div className="library-card-bottom">
               <button
                 className="button secondary"
@@ -195,23 +92,17 @@ function LibraryView(p: Props) {
             )}
           </article>
         ))}
-        <button className="add-card" onClick={p.onImport}>
-          <span>
-            <Plus size={24} />
-          </span>
-          <strong>Your world. Your material.</strong>
-          <p>
-            Add a sentence, conversation,
-            <br />
-            or a favorite scene.
-          </p>
-          <span className="text-button">Import audio</span>
-        </button>
       </div>
+      {clips.length > limit && (
+        <button
+          className="button secondary"
+          onClick={() => setLimit((value) => value + 20)}
+        >
+          Show 20 more clips
+        </button>
+      )}
       {!clips.length && (
-        <p className="empty-inline">
-          No matching clips. Try another search, level, or tag.
-        </p>
+        <p className="empty-inline">No matching clips. Try another search.</p>
       )}
       <p className="source-note">
         Built-in voices retain their individual licenses.{" "}

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { visit } from "./helpers";
+import { openLibrary, visit } from "./helpers";
 
 // Exercise the web/native boundary without claiming physical Android coverage.
 // The real Java/Kotlin plugins are compiled and linted by android:apk.
@@ -117,9 +117,7 @@ test("Android Back closes a dialog, returns to learning, then minimizes", async 
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.evaluate(() => (window as any).__native.emit("backButton"));
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Audio library", exact: true })
-    .click();
+  await openLibrary(page);
   await expect(page).toHaveURL(/#library$/);
   await page.evaluate(() => (window as any).__native.emit("backButton"));
   await expect(page).toHaveURL(/#learn$/);

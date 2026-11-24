@@ -1,3 +1,4 @@
+import frequencyPack from "./frequencyPack.ts";
 export type LearningLanguage = "ja" | "zh";
 export type Word = {
   id: string;
@@ -8,6 +9,13 @@ export type Word = {
   clipId: string;
   exampleClipId?: string;
   note?: string;
+  frequencyRank?: number;
+  frequencyCount?: number;
+  frequencySource?: string;
+  dictionarySource?: string;
+  dictionaryId?: string;
+  kana?: string;
+  tones?: number[];
 };
 export type Expression = {
   id: string;
@@ -24,14 +32,6 @@ export type WordSet = {
   description: string;
   wordIds: string[];
   expressionIds: string[];
-  situation: string;
-  contextExpressionId: string;
-  question: string;
-  choices: string[];
-  answer: string;
-  responsePrompt: string;
-  responseExpressionId: string;
-  responseNote: string;
 };
 
 // A curated common-use starter selection, not a corpus-ranked frequency list.
@@ -298,17 +298,6 @@ export const wordSets: WordSet[] = [
       "Start with everyday greetings and turn a simple thank-you into something warmer.",
     wordIds: ["ja-hello", "ja-thanks", "ja-really"],
     expressionIds: ["ja-greet", "ja-thank", "ja-thank-warmly"],
-    situation:
-      "A friend has gone out of their way to help you. Listen to how you could thank them.",
-    contextExpressionId: "ja-thank-warmly",
-    question: "What does the speaker mean?",
-    choices: ["Thank you so much.", "What are you doing?", "Don't worry."],
-    answer: "Thank you so much.",
-    responsePrompt:
-      "Your friend brings back something you lost. Thank them warmly.",
-    responseExpressionId: "ja-thank-warmly",
-    responseNote:
-      "ありがとう is also a possible response. 本当にありがとう adds warmth. These are casual expressions; polite settings often call for ありがとうございます.",
   },
   {
     id: "ja-being-there",
@@ -319,21 +308,6 @@ export const wordSets: WordSet[] = [
       "Reuse 本当 and ありがとう while learning to ask about someone and put them at ease.",
     wordIds: ["ja-worry", "ja-do", "ja-really"],
     expressionIds: ["ja-ask-doing", "ja-reassure", "ja-thank-warmly"],
-    situation:
-      "A friend is anxious about a small mistake. Listen to what another friend says to reassure them.",
-    contextExpressionId: "ja-reassure",
-    question: "What is the speaker trying to do?",
-    choices: [
-      "Ask their friend to hurry.",
-      "Reassure their friend.",
-      "Offer their friend a drink.",
-    ],
-    answer: "Reassure their friend.",
-    responsePrompt:
-      "A friend is worried about keeping you waiting. Tell them not to worry.",
-    responseExpressionId: "ja-reassure",
-    responseNote:
-      "心配しないで is one way to reassure a friend. Compare with the model for meaning; you do not have to copy its exact pitch.",
   },
   {
     id: "ja-everyday-requests",
@@ -344,21 +318,6 @@ export const wordSets: WordSet[] = [
       "Recognize question words and hear how verbs change inside useful expressions.",
     wordIds: ["ja-what", "ja-drink", "ja-hurry"],
     expressionIds: ["ja-ask-doing", "ja-offer-drink", "ja-ask-hurry"],
-    situation:
-      "You are visiting someone. Your host speaks politely. Listen for what they are offering.",
-    contextExpressionId: "ja-offer-drink",
-    question: "What does the host offer?",
-    choices: [
-      "A place to stay.",
-      "Something to drink.",
-      "Help finding a ticket.",
-    ],
-    answer: "Something to drink.",
-    responsePrompt:
-      "You and a close friend need to leave now to catch your train. Ask them to hurry.",
-    responseExpressionId: "ja-ask-hurry",
-    responseNote:
-      "急いで is a direct request suited to someone familiar. This exercise practices that expression; a real conversation allows other answers.",
   },
   {
     id: "zh-first-connections",
@@ -369,20 +328,6 @@ export const wordSets: WordSet[] = [
       "Learn the pieces of 你好 and use 谢谢 when someone helps you.",
     wordIds: ["zh-you", "zh-good", "zh-thanks"],
     expressionIds: ["zh-greet", "zh-thank"],
-    situation:
-      "Someone holds the door for you. Listen to a short response you could use.",
-    contextExpressionId: "zh-thank",
-    question: "Why does the speaker say this?",
-    choices: [
-      "To thank someone.",
-      "To ask someone to sit.",
-      "To ask about food.",
-    ],
-    answer: "To thank someone.",
-    responsePrompt: "A neighbor helps you carry a bag. Thank them.",
-    responseExpressionId: "zh-thank",
-    responseNote:
-      "谢谢 is a simple, useful response. Other ways of expressing thanks can also fit this situation.",
   },
   {
     id: "zh-around-the-table",
@@ -393,23 +338,12 @@ export const wordSets: WordSet[] = [
       "Connect want, eat, and what in a question you can reuse with different people.",
     wordIds: ["zh-want", "zh-eat", "zh-what", "zh-please", "zh-sit"],
     expressionIds: ["zh-ask-food", "zh-invite-seat"],
-    situation:
-      "You are deciding what to eat with a friend. Listen to their question.",
-    contextExpressionId: "zh-ask-food",
-    question: "What would a suitable answer describe?",
-    choices: [
-      "Your name.",
-      "Food you would like to eat.",
-      "The price of a ticket.",
-    ],
-    answer: "Food you would like to eat.",
-    responsePrompt:
-      "A guest arrives at your home. Invite them to sit down for a moment.",
-    responseExpressionId: "zh-invite-seat",
-    responseNote:
-      "请坐一下 is one possible invitation. Listen to how 请 makes the request polite.",
   },
 ];
+
+words.push(...(frequencyPack.words as Word[]));
+expressions.push(...(frequencyPack.expressions as Expression[]));
+wordSets.push(...(frequencyPack.wordSets as WordSet[]));
 
 export const wordById = new Map(words.map((word) => [word.id, word]));
 export const expressionById = new Map(

@@ -114,5 +114,593 @@
   "ja-context-please-hurry": {
     "hash": "e22643d92a0e45c3",
     "duration": 1.129875
+  },
+  "ja-frequency-2678150": {
+    "hash": "50ed0ae7c2bf0e12",
+    "duration": 2.62
+  },
+  "ja-frequency-2921365": {
+    "hash": "730dd528df616ff4",
+    "duration": 2.679875
+  },
+  "ja-frequency-2983012": {
+    "hash": "f9b7f8532025a5b4",
+    "duration": 2.529875
+  },
+  "ja-frequency-2975859": {
+    "hash": "7bcedc4ad14fac77",
+    "duration": 2.029875
+  },
+  "ja-frequency-230563": {
+    "hash": "70e00416f9429cf6",
+    "duration": 2.62
+  },
+  "ja-frequency-3116010": {
+    "hash": "6d7be531fc5d94ee",
+    "duration": 3.47
+  },
+  "ja-frequency-2869674": {
+    "hash": "704726022bfb75b0",
+    "duration": 2.87
+  },
+  "ja-frequency-3190694": {
+    "hash": "0bd281cfb51c8ee6",
+    "duration": 2.529875
+  },
+  "ja-frequency-217213": {
+    "hash": "f75f8431cd473680",
+    "duration": 2.37
+  },
+  "ja-frequency-2750250": {
+    "hash": "f79510ea5d6f0ac0",
+    "duration": 2.529875
+  },
+  "ja-frequency-3024539": {
+    "hash": "988d884d1bd02035",
+    "duration": 2.529875
+  },
+  "ja-frequency-195505": {
+    "hash": "ee51619c50d289d5",
+    "duration": 2.57
+  },
+  "ja-frequency-190094": {
+    "hash": "21ecb13e99bce16d",
+    "duration": 3.47
+  },
+  "ja-frequency-4483905": {
+    "hash": "ba3a39c49482af7c",
+    "duration": 2.529875
+  },
+  "ja-frequency-148104": {
+    "hash": "df8b2a52687d9bbb",
+    "duration": 2.32
+  },
+  "ja-frequency-2307197": {
+    "hash": "165fa5bc97932a0c",
+    "duration": 3.02
+  },
+  "ja-frequency-3010094": {
+    "hash": "2b00134e9e9d0077",
+    "duration": 2.87
+  },
+  "ja-frequency-3560578": {
+    "hash": "1b58e90036bc5ebe",
+    "duration": 2.87
+  },
+  "ja-frequency-2912698": {
+    "hash": "95fec8885b17a445",
+    "duration": 2.17
+  },
+  "ja-frequency-4751844": {
+    "hash": "97f1faae629d52a5",
+    "duration": 2.429875
+  },
+  "ja-frequency-2481152": {
+    "hash": "b9f5648e7aed2c1c",
+    "duration": 2.279875
+  },
+  "ja-frequency-83178": {
+    "hash": "9770ef572bc0e044",
+    "duration": 2.72
+  },
+  "ja-frequency-3374804": {
+    "hash": "837931df62a5f95e",
+    "duration": 2.429875
+  },
+  "ja-frequency-2907543": {
+    "hash": "d90def0b69e6fde4",
+    "duration": 2.57
+  },
+  "ja-frequency-3700072": {
+    "hash": "8fd876394bdb2e43",
+    "duration": 2.17
+  },
+  "ja-frequency-2260050": {
+    "hash": "776e7e5a32aed546",
+    "duration": 2.87
+  },
+  "ja-frequency-3050897": {
+    "hash": "6a6fdae3d9d392fe",
+    "duration": 2.87
+  },
+  "ja-frequency-220023": {
+    "hash": "0e9d74f9208567ec",
+    "duration": 2.47
+  },
+  "ja-frequency-2976594": {
+    "hash": "b067abe60bd8166d",
+    "duration": 2.62
+  },
+  "ja-frequency-2774304": {
+    "hash": "c5c1fb528873b70c",
+    "duration": 2.929875
+  },
+  "ja-frequency-3050892": {
+    "hash": "075c136ae099861e",
+    "duration": 2.72
+  },
+  "ja-frequency-80461": {
+    "hash": "ec7bc7016b521cb0",
+    "duration": 3.12
+  },
+  "ja-frequency-3050904": {
+    "hash": "6d7af084772d1456",
+    "duration": 2.62
+  },
+  "ja-frequency-229186": {
+    "hash": "933a2679c38ae9a1",
+    "duration": 2.529875
+  },
+  "ja-frequency-201781": {
+    "hash": "ec6519a7427b7d06",
+    "duration": 2.37
+  },
+  "ja-frequency-4055090": {
+    "hash": "5edf5edda216b8b0",
+    "duration": 3.47
+  },
+  "ja-frequency-2492447": {
+    "hash": "15106221d61f599f",
+    "duration": 2.57
+  },
+  "ja-frequency-2280845": {
+    "hash": "ba3978187dce2d75",
+    "duration": 2.17
+  },
+  "ja-frequency-78623": {
+    "hash": "1d57e03707442472",
+    "duration": 2.779875
+  },
+  "ja-frequency-218851": {
+    "hash": "d94c3a4eba079e7e",
+    "duration": 2.779875
+  },
+  "ja-frequency-218563": {
+    "hash": "6f66a0a4cc0abe48",
+    "duration": 2.779875
+  },
+  "ja-frequency-4260196": {
+    "hash": "b5c19c573ae3118b",
+    "duration": 2.37
+  },
+  "ja-frequency-4257396": {
+    "hash": "812c2718f839d7b6",
+    "duration": 3.329875
+  },
+  "ja-frequency-4751207": {
+    "hash": "38f4dc96afefc360",
+    "duration": 1.82
+  },
+  "ja-frequency-2319336": {
+    "hash": "8c01d057a363f875",
+    "duration": 2.57
+  },
+  "ja-frequency-2984091": {
+    "hash": "b35241f79a79537f",
+    "duration": 2.429875
+  },
+  "ja-frequency-2967648": {
+    "hash": "0520f3b254475994",
+    "duration": 2.279875
+  },
+  "ja-frequency-2604697": {
+    "hash": "2df0bbc8b5727689",
+    "duration": 1.97
+  },
+  "ja-frequency-207152": {
+    "hash": "ce3221005706599a",
+    "duration": 2.429875
+  },
+  "ja-frequency-2748990": {
+    "hash": "071db6b7521227f9",
+    "duration": 3.12
+  },
+  "ja-frequency-2298473": {
+    "hash": "0d5ec265c006a66a",
+    "duration": 2.779875
+  },
+  "ja-frequency-2580959": {
+    "hash": "f51bc0d7089acd07",
+    "duration": 2.72
+  },
+  "ja-frequency-4265918": {
+    "hash": "a90a4607f2a9d044",
+    "duration": 2.429875
+  },
+  "ja-frequency-2982990": {
+    "hash": "8e63df191c3fb2e2",
+    "duration": 2.87
+  },
+  "ja-frequency-2231256": {
+    "hash": "e708e8ab1ef93af2",
+    "duration": 2.279875
+  },
+  "ja-frequency-3052786": {
+    "hash": "6b7afd5e6f7c050f",
+    "duration": 2.47
+  },
+  "ja-frequency-2790210": {
+    "hash": "1f475b096d2d19e8",
+    "duration": 3.02
+  },
+  "ja-frequency-3050901": {
+    "hash": "4e4befd6df3bf01e",
+    "duration": 2.87
+  },
+  "ja-frequency-2780838": {
+    "hash": "a04193be83e9abb1",
+    "duration": 2.57
+  },
+  "ja-frequency-78630": {
+    "hash": "27f1354570b33642",
+    "duration": 2.87
+  },
+  "ja-frequency-2526766": {
+    "hash": "03cfcf46269648a5",
+    "duration": 2.37
+  },
+  "ja-frequency-2759287": {
+    "hash": "a67052a8a684af65",
+    "duration": 2.37
+  },
+  "ja-frequency-3451765": {
+    "hash": "ad3ee7f172ed35eb",
+    "duration": 2.929875
+  },
+  "ja-frequency-2289371": {
+    "hash": "57fe443c99bc0d70",
+    "duration": 2.12
+  },
+  "ja-frequency-2242961": {
+    "hash": "32285ca6048c3c8a",
+    "duration": 2.97
+  },
+  "ja-frequency-79072": {
+    "hash": "24269c471986eea3",
+    "duration": 2.82
+  },
+  "ja-frequency-3116594": {
+    "hash": "c948d4e8d664b0b0",
+    "duration": 3.52
+  },
+  "ja-frequency-2739791": {
+    "hash": "cb1647876235fcd9",
+    "duration": 2.47
+  },
+  "ja-frequency-2499122": {
+    "hash": "88542bb613fa6cc4",
+    "duration": 2.07
+  },
+  "ja-frequency-228154": {
+    "hash": "bdb0c3dce10e0388",
+    "duration": 2.779875
+  },
+  "ja-frequency-3698210": {
+    "hash": "9c106865e528facd",
+    "duration": 2.47
+  },
+  "ja-frequency-226506": {
+    "hash": "6250347fb67293cc",
+    "duration": 2.529875
+  },
+  "ja-frequency-2858265": {
+    "hash": "c8fa67cb6c01d41d",
+    "duration": 2.929875
+  },
+  "ja-frequency-2664558": {
+    "hash": "cbe290543157f1bb",
+    "duration": 2.12
+  },
+  "ja-frequency-78157": {
+    "hash": "1c5c43d3de27ab7a",
+    "duration": 2.22
+  },
+  "ja-frequency-4024248": {
+    "hash": "4c708fbe7bb280e9",
+    "duration": 2.17
+  },
+  "ja-frequency-2764096": {
+    "hash": "3e9e572468c2aeda",
+    "duration": 2.529875
+  },
+  "ja-frequency-226168": {
+    "hash": "85ac4d32c05b38c6",
+    "duration": 3.02
+  },
+  "ja-frequency-2370571": {
+    "hash": "95b2a57926f36c1f",
+    "duration": 2.47
+  },
+  "ja-frequency-3283009": {
+    "hash": "fc71498e26b0cbcb",
+    "duration": 2.12
+  },
+  "ja-frequency-145155": {
+    "hash": "8e8f99f3a6cb0b47",
+    "duration": 3.02
+  },
+  "ja-frequency-2994065": {
+    "hash": "e6bf8ac81d765c5c",
+    "duration": 3.179875
+  },
+  "ja-frequency-150488": {
+    "hash": "8dc926190edbef79",
+    "duration": 1.72
+  },
+  "ja-frequency-4817726": {
+    "hash": "005a19dc1720204a",
+    "duration": 2.22
+  },
+  "ja-frequency-2869687": {
+    "hash": "0ba8b4497194ebb6",
+    "duration": 2.72
+  },
+  "ja-frequency-2243170": {
+    "hash": "d99966ff3f274fa9",
+    "duration": 2.529875
+  },
+  "ja-frequency-2394441": {
+    "hash": "8c3a8d95a12dcdae",
+    "duration": 2.32
+  },
+  "ja-frequency-2197785": {
+    "hash": "1c9e6c001a65aebe",
+    "duration": 2.32
+  },
+  "ja-frequency-2244824": {
+    "hash": "45a04d7112413cf8",
+    "duration": 2.57
+  },
+  "ja-frequency-175407": {
+    "hash": "55c397364684465c",
+    "duration": 2.679875
+  },
+  "ja-frequency-2494554": {
+    "hash": "2d66c616d4d27002",
+    "duration": 2.529875
+  },
+  "zh-frequency-13827604": {
+    "hash": "5c7c1d9fdd1aeca1",
+    "duration": 1.959125
+  },
+  "zh-frequency-13829034": {
+    "hash": "19d17a6078bbfd8b",
+    "duration": 2.324875
+  },
+  "zh-frequency-13843232": {
+    "hash": "4bf80fd82129a350",
+    "duration": 1.9069375
+  },
+  "zh-frequency-10513310": {
+    "hash": "f09902a8e39250d7",
+    "duration": 1.6195625
+  },
+  "zh-frequency-13829038": {
+    "hash": "c52bf613bf08ffc8",
+    "duration": 2.115875
+  },
+  "zh-frequency-10535629": {
+    "hash": "bb0cfb21aba0d69d",
+    "duration": 1.6718125
+  },
+  "zh-frequency-10552163": {
+    "hash": "cbcaeecd0c2680cf",
+    "duration": 1.9069375
+  },
+  "zh-frequency-10457959": {
+    "hash": "ce8800f65c6b9d2f",
+    "duration": 1.7763125
+  },
+  "zh-frequency-10535630": {
+    "hash": "91e59ed7bab36154",
+    "duration": 1.6718125
+  },
+  "zh-frequency-13827607": {
+    "hash": "b7c24efabd868f41",
+    "duration": 1.6718125
+  },
+  "zh-frequency-13843227": {
+    "hash": "b8adfb592721ef12",
+    "duration": 6.7656875
+  },
+  "zh-frequency-10449481": {
+    "hash": "4681e736680d715e",
+    "duration": 1.8024375
+  },
+  "zh-frequency-10460418": {
+    "hash": "dfba2c2f606b9178",
+    "duration": 1.6195625
+  },
+  "zh-frequency-10266087": {
+    "hash": "ab5832fea82065be",
+    "duration": 1.4628125
+  },
+  "zh-frequency-10460422": {
+    "hash": "e1304717a7dc06cc",
+    "duration": 1.253875
+  },
+  "zh-frequency-10540452": {
+    "hash": "d0e4b5c3f62faab2",
+    "duration": 1.7240625
+  },
+  "zh-frequency-13829095": {
+    "hash": "f836f41286f812da",
+    "duration": 2.220375
+  },
+  "zh-frequency-10535638": {
+    "hash": "95c28ff666eba3b6",
+    "duration": 1.5150625
+  },
+  "zh-frequency-10460408": {
+    "hash": "e4472f2a6c63e5dd",
+    "duration": 1.9069375
+  },
+  "zh-frequency-10460409": {
+    "hash": "279ca265d93ec386",
+    "duration": 1.959125
+  },
+  "zh-frequency-419685": {
+    "hash": "42e53bbdff4ae38c",
+    "duration": 1.4105625
+  },
+  "zh-frequency-13829046": {
+    "hash": "61d19ec540cc0594",
+    "duration": 1.4628125
+  },
+  "zh-frequency-10552169": {
+    "hash": "77c0939cd1db4bfa",
+    "duration": 1.3060625
+  },
+  "zh-frequency-10537109": {
+    "hash": "dd94ac36048d8b32",
+    "duration": 1.253875
+  },
+  "zh-frequency-10535634": {
+    "hash": "4d21a99d77e6204a",
+    "duration": 1.5150625
+  },
+  "zh-frequency-13829039": {
+    "hash": "5200e429eea5d8d5",
+    "duration": 1.6195625
+  },
+  "zh-frequency-410898": {
+    "hash": "58d4a3cd2007870a",
+    "duration": 1.4628125
+  },
+  "zh-frequency-10266030": {
+    "hash": "722b980defc1f6fb",
+    "duration": 1.5150625
+  },
+  "zh-frequency-10294638": {
+    "hash": "4bc97b82890212d6",
+    "duration": 1.6718125
+  },
+  "zh-frequency-10457801": {
+    "hash": "1e2eb9c98790aac3",
+    "duration": 1.8024375
+  },
+  "zh-frequency-10570094": {
+    "hash": "a5c18c25c251a50f",
+    "duration": 1.3060625
+  },
+  "zh-frequency-415599": {
+    "hash": "ebeba54f74fb949e",
+    "duration": 1.3583125
+  },
+  "zh-frequency-10552168": {
+    "hash": "6f6b4bf2795dbca4",
+    "duration": 1.22775
+  },
+  "zh-frequency-10457866": {
+    "hash": "eec8d3c2385563ad",
+    "duration": 1.5150625
+  },
+  "zh-frequency-10548825": {
+    "hash": "55f42c59646c5635",
+    "duration": 1.7763125
+  },
+  "zh-frequency-421347": {
+    "hash": "93fb22e11e84b3ad",
+    "duration": 1.4105625
+  },
+  "zh-frequency-10457979": {
+    "hash": "c117443142b11933",
+    "duration": 1.5673125
+  },
+  "zh-frequency-10460434": {
+    "hash": "32d849911ef56770",
+    "duration": 1.5673125
+  },
+  "zh-frequency-457644": {
+    "hash": "2cd6851604c0ff8b",
+    "duration": 1.6718125
+  },
+  "zh-frequency-428004": {
+    "hash": "e10223dcdc090319",
+    "duration": 1.4628125
+  },
+  "zh-frequency-10266043": {
+    "hash": "e3308ceab95aeb17",
+    "duration": 1.5673125
+  },
+  "zh-frequency-429322": {
+    "hash": "a603d56cd7f39b20",
+    "duration": 1.4105625
+  },
+  "zh-frequency-426428": {
+    "hash": "a5fa9fd334fa2fda",
+    "duration": 1.6718125
+  },
+  "zh-frequency-427960": {
+    "hash": "33c997cc6e5cec90",
+    "duration": 1.6718125
+  },
+  "zh-frequency-10540451": {
+    "hash": "d4abd45c32e3fcb8",
+    "duration": 1.4105625
+  },
+  "zh-frequency-423156": {
+    "hash": "8f6673389e61d35a",
+    "duration": 1.4105625
+  },
+  "zh-frequency-10449478": {
+    "hash": "89d60750ecfcd1f1",
+    "duration": 1.6195625
+  },
+  "zh-frequency-443619": {
+    "hash": "c75fa84fc786c6ae",
+    "duration": 1.3060625
+  },
+  "zh-frequency-10457912": {
+    "hash": "64bead56a875d330",
+    "duration": 1.7240625
+  },
+  "zh-frequency-10552171": {
+    "hash": "2c717012f9ad81cc",
+    "duration": 1.3583125
+  },
+  "zh-frequency-10513304": {
+    "hash": "bdd9b9a172f58cb2",
+    "duration": 1.071
+  },
+  "zh-frequency-10457843": {
+    "hash": "0fbca0b1568cc7a1",
+    "duration": 1.3583125
+  },
+  "zh-frequency-10552159": {
+    "hash": "5c7e467d4751ae0f",
+    "duration": 1.7763125
+  },
+  "zh-frequency-10269024": {
+    "hash": "21314c9e41f98db0",
+    "duration": 1.4628125
+  },
+  "zh-frequency-10537113": {
+    "hash": "0f1c4143112e4a6e",
+    "duration": 1.6195625
+  },
+  "zh-frequency-426430": {
+    "hash": "1a4aaf1f3675b909",
+    "duration": 1.5150625
   }
 }

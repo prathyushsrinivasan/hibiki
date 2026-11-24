@@ -63,6 +63,55 @@ export default function Guide({
           ? "Hibiki is installed on your phone. Lessons and pitch analysis work offline. Export a backup before uninstalling or clearing app data."
           : "On iPhone, open this app in Safari and choose Share → Add to Home Screen. On Android or desktop, choose Install app from your browser’s menu."}
       </p>
+      <h3 className="credits-heading">Vocabulary sources</h3>
+      <p>
+        The additional 100 words per language are selected by subtitle frequency
+        and availability of licensed native sentence audio. Ranks describe the
+        OpenSubtitles 2018 corpus, rather than a universal top-word list. A
+        sentence can illustrate several words.
+      </p>
+      <p>
+        <a
+          href="https://github.com/hermitdave/FrequencyWords"
+          target="_blank"
+          rel="noreferrer"
+        >
+          FrequencyWords / OpenSubtitles
+        </a>{" "}
+        · CC BY-SA 4.0. Japanese dictionary extracts are the property of the
+        Electronic Dictionary Research and Development Group, used under{" "}
+        <a
+          href="https://www.edrdg.org/edrdg/licence.html"
+          target="_blank"
+          rel="noreferrer"
+        >
+          EDRDG’s CC BY-SA 4.0 licence
+        </a>
+        . Mandarin dictionary extracts:{" "}
+        <a
+          href="https://cc-cedict.org/editor/editor.php?handler=Download"
+          target="_blank"
+          rel="noreferrer"
+        >
+          CC-CEDICT
+        </a>{" "}
+        · CC BY-SA 4.0.
+      </p>
+      <p>
+        Sentence pairs:{" "}
+        <a
+          href="https://www.manythings.org/anki/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          ManyThings / Tatoeba
+        </a>{" "}
+        · CC BY 2.0 FR, with individual authors below. Added sentence audio is
+        CC BY-NC 4.0 and requires noncommercial use. Reading aids for the new
+        sentences are generated from text; follow the actual speaker for
+        pronunciation. Verified Japanese accent diagrams are shown only where
+        available.
+      </p>
       <h3 className="credits-heading">Audio credits</h3>
       {nativeClips.map((c) => (
         <div className="credit" key={c.id}>

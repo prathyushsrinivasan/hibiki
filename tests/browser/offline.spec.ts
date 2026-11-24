@@ -1,4 +1,6 @@
+import { openLibrary } from "./helpers";
 import { test, expect } from "@playwright/test";
+import { frequencyPack } from "./helpers";
 test("production shell, worker, lazy screens, local fonts and audio work offline", async ({
   page,
   context,
@@ -27,12 +29,12 @@ test("production shell, worker, lazy screens, local fonts and audio work offline
     .getByLabel("Practice language", { exact: true })
     .selectOption("zh");
   await expect(page.locator(".record-card .record-button")).toBeEnabled();
-  await page.getByRole("button", { name: "Library", exact: true }).click();
+  await openLibrary(page);
   await expect(page.locator(".library-card").first()).toBeVisible();
   await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(
     page.getByRole("heading", {
-      name: "Your voice belongs here.",
+      name: "No recordings yet.",
       exact: true,
     }),
   ).toBeVisible();
@@ -92,6 +94,7 @@ test("guided word learning, audio, and saved lesson position work offline", asyn
   await expect(
     page.getByRole("button", { name: "Stop word audio", exact: true }),
   ).toBeVisible();
+  await page.locator(".card-speaking > summary").click();
   await expect(
     page.getByRole("button", { name: "Repeat sentence", exact: true }),
   ).toBeEnabled();
@@ -104,4 +107,44 @@ test("guided word learning, audio, and saved lesson position work offline", asyn
   await page.reload();
   await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
   await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
+test("both frequency expansions play their bundled full native sentences offline", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Start learning", exact: true })
+    .click();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload();
+  for (const language of ["ja", "zh"]) {
+    await page
+      .getByLabel("Practice language", { exact: true })
+      .selectOption(language);
+    await page.getByRole("button", { name: "Words", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Study Frequent words 1–10", exact: true })
+      .click();
+    const word = frequencyPack.words.find(
+      (word) => word.language === language,
+    )!;
+    await expect(page.locator(".card-word-front h2")).toHaveText(word.text);
+    await page
+      .getByRole("button", { name: "Listen to native sentence", exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Stop sentence audio", exact: true }),
+    ).toBeVisible();
+    const asset = frequencyPack.clips.find((clip) => clip.id === word.clipId)!;
+    expect(
+      await page.evaluate(async (url) => (await fetch(url)).ok, asset.url),
+    ).toBe(true);
+    await page
+      .getByRole("button", { name: "Save and exit", exact: true })
+      .click();
+  }
 });

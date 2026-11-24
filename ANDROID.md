@@ -1,7 +1,7 @@
 # Hibiki for Android
 
 Hibiki has an installable Android app using Capacitor 8. It packages the word-card
-learning flow, five word sets, 29 attributed audio clips, 16 isolated human word
+learning flow, 25 word sets with 216 words, all attributed context clips, 16 isolated human word
 recordings, fonts, audio workers, and local storage inside
 the APK. It does not load a hosted website and works offline from its first
 launch. The interface uses React inside Android System WebView; the Android
@@ -87,11 +87,13 @@ chunked export. Bridge simulation does not test Android permissions or plugins
 on a real phone. The Android CI job builds and lints the native project and
 uploads a debug APK artifact. See `DEVICE_TESTING.md` for device acceptance.
 
-Local verification on November 24, 2026: debug APK compilation and Android lint
-passed; APK signature verification passed; the packaged app contains all 29 WAV
-library/context clips, all 16 isolated words, both audio workers, and the word-card
-learning flow. Packaged web files match the final production build. Physical
-Android device testing remains pending.
+The current APK is rebuilt with the simplified three-tab interface, 25 word
+sets, and the frequency expansion. Physical Android device testing remains pending.
+See the build output for local compilation/lint results.
+
+November 24, 2026 validation: debug compilation, Android lint, and APK signature
+verification passed. The APK includes all 192 WAVs (176 library/context clips and
+16 isolated starter words), and every packaged web file matches `dist/` exactly.
 
 The generated APK uses Android's development signing key. For Google Play,
 configure your own release signing key in Android Studio and use Build > Generate

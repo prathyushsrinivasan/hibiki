@@ -56,8 +56,11 @@ test("every starter word has its own human audio and a distinct complete context
     readFileSync(new URL("../src/samples.json", import.meta.url), "utf8"),
   );
   const clips = new Map(samples.map((clip: { id: string }) => [clip.id, clip]));
-  assert.equal(Object.keys(audio).length, words.length);
-  for (const word of words) {
+  assert.equal(
+    Object.keys(audio).length,
+    words.filter((word) => !word.frequencyRank).length,
+  );
+  for (const word of words.filter((word) => !word.frequencyRank)) {
     const isolated = audio[word.id];
     assert.equal(isolated.kind, "human");
     assert.match(isolated.source, /^https:\/\//);
@@ -187,7 +190,7 @@ test("review sessions only contain due words in the chosen language", () => {
   ]);
 });
 test("pitch diagrams preserve mora count and distinguish a final drop from heiban", () => {
-  for (const word of words) {
+  for (const word of words.filter((word) => !word.frequencyRank)) {
     if (word.language === "ja") {
       const pattern = japaneseAccents[word.id];
       assert.ok(pattern);
@@ -284,4 +287,25 @@ test("restored cards reject invalid IDs, wrong-language paused sessions, and dup
   for (const expression of expressions)
     for (const id of expression.wordIds)
       assert.ok(expressionById.has(expression.id) && wordById.has(id));
+});
+
+test("new ten-word sets advance to unseen words and respect one word goal including due reviews", () => {
+  let state = {
+    ...emptyLearning(),
+    onboarding: { level: "starting" as const, dailyWords: 3 as const },
+  };
+  const set = wordSets.find((set) => set.id === "ja-frequency-01")!;
+  state = startLesson(state, set.id, now, "frequency-first");
+  const first = state.active!.steps.map((step) => step.targetId);
+  for (let i = 0; i < 3; i++)
+    state = advanceLesson(state, "correct", now + i, false, "good");
+  state = startLesson(state, set.id, now + 1000, "frequency-second");
+  assert.equal(state.active!.steps.length, 3);
+  assert.ok(
+    state.active!.steps.every((step) => !first.includes(step.targetId)),
+  );
+  state = endLesson(state, "ja");
+  state = startLesson(state, set.id, now + 2 * DAY, "frequency-review");
+  assert.equal(state.active!.steps.length, 3);
+  assert.ok(state.active!.steps.every((step) => step.review));
 });

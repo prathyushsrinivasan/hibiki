@@ -2,16 +2,13 @@ import {
   ArrowRight,
   BookOpen,
   Check,
-  Clock3,
   Headphones,
   Layers3,
-  RefreshCw,
   Search,
-  Sparkles,
   Sprout,
   Volume2,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   expressions,
   expressionById,
@@ -33,6 +30,9 @@ import wordAudio from "../word-audio.json";
 const isolatedById: Record<string, { url: string }> = wordAudio;
 
 type Props = {
+  browse?: boolean;
+  onBrowse: () => void;
+  onAudio: () => void;
   state: LearningState;
   language: LearningLanguage;
   saving: boolean;
@@ -53,54 +53,42 @@ export function LearningEvidence({
   const evidence = learningEvidence(state, language);
   return (
     <section className="learning-evidence" aria-label="Learning evidence">
-      <div className="learning-section-heading">
-        <div>
-          <span className="learning-kicker">EVIDENCE OF LEARNING</span>
-          <h2>More than a practice score.</h2>
-        </div>
-        <Sprout size={25} />
-      </div>
+      <h2>Your learning</h2>
       <div className="evidence-grid">
         {[
-          [
-            evidence.encountered,
-            "Words encountered",
-            "Words reviewed on cards",
-          ],
-          [evidence.recalled, "Words recalled", "Your flashcard self-checks"],
-          [
-            new Set(
-              state.events
-                .filter(
-                  (event) =>
-                    event.kind === "imitation" &&
-                    event.source === "recording" &&
-                    event.outcome === "practiced" &&
-                    event.setId.startsWith(language + "-"),
-                )
-                .map((event) => event.targetId),
-            ).size,
-            "Sentences repeated",
-            "Saved audio comparisons",
-          ],
-          [
-            evidence.sessions,
-            "Sessions completed",
-            "Small, consistent practice",
-          ],
-        ].map(([count, label, note]) => (
+          [evidence.encountered, "Words reviewed"],
+          [dueWords(state, language).length, "Due for review"],
+          [evidence.sessions, "Sessions completed"],
+        ].map(([count, label]) => (
           <div key={label}>
             <strong>{count}</strong>
             <span>{label}</span>
-            <small>{note}</small>
           </div>
         ))}
       </div>
-      <p className="learning-muted">
-        Card ratings track your own recall. Recorded sentence comparisons
-        describe pitch and pace; they do not establish word accuracy or
-        comprehension.
-      </p>
+      {state.sessions.some((session) =>
+        session.setId.startsWith(language + "-"),
+      ) && (
+        <div className="recent-sessions">
+          <h3>Recent sessions</h3>
+          <ul>
+            {state.sessions
+              .filter((session) => session.setId.startsWith(language + "-"))
+              .slice(-5)
+              .reverse()
+              .map((session) => (
+                <li key={session.id}>
+                  <span>
+                    {wordSets.find((set) => set.id === session.setId)?.title}
+                  </span>
+                  <time dateTime={new Date(session.finishedAt).toISOString()}>
+                    {new Date(session.finishedAt).toLocaleDateString()}
+                  </time>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
@@ -114,7 +102,7 @@ function SetCard({
   const seen = set.wordIds.filter(
     (id) => wordMemory(state.events, id).seen,
   ).length;
-  const completed = state.sessions.some((session) => session.setId === set.id);
+  const completed = seen === set.wordIds.length;
   return (
     <article className="word-set-card">
       <div className="set-card-top">
@@ -129,7 +117,7 @@ function SetCard({
           ) : seen ? (
             "In progress"
           ) : (
-            "Starter set"
+            "Word set"
           )}
         </span>
       </div>
@@ -158,7 +146,12 @@ function SetCard({
 }
 
 export default function LearningHub(p: Props) {
-  const [tab, setTab] = useState<"today" | "sets" | "words">("today");
+  const [tab, setTab] = useState<"today" | "sets" | "words">(
+    p.browse ? "sets" : "today",
+  );
+  useEffect(() => {
+    setTab(p.browse ? "sets" : "today");
+  }, [p.browse]);
   const [level, setLevel] = useState<"starting" | "some">(
     p.state.onboarding?.level ?? "starting",
   );
@@ -170,12 +163,8 @@ export default function LearningHub(p: Props) {
   const [expandedWord, setExpandedWord] = useState("");
   const due = dueWords(p.state, p.language, p.now);
   const recommended = recommendedSet(p.state, p.language, p.now);
-  const evidence = learningEvidence(p.state, p.language);
   const ownSets = wordSets.filter((set) => set.language === p.language);
-  const knownWords = words.filter(
-    (word) =>
-      word.language === p.language && wordMemory(p.state.events, word.id).seen,
-  );
+  const knownWords = words.filter((word) => word.language === p.language);
   const visibleWords = knownWords.filter(
     (word) =>
       (!onlyDue || due.some((w) => w.id === word.id)) &&
@@ -183,18 +172,14 @@ export default function LearningHub(p: Props) {
         .toLowerCase()
         .includes(search.toLowerCase()),
   );
-  if (!p.state.onboarding)
+  if (!p.state.onboarding && !p.browse)
     return (
       <section className="learning-onboarding">
         <span className="onboarding-icon">
           <Sprout size={32} />
         </span>
         <span className="learning-kicker">MAKE YOURSELF AT HOME</span>
-        <h2>
-          A few words today.
-          <br />
-          More possibilities tomorrow.
-        </h2>
+        <h2>Learn with real voices.</h2>
         <p>
           Learn common words, hear them in useful expressions, then try them in
           everyday situations.
@@ -221,9 +206,7 @@ export default function LearningHub(p: Props) {
           </div>
         </fieldset>
         <fieldset>
-          <legend>
-            How many words would you like to focus on per session?
-          </legend>
+          <legend>Your daily word goal</legend>
           <div className="goal-options">
             {([3, 5, 8] as const).map((n) => (
               <button
@@ -235,9 +218,7 @@ export default function LearningHub(p: Props) {
               </button>
             ))}
           </div>
-          <small>
-            Sessions use up to this many words, depending on the set.
-          </small>
+          <small>Each session works toward this goal at your own pace.</small>
         </fieldset>
         <button
           className="button primary"
@@ -254,22 +235,28 @@ export default function LearningHub(p: Props) {
     );
   return (
     <div className="learning-hub">
-      <nav className="learning-tabs" aria-label="Learning sections">
-        {[
-          ["today", "Today"],
-          ["sets", "Word sets"],
-          ["words", "My words"],
-        ].map(([id, label]) => (
-          <button
-            key={id}
-            aria-current={tab === id ? "page" : undefined}
-            onClick={() => setTab(id as typeof tab)}
-          >
-            {label}
-            {id === "words" && <span>{evidence.encountered}</span>}
-          </button>
-        ))}
-      </nav>
+      {p.browse && (
+        <nav className="learning-tabs" aria-label="Learning sections">
+          {[
+            ["sets", "Word sets"],
+            ["words", "All words"],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              aria-current={tab === id ? "page" : undefined}
+              onClick={() => setTab(id as typeof tab)}
+            >
+              {label}
+              {id === "words" && <span>{knownWords.length}</span>}
+            </button>
+          ))}
+        </nav>
+      )}
+      {p.browse && (
+        <button className="button secondary" onClick={p.onAudio}>
+          Your audio
+        </button>
+      )}
       <details className="learning-preferences">
         <summary>Learning preferences</summary>
         <div>
@@ -284,7 +271,7 @@ export default function LearningHub(p: Props) {
             </select>
           </label>
           <label>
-            Words per session
+            Daily word goal
             <select
               value={goal}
               onChange={(e) => setGoal(Number(e.target.value) as typeof goal)}
@@ -305,11 +292,11 @@ export default function LearningHub(p: Props) {
           </button>
         </div>
         <p className="learning-muted">
-          Word limits apply to your next session. Starter sets may contain fewer
+          Your next session uses up to this many words. Sets may contain fewer
           words.
         </p>
       </details>
-      {p.state.active && (
+      {p.browse && p.state.active && (
         <div className="resume-notice">
           <span>
             <strong>You have a lesson in progress.</strong> Your place is saved,
@@ -332,129 +319,63 @@ export default function LearningHub(p: Props) {
         </div>
       )}
       {tab === "today" && (
-        <>
-          <section className="learning-hero">
-            <div className="hero-copy">
-              <span className="learning-kicker">
-                <Sparkles size={15} /> YOUR NEXT SMALL STEP
-              </span>
-              <h2>
-                Words you’ll meet.
-                <br />
-                Language you’ll use.
-              </h2>
-              <p>
-                {recommended.subtitle}. Hear common words come to life, one
-                useful situation at a time.
-              </p>
-              <button
-                className="button"
-                disabled={p.saving}
-                onClick={() =>
-                  p.state.active ? p.onResume() : p.onStart(recommended.id)
-                }
-              >
-                {p.state.active
-                  ? "Continue your session"
-                  : "Start today’s session"}
-                <ArrowRight size={18} />
-              </button>
-              <span className="hero-session-note">
-                <Clock3 size={14} /> Go at your own pace · Audio included
-                offline
-              </span>
-            </div>
-            <div className="hero-word-stack" aria-hidden="true">
-              <span className="hero-card-label">FROM A WORD</span>
-              <div className="hero-word" lang={p.language}>
-                {wordById.get(recommended.wordIds[0])!.text}
-                <small>{wordById.get(recommended.wordIds[0])!.meaning}</small>
-              </div>
-              <ArrowRight size={22} />
-              <span className="hero-card-label">TO A REAL MOMENT</span>
-              <p>{recommended.title}</p>
-              <div className="hero-dots">
-                <i />
-                <i />
-                <i />
-              </div>
-            </div>
-          </section>
-          <div className="learning-stats">
-            <div>
-              <strong>{evidence.encountered}</strong>
-              <span>words encountered</span>
-            </div>
-            <div>
-              <strong>{due.length}</strong>
-              <span>ready to review</span>
-            </div>
-            <div>
-              <strong>{evidence.sessions}</strong>
-              <span>sessions completed</span>
-            </div>
+        <section className="today-session" aria-label="Today’s learning">
+          <div>
+            <h2>
+              {p.state.active
+                ? "Continue your session"
+                : due.length
+                  ? "Ready to review"
+                  : recommended.title}
+            </h2>
+            <p>
+              {
+                new Set(
+                  p.state.events
+                    .filter(
+                      (e) =>
+                        e.targetType === "word" &&
+                        e.outcome !== "skipped" &&
+                        e.setId.startsWith(p.language + "-") &&
+                        new Date(e.date).toDateString() ===
+                          new Date(p.now).toDateString(),
+                    )
+                    .map((e) => e.targetId),
+                ).size
+              }{" "}
+              of {p.state.onboarding?.dailyWords ?? 3} words today ·{" "}
+              {due.length} due for review
+            </p>
           </div>
-          {due.length > 0 && (
-            <section className="review-callout">
-              <span className="set-icon">
-                <RefreshCw size={22} />
-              </span>
-              <div>
-                <h3>Bring a few words back.</h3>
-                <p>
-                  {due.length} familiar{" "}
-                  {due.length === 1 ? "word is" : "words are"} ready for another
-                  encounter.
-                </p>
-              </div>
-              <button
-                className="button secondary"
-                disabled={p.saving || !!p.state.active}
-                onClick={() => p.onStart(recommended.id, true)}
-              >
-                Review words
-              </button>
-            </section>
-          )}
-          <div className="learning-section-heading">
-            <div>
-              <span className="learning-kicker">YOUR LEARNING PATH</span>
-              <h2>Small sets. Useful connections.</h2>
-            </div>
-            <button className="learning-link" onClick={() => setTab("sets")}>
-              All word sets <ArrowRight size={17} />
+          <div className="today-actions">
+            <button
+              className="button primary"
+              disabled={p.saving}
+              onClick={() =>
+                p.state.active
+                  ? p.onResume()
+                  : p.onStart(recommended.id, due.length > 0)
+              }
+            >
+              {p.state.active
+                ? "Continue your session"
+                : "Start today’s session"}
+              <ArrowRight size={17} />
+            </button>
+            <button className="button secondary" onClick={p.onBrowse}>
+              Browse words
             </button>
           </div>
-          <div className="word-set-grid">
-            {ownSets.slice(0, 2).map((set) => (
-              <SetCard key={set.id} set={set} {...p} />
-            ))}
-          </div>
-          <section className="learning-path" aria-label="How a session works">
-            {[
-              ["01", "Word audio", "Hear the word on its own"],
-              ["02", "Native sentence", "Hear it in context"],
-              ["03", "Repeat", "Compare pitch and pace"],
-              ["04", "Reveal & rate", "Meaning, then your recall"],
-            ].map(([n, title, note]) => (
-              <div key={n}>
-                <span>{n}</span>
-                <strong>{title}</strong>
-                <p>{note}</p>
-              </div>
-            ))}
-          </section>
-        </>
+        </section>
       )}
       {tab === "sets" && (
         <>
           <div className="learning-section-heading">
             <div>
               <span className="learning-kicker">COMMON WORDS IN CONTEXT</span>
-              <h2>Choose a small place to begin.</h2>
+              <h2>Word sets</h2>
               <p className="learning-muted">
-                A curated starter selection of common-use words and chunks. More
-                situations will grow from the same words.
+                Build on common words through full sentences and real voices.
               </p>
             </div>
             <Layers3 size={26} />
@@ -471,7 +392,7 @@ export default function LearningHub(p: Props) {
           <div className="learning-section-heading">
             <div>
               <span className="learning-kicker">YOUR GROWING VOCABULARY</span>
-              <h2>Familiar words, new connections.</h2>
+              <h2>Vocabulary</h2>
             </div>
           </div>
           <div className="word-search">
@@ -527,25 +448,29 @@ export default function LearningHub(p: Props) {
                   </span>
                   <span>{word.meaning}</span>
                   <span className="learning-pill">
-                    {memory.due <= p.now
+                    {memory.seen && memory.due <= p.now
                       ? "Due for review"
                       : memory.recalled
                         ? "Recalled · self-check"
                         : memory.recognized
                           ? "Recognized"
-                          : "Encountered"}
+                          : memory.seen
+                            ? "Encountered"
+                            : "New"}
                   </span>
                 </button>
                 {expandedWord === word.id && (
                   <div className="word-connections">
-                    <button
-                      className="button secondary"
-                      onClick={() =>
-                        p.onWordListen(isolatedById[word.id].url, word.id)
-                      }
-                    >
-                      <Volume2 size={17} /> Listen to word
-                    </button>
+                    {isolatedById[word.id] && (
+                      <button
+                        className="button secondary"
+                        onClick={() =>
+                          p.onWordListen(isolatedById[word.id].url, word.id)
+                        }
+                      >
+                        <Volume2 size={17} /> Listen to word
+                      </button>
+                    )}
                     <WordProsody word={word} />
                     <p>
                       Meet this word in {examples.length}{" "}

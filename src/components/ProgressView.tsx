@@ -1,12 +1,9 @@
 import { ChartNoAxesCombined, Download, Play, Trash2 } from "lucide-react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { practiceStats } from "../practice";
 import type { Attempt } from "../storage";
 import { attemptPage } from "../storage";
 type Props = {
   attempts: Attempt[];
-  goal: number;
-  goalMode: "attempts" | "minutes";
   onPlay: (a: Attempt) => void;
   onOpen: (a: Attempt) => void;
   onDownload: (a: Attempt) => void;
@@ -92,12 +89,7 @@ function ProgressView(p: Props) {
       if (request === pageRequest.current) setPageBusy(false);
     }
   }
-  const days = practiceStats(attempts),
-    saved = attempts.filter((a) => a.saved !== false),
-    totalSeconds = saved.reduce((n, a) => n + a.analysis.duration, 0);
-  const series = [...saved].reverse().slice(-20),
-    scored = saved.filter((a) => a.result),
-    best = scored.reduce((v, a) => Math.max(v, a.result!.overall), 0);
+  const saved = attempts.filter((a) => a.saved !== false);
   const phrases = [
     ...new Map(
       p.attempts
@@ -141,128 +133,9 @@ function ProgressView(p: Props) {
           </select>
         </label>
         <button className="button secondary" onClick={p.onSettings}>
-          Goals and backup
+          Backup and settings
         </button>
       </div>
-      <div className="progress-stats">
-        <div>
-          <span>SAVED RECORDINGS</span>
-          <strong>{saved.length}</strong>
-          <p>{attempts.length - saved.length} unsaved in this session</p>
-        </div>
-        <div>
-          <span>BEST COMPARISON</span>
-          <strong>{scored.length ? `${best}%` : "—"}</strong>
-          <p>Pitch shape and speaking pace</p>
-        </div>
-        <div>
-          <span>PRACTICE TIME</span>
-          <strong>
-            {(totalSeconds / 60).toFixed(1)}
-            <small> min</small>
-          </strong>
-          <p>
-            Daily goal: {p.goal} {p.goalMode}
-          </p>
-        </div>
-      </div>
-      <div className="trend-grid">
-        <section className="trend-card">
-          <h3>Your last 7 days</h3>
-          <div className="activity-days">
-            {days.map((d) => (
-              <div key={d.date.toISOString()}>
-                <div
-                  className="activity-bar"
-                  style={{
-                    height: `${Math.max(5, (d.count / Math.max(1, ...days.map((x) => x.count))) * 80)}px`,
-                  }}
-                />
-                <strong>{d.count}</strong>
-                <span>{d.label}</span>
-              </div>
-            ))}
-          </div>
-          <p>{days.reduce((n, d) => n + d.count, 0)} attempts this week</p>
-        </section>
-        <section className="trend-card">
-          <h3>Pitch and pace over time</h3>
-          {series.length > 1 ? (
-            <>
-              <svg
-                viewBox="0 0 500 130"
-                role="img"
-                aria-label={`Last ${series.length} attempts. Solid green pitch score; dashed orange pace score.`}
-              >
-                {[0, 50, 100].map((v) => (
-                  <g key={v}>
-                    <line
-                      x1="35"
-                      x2="490"
-                      y1={110 - v}
-                      y2={110 - v}
-                      stroke="#d5ddcf"
-                    />
-                    <text x="0" y={114 - v}>
-                      {v}
-                    </text>
-                  </g>
-                ))}
-                {(["pitch", "timing"] as const).map((key, index) => (
-                  <polyline
-                    key={key}
-                    points={series
-                      .flatMap((a, i) =>
-                        a.result
-                          ? [
-                              `${35 + (i * 455) / (series.length - 1)},${110 - a.result[key]}`,
-                            ]
-                          : [],
-                      )
-                      .join(" ")}
-                    fill="none"
-                    stroke={index ? "#b85d37" : "#35704e"}
-                    strokeWidth="3"
-                    strokeDasharray={index ? "6 3" : undefined}
-                  />
-                ))}
-              </svg>
-              <p>
-                Green: pitch · dashed orange: pace. Comparing the same phrase
-                gives the clearest trend.
-              </p>
-            </>
-          ) : (
-            <p>Save two attempts to see a trend.</p>
-          )}
-        </section>
-      </div>
-      {phrase !== "all" && saved.length > 0 && (
-        <div className="comparison-history">
-          <h3>Hear your progress</h3>
-          {[
-            ["First", saved.at(-1)],
-            ["Latest", saved[0]],
-            [
-              "Best",
-              [...scored].sort(
-                (a, b) => b.result!.overall - a.result!.overall,
-              )[0],
-            ],
-          ].map(([label, entry]) => {
-            const a = entry as Attempt | undefined;
-            return a ? (
-              <button
-                key={label as string}
-                className="button secondary"
-                onClick={() => p.onOpen(a)}
-              >
-                {label as string}: {a.result?.overall ?? "—"}% · open comparison
-              </button>
-            ) : null;
-          })}
-        </div>
-      )}
       {pageError && <p role="status">{pageError}</p>}
       <section className="history-panel">
         <div className="aside-title">
@@ -272,10 +145,10 @@ function ProgressView(p: Props) {
         {!attempts.length ? (
           <div className="empty-state">
             <ChartNoAxesCombined size={36} />
-            <h3>Your voice belongs here.</h3>
+            <h3>No recordings yet.</h3>
             <p>Record a phrase to start your practice journal.</p>
             <button className="button primary" onClick={p.onStart}>
-              Start practicing
+              Start learning
             </button>
           </div>
         ) : (

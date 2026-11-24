@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { frequencyPack } from "./helpers";
 
 async function setup(page: Page) {
   await page.goto("/");
@@ -21,6 +22,12 @@ async function compareAndReveal(
   page: Page,
   file = "public/audio/ja-context-greeting.wav",
 ) {
+  if (
+    !(await page
+      .locator(".card-speaking")
+      .evaluate((e) => (e as HTMLDetailsElement).open))
+  )
+    await page.locator(".card-speaking > summary").click();
   await expect(
     page.getByRole("button", { name: "Repeat sentence", exact: true }),
   ).toBeEnabled();
@@ -34,14 +41,14 @@ async function compareAndReveal(
   await page.getByRole("button", { name: "Show meaning", exact: true }).click();
   await expect(page.locator(".card-back")).toBeVisible();
 }
-test("a card has separate human audio, native context, comparison before meaning, and four ratings", async ({
+test("a card has human audio, native context, optional comparison, and four ratings", async ({
   page,
 }) => {
   await start(page);
   await expect(page.locator(".quiz-choices")).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Show meaning", exact: true }),
-  ).toBeDisabled();
+  ).toBeEnabled();
   await page
     .getByRole("button", { name: "Listen to word", exact: true })
     .click();
@@ -90,6 +97,7 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
   await expect(
     page.getByRole("button", { name: "Continue your session", exact: true }),
   ).toHaveCount(0);
+  await page.getByRole("button", { name: "Words", exact: true }).click();
   await page.getByRole("button", { name: "Word sets", exact: true }).click();
   await page
     .getByRole("button", { name: "Study First connections", exact: true })
@@ -105,7 +113,7 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
     .getByLabel("Practice language", { exact: true })
     .selectOption("ja");
   await page
-    .getByRole("button", { name: "Resume lesson", exact: true })
+    .getByRole("button", { name: "Continue your session", exact: true })
     .click();
   await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
   await page
@@ -153,6 +161,7 @@ test("real recording cancellation releases the microphone and leaves the meaning
   page,
 }) => {
   await start(page);
+  await page.locator(".card-speaking > summary").click();
   await page
     .getByRole("button", { name: "Repeat sentence", exact: true })
     .click();
@@ -162,7 +171,7 @@ test("real recording cancellation releases the microphone and leaves the meaning
   ).toBeEnabled();
   await expect(
     page.getByRole("button", { name: "Show meaning", exact: true }),
-  ).toBeDisabled();
+  ).toBeEnabled();
   await expect(page.locator(".card-back")).toHaveCount(0);
 });
 test("backups retain both language sessions and reject invalid paused-session data atomically", async ({
@@ -216,13 +225,13 @@ test("language treatments and prosody cards fit phones and pass accessibility ch
 }) => {
   await setup(page);
   const japanese = await page
-    .locator(".learning-hero")
+    .locator(".today-session .primary")
     .evaluate((e) => getComputedStyle(e).backgroundColor);
   await page
     .getByLabel("Practice language", { exact: true })
     .selectOption("zh");
   const chinese = await page
-    .locator(".learning-hero")
+    .locator(".today-session .primary")
     .evaluate((e) => getComputedStyle(e).backgroundColor);
   expect(chinese).not.toBe(japanese);
   await page
@@ -244,4 +253,69 @@ test("language treatments and prosody cards fit phones and pass accessibility ch
       (v) => v.impact === "critical" || v.impact === "serious",
     ),
   ).toEqual([]);
+});
+
+test("a compact card can be reviewed without requesting the microphone", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    (window as any).microphoneRequests = 0;
+    navigator.mediaDevices.getUserMedia = async () => {
+      (window as any).microphoneRequests++;
+      throw new Error("Microphone access should be optional");
+    };
+  });
+  await start(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".mobile-nav button")).toHaveCount(3);
+  expect(
+    await page.locator("main").evaluate((element) => element.scrollHeight),
+  ).toBeLessThan(1000);
+  await expect(page.locator(".sentence-practice")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show meaning", exact: true }).click();
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
+  expect(await page.evaluate(() => (window as any).microphoneRequests)).toBe(0);
+  const state = await page.evaluate(async () =>
+    (await import("/src/storage.ts")).loadLearning(),
+  );
+  expect(
+    state.events.filter((event) => event.kind === "imitation"),
+  ).toHaveLength(0);
+});
+
+test("each frequency expansion has playable native context and no fabricated isolated audio", async ({
+  page,
+}) => {
+  await setup(page);
+  for (const language of ["ja", "zh"]) {
+    await page
+      .getByLabel("Practice language", { exact: true })
+      .selectOption(language);
+    await page.getByRole("button", { name: "Words", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Study Frequent words 1–10", exact: true })
+      .click();
+    const word = frequencyPack.words.find(
+      (word) => word.language === language,
+    )!;
+    await expect(page.locator(".card-word-front h2")).toHaveText(word.text);
+    await expect(
+      page.getByRole("button", { name: "Listen to word", exact: true }),
+    ).toHaveCount(0);
+    await page
+      .getByRole("button", { name: "Listen to native sentence", exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Stop sentence audio", exact: true }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Show meaning", exact: true })
+      .click();
+    await expect(page.locator(".card-back")).toContainText(word.meaning);
+    await page.getByRole("button", { name: /^Good/ }).click();
+    await page
+      .getByRole("button", { name: "Save and exit", exact: true })
+      .click();
+  }
 });
