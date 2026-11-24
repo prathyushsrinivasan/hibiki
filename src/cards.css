@@ -1,0 +1,486 @@
+.app-shell[data-language="ja"] {
+  --card-accent: #496d55;
+  --card-tint: #f0f5e9;
+  --card-border: #d2dfc6;
+}
+.app-shell[data-language="zh"] {
+  --card-accent: #9a4b35;
+  --card-tint: #faf0e6;
+  --card-border: #e6c9b6;
+}
+.app-shell[data-language="zh"] .learning-hero {
+  background: #603c35;
+}
+.app-shell[data-language="zh"] .brand-icon {
+  background: #603c35;
+  color: #f2d3a2;
+}
+.app-shell[data-language="zh"] .mobile-nav .active {
+  color: #783e31;
+}
+.app-shell[data-language="zh"] .hero-word-stack {
+  background: #775047;
+  border-color: #a47d6b;
+}
+.app-shell[data-language="zh"] .hero-copy .button {
+  background: #f2d3a2;
+  color: #492c27;
+}
+.app-shell[data-language="zh"] .learning-hero .learning-kicker {
+  color: #f2d3a2;
+}
+.app-shell[data-language="zh"] .nav-item.selected {
+  background: #f5e9df;
+  color: #6e3d2e;
+}
+.app-shell[data-language="zh"] .set-icon,
+.app-shell[data-language="zh"] .onboarding-icon {
+  background: #f5e9df;
+  color: #924832;
+}
+.app-shell[data-language="zh"] .learning-tabs button[aria-current] {
+  border-color: #9a4b35;
+  color: #743d2f;
+}
+.app-shell[data-language="zh"] .learning-kicker {
+  color: #7f4433;
+}
+.app-shell[data-language="zh"] .learning-link {
+  color: #84432f;
+}
+.app-shell[data-language="zh"] .button.primary {
+  background: #783e31;
+  color: #fffefa;
+}
+.app-shell[data-language="zh"] .word-preview span,
+.app-shell[data-language="zh"] .learning-pill {
+  background: #f9eee2;
+  color: #744d3a;
+  border-color: #ead2bd;
+}
+.word-study-card {
+  border-top: 4px solid var(--card-accent);
+}
+.word-prosody summary {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 11px;
+  color: #586b60;
+  width: fit-content;
+}
+.word-prosody details {
+  margin-top: 10px;
+}
+.japanese-prosody > svg {
+  height: 105px;
+  margin: 10px auto;
+}
+.word-prosody {
+  padding: 17px;
+}
+@media (min-width: 1100px) {
+  .word-study-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 28px;
+    row-gap: 18px;
+  }
+  .word-study-card > .card-word-heading {
+    grid-column: 1 / -1;
+  }
+  .word-study-card > .card-word-front {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 10px 0;
+  }
+  .word-study-card > .card-word-front h2 {
+    font-size: 44px;
+  }
+  .word-study-card > .card-isolated {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 15px;
+  }
+  .word-study-card > .word-prosody {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+    align-self: start;
+  }
+  .word-study-card > .card-native-example {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    margin: 0;
+    padding: 10px 0;
+    border: 0;
+  }
+  .word-study-card > .sentence-practice {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    padding-top: 17px;
+  }
+  .word-study-card > .card-reveal,
+  .word-study-card > .card-back,
+  .word-study-card > .lesson-credits {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+  .word-study-card .card-example-text {
+    font-size: 23px;
+  }
+  .word-study-card .card-isolated .card-step-title {
+    flex-basis: 100%;
+  }
+}
+.card-word-heading {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.card-word-front {
+  text-align: center;
+  padding: 24px 15px 30px;
+}
+.card-word-front h2 {
+  font-size: clamp(42px, 7vw, 68px);
+  line-height: 1.4;
+  margin: 10px 0;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+.card-word-front > span {
+  font-size: 18px;
+  color: #586b60;
+}
+.card-step-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.card-step-title > span {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--card-tint);
+  color: var(--card-accent);
+  border: 1px solid var(--card-border);
+  font-size: 11px;
+  font-weight: 700;
+}
+.card-step-title h3 {
+  font-size: 16px;
+  font-weight: 650;
+}
+.card-isolated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  padding: 20px;
+  background: var(--card-tint);
+  border: 1px solid var(--card-border);
+  border-radius: 11px;
+}
+.card-isolated .card-step-title {
+  margin: 0;
+  flex: 1;
+  min-width: 170px;
+}
+.card-isolated > small {
+  display: block;
+  flex-basis: 100%;
+  color: #586b60;
+  font-size: 11px;
+}
+.word-prosody {
+  padding: 22px 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 11px;
+  margin: 20px 0;
+  background: #fffefa;
+  color: var(--card-accent);
+}
+.japanese-prosody > svg {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  height: 140px;
+  margin: 15px auto 10px;
+  overflow: visible;
+}
+.word-prosody svg text {
+  fill: currentColor;
+}
+.word-prosody > strong {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  margin: 10px 0 14px;
+}
+.word-prosody p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #586b60;
+  margin: 10px 0;
+}
+.word-prosody small {
+  display: block;
+  color: #586b60;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.tone-syllables {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 18px 0;
+}
+.tone-syllables > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+}
+.tone-syllables strong {
+  font-size: 32px;
+  color: #583e34;
+}
+.tone-syllables span {
+  font-size: 18px;
+  margin: 6px 0;
+}
+.tone-syllables svg {
+  width: 96px;
+  height: 80px;
+}
+.tone-context {
+  padding: 15px;
+  background: var(--card-tint);
+  border-radius: 9px;
+  margin-top: 16px;
+}
+.tone-context > strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.tone-context > span {
+  display: block;
+  font-size: 18px;
+  color: #794531;
+}
+.tone-context p {
+  margin-bottom: 0;
+}
+.card-native-example,
+.sentence-practice {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+  margin-top: 28px;
+}
+.card-example-text {
+  font-size: 26px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.card-example-reading {
+  font-size: 14px;
+  color: #586b60;
+  margin: 4px 0 16px;
+}
+.card-native-example > .button {
+  display: flex;
+  margin-top: 8px;
+}
+.sentence-practice > p {
+  font-size: 13px;
+  color: #586b60;
+  line-height: 1.8;
+}
+.inline-record-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+.card-record-status {
+  padding: 13px;
+  background: var(--card-tint);
+  color: var(--card-accent);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.card-record-status meter {
+  max-width: 160px;
+  display: block;
+  width: 100%;
+  margin-bottom: 7px;
+}
+.card-audio-error {
+  padding: 15px;
+  background: #fcf0e6;
+  border: 1px solid #e3c9b1;
+  border-radius: 9px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+.card-comparison {
+  padding: 24px;
+  background: var(--card-tint);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  margin: 22px 0;
+}
+.comparison-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.comparison-score > strong {
+  font:
+    650 44px "Manrope",
+    sans-serif;
+  color: var(--card-accent);
+}
+.comparison-score small {
+  font-size: 22px;
+}
+.comparison-score > span {
+  font-size: 13px;
+  font-weight: 650;
+}
+.comparison-dimensions {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.comparison-dimensions strong {
+  margin-left: 5px;
+}
+.card-comparison > p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #586b60;
+  margin: 14px 0 3px;
+}
+.card-comparison summary,
+.card-reveal summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  width: fit-content;
+}
+.card-reveal {
+  padding-top: 25px;
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+}
+.card-reveal > .button {
+  width: 100%;
+  justify-content: center;
+}
+.card-reveal p {
+  font-size: 12px;
+  color: #586b60;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+.card-back {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+.card-back > h3 {
+  font:
+    650 25px "Manrope",
+    sans-serif;
+  margin: 15px 0;
+}
+.card-sentence-meaning {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.anki-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+.anki-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--card-border);
+  background: var(--card-tint);
+  padding: 15px 8px;
+  border-radius: 9px;
+  min-height: 92px;
+}
+.anki-rating strong {
+  font-size: 14px;
+}
+.anki-rating small {
+  font-size: 10px;
+  color: #586b60;
+}
+.rating-again {
+  background: #fcf0e8;
+  border-color: #e6c7b3;
+}
+.rating-hard {
+  background: #f8f3e1;
+  border-color: #e2d5a6;
+}
+.rating-easy {
+  background: #eaf0f5;
+  border-color: #c6d5e0;
+}
+@media (max-width: 760px) {
+  .card-word-front {
+    padding: 20px 8px;
+  }
+  .card-word-front h2 {
+    font-size: 46px;
+  }
+  .card-isolated {
+    padding: 16px;
+  }
+  .card-isolated .card-step-title {
+    flex-basis: 100%;
+  }
+  .word-prosody {
+    padding: 18px 14px;
+  }
+  .card-example-text {
+    font-size: 22px;
+  }
+  .card-comparison {
+    padding: 20px 15px;
+  }
+  .anki-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inline-record-controls > .button {
+    width: 100%;
+    justify-content: center;
+  }
+}

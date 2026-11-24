@@ -6,6 +6,7 @@ import {
   CircleHelp,
   Flame,
   Library,
+  Sprout,
   Mic,
   Pause,
   Play,
@@ -44,6 +45,21 @@ import {
 } from "./storage";
 import { usePlayback } from "./usePlayback";
 import { useRecorder } from "./useRecorder";
+import { useLearning } from "./useLearning";
+import {
+  activateSession,
+  activeSession,
+  advanceLesson,
+  endLesson,
+  startLesson,
+} from "./learning";
+import type { LearningEvent } from "./learning";
+import LearningHub, {
+  LearningEvidence,
+  LessonSummary,
+} from "./components/LearningHub";
+
+const Lesson = lazy(() => import("./components/Lesson"));
 
 const LibraryView = lazy(() => import("./components/LibraryView"));
 const ProgressView = lazy(() => import("./components/ProgressView"));
@@ -60,13 +76,22 @@ const nativeClips: Clip[] = (samples as Clip[]).map((clip) => ({
   duration: bundledAssets[clip.id]?.duration,
 }));
 export default function App() {
-  const [view, setView] = useState<"practice" | "library" | "progress">(() =>
+  const [view, setView] = useState<
+    "learn" | "practice" | "library" | "progress"
+  >(() =>
     location.hash === "#library"
       ? "library"
       : location.hash === "#progress"
         ? "progress"
-        : "practice",
+        : location.hash === "#practice"
+          ? "practice"
+          : "learn",
   );
+  const learning = useLearning();
+  const [lessonOpen, setLessonOpen] = useState(true);
+  const [summaryId, setSummaryId] = useState("");
+  const [learningNow, setLearningNow] = useState(Date.now);
+  const [lessonAudioBusy, setLessonAudioBusy] = useState(false);
   useEffect(() => {
     history.replaceState(null, "", `#${view}`);
   }, [view]);
@@ -79,6 +104,8 @@ export default function App() {
   });
   const [clips, setClips] = useState<Clip[]>(nativeClips),
     [attempts, setAttempts] = useState<Attempt[]>([]);
+  const languageSession = activeSession(learning.state, language);
+  const visibleLearning = { ...learning.state, active: languageSession };
   const [selected, setSelected] = useState<Clip>(
     nativeClips.find((c) => c.language === language) ?? nativeClips[0],
   );
@@ -202,7 +229,7 @@ export default function App() {
     onError: setError,
     onTake: processTake,
   });
-  const busy = recordState !== "idle" || importing;
+  const busy = recordState !== "idle" || importing || lessonAudioBusy;
   useNativeApp(() => {
     const dialog = document.querySelector("dialog[open]");
     if (dialog) {
@@ -215,8 +242,13 @@ export default function App() {
       return true;
     }
     if (importing) return true;
-    if (view !== "practice") {
-      setView("practice");
+    if (view !== "learn") {
+      setView("learn");
+      return true;
+    }
+    if (languageSession && lessonOpen) {
+      setLessonOpen(false);
+      stopAudio();
       return true;
     }
     stopAudio();
@@ -232,10 +264,10 @@ export default function App() {
   );
   const [day, setDay] = useState(() => new Date().toLocaleDateString());
   useEffect(() => {
-    const timer = setInterval(
-      () => setDay(new Date().toLocaleDateString()),
-      60000,
-    );
+    const timer = setInterval(() => {
+      setDay(new Date().toLocaleDateString());
+      setLearningNow(Date.now());
+    }, 60000);
     return () => clearInterval(timer);
   }, []);
   const todayAttempts = useMemo(
@@ -259,6 +291,20 @@ export default function App() {
     goalMode === "minutes"
       ? todayAttempts.reduce((n, a) => n + a.analysis.duration, 0) / 60
       : todayAttempts.length;
+  const todayLearningWords = new Set(
+    learning.state.events
+      .filter(
+        (event) =>
+          event.targetType === "word" &&
+          event.outcome !== "skipped" &&
+          new Date(event.date).toLocaleDateString() === day &&
+          event.setId.startsWith(`${language}-`),
+      )
+      .map((event) => event.targetId),
+  ).size;
+  const sidebarGoal =
+    view === "learn" ? (learning.state.onboarding?.dailyWords ?? 3) : dailyGoal;
+  const sidebarValue = view === "learn" ? todayLearningWords : todayValue;
   useEffect(() => {
     void refreshStorage();
   }, []);
@@ -270,7 +316,7 @@ export default function App() {
     }
   }, [language]);
   useEffect(() => {
-    if (!selected) return;
+    if (!selected || view !== "practice") return;
     const id = ++loadId.current;
     let objectUrl = "";
     const controller = new AbortController();
@@ -356,7 +402,7 @@ export default function App() {
       controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [selected, voiceRange, reload, stopAudio]);
+  }, [selected, voiceRange, reload, stopAudio, view]);
   useEffect(
     () => () => {
       if (takeUrl) URL.revokeObjectURL(takeUrl);
@@ -545,6 +591,8 @@ export default function App() {
     setQueueIds([]);
     setQueueIndex(0);
     setLanguage(lang);
+    setLessonOpen(false);
+    setSummaryId("");
     const clip = clips.find((c) => c.language === lang);
     if (clip && clip !== selected) {
       setLoading(true);
@@ -799,7 +847,49 @@ export default function App() {
       )
       .catch((error) => setError(error.message));
   }
+  function listenInLesson(clipId: string, done?: () => void) {
+    const clip = clips.find((c) => c.id === clipId);
+    if (clip?.url && !busy)
+      startPlayback(clip.url, `lesson:${clipId}`, {
+        then: done,
+        repeat: false,
+      });
+  }
+  async function beginLesson(setId: string, reviewOnly = false) {
+    const saved = await learning.commit((state) =>
+      startLesson(state, setId, Date.now(), crypto.randomUUID(), reviewOnly),
+    );
+    if (saved) {
+      stopAudio();
+      setSummaryId("");
+      setLessonOpen(true);
+      setView("learn");
+    }
+  }
+  async function finishCard(
+    rating: NonNullable<LearningEvent["rating"]>,
+    attempt: Attempt | null,
+    expressionId: string,
+  ) {
+    const sessionId = languageSession?.id;
+    const last =
+      !!languageSession &&
+      languageSession.index === languageSession.steps.length - 1;
+    const saved = await learning.commit((state) =>
+      advanceLesson(
+        activateSession(state, language),
+        rating === "again" ? "again" : "correct",
+        Date.now(),
+        !!attempt && attempt.saved !== false,
+        rating,
+        expressionId,
+      ),
+    );
+    if (saved && last && sessionId) setSummaryId(sessionId);
+    setLearningNow(Date.now());
+  }
   const navItems = [
+    { id: "learn" as const, label: "Learn", icon: Sprout },
     { id: "practice" as const, label: "Practice studio", icon: AudioLines },
     { id: "library" as const, label: "Audio library", icon: Library },
     {
@@ -812,12 +902,13 @@ export default function App() {
     <Suspense
       fallback={
         <div className="app-loading" role="status">
-          Opening your studio...
+          Opening Hibiki...
         </div>
       }
     >
       <div
         className="app-shell"
+        data-language={language}
         onClickCapture={(event) => {
           if (!modal) {
             const node = (event.target as Element).closest<HTMLElement>(
@@ -833,7 +924,10 @@ export default function App() {
             href="#"
             onClick={(e) => {
               e.preventDefault();
-              if (!busy) setView("practice");
+              if (!busy) {
+                setView("learn");
+                setLessonOpen(false);
+              }
             }}
           >
             <span className="brand-icon">
@@ -841,12 +935,12 @@ export default function App() {
             </span>
             hibiki<span className="brand-dot">.</span>
           </a>
-          <div className="workspace-label">YOUR LISTENING SPACE</div>
+          <div className="workspace-label">WORDS INTO YOUR WORLD</div>
           <nav>
             {navItems.map((item) => (
               <button
                 key={item.id}
-                disabled={busy}
+                disabled={busy || learning.saving}
                 aria-current={view === item.id ? "page" : undefined}
                 className={`nav-item ${view === item.id ? "selected" : ""}`}
                 onClick={() => setView(item.id)}
@@ -866,18 +960,19 @@ export default function App() {
                 <strong>A little, every day.</strong>
               </div>
               <p>
-                {Math.min(Math.floor(todayValue), dailyGoal)} of {dailyGoal}{" "}
-                daily {goalMode}
+                {Math.min(Math.floor(sidebarValue), sidebarGoal)} of{" "}
+                {sidebarGoal} daily{" "}
+                {view === "learn" ? "words revisited or introduced" : goalMode}
               </p>
               <div className="goal-track">
                 <i
                   style={{
-                    width: `${Math.min(100, (todayValue / dailyGoal) * 100)}%`,
+                    width: `${Math.min(100, (sidebarValue / sidebarGoal) * 100)}%`,
                   }}
                 />
               </div>
               <small>
-                {todayValue >= dailyGoal
+                {sidebarValue >= sidebarGoal
                   ? "Daily goal complete. Nice work!"
                   : "Small repetitions. Real progress."}
               </small>
@@ -889,7 +984,7 @@ export default function App() {
             <div className="device-note">
               <span className="avatar">Y</span>
               <div>
-                <strong>Your personal studio</strong>
+                <strong>Your learning space</strong>
                 <span>
                   <i /> Saved on this device
                 </span>
@@ -902,18 +997,20 @@ export default function App() {
             <div className="breadcrumb">
               Your workspace <span>/</span>{" "}
               <strong>
-                {view === "practice"
-                  ? "Practice studio"
-                  : view === "library"
-                    ? "Audio library"
-                    : "My progress"}
+                {view === "learn"
+                  ? "Your learning path"
+                  : view === "practice"
+                    ? "Practice studio"
+                    : view === "library"
+                      ? "Audio library"
+                      : "My progress"}
               </strong>
             </div>
             <div className="topbar-right">
               <button
                 className="icon-button"
                 aria-label="Practice settings"
-                disabled={busy}
+                disabled={busy || learning.saving}
                 onClick={() => setModal("settings")}
               >
                 <Settings2 size={20} />
@@ -926,7 +1023,7 @@ export default function App() {
                 <select
                   aria-label="Practice language"
                   value={language}
-                  disabled={busy}
+                  disabled={busy || learning.saving}
                   onChange={(e) =>
                     changeLanguage(e.target.value as "ja" | "zh")
                   }
@@ -940,13 +1037,22 @@ export default function App() {
           </header>
           <OfflineStatus busy={busy} />
           <main>
-            <div className="page-heading">
+            <div
+              className={`page-heading ${view === "learn" && languageSession && lessonOpen ? "lesson-page-heading" : ""}`}
+            >
               <div>
                 <div className="eyebrow">
                   <span /> LISTEN CLOSELY. SPEAK NATURALLY.
                 </div>
                 <h1>
-                  {view === "practice" ? (
+                  {view === "learn" ? (
+                    <>
+                      {languageSession && lessonOpen
+                        ? "One useful step at a time"
+                        : "Make it familiar"}
+                      <span>.</span>
+                    </>
+                  ) : view === "practice" ? (
                     <>
                       Find your voice<span>.</span>
                     </>
@@ -961,20 +1067,24 @@ export default function App() {
                   )}
                 </h1>
                 <p>
-                  {view === "practice"
-                    ? "Let your ears lead. Your voice will follow."
-                    : view === "library"
-                      ? "Real voices. Small moments. Make them your own."
-                      : "Notice the small improvements. Keep showing up."}
+                  {view === "learn"
+                    ? "Common words. Meaningful moments. A little more language, every day."
+                    : view === "practice"
+                      ? "Let your ears lead. Your voice will follow."
+                      : view === "library"
+                        ? "Real voices. Small moments. Make them your own."
+                        : "See what you recognize, remember, understand, and practice."}
                 </p>
               </div>
-              <button
-                className="button secondary upload-top"
-                disabled={busy}
-                onClick={newImport}
-              >
-                <Plus size={17} /> Add your audio
-              </button>
+              {view !== "learn" && (
+                <button
+                  className="button secondary upload-top"
+                  disabled={busy}
+                  onClick={newImport}
+                >
+                  <Plus size={17} /> Add your audio
+                </button>
+              )}
             </div>
             {!welcomeDismissed && view === "practice" && (
               <section className="welcome-card" aria-label="Getting started">
@@ -1028,6 +1138,119 @@ export default function App() {
                     Retry clip
                   </button>
                 )}
+              </div>
+            )}
+            {learning.error && (view === "learn" || view === "progress") && (
+              <div role="alert" className="error-banner">
+                <CircleHelp size={18} />
+                <span>{learning.error}</span>
+                <button
+                  className="button secondary"
+                  disabled={learning.saving}
+                  onClick={() => void learning.reload()}
+                >
+                  Reload progress
+                </button>
+              </div>
+            )}
+            {view === "learn" &&
+              (!learning.ready ? (
+                <div className="learning-empty" role="status">
+                  {learning.error
+                    ? "Learning progress could not be opened. Use Reload progress to retry."
+                    : "Opening your learning path…"}
+                </div>
+              ) : summaryId ? (
+                <LessonSummary
+                  state={learning.state}
+                  sessionId={summaryId}
+                  onDone={() => {
+                    setSummaryId("");
+                    setLessonOpen(false);
+                  }}
+                />
+              ) : languageSession && lessonOpen ? (
+                <Lesson
+                  state={visibleLearning}
+                  clips={clips}
+                  saving={learning.saving}
+                  busy={busy}
+                  playing={playing}
+                  range={voiceRange}
+                  deviceId={deviceId}
+                  speed={speed}
+                  onListen={listenInLesson}
+                  onWordListen={(url, id) => {
+                    if (!busy) startPlayback(url, `word:${id}`);
+                  }}
+                  onStop={stopAudio}
+                  onRate={(rating, attempt, expressionId) =>
+                    void finishCard(rating, attempt, expressionId)
+                  }
+                  onAttempt={(attempt) =>
+                    setAttempts((current) => [
+                      attempt,
+                      ...current.filter((a) => a.id !== attempt.id),
+                    ])
+                  }
+                  onBusyChange={setLessonAudioBusy}
+                  onAttemptListen={(blob, id) => {
+                    if (!busy) void playBlob(blob, `card-attempt:${id}`);
+                  }}
+                  onExit={() => {
+                    stopAudio();
+                    setLessonOpen(false);
+                  }}
+                />
+              ) : (
+                <LearningHub
+                  state={visibleLearning}
+                  language={language}
+                  saving={learning.saving}
+                  clips={clips}
+                  now={learningNow}
+                  onStart={(id, reviewOnly) => void beginLesson(id, reviewOnly)}
+                  onResume={() => {
+                    void learning
+                      .commit((state) => activateSession(state, language))
+                      .then((saved) => {
+                        if (saved) {
+                          setLessonOpen(true);
+                          setSummaryId("");
+                        }
+                      });
+                  }}
+                  onEnd={() => {
+                    void learning.commit((state) => endLesson(state, language));
+                  }}
+                  onSetup={(level, dailyWords) => {
+                    void learning.commit((state) => ({
+                      ...state,
+                      onboarding: { level, dailyWords },
+                    }));
+                  }}
+                  onListen={listenInLesson}
+                  onWordListen={(url, id) => {
+                    if (!busy) startPlayback(url, `word:${id}`);
+                  }}
+                />
+              ))}
+            {view === "practice" && languageSession && (
+              <div className="resume-notice">
+                <span>
+                  <strong>Practice is part of your learning session.</strong>{" "}
+                  Return when you’re ready to try recalling and responding.
+                </span>
+                <button
+                  className="button secondary"
+                  disabled={busy}
+                  onClick={() => {
+                    setView("learn");
+                    setLessonOpen(true);
+                  }}
+                >
+                  Return to lesson <ArrowRight size={16} />
+                </button>
               </div>
             )}
             {view === "practice" && (
@@ -1112,22 +1335,30 @@ export default function App() {
               />
             )}
             {view === "progress" && (
-              <ProgressView
-                attempts={attempts}
-                goal={goal}
-                goalMode={goalMode}
-                onPlay={(a) => void playBlob(getAttemptBlob(a), a.id)}
-                onOpen={openAttempt}
-                onDownload={(a) => {
-                  void getAttemptBlob(a)
-                    .then((blob) => downloadBlob(blob, `hibiki-${a.id}.wav`))
-                    .catch((e) => setError(e.message));
-                }}
-                onDelete={(id) => void deleteAttempt(id)}
-                onRetrySave={(a) => void retrySave(a)}
-                onStart={() => setView("practice")}
-                onSettings={() => setModal("settings")}
-              />
+              <>
+                {learning.ready && (
+                  <LearningEvidence
+                    state={learning.state}
+                    language={language}
+                  />
+                )}
+                <ProgressView
+                  attempts={attempts}
+                  goal={goal}
+                  goalMode={goalMode}
+                  onPlay={(a) => void playBlob(getAttemptBlob(a), a.id)}
+                  onOpen={openAttempt}
+                  onDownload={(a) => {
+                    void getAttemptBlob(a)
+                      .then((blob) => downloadBlob(blob, `hibiki-${a.id}.wav`))
+                      .catch((e) => setError(e.message));
+                  }}
+                  onDelete={(id) => void deleteAttempt(id)}
+                  onRetrySave={(a) => void retrySave(a)}
+                  onStart={() => setView("practice")}
+                  onSettings={() => setModal("settings")}
+                />
+              </>
             )}
           </main>
         </div>
@@ -1175,7 +1406,7 @@ export default function App() {
         <nav className="mobile-nav" aria-label="Mobile navigation">
           {navItems.map((item) => (
             <button
-              disabled={busy}
+              disabled={busy || learning.saving}
               key={item.id}
               aria-current={view === item.id ? "page" : undefined}
               className={view === item.id ? "active" : ""}
@@ -1183,11 +1414,13 @@ export default function App() {
             >
               <item.icon size={21} />
               <span>
-                {item.id === "practice"
-                  ? "Practice"
-                  : item.id === "library"
-                    ? "Library"
-                    : "Progress"}
+                {item.id === "learn"
+                  ? "Learn"
+                  : item.id === "practice"
+                    ? "Practice"
+                    : item.id === "library"
+                      ? "Library"
+                      : "Progress"}
               </span>
             </button>
           ))}
@@ -1213,7 +1446,11 @@ export default function App() {
                 setRange={setVoiceRange}
                 deviceId={deviceId}
                 setDeviceId={setDeviceId}
-                onRestore={refreshStorage}
+                onRestore={async () => {
+                  await refreshStorage();
+                  await learning.reload();
+                  setSummaryId("");
+                }}
               />
             ) : modal === "upload" ? (
               <UploadDialog

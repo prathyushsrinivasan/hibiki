@@ -4,7 +4,7 @@ export async function ready(page: Page) {
   await expect(page.locator(".record-card .record-button")).toBeEnabled();
 }
 export async function visit(page: Page) {
-  await page.goto("/");
+  await page.goto("/#practice");
   await ready(page);
   const gotIt = page.getByRole("button", { name: "Got it", exact: true });
   if (await gotIt.isVisible()) await gotIt.click();

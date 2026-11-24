@@ -104,7 +104,7 @@ test.beforeEach(async ({ page }) => {
     .toBe(2);
 });
 
-test("Android Back closes a dialog, returns to practice, then minimizes", async ({
+test("Android Back closes a dialog, returns to learning, then minimizes", async ({
   page,
 }) => {
   await expect(page.locator("html")).toHaveAttribute("data-native", "true");
@@ -122,7 +122,7 @@ test("Android Back closes a dialog, returns to practice, then minimizes", async 
     .click();
   await expect(page).toHaveURL(/#library$/);
   await page.evaluate(() => (window as any).__native.emit("backButton"));
-  await expect(page).toHaveURL(/#practice$/);
+  await expect(page).toHaveURL(/#learn$/);
   await page.evaluate(() => (window as any).__native.emit("backButton"));
   await expect
     .poll(() => page.evaluate(() => (window as any).__native.minimized))

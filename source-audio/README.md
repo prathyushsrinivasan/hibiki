@@ -7,6 +7,15 @@ API metadata is retained in `tatoeba-attribution.json`. These sentence recording
 use CC BY-NC 4.0 audio and are for noncommercial use. Their text is CC BY 2.0 FR.
 The Commons recordings retain their individual CC BY or CC BY-SA licenses.
 
+`word-attribution.json` retains the 16 isolated-word sources and hashes. Eleven
+are Commons recordings (including one CC0 recording); five are native Japanese
+dictionary recordings from JapanesePod101 under separate provider terms, used
+for the owner's personal project. No synthetic or sentence-cut substitutes are
+used for isolated words. `card-example-attribution.json` records three added full
+sentence examples: one Tatoeba CC BY-NC recording and two publicly available
+JapanesePod101/ChineseClass101 native examples under provider terms. These
+provider assets are not claimed to be openly licensed for redistribution.
+
 The Japanese `ja-thanks` playback WAV has a 60 Hz background-hum notch applied.
 Its original OGA remains unchanged here; its CC BY-SA 3.0 license and credit remain
 attached to the playback version. Individual sentence playback versions are PCM

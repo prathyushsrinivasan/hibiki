@@ -1,10 +1,12 @@
 import type { Attempt, Clip } from "./storage";
 import { isNative } from "./native";
+import { validateLearning } from "./learning";
 import {
   all,
   getAttemptAnalysis,
   getAttemptBlob,
   getClipBlob,
+  loadLearning,
   restoreRecords,
 } from "./storage";
 function base64(blob: Blob): Promise<string> {
@@ -29,6 +31,7 @@ export async function downloadBlob(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 export async function exportBackup(visibleAttempts: Attempt[]) {
+  const learning = await loadLearning();
   const clips = await all<Clip>("clips"),
     attempts = new Map((await all<Attempt>("attempts")).map((a) => [a.id, a]));
   visibleAttempts.forEach((a) => attempts.set(a.id, a));
@@ -77,6 +80,7 @@ export async function exportBackup(visibleAttempts: Attempt[]) {
         clips: material,
         attempts: records,
         preferences,
+        learning,
       }),
     ],
     { type: "application/json" },
@@ -244,7 +248,9 @@ export async function importBackup(
     new Set(attempts.map((a) => a.id)).size !== attempts.length
   )
     throw new Error("Backup contains duplicate identifiers.");
-  await restoreRecords(clips, attempts);
+  const learning =
+    data.learning === undefined ? undefined : validateLearning(data.learning);
+  await restoreRecords(clips, attempts, learning);
   // Restore only known preference keys. Every preference is independently validated on load.
   for (const key of [
     "speed",

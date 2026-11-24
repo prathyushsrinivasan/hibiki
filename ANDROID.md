@@ -1,7 +1,8 @@
 # Hibiki for Android
 
-Hibiki has an installable Android app using Capacitor 8. It packages the practice
-interface, 26 attributed lessons, fonts, audio workers, and local storage inside
+Hibiki has an installable Android app using Capacitor 8. It packages the word-card
+learning flow, five word sets, 29 attributed audio clips, 16 isolated human word
+recordings, fonts, audio workers, and local storage inside
 the APK. It does not load a hosted website and works offline from its first
 launch. The interface uses React inside Android System WebView; the Android
 project supplies the launcher, permissions, lifecycle, and file sharing.
@@ -58,7 +59,8 @@ it, allowing installation from that source when Android asks.
   starts. Denied permission leaves attempt importing available. Re-enable it in
   Android Settings > Apps > Hibiki > Permissions > Microphone.
 - Back closes the current dialog, cancels an active recording/countdown, returns
-  from Library/Progress to Practice, then minimizes from Practice.
+  from the studio/library/progress to Learn, then pauses an open lesson before
+  minimizing from the learning home. Completed lesson steps remain saved.
 - Leaving the foreground stops playback and microphone checks, cancels a
   countdown/pending microphone request, and finishes an active recording for
   analysis. Returning never automatically starts the microphone or playback.
@@ -85,9 +87,11 @@ chunked export. Bridge simulation does not test Android permissions or plugins
 on a real phone. The Android CI job builds and lints the native project and
 uploads a debug APK artifact. See `DEVICE_TESTING.md` for device acceptance.
 
-Local verification on November 19, 2026: debug APK compilation and Android lint
-passed; APK signature verification passed; the packaged app contains all 26 WAV
-lessons and both audio workers. Physical Android device testing remains pending.
+Local verification on November 24, 2026: debug APK compilation and Android lint
+passed; APK signature verification passed; the packaged app contains all 29 WAV
+library/context clips, all 16 isolated words, both audio workers, and the word-card
+learning flow. Packaged web files match the final production build. Physical
+Android device testing remains pending.
 
 The generated APK uses Android's development signing key. For Google Play,
 configure your own release signing key in Android Studio and use Build > Generate

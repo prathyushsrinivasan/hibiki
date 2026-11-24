@@ -102,5 +102,17 @@
   "zh-exchange-married": {
     "hash": "764c46d3f8eab04a",
     "duration": 2.228
+  },
+  "ja-context-greeting": {
+    "hash": "d0a59a1d0ff4940f",
+    "duration": 3.971625
+  },
+  "zh-context-well-thanks": {
+    "hash": "b494fb8fc22d536b",
+    "duration": 3.161
+  },
+  "ja-context-please-hurry": {
+    "hash": "e22643d92a0e45c3",
+    "duration": 1.129875
   }
 }

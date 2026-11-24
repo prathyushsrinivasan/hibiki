@@ -17,3 +17,11 @@ for (const clip of clips) {
 }
 await writeFile("src/audio-manifest.json",JSON.stringify(manifest,null,2)+"\n");
 console.log(`Validated ${clips.length} attributed WAV recordings.`);
+const words = JSON.parse(await readFile("src/word-audio.json", "utf8"));
+for (const [id, word] of Object.entries(words)) {
+  if (word.kind !== "human" || !word.author || !word.source.startsWith("https://") || !word.licenseUrl.startsWith("https://")) throw Error(`Missing human word provenance: ${id}`);
+  if (!/^\/audio\/words\/[a-z0-9-]+\.wav$/.test(word.url)) throw Error(`Invalid word audio path: ${id}`);
+  const bytes = await readFile("public" + word.url);
+  if (bytes.toString("ascii",0,4) !== "RIFF" || bytes.toString("ascii",8,12) !== "WAVE" || bytes.length < 1000) throw Error(`Missing or invalid isolated audio: ${id}`);
+}
+console.log(`Validated ${Object.keys(words).length} isolated human word recordings.`);

@@ -1,4 +1,6 @@
 import type { Analysis, Comparison } from "./audio";
+import { emptyLearning, mergeLearning, validateLearning } from "./learning";
+import type { LearningState } from "./learning";
 export type Clip = {
   id: string;
   language: "ja" | "zh";
@@ -78,7 +80,7 @@ export async function getAttemptAnalysis(attempt: Attempt): Promise<Analysis> {
     );
   return stored.analysis;
 }
-type Store = "clips" | "attempts" | "recordings" | "analyses";
+type Store = "clips" | "attempts" | "recordings" | "analyses" | "learning";
 let dbPromise: Promise<IDBDatabase> | null = null;
 export function storageMessage(error: unknown): string {
   if (error instanceof DOMException && error.name === "QuotaExceededError")
@@ -91,9 +93,11 @@ function db(): Promise<IDBDatabase> {
   if (dbPromise) return dbPromise;
   const opening = new Promise<IDBDatabase>((resolve, reject) => {
     let abandoned = false;
-    const req = indexedDB.open("hibiki", 3);
+    const req = indexedDB.open("hibiki", 4);
     req.onupgradeneeded = () => {
       const d = req.result;
+      if (!d.objectStoreNames.contains("learning"))
+        d.createObjectStore("learning", { keyPath: "id" });
       if (!d.objectStoreNames.contains("clips"))
         d.createObjectStore("clips", { keyPath: "id" });
       const attempts = d.objectStoreNames.contains("attempts")
@@ -363,7 +367,54 @@ export async function cachedAnalysis(
     ? { analysis: value.analysis, blob: audioFrom(value) }
     : null;
 }
-export async function restoreRecords(clips: Clip[], attempts: Attempt[]) {
+export async function loadLearning(): Promise<LearningState> {
+  const value = await get<LearningState>("learning", "profile");
+  return value ? validateLearning(value) : emptyLearning();
+}
+export async function saveLearning(
+  value: LearningState,
+  expectedRevision: number,
+) {
+  validateLearning(value);
+  if (value.revision !== expectedRevision + 1)
+    throw new Error("Learning progress has an invalid save revision.");
+  let conflict: Error | undefined;
+  try {
+    await write(["learning"], (tx) => {
+      const store = tx.objectStore("learning");
+      const request = store.get("profile");
+      request.onsuccess = () => {
+        if ((request.result?.revision ?? 0) !== expectedRevision) {
+          conflict = new Error(
+            "Learning progress changed in another tab. Reload progress before continuing.",
+          );
+          tx.abort();
+        } else {
+          try {
+            store.put(value);
+          } catch (error) {
+            conflict =
+              error instanceof Error
+                ? error
+                : new Error("Learning progress could not be saved.");
+            try {
+              tx.abort();
+            } catch {
+              /* The store may already have aborted. */
+            }
+          }
+        }
+      };
+    });
+  } catch (error) {
+    throw conflict ?? error;
+  }
+}
+export async function restoreRecords(
+  clips: Clip[],
+  attempts: Attempt[],
+  learning?: LearningState,
+) {
   const clipData = await Promise.all(
     clips.map(async ({ blob, ...clip }) => ({
       clip,
@@ -378,27 +429,48 @@ export async function restoreRecords(clips: Clip[], attempts: Attempt[]) {
       type: blob?.type,
     })),
   );
-  await write(["clips", "attempts", "recordings", "analyses"], (tx) => {
-    for (const { clip, bytes, type } of clipData) {
-      tx.objectStore("clips").put({ ...clip, local: true });
-      tx.objectStore("analyses").delete(clip.id);
-      if (bytes)
-        tx.objectStore("recordings").put({
-          id: "clip:" + clip.id,
-          bytes,
-          type,
+  await write(
+    ["clips", "attempts", "recordings", "analyses", "learning"],
+    (tx) => {
+      if (learning) {
+        const store = tx.objectStore("learning"),
+          request = store.get("profile");
+        request.onsuccess = () => {
+          try {
+            store.put(
+              mergeLearning(
+                request.result
+                  ? validateLearning(request.result)
+                  : emptyLearning(),
+                learning,
+              ),
+            );
+          } catch {
+            tx.abort();
+          }
+        };
+      }
+      for (const { clip, bytes, type } of clipData) {
+        tx.objectStore("clips").put({ ...clip, local: true });
+        tx.objectStore("analyses").delete(clip.id);
+        if (bytes)
+          tx.objectStore("recordings").put({
+            id: "clip:" + clip.id,
+            bytes,
+            type,
+          });
+      }
+      for (const { attempt, bytes, type } of attemptData) {
+        tx.objectStore("attempts").put(
+          attemptSummary({ ...attempt, saved: true }),
+        );
+        tx.objectStore("analyses").put({
+          id: "attempt:" + attempt.id,
+          analysis: attempt.analysis,
         });
-    }
-    for (const { attempt, bytes, type } of attemptData) {
-      tx.objectStore("attempts").put(
-        attemptSummary({ ...attempt, saved: true }),
-      );
-      tx.objectStore("analyses").put({
-        id: "attempt:" + attempt.id,
-        analysis: attempt.analysis,
-      });
-      if (bytes)
-        tx.objectStore("recordings").put({ id: attempt.id, bytes, type });
-    }
-  });
+        if (bytes)
+          tx.objectStore("recordings").put({ id: attempt.id, bytes, type });
+      }
+    },
+  );
 }

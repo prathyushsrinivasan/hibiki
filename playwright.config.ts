@@ -16,7 +16,7 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testMatch: /(app|native)\.spec\.ts/,
+      testMatch: /(app|native|learning)\.spec\.ts/,
       use: {
         baseURL: external || "http://127.0.0.1:5191",
         browserName: "chromium",

@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "id": "ja-context-greeting",
+      "language": "ja",
+      "text": "こんにちは、松島さん、お元気ですか？",
+      "reading": "Konnichiwa, Matsushima-san, o-genki desu ka?",
+      "meaning": "Hello, Mr. Matsushima, how are you?",
+      "download": "https://d1pra95f92lrn3.cloudfront.net/audio/1409231.mp3",
+      "author": "JapanesePod101 / Innovative Language",
+      "source": "https://www.japanesepod101.com/japanese-vocabulary-lists/what-was-the-first-phrase-you-learned",
+      "license": "Provider terms · personal project",
+      "licenseUrl": "https://www.japanesepod101.com/terms-of-service/",
+      "note": "Human native-speaker sentence example; PCM conversion. Separate provider terms apply."
+    },
+    {
+      "id": "zh-context-well-thanks",
+      "language": "zh",
+      "text": "我很好，谢谢，你呢？",
+      "reading": "Wǒ hěn hǎo, xièxie, nǐ ne?",
+      "meaning": "I’m good, thank you. How about you?",
+      "download": "https://d1pra95f92lrn3.cloudfront.net/audio/290855.mp3",
+      "author": "ChineseClass101 / Innovative Language",
+      "source": "https://www.chineseclass101.com/chinese-vocabulary-lists/what-was-the-first-phrase-you-learned",
+      "license": "Provider terms · personal project",
+      "licenseUrl": "https://www.chineseclass101.com/terms-of-service/",
+      "note": "Human native-speaker sentence example; PCM conversion. Separate provider terms apply."
+    },
+    {
+      "id": "ja-context-please-hurry",
+      "language": "ja",
+      "text": "急いでください。",
+      "reading": "Isoide kudasai.",
+      "meaning": "Please hurry.",
+      "download": "https://api.tatoeba.org/v1/audios/12636/file",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/182591",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "mookeee",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
+    }
+  ],
+  "tatoebaEvidence": {
+    "id": 12636,
+    "created": null,
+    "author": "huizi99",
+    "license": "CC BY-NC 4.0",
+    "attribution_url": "https://tatoeba.org/user/profile/huizi99",
+    "download_url": "https://api.tatoeba.org/unstable/audio/12636/file",
+    "modified": null,
+    "sentence": {
+      "id": 182591,
+      "text": "急いでください。",
+      "lang": "jpn",
+      "script": null,
+      "license": "CC BY 2.0 FR",
+      "owner": "mookeee",
+      "is_unapproved": false
+    }
+  }
+}

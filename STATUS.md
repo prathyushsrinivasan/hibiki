@@ -1,10 +1,31 @@
 # Done and remaining
 
-Updated November 19, 2026. The software work in review items 1–39 is implemented.
+Updated November 24, 2026. The guided learning flow and the software work in the
+original review items 1–39 are implemented.
 Item 40 requires hands-on testing with physical phones. The detailed
 implementation map is in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
 ## Done
+
+### Words, expressions, context, and practice
+
+- [x] Make Learn the default entry point, with support preferences, a word goal, recommended sessions, word-set browsing, and a searchable personal word collection.
+- [x] Add stable word and expression identities across five curated starter sets: three Japanese and two Mandarin, covering 16 common-use words/chunks, each with an isolated human recording and a separate native sentence example.
+- [x] Replace the quiz stages with Anki-style cards: word audio, pitch/tone visual, native sentence, inline recording/comparison, meaning reveal, and Again/Hard/Good/Easy ratings.
+- [x] Reveal meanings after delivery comparison, keep acoustic estimates separate from recall ratings, and retain a microphone-trouble fallback without awarding recorded imitation evidence.
+- [x] Save each step and its evidence atomically; resume paused lessons, keep completed-step evidence when ending early, and prevent stale tabs from overwriting newer learning progress.
+- [x] Add due-word review and daily recommendations, with intervals that grow across days and earlier re-exposure after a miss or supported retrieval.
+- [x] Save sentence repetitions in the existing recording journal; retain microphone choice, worker-based analysis, source credits, and replayable pitch feedback on cards.
+- [x] Add Japanese mora-level high/low/drop diagrams, Mandarin tone curves and 你好 sandhi cues, and distinct green/copper visual treatments.
+- [x] Keep independent Japanese and Mandarin paused sessions, migrate earlier learning data, and retain both sessions across reload and backup merges.
+- [x] Migrate to database version 4 without dropping existing audio, include learning state in validated atomic backup merges, and support older backups without learning data.
+- [x] Verify guided learning, resumed sessions, failed-save retries, backup behavior, mobile layouts, accessibility, and production offline audio/lesson operation.
+
+The starter vocabulary is curated for common use rather than corpus-ranked.
+Curriculum expansion and corpus-backed prioritization remain content work.
+Card ratings use learner judgments; the acoustic estimate compares pitch and pace
+and does not assess lexical or phoneme accuracy. All 45 bundled playback assets
+(29 library/context clips plus 16 isolated words) are human recordings.
 
 ### Android app
 
@@ -26,7 +47,7 @@ implementation map is in [IMPLEMENTATION.md](IMPLEMENTATION.md).
 
 ### Learning and progress
 
-- [x] 8. Expand the library to 26 attributed clips across both languages, including progressive sentences and two explicitly assembled exchanges with separate turn replay.
+- [x] 8. Expand the library to 29 attributed clips across both languages, including progressive sentences and two explicitly assembled exchanges with separate turn replay.
 - [x] 9. Add Japanese mora/pitch-accent patterns and contextual Mandarin tone notes.
 - [x] 10. Identify local pitch differences, including opposing rises/falls and flattened movements, with section replay.
 - [x] 11. Use constrained phrase alignment with a separate timing score.
@@ -84,9 +105,9 @@ browser emulation does not replace these checks.
 
 ## Verification completed
 
-- 19 unit/audio tests passed.
-- 27 Playwright checks passed across Chromium, the simulated Android bridge, WebKit phone emulation, and the production offline build.
-- Android `assembleDebug` and `lintDebug` passed with JDK 21, SDK 36, and Build Tools 35.0.0. APK signature verified; package `app.hibiki.studio`, version `1.0.0`, minimum Android 7 (API 24). The APK includes all 26 WAV lessons and both audio workers.
+- 28 unit/audio/learning tests passed.
+- Browser checks passed across Chromium, the simulated Android bridge, WebKit phone emulation, and the production offline build, including the guided learning flow and its storage/backup behavior.
+- Android `assembleDebug` and `lintDebug` passed with JDK 21, SDK 36, and Build Tools 35.0.0. APK signature verified; package `app.hibiki.studio`, version `1.0.0`, minimum Android 7 (API 24). The APK includes 29 library/context WAV clips, 16 isolated human words, and both audio workers.
 - TypeScript, production build/asset validation, formatting, and Git whitespace checks passed.
 - Mobile trim and pitch-pattern layouts were visually inspected at 390 × 844, with no horizontal overflow.
 

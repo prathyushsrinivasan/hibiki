@@ -36,7 +36,7 @@ try {
       ? "Human recording; 60 Hz background hum reduced; PCM conversion"
       : clip.source.includes("tatoeba.org")
         ? "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion"
-        : "Human recording from Wikimedia Commons; PCM conversion";
+        : clip.source.includes("commons.wikimedia.org") ? "Human recording from Wikimedia Commons; PCM conversion" : clip.note || "Human recording; PCM conversion";
     console.log("Converted", clip.id);
   }
   await writeFile("src/samples.json", JSON.stringify(samples, null, 2) + "\n");

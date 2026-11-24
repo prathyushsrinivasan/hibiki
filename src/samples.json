@@ -554,5 +554,56 @@
         "note": "Turn 2: Of course."
       }
     ]
+  },
+  {
+    "id": "ja-context-greeting",
+    "language": "ja",
+    "text": "こんにちは、松島さん、お元気ですか？",
+    "reading": "Konnichiwa, Matsushima-san, o-genki desu ka?",
+    "meaning": "Hello, Mr. Matsushima, how are you?",
+    "author": "JapanesePod101 / Innovative Language",
+    "source": "https://www.japanesepod101.com/japanese-vocabulary-lists/what-was-the-first-phrase-you-learned",
+    "license": "Provider terms · personal project",
+    "licenseUrl": "https://www.japanesepod101.com/terms-of-service/",
+    "note": "Human native-speaker sentence example; PCM conversion. Separate provider terms apply.",
+    "url": "/audio/ja-context-greeting.wav",
+    "category": "Word card examples",
+    "difficulty": "Beginner",
+    "tags": ["sentence", "human-audio", "word-cards"]
+  },
+  {
+    "id": "zh-context-well-thanks",
+    "language": "zh",
+    "text": "我很好，谢谢，你呢？",
+    "reading": "Wǒ hěn hǎo, xièxie, nǐ ne?",
+    "meaning": "I’m good, thank you. How about you?",
+    "author": "ChineseClass101 / Innovative Language",
+    "source": "https://www.chineseclass101.com/chinese-vocabulary-lists/what-was-the-first-phrase-you-learned",
+    "license": "Provider terms · personal project",
+    "licenseUrl": "https://www.chineseclass101.com/terms-of-service/",
+    "note": "Human native-speaker sentence example; PCM conversion. Separate provider terms apply.",
+    "url": "/audio/zh-context-well-thanks.wav",
+    "category": "Word card examples",
+    "difficulty": "Beginner",
+    "tags": ["sentence", "human-audio", "word-cards"]
+  },
+  {
+    "id": "ja-context-please-hurry",
+    "language": "ja",
+    "text": "急いでください。",
+    "reading": "Isoide kudasai.",
+    "meaning": "Please hurry.",
+    "author": "huizi99",
+    "source": "https://tatoeba.org/en/sentences/show/182591",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "textAuthor": "mookeee",
+    "textLicense": "CC BY 2.0 FR",
+    "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "note": "Human sentence recording from Tatoeba; noncommercial audio; PCM conversion",
+    "url": "/audio/ja-context-please-hurry.wav",
+    "category": "Word card examples",
+    "difficulty": "Beginner",
+    "tags": ["sentence", "human-audio", "word-cards"]
   }
 ]

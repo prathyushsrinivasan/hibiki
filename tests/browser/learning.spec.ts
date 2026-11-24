@@ -1,0 +1,247 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+async function setup(page: Page) {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Start learning", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Start today’s session", exact: true }),
+  ).toBeVisible();
+}
+async function start(page: Page) {
+  await setup(page);
+  await page
+    .getByRole("button", { name: "Start today’s session", exact: true })
+    .click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("こんにちは");
+}
+async function compareAndReveal(
+  page: Page,
+  file = "public/audio/ja-context-greeting.wav",
+) {
+  await expect(
+    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+  ).toBeEnabled();
+  await page
+    .getByLabel("Import a sentence recording", { exact: true })
+    .setInputFiles(file);
+  await expect(
+    page.getByRole("status", { name: "Delivery feedback", exact: true }),
+  ).toContainText("100");
+  await expect(page.locator(".card-back")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show meaning", exact: true }).click();
+  await expect(page.locator(".card-back")).toBeVisible();
+}
+test("a card has separate human audio, native context, comparison before meaning, and four ratings", async ({
+  page,
+}) => {
+  await start(page);
+  await expect(page.locator(".quiz-choices")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Show meaning", exact: true }),
+  ).toBeDisabled();
+  await page
+    .getByRole("button", { name: "Listen to word", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Stop word audio", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Listen to native sentence", exact: true })
+    .click();
+  await compareAndReveal(page);
+  await expect(page.locator(".card-back")).toContainText(
+    "Hello, Mr. Matsushima, how are you?",
+  );
+  await expect(page.locator(".anki-ratings button")).toHaveCount(4);
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
+  await compareAndReveal(page, "public/audio/ja-sentence-12210.wav");
+  await page.getByRole("button", { name: /^Easy/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("本当");
+  await compareAndReveal(page, "public/audio/ja-sentence-12210.wav");
+  await page.getByRole("button", { name: /^Hard/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "A little more familiar.", exact: true }),
+  ).toBeVisible();
+  const state = await page.evaluate(async () =>
+    (await import("/src/storage.ts")).loadLearning(),
+  );
+  expect(state.events.filter((e) => e.kind === "imitation")).toHaveLength(3);
+  expect(state.events.filter((e) => e.kind === "comprehension")).toHaveLength(
+    0,
+  );
+  expect(state.sessions).toHaveLength(1);
+});
+test("Japanese and Chinese keep separate paused cards and starter sets stay available", async ({
+  page,
+}) => {
+  await start(page);
+  await compareAndReveal(page);
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await page
+    .getByRole("button", { name: "Save and exit", exact: true })
+    .click();
+  await page
+    .getByLabel("Practice language", { exact: true })
+    .selectOption("zh");
+  await expect(
+    page.getByRole("button", { name: "Continue your session", exact: true }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Word sets", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Study First connections", exact: true })
+    .click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("你");
+  await expect(page.locator(".tone-context")).toContainText("nǐ → ní ↗");
+  await compareAndReveal(page, "public/audio/zh-context-well-thanks.wav");
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await page
+    .getByRole("button", { name: "Save and exit", exact: true })
+    .click();
+  await page
+    .getByLabel("Practice language", { exact: true })
+    .selectOption("ja");
+  await page
+    .getByRole("button", { name: "Resume lesson", exact: true })
+    .click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
+  await page
+    .getByRole("button", { name: "Save and exit", exact: true })
+    .click();
+  await page
+    .getByLabel("Practice language", { exact: true })
+    .selectOption("zh");
+  await page.reload();
+  await expect(page.locator(".card-word-front h2")).toHaveText("好");
+  await expect(
+    page.getByLabel("Practice language", { exact: true }),
+  ).toHaveValue("zh");
+});
+test("failed card saves retain the revealed answer and retry without duplicate evidence", async ({
+  page,
+}) => {
+  await start(page);
+  await compareAndReveal(page);
+  await page.evaluate(() => {
+    const original = IDBObjectStore.prototype.put;
+    let failed = false;
+    IDBObjectStore.prototype.put = function (
+      ...args: Parameters<IDBObjectStore["put"]>
+    ) {
+      if (this.name === "learning" && !failed) {
+        failed = true;
+        this.transaction.abort();
+        throw new DOMException("Device is full", "QuotaExceededError");
+      }
+      return original.apply(this, args);
+    };
+  });
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.getByRole("alert")).toContainText("Progress was not saved");
+  await expect(page.locator(".card-back")).toBeVisible();
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
+  const state = await page.evaluate(async () =>
+    (await import("/src/storage.ts")).loadLearning(),
+  );
+  expect(state.events.filter((e) => e.kind === "recall")).toHaveLength(1);
+});
+test("real recording cancellation releases the microphone and leaves the meaning hidden", async ({
+  page,
+}) => {
+  await start(page);
+  await page
+    .getByRole("button", { name: "Repeat sentence", exact: true })
+    .click();
+  await page.getByRole("button", { name: /^Cancel ·/ }).click();
+  await expect(
+    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+  ).toBeEnabled();
+  await expect(
+    page.getByRole("button", { name: "Show meaning", exact: true }),
+  ).toBeDisabled();
+  await expect(page.locator(".card-back")).toHaveCount(0);
+});
+test("backups retain both language sessions and reject invalid paused-session data atomically", async ({
+  page,
+}) => {
+  await start(page);
+  const result = await page.evaluate(async () => {
+    const { loadLearning, saveLearning } = await import("/src/storage.ts");
+    const { startLesson, activeSession } = await import("/src/learning.ts");
+    const { exportBackup, importBackup } = await import("/src/backup.ts");
+    const state = await loadLearning();
+    await saveLearning(
+      {
+        ...startLesson(state, "zh-first-connections"),
+        revision: state.revision + 1,
+      },
+      state.revision,
+    );
+    const backup = JSON.parse(await (await exportBackup([])).text());
+    const before = await loadLearning();
+    const bad = {
+      ...backup,
+      learning: {
+        ...backup.learning,
+        paused: { ja: { ...backup.learning.paused.ja, index: 999 } },
+      },
+    };
+    let rejected = false;
+    try {
+      await importBackup(new File([JSON.stringify(bad)], "broken.json"), []);
+    } catch {
+      rejected = true;
+    }
+    const after = await loadLearning();
+    await importBackup(new File([JSON.stringify(backup)], "valid.json"), []);
+    const restored = await loadLearning();
+    return {
+      rejected,
+      unchanged: JSON.stringify(before) === JSON.stringify(after),
+      ja: activeSession(restored, "ja")?.id,
+      zh: activeSession(restored, "zh")?.id,
+    };
+  });
+  expect(result.rejected && result.unchanged).toBe(true);
+  expect(result.ja).toBeTruthy();
+  expect(result.zh).toBeTruthy();
+  expect(result.ja).not.toBe(result.zh);
+});
+test("language treatments and prosody cards fit phones and pass accessibility checks", async ({
+  page,
+}) => {
+  await setup(page);
+  const japanese = await page
+    .locator(".learning-hero")
+    .evaluate((e) => getComputedStyle(e).backgroundColor);
+  await page
+    .getByLabel("Practice language", { exact: true })
+    .selectOption("zh");
+  const chinese = await page
+    .locator(".learning-hero")
+    .evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(chinese).not.toBe(japanese);
+  await page
+    .getByRole("button", { name: "Start today’s session", exact: true })
+    .click();
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  const audit = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    audit.violations.filter(
+      (v) => v.impact === "critical" || v.impact === "serious",
+    ),
+  ).toEqual([]);
+});

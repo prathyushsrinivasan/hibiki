@@ -6,9 +6,56 @@ Android app: [build, install, and device notes](ANDROID.md). `npm run android:ap
 builds an installable APK with the bundled lessons and offline practice engine.
 The Android app uses the shared interface inside Capacitor's native runtime.
 
-An Android and web app for private Japanese and Mandarin speaking practice. Listen to
-a human voice, record or import your own attempt, compare pitch and pace, and
-revisit your progress. Processing and storage stay on your device.
+An Android and web app for learning Japanese and Mandarin through common words,
+useful expressions, and contextual listening. Each Anki-style word card pairs an
+isolated human recording with a separate native sentence to hear and repeat.
+Processing and storage stay on your device.
+
+The default **Learn** experience includes first-use level/support preferences and
+a word focus goal, a recommended daily session, five browsable starter sets (three
+Japanese and two Mandarin), and a searchable personal word collection. The 16
+starter words/chunks are curated for common use; this is not yet a corpus-ranked
+frequency curriculum. Stable word identities connect expressions across sets.
+All 16 words have dedicated isolated human recordings in `public/audio/words/`.
+Each word links to a longer native sentence; three additional sentence recordings
+cover greeting someone by name, being well and saying thanks, and asking someone
+to hurry politely. No synthesized speech is used.
+
+Sessions contain one straightforward card per word. Listen to the isolated word,
+see its pitch-accent or tone pattern, hear the native sentence, and record a
+repetition directly on the card. Pitch and pace feedback appears before **Show
+meaning** unlocks. The translation remains hidden until that reveal. A clearly
+marked microphone-trouble fallback permits a reveal without a recording and does
+not award recorded imitation evidence. Audio imports are supported as well.
+
+After revealing, rate recall with **Again, Hard, Good, or Easy**. These are learner
+judgments, independent of the acoustic score; no multiple-choice quizzes or
+automatic word/meaning grading are used. Japanese cards show one dot per mora,
+with a high/low contour, an accent drop, and a faded following-particle cue.
+Mandarin cards show per-syllable tone curves and contextual changes such as
+你 nǐ → ní before another third tone in 你好. Japanese has a green visual treatment;
+Mandarin uses warm copper accents. Pattern references and audio credits are on
+the cards.
+
+Every rated card saves its evidence and session position in one transaction.
+A failed save keeps the revealed card available for retry. Each language has its
+own paused session: switching to Mandarin leaves Japanese progress saved and
+allows Mandarin sets to start immediately. Resume only opens a session in the
+currently selected language. Learning-state version 2 migrates the previous quiz
+sessions into cards while keeping prior evidence and existing audio history.
+Backups retain both language sessions.
+
+Review words uses only due vocabulary, and normal sessions include due words
+before new material. Again returns a word after ten minutes; Hard schedules one
+day; Good and Easy grow through 1/3/7/14/30-day intervals, with Easy advancing
+faster. Interval growth is limited to once per 24 hours. The rating buttons show
+their current intervals. These are scheduling heuristics.
+
+The existing **Practice studio**, **Audio library**, and recording journal remain
+available for focused work. Sentence repetitions made on cards are saved in the
+same recording journal and can be reopened in the studio. They provide evidence
+of imitation practice and do not award comprehension or independent speaking
+ability.
 
 Use Node.js 24, then:
 
@@ -28,7 +75,7 @@ clipping guidance, whole-clip or section loops, seeking, actual-time and
 normalized chart views, replayable local feedback, and past-attempt overlays.
 The phone layout keeps listen/record controls above the bottom navigation.
 
-The library includes 26 attributed practice clips in Japanese and Mandarin,
+The library includes 29 attributed practice clips in Japanese and Mandarin,
 from short words to longer sentences and two assembled exchanges. The exchanges
 combine independently recorded human turns, with separate replay buttons and
 source credits. Japanese notes show mora-by-mora high/low citation patterns;
@@ -59,10 +106,26 @@ data removes local material; browser persistence is not a replacement for a
 backup.
 
 Audio and full pitch arrays are stored separately from lightweight journal
-summaries and load on demand. Database version 3 migrates earlier recordings and
+summaries and load on demand. Database version 4 migrates earlier recordings and
 clips without dropping their audio. Date/ID and clip indexes support stable
 pagination, including attempts with identical timestamps. Clip deletion removes
 related recordings and analyses in the same transaction.
+
+A separate learning store holds the versioned curriculum evidence and active
+lesson, with save revision checks to prevent stale tabs from overwriting newer
+progress. Backups include this state, validate it before writing, and merge it
+atomically with the audio records. Older backups without learning data remain
+supported.
+
+The isolated word recordings retain their source credits in `src/word-audio.json`
+and original API evidence in `source-audio/word-attribution.json`. Commons files
+retain their individual CC terms. Five Japanese dictionary words and two sentence
+examples come from JapanesePod101/ChineseClass101 under their separate provider
+terms for this personal project; no open redistribution license is claimed.
+Preparation helpers are `scripts/prepare-word-audio.py`,
+`scripts/download-word-audio.mjs`, `scripts/convert-word-audio.mjs`, and
+`scripts/prepare-card-examples.py`. Builds validate the bundled files and never
+fetch remote speech.
 
 Offline pitch analysis runs in a cancellable Web Worker at 16 kHz after filtered
 resampling. YIN detects periodic voice within the chosen range; relative pitch

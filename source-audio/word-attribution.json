@@ -1,0 +1,1211 @@
+{
+  "commonsEvidence": {
+    "batchcomplete": "",
+    "query": {
+      "pages": {
+        "3052602": {
+          "pageid": 3052602,
+          "ns": 6,
+          "title": "File:Zh-qǐng.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Zh-q%C7%90ng.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zh-q%C7%90ng.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3052602",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-08 19:40:21",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Zh-qǐng",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Chinese pronunciation",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of \"qǐng\" (请) in Chinese. Male voice. Speaker from Pekin, China.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2006-10-29",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/Commons:Shtooka\" title=\"Commons:Shtooka\">The Shtooka Project</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Wei Gao, Vion Nicolas",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://packs.shtooka.net/chi-balm-hsk1/readme.txt\">http://packs.shtooka.net/chi-balm-hsk1/readme.txt</a>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 2.0 fr",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 2.0 fr",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-2.0-fr",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "3052667": {
+          "pageid": 3052667,
+          "ns": 6,
+          "title": "File:Zh-zuò.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Zh-zu%C3%B2.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zh-zu%C3%B2.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3052667",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-08 19:42:55",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Zh-zuò",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Chinese pronunciation",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of \"zuò\" (作) in Chinese. Male voice. Speaker from Pekin, China.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2006-10-29",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/Commons:Shtooka\" title=\"Commons:Shtooka\">The Shtooka Project</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Wei Gao, Vion Nicolas",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://packs.shtooka.net/chi-balm-hsk1/readme.txt\">http://packs.shtooka.net/chi-balm-hsk1/readme.txt</a>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 2.0 fr",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 2.0 fr",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-2.0-fr",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "3052739": {
+          "pageid": 3052739,
+          "ns": 6,
+          "title": "File:Zh-nǐ.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Zh-n%C7%90.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zh-n%C7%90.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3052739",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-08 19:45:42",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Zh-nǐ",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Chinese pronunciation",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of \"nǐ\" (你) in Chinese. Male voice. Speaker from Pekin, China.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2006-10-29",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/Commons:Shtooka\" title=\"Commons:Shtooka\">The Shtooka Project</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Wei Gao, Vion Nicolas",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://packs.shtooka.net/chi-balm-hsk1/readme.txt\">http://packs.shtooka.net/chi-balm-hsk1/readme.txt</a>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 2.0 fr",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 2.0 fr",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-2.0-fr",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "3052760": {
+          "pageid": 3052760,
+          "ns": 6,
+          "title": "File:Zh-shénme.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Zh-sh%C3%A9nme.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zh-sh%C3%A9nme.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3052760",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-08 19:46:40",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Zh-shénme",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Chinese pronunciation",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of \"shénme\" (什么) in Chinese. Male voice. Speaker from Pekin, China.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2006-10-29",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/Commons:Shtooka\" title=\"Commons:Shtooka\">The Shtooka Project</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Wei Gao, Vion Nicolas",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://packs.shtooka.net/chi-balm-hsk1/readme.txt\">http://packs.shtooka.net/chi-balm-hsk1/readme.txt</a>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 2.0 fr",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 2.0 fr",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-2.0-fr",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "3052940": {
+          "pageid": 3052940,
+          "ns": 6,
+          "title": "File:Zh-xiǎng.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Zh-xi%C7%8Eng.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zh-xi%C7%8Eng.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3052940",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-08 19:53:06",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Zh-xiǎng",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Chinese pronunciation",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of \"xiǎng\" (想) in Chinese. Male voice. Speaker from Pekin, China.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2006-10-29",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/Commons:Shtooka\" title=\"Commons:Shtooka\">The Shtooka Project</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Wei Gao, Vion Nicolas",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://packs.shtooka.net/chi-balm-hsk1/readme.txt\">http://packs.shtooka.net/chi-balm-hsk1/readme.txt</a>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 2.0 fr",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 2.0 fr",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-2.0-fr",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "3053258": {
+          "pageid": 3053258,
+          "ns": 6,
+          "title": "File:Zh-chī.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Zh-ch%C4%AB.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zh-ch%C4%AB.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3053258",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-08 20:07:42",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Zh-chī",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Chinese pronunciation",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of \"chī\" (吃) in Chinese. Male voice. Speaker from Pekin, China.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2006-10-29",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/Commons:Shtooka\" title=\"Commons:Shtooka\">The Shtooka Project</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Wei Gao, Vion Nicolas",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://packs.shtooka.net/chi-balm-hsk1/readme.txt\">http://packs.shtooka.net/chi-balm-hsk1/readme.txt</a>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 2.0 fr",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 2.0 fr",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-2.0-fr",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "3053482": {
+          "pageid": 3053482,
+          "ns": 6,
+          "title": "File:Zh-hǎo.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Zh-h%C7%8Eo.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zh-h%C7%8Eo.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3053482",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-08 20:17:06",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Zh-hǎo",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Chinese pronunciation",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of \"hǎo\" (好) in Chinese. Male voice. Speaker from Pekin, China.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2006-10-29",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/Commons:Shtooka\" title=\"Commons:Shtooka\">The Shtooka Project</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Wei Gao, Vion Nicolas",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://packs.shtooka.net/chi-balm-hsk1/readme.txt\">http://packs.shtooka.net/chi-balm-hsk1/readme.txt</a>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 2.0 fr",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 2.0 fr",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-2.0-fr",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "3053650": {
+          "pageid": 3053650,
+          "ns": 6,
+          "title": "File:Zh-xièxie.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Zh-xi%C3%A8xie.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Zh-xi%C3%A8xie.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3053650",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2007-11-08 20:24:27",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Zh-xièxie",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Chinese pronunciation",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of \"xièxie\" (谢谢) in Chinese. Male voice. Speaker from Pekin, China.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2006-10-29",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/Commons:Shtooka\" title=\"Commons:Shtooka\">The Shtooka Project</a>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "Wei Gao, Vion Nicolas",
+                  "source": "commons-desc-page"
+                },
+                "Permission": {
+                  "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://packs.shtooka.net/chi-balm-hsk1/readme.txt\">http://packs.shtooka.net/chi-balm-hsk1/readme.txt</a>",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 2.0 fr",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution 2.0 fr",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-2.0-fr",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "23051344": {
+          "pageid": 23051344,
+          "ns": 6,
+          "title": "File:Ja-arigato.oga",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Ja-arigato.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Ja-arigato.oga",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23051344",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2012-12-09 03:35:41",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Ja-arigato",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Japanese pronunciation|Self-published work",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Pronunciation of the word <i>arigatō</i> \"thank you\" in Japanese.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2012-12-06 18:16:39",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:F%C3%AAte\" title=\"User:Fête\">Fête</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 3.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 3.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/3.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-3.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "101904964": {
+          "pageid": 101904964,
+          "ns": 6,
+          "title": "File:Ja-nani-anglonative.oga",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Ja-nani-anglonative.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Ja-nani-anglonative.oga",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/101904964",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2021-03-20 06:13:54",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Ja-nani-anglonative",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "CC-Zero|Japanese pronunciation|Self-published work",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Standard Japanese pronunciation of <a href=\"https://en.wiktionary.org/wiki/%E4%BD%95#Japanese\" class=\"extiw\" title=\"wikt:何\">何</a> (<a href=\"https://en.wiktionary.org/wiki/hiragana\" class=\"extiw\" title=\"wikt:hiragana\">hiragana</a> なに, <a href=\"https://en.wiktionary.org/wiki/romaji\" class=\"extiw\" title=\"wikt:romaji\">rōmaji</a> nani), from a non-native speaker.",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2021-03-20",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:FreeMediaKid!\" class=\"mw-redirect\" title=\"User:FreeMediaKid!\">FreeMediaKid!</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Zero, Public Domain Dedication",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "false",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        },
+        "125367946": {
+          "pageid": 125367946,
+          "ns": 6,
+          "title": "File:Ja-konnichiwa.ogg",
+          "imagerepository": "local",
+          "imageinfo": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Ja-konnichiwa.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Ja-konnichiwa.ogg",
+              "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/125367946",
+              "extmetadata": {
+                "DateTime": {
+                  "value": "2022-11-13 07:36:44",
+                  "source": "mediawiki-metadata",
+                  "hidden": ""
+                },
+                "ObjectName": {
+                  "value": "Ja-konnichiwa",
+                  "source": "mediawiki-metadata"
+                },
+                "CommonsMetadataExtension": {
+                  "value": 1.2,
+                  "source": "extension",
+                  "hidden": ""
+                },
+                "Categories": {
+                  "value": "Japanese pronunciation|Self-published work",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "Assessments": {
+                  "value": "",
+                  "source": "commons-categories",
+                  "hidden": ""
+                },
+                "ImageDescription": {
+                  "value": "Japanese pronunciation of Konnichiwa",
+                  "source": "commons-desc-page"
+                },
+                "DateTimeOriginal": {
+                  "value": "2022-11-13",
+                  "source": "commons-desc-page"
+                },
+                "Credit": {
+                  "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                  "source": "commons-desc-page"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Spesco&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Spesco (page does not exist)\">Spesco</a>",
+                  "source": "commons-desc-page"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "UsageTerms": {
+                  "value": "Creative Commons Attribution-Share Alike 4.0",
+                  "source": "commons-desc-page"
+                },
+                "AttributionRequired": {
+                  "value": "true",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "source": "commons-desc-page"
+                },
+                "Copyrighted": {
+                  "value": "True",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "Restrictions": {
+                  "value": "",
+                  "source": "commons-desc-page",
+                  "hidden": ""
+                },
+                "License": {
+                  "value": "cc-by-sa-4.0",
+                  "source": "commons-templates",
+                  "hidden": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "words": {
+    "ja-hello": {
+      "url": "/audio/words/ja-hello.wav",
+      "original": "ja-hello.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Ja-konnichiwa.ogg",
+      "kind": "human",
+      "author": "Spesco",
+      "source": "https://commons.wikimedia.org/wiki/File:Ja-konnichiwa.ogg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha256": "46fa758104cd3e4f364d71dcff508d98378d3a8c9e695e38bbaebeb774f6751a",
+      "duration": 1.439625
+    },
+    "ja-thanks": {
+      "url": "/audio/words/ja-thanks.wav",
+      "original": "ja-thanks.oga",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Ja-arigato.oga",
+      "kind": "human",
+      "author": "Fête",
+      "source": "https://commons.wikimedia.org/wiki/File:Ja-arigato.oga",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sha256": "cbdcca3f36d8a4642a60df828b871e5f74133d66569268b4f6f63a3b8a1d7165",
+      "duration": 1.25
+    },
+    "ja-what": {
+      "url": "/audio/words/ja-what.wav",
+      "original": "word-ja-what.oga",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Ja-nani-anglonative.oga",
+      "kind": "human",
+      "author": "FreeMediaKid!",
+      "source": "https://commons.wikimedia.org/wiki/File:Ja-nani-anglonative.oga",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sha256": "de471e248819fd6cf5b6e6b16907004fb524a5769a933db3cf9624369014185a",
+      "duration": 0.564
+    },
+    "zh-you": {
+      "url": "/audio/words/zh-you.wav",
+      "original": "word-zh-you.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Zh-n%C7%90.ogg",
+      "kind": "human",
+      "author": "Wei Gao, Vion Nicolas",
+      "source": "https://commons.wikimedia.org/wiki/File:Zh-n%C7%90.ogg",
+      "license": "CC BY 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+      "sha256": "e8218d402c238c66f83252592d3e292e2f2bf1054a1dd138faeaa2d6afa4d570",
+      "duration": 1.15
+    },
+    "zh-good": {
+      "url": "/audio/words/zh-good.wav",
+      "original": "word-zh-good.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Zh-h%C7%8Eo.ogg",
+      "kind": "human",
+      "author": "Wei Gao, Vion Nicolas",
+      "source": "https://commons.wikimedia.org/wiki/File:Zh-h%C7%8Eo.ogg",
+      "license": "CC BY 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+      "sha256": "d490fdc48559f2f374622cf1caecfccae38d5968ace53391db5866d589a4fcc3",
+      "duration": 1.05
+    },
+    "zh-thanks": {
+      "url": "/audio/words/zh-thanks.wav",
+      "original": "zh-thanks.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Zh-xi%C3%A8xie.ogg",
+      "kind": "human",
+      "author": "Wei Gao, Vion Nicolas",
+      "source": "https://commons.wikimedia.org/wiki/File:Zh-xi%C3%A8xie.ogg",
+      "license": "CC BY 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+      "sha256": "92f681d7946c5082765ff93329125cad18fd8c42a910761907006895af99eca8",
+      "duration": 1.35
+    },
+    "zh-want": {
+      "url": "/audio/words/zh-want.wav",
+      "original": "word-zh-want.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Zh-xi%C7%8Eng.ogg",
+      "kind": "human",
+      "author": "Wei Gao, Vion Nicolas",
+      "source": "https://commons.wikimedia.org/wiki/File:Zh-xi%C7%8Eng.ogg",
+      "license": "CC BY 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+      "sha256": "b988778f8e9fd52387818eed6003dac126cb3f1db76f7d7cb0272cc021e66408",
+      "duration": 1.3
+    },
+    "zh-eat": {
+      "url": "/audio/words/zh-eat.wav",
+      "original": "word-zh-eat.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Zh-ch%C4%AB.ogg",
+      "kind": "human",
+      "author": "Wei Gao, Vion Nicolas",
+      "source": "https://commons.wikimedia.org/wiki/File:Zh-ch%C4%AB.ogg",
+      "license": "CC BY 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+      "sha256": "1abe180c49885277308b90f844eb6703686ff200581db8e6f4c80d24240f6f06",
+      "duration": 0.9
+    },
+    "zh-what": {
+      "url": "/audio/words/zh-what.wav",
+      "original": "word-zh-what.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Zh-sh%C3%A9nme.ogg",
+      "kind": "human",
+      "author": "Wei Gao, Vion Nicolas",
+      "source": "https://commons.wikimedia.org/wiki/File:Zh-sh%C3%A9nme.ogg",
+      "license": "CC BY 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+      "sha256": "42c31a0b882bff968c8daa56e9ced461ca101b4406cdf87573068b163f3d6656",
+      "duration": 1.05
+    },
+    "zh-please": {
+      "url": "/audio/words/zh-please.wav",
+      "original": "word-zh-please.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Zh-q%C7%90ng.ogg",
+      "kind": "human",
+      "author": "Wei Gao, Vion Nicolas",
+      "source": "https://commons.wikimedia.org/wiki/File:Zh-q%C7%90ng.ogg",
+      "license": "CC BY 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+      "sha256": "092e35c0741ee7b9d2d4215f58075fdfc403df9886d93f57ad36ebfbcef1393e",
+      "duration": 1.15
+    },
+    "zh-sit": {
+      "url": "/audio/words/zh-sit.wav",
+      "original": "word-zh-sit.ogg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Zh-zu%C3%B2.ogg",
+      "kind": "human",
+      "author": "Wei Gao, Vion Nicolas",
+      "source": "https://commons.wikimedia.org/wiki/File:Zh-zu%C3%B2.ogg",
+      "license": "CC BY 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+      "sha256": "84b1369dc5da6da5f7cd2282eaddf16c2e33ec08049cc65aa25dff42395903c6",
+      "duration": 0.7
+    },
+    "ja-really": {
+      "url": "/audio/words/ja-really.wav",
+      "original": "word-ja-really.mp3",
+      "downloadUrl": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E6%9C%AC%E5%BD%93&kana=%E3%81%BB%E3%82%93%E3%81%A8%E3%81%86",
+      "kind": "human",
+      "author": "JapanesePod101 / Innovative Language",
+      "source": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E6%9C%AC%E5%BD%93&kana=%E3%81%BB%E3%82%93%E3%81%A8%E3%81%86",
+      "license": "Provider terms · personal project",
+      "licenseUrl": "https://www.japanesepod101.com/terms-of-service/",
+      "sha256": "99a4235ad975228ddba68052d98d9b101dc312cdb70fb77c639609c03c92310f",
+      "duration": 0.899
+    },
+    "ja-worry": {
+      "url": "/audio/words/ja-worry.wav",
+      "original": "word-ja-worry.mp3",
+      "downloadUrl": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E5%BF%83%E9%85%8D&kana=%E3%81%97%E3%82%93%E3%81%B1%E3%81%84",
+      "kind": "human",
+      "author": "JapanesePod101 / Innovative Language",
+      "source": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E5%BF%83%E9%85%8D&kana=%E3%81%97%E3%82%93%E3%81%B1%E3%81%84",
+      "license": "Provider terms · personal project",
+      "licenseUrl": "https://www.japanesepod101.com/terms-of-service/",
+      "sha256": "5d7219de81bdc3e16eb8fdf6e1cedd2a9c7db0be7b323a7132c607fb952c3ee3",
+      "duration": 0.9291875
+    },
+    "ja-do": {
+      "url": "/audio/words/ja-do.wav",
+      "original": "word-ja-do.mp3",
+      "downloadUrl": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E7%82%BA%E3%82%8B&kana=%E3%81%99%E3%82%8B",
+      "kind": "human",
+      "author": "JapanesePod101 / Innovative Language",
+      "source": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E7%82%BA%E3%82%8B&kana=%E3%81%99%E3%82%8B",
+      "license": "Provider terms · personal project",
+      "licenseUrl": "https://www.japanesepod101.com/terms-of-service/",
+      "sha256": "8eacfc54b17d300b449e34611b39a2c7a96cc797d649e441415842936449dab3",
+      "duration": 0.7083125
+    },
+    "ja-drink": {
+      "url": "/audio/words/ja-drink.wav",
+      "original": "word-ja-drink.mp3",
+      "downloadUrl": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E9%A3%B2%E3%82%80&kana=%E3%81%AE%E3%82%80",
+      "kind": "human",
+      "author": "JapanesePod101 / Innovative Language",
+      "source": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E9%A3%B2%E3%82%80&kana=%E3%81%AE%E3%82%80",
+      "license": "Provider terms · personal project",
+      "licenseUrl": "https://www.japanesepod101.com/terms-of-service/",
+      "sha256": "37e6ade69f89604991c60aecb41f351b3b516f40c1c8bd9154d513f92c8fc088",
+      "duration": 0.496
+    },
+    "ja-hurry": {
+      "url": "/audio/words/ja-hurry.wav",
+      "original": "word-ja-hurry.mp3",
+      "downloadUrl": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E6%80%A5%E3%81%90&kana=%E3%81%84%E3%81%9D%E3%81%90",
+      "kind": "human",
+      "author": "JapanesePod101 / Innovative Language",
+      "source": "https://assets.languagepod101.com/dictionary/japanese/audiomp3.php?kanji=%E6%80%A5%E3%81%90&kana=%E3%81%84%E3%81%9D%E3%81%90",
+      "license": "Provider terms · personal project",
+      "licenseUrl": "https://www.japanesepod101.com/terms-of-service/",
+      "sha256": "26a0bfafd4d7f310c4d9225f4cc91bd65669d81fe31f42ed177f338a81043780",
+      "duration": 0.61
+    }
+  }
+}

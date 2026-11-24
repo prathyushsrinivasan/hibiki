@@ -1,0 +1,287 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  words,
+  wordSets,
+  expressions,
+  expressionById,
+  wordById,
+} from "../src/curriculum.ts";
+import {
+  activateSession,
+  activeSession,
+  advanceLesson,
+  dueWords,
+  emptyLearning,
+  endLesson,
+  learningEvidence,
+  mergeLearning,
+  ratingDelay,
+  recommendedSet,
+  startLesson,
+  validateLearning,
+  wordMemory,
+} from "../src/learning.ts";
+import type { LearningEvent } from "../src/learning.ts";
+import {
+  accentLevels,
+  japaneseAccents,
+  mandarinTones,
+} from "../src/prosody.ts";
+const DAY = 86400000,
+  now = Date.now() - 60 * DAY;
+function event(
+  date: number,
+  rating: NonNullable<LearningEvent["rating"]> = "good",
+): LearningEvent {
+  return {
+    id: `event-${date}-${rating}`,
+    sessionId: "test-session",
+    setId: "ja-small-connections",
+    targetId: "ja-thanks",
+    targetType: "word",
+    kind: "recall",
+    outcome: rating === "again" ? "again" : "correct",
+    source: "self",
+    date,
+    rating,
+  };
+}
+test("every starter word has its own human audio and a distinct complete contextual example", () => {
+  const audio = JSON.parse(
+    readFileSync(new URL("../src/word-audio.json", import.meta.url), "utf8"),
+  );
+  const samples = JSON.parse(
+    readFileSync(new URL("../src/samples.json", import.meta.url), "utf8"),
+  );
+  const clips = new Map(samples.map((clip: { id: string }) => [clip.id, clip]));
+  assert.equal(Object.keys(audio).length, words.length);
+  for (const word of words) {
+    const isolated = audio[word.id];
+    assert.equal(isolated.kind, "human");
+    assert.match(isolated.source, /^https:\/\//);
+    const bytes = readFileSync(
+      new URL("../public" + isolated.url, import.meta.url),
+    );
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    const clip = clips.get(word.exampleClipId ?? word.clipId) as {
+      language: string;
+      text: string;
+      url: string;
+    };
+    assert.equal(clip.language, word.language);
+    assert.notEqual(clip.url, isolated.url);
+    assert.ok(clip.text.length > word.text.length, word.id);
+    assert.ok(
+      expressions.some(
+        (e) =>
+          e.clipId === (word.exampleClipId ?? word.clipId) &&
+          e.wordIds.includes(word.id),
+      ),
+    );
+  }
+});
+test("new sessions contain straightforward word cards with no quiz stages", () => {
+  let state = startLesson(
+    emptyLearning(),
+    "ja-small-connections",
+    now,
+    "cards-session",
+  );
+  assert.deepEqual(
+    state.active!.steps.map((step) => step.kind),
+    ["card", "card", "card"],
+  );
+  state = advanceLesson(
+    state,
+    "correct",
+    now + 1,
+    true,
+    "good",
+    "ja-context-greet",
+  );
+  assert.equal(state.active!.index, 1);
+  assert.equal(state.events[0].kind, "recall");
+  assert.equal(state.events[0].source, "self");
+  assert.equal(state.events[1].kind, "imitation");
+  assert.equal(state.events[1].source, "recording");
+  assert.equal(learningEvidence(state, "ja").understood, 0);
+  while (state.active)
+    state = advanceLesson(
+      state,
+      "correct",
+      now + state.events.length + 2,
+      false,
+      "good",
+    );
+  assert.equal(state.sessions.length, 1);
+  assert.equal(learningEvidence(state, "ja").recalled, 3);
+  assert.equal(learningEvidence(state, "zh").encountered, 0);
+});
+test("Japanese and Mandarin sessions retain their own positions and never block each other", () => {
+  let state = startLesson(
+    emptyLearning(),
+    "ja-small-connections",
+    now,
+    "japanese-session",
+  );
+  state = advanceLesson(state, "correct", now + 1, false, "good");
+  state = startLesson(
+    state,
+    "zh-first-connections",
+    now + 2,
+    "mandarin-session",
+  );
+  assert.equal(activeSession(state, "zh")!.index, 0);
+  assert.equal(activeSession(state, "ja")!.index, 1);
+  state = advanceLesson(state, "again", now + 3, false, "again");
+  state = activateSession(state, "ja");
+  assert.equal(state.active!.id, "japanese-session");
+  assert.equal(state.active!.index, 1);
+  assert.equal(activeSession(state, "zh")!.index, 1);
+  const restored = validateLearning(JSON.parse(JSON.stringify(state)));
+  assert.equal(activeSession(restored, "zh")!.id, "mandarin-session");
+  state = endLesson(restored, "ja");
+  assert.equal(activeSession(state, "ja"), undefined);
+  assert.equal(activeSession(state, "zh")!.index, 1);
+});
+test("Anki ratings schedule Again, Hard, Good, and Easy separately without same-day inflation", () => {
+  assert.equal(wordMemory([event(now)], "ja-thanks").due, now + DAY);
+  assert.equal(
+    wordMemory([event(now, "again")], "ja-thanks").due,
+    now + 600000,
+  );
+  assert.equal(wordMemory([event(now, "hard")], "ja-thanks").due, now + DAY);
+  assert.equal(
+    wordMemory([event(now, "easy")], "ja-thanks").due,
+    now + 3 * DAY,
+  );
+  const events = [event(now), event(now + 1000), event(now + 2000)];
+  assert.equal(wordMemory(events, "ja-thanks").streak, 1);
+  assert.equal(
+    wordMemory([...events, event(now + DAY)], "ja-thanks").due,
+    now + 4 * DAY,
+  );
+  assert.equal(ratingDelay(emptyLearning(), "ja-thanks", "good", now), "1 day");
+  assert.equal(
+    ratingDelay(emptyLearning(), "ja-thanks", "easy", now),
+    "3 days",
+  );
+});
+test("review sessions only contain due words in the chosen language", () => {
+  const state = { ...emptyLearning(), events: [event(now)] };
+  assert.equal(dueWords(state, "ja", now).length, 0);
+  assert.equal(dueWords(state, "ja", now + 2 * DAY).length, 1);
+  assert.equal(dueWords(state, "zh", now + 2 * DAY).length, 0);
+  const set = recommendedSet(state, "ja", now + 2 * DAY);
+  const review = startLesson(
+    state,
+    set.id,
+    now + 2 * DAY,
+    "review-session",
+    true,
+  );
+  assert.deepEqual(review.active!.steps, [
+    { kind: "card", targetId: "ja-thanks", review: true },
+  ]);
+});
+test("pitch diagrams preserve mora count and distinguish a final drop from heiban", () => {
+  for (const word of words) {
+    if (word.language === "ja") {
+      const pattern = japaneseAccents[word.id];
+      assert.ok(pattern);
+      assert.ok(pattern.drop >= 0 && pattern.drop <= pattern.morae.length);
+      assert.equal(
+        accentLevels(pattern.morae, pattern.drop, true).length,
+        pattern.morae.length + 1,
+      );
+    } else {
+      assert.equal(
+        mandarinTones[word.id].tones.length,
+        mandarinTones[word.id].syllables.length,
+      );
+    }
+  }
+  assert.deepEqual(accentLevels(["は", "し"], 2, true), ["L", "H", "L"]);
+  assert.deepEqual(accentLevels(["あ", "め"], 0, true), ["L", "H", "H"]);
+  assert.deepEqual(mandarinTones["zh-you"].tones, [3]);
+});
+test("legacy quiz sessions migrate to word cards while retaining their previous evidence", () => {
+  const legacy = {
+    ...emptyLearning(),
+    version: 1,
+    events: [event(now)],
+    active: {
+      id: "old-session",
+      setId: "ja-small-connections",
+      startedAt: now,
+      index: 1,
+      steps: [
+        { kind: "word", targetId: "ja-hello" },
+        { kind: "recognize", targetId: "ja-hello" },
+      ],
+    },
+  };
+  const upgraded = validateLearning(legacy);
+  assert.equal(upgraded.version, 2);
+  assert.equal(upgraded.active!.id, "old-session-cards");
+  assert.ok(upgraded.active!.steps.every((step) => step.kind === "card"));
+  assert.equal(upgraded.events.length, 1);
+  assert.throws(
+    () =>
+      validateLearning({ ...legacy, active: { ...legacy.active, index: 99 } }),
+    /invalid/,
+  );
+});
+test("backup merging retains both languages and advances a stale card cursor past saved ratings", () => {
+  const old = startLesson(
+    emptyLearning(),
+    "ja-small-connections",
+    now,
+    "paused-session",
+  );
+  const advanced = advanceLesson(old, "correct", now + 1, false, "good");
+  const chinese = startLesson(
+    advanced,
+    "zh-first-connections",
+    now + 2,
+    "chinese-session",
+  );
+  const merged = mergeLearning(old, chinese);
+  assert.equal(activeSession(merged, "ja")!.index, 1);
+  assert.equal(activeSession(merged, "zh")!.index, 0);
+  assert.equal(merged.events.length, 1);
+  assert.equal(
+    new Set(merged.events.map((e) => e.id)).size,
+    merged.events.length,
+  );
+});
+test("restored cards reject invalid IDs, wrong-language paused sessions, and duplicate evidence", () => {
+  const state = startLesson(
+    emptyLearning(),
+    "ja-small-connections",
+    now,
+    "valid-session",
+  );
+  for (const invalid of [
+    { ...state, active: { ...state.active, index: 999 } },
+    {
+      ...state,
+      active: {
+        ...state.active,
+        steps: [{ kind: "card", targetId: "zh-you" }],
+      },
+    },
+    { ...state, paused: { zh: state.active } },
+    { ...state, events: [event(now), event(now)] },
+    { ...state, events: [{ ...event(now), rating: "invented" }] },
+  ])
+    assert.throws(() => validateLearning(invalid), /invalid/);
+  for (const set of wordSets)
+    for (const id of set.wordIds)
+      assert.equal(wordById.get(id)!.language, set.language);
+  for (const expression of expressions)
+    for (const id of expression.wordIds)
+      assert.ok(expressionById.has(expression.id) && wordById.has(id));
+});
