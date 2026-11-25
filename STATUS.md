@@ -1,5 +1,36 @@
 # Done and remaining
 
+November 25 audio follow-up: all 77 cards awaiting a unique recording now have
+new complete native human sentences (27 Japanese, 50 Mandarin). Coverage is
+232/232 cards with no shared sentence text or playback bytes. The additions use
+16 Tatoeba, 11 JSUT, and 50 AISHELL-3 recordings with source and license evidence.
+The missing-example list is empty. Stable word IDs and saved reviews are retained.
+The production web bundle is 20.11 MiB with 269 WAVs, including isolated words.
+The rebuilt debug APK is 23.40 MiB; Android compilation and lint passed.
+The earlier coverage/build figures below are implementation history.
+
+Audio validation: 38 unit/audio/content checks, TypeScript, production build,
+formatting, Android compilation/lint, and APK signature verification passed.
+All 39 desktop/mobile checks and all five production-offline checks passed,
+including offline retrieval of all 77 replacements and their license notices.
+All 305 packaged production files match `dist/`, including all 77 replacements.
+The installable debug APK is `artifacts/hibiki-debug.apk`; physical-device testing
+is pending.
+
+November 25 screenshot follow-up: removed the readiness banner, clarified the
+Audio library, replaced the language dropdown with toggle buttons, and added
+chart legends and a solid user contour. Unique-example enforcement now exposes
+155 sentence examples and marks 77 words as awaiting a distinct recording, while
+preserving all 232 cards and their review data. See [CHANGE_REQUESTS.md](CHANGE_REQUESTS.md)
+and [AUDIO_SOURCES.md](AUDIO_SOURCES.md). The statements about full sentence
+coverage below describe the earlier shared-example design.
+
+Follow-up verification: 37 unit checks and 43 distinct browser/mobile/offline/
+native-simulation checks passed (one reload timeout passed on focused rerun).
+Build, formatting, Android compilation/lint, and APK signature verification
+passed. All 225 packaged production files match `dist/`. The updated debug APK
+is `artifacts/hibiki-debug.apk` (16.75 MiB); physical-device testing is pending.
+
 Updated November 24, 2026. The guided learning flow and the software work in the
 original review items 1–39 are implemented.
 Item 40 requires hands-on testing with physical phones. The detailed

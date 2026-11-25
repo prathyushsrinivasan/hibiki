@@ -1,6 +1,7 @@
 import { openLibrary } from "./helpers";
 import { test, expect } from "@playwright/test";
 import { frequencyPack } from "./helpers";
+import cardExamples from "../../src/card-examples.json" with { type: "json" };
 test("production shell, worker, lazy screens, local fonts and audio work offline", async ({
   page,
   context,
@@ -13,7 +14,7 @@ test("production shell, worker, lazy screens, local fonts and audio work offline
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await expect(
     page.getByRole("status").filter({ hasText: "Ready for offline practice" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   const cached = await page.evaluate(async () => {
     const keys = await caches.keys();
     const cache = await caches.open(keys.find((k) => k.startsWith("hibiki-"))!);
@@ -26,8 +27,9 @@ test("production shell, worker, lazy screens, local fonts and audio work offline
   await page.reload();
   await expect(page.locator(".record-card .record-button")).toBeEnabled();
   await page
-    .getByLabel("Practice language", { exact: true })
-    .selectOption("zh");
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Mandarin", exact: true })
+    .click();
   await expect(page.locator(".record-card .record-button")).toBeEnabled();
   await openLibrary(page);
   await expect(page.locator(".library-card").first()).toBeVisible();
@@ -70,6 +72,45 @@ test("cached audio supports byte ranges for seeking", async ({ page }) => {
   expect(response.range).toMatch(/^bytes 0-43\//);
 });
 
+test("all 77 replacement recordings and their license notices are available offline", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  const urls = [
+    ...cardExamples.clips.map((clip) => clip.url),
+    "/licenses/NOTICE.txt",
+    "/licenses/aishell-3-LICENSE.txt",
+    "/licenses/jsut-text-LICENCE.txt",
+  ];
+  const responses = await page.evaluate(
+    async (urls) =>
+      Promise.all(
+        urls.map(async (url) => {
+          const response = await fetch(url);
+          const bytes = new Uint8Array(await response.arrayBuffer());
+          return {
+            url,
+            ok: response.ok,
+            length: bytes.length,
+            header: String.fromCharCode(...bytes.slice(0, 4)),
+          };
+        }),
+      ),
+    urls,
+  );
+  expect(responses).toHaveLength(80);
+  for (const response of responses) {
+    expect(response.ok, response.url).toBe(true);
+    expect(response.length, response.url).toBeGreaterThan(100);
+    if (response.url.endsWith(".wav"))
+      expect(response.header, response.url).toBe("RIFF");
+  }
+});
+
 test("guided word learning, audio, and saved lesson position work offline", async ({
   page,
   context,
@@ -82,7 +123,7 @@ test("guided word learning, audio, and saved lesson position work offline", asyn
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await expect(
     page.getByRole("status").filter({ hasText: "Ready for offline practice" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await context.setOffline(true);
   await page.reload();
   await page
@@ -123,8 +164,12 @@ test("both frequency expansions play their bundled full native sentences offline
   await page.reload();
   for (const language of ["ja", "zh"]) {
     await page
-      .getByLabel("Practice language", { exact: true })
-      .selectOption(language);
+      .getByRole("group", { name: "Practice language", exact: true })
+      .getByRole("button", {
+        name: language === "ja" ? "Japanese" : "Mandarin",
+        exact: true,
+      })
+      .click();
     await page.getByRole("button", { name: "Words", exact: true }).click();
     await page
       .getByRole("button", { name: "Study Frequent words 1–10", exact: true })

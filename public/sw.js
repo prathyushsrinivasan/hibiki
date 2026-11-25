@@ -28,7 +28,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
   const navigation = event.request.mode === "navigate";
-  if (!navigation && !/^\/(assets|audio|fonts)\//.test(url.pathname) && !url.pathname.startsWith("/icon") && url.pathname !== "/manifest.webmanifest") return;
+  if (!navigation && !/^\/(assets|audio|fonts|licenses)\//.test(url.pathname) && !url.pathname.startsWith("/icon") && url.pathname !== "/manifest.webmanifest") return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(navigation ? "/" : url.href, { ignoreVary: true });

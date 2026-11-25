@@ -33,6 +33,20 @@ async function compareAndReveal(
     page.getByRole("status", { name: "Delivery feedback", exact: true }),
   ).toContainText("100");
   await expect(page.locator(".card-back")).toHaveCount(0);
+  await page.getByText("See the pitch comparison", { exact: true }).click();
+  const chart = page.locator(".card-comparison .pitch-chart");
+  await expect(chart.getByLabel("Pitch chart legend")).toContainText(
+    "Native example",
+  );
+  await expect(chart.getByLabel("Pitch chart legend")).toContainText(
+    "Your voice",
+  );
+  await expect(chart.locator('path[stroke="#b85d37"]')).not.toHaveAttribute(
+    "stroke-dasharray",
+  );
+  await expect(chart.locator(".pitch-gap-note")).toContainText(
+    "Gaps mark pauses",
+  );
   await page.getByRole("button", { name: "Show meaning", exact: true }).click();
   await expect(page.locator(".card-back")).toBeVisible();
 }
@@ -63,7 +77,25 @@ test("a card has human audio, native context, optional comparison, and four rati
   await compareAndReveal(page, "public/audio/ja-sentence-12210.wav");
   await page.getByRole("button", { name: /^Easy/ }).click();
   await expect(page.locator(".card-word-front h2")).toHaveText("本当");
-  await compareAndReveal(page, "public/audio/ja-sentence-12210.wav");
+  await expect(page.locator(".example-unavailable")).toHaveCount(0);
+  await expect(page.locator(".sentence-practice")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Listen to native sentence", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Stop sentence audio", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Reveal sentence", exact: true })
+    .click();
+  await expect(page.locator(".card-example-text")).toHaveText(
+    "これは本当の話です。",
+  );
+  await page
+    .getByRole("button", { name: "Listen to word", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Show meaning", exact: true }).click();
+  await expect(page.locator(".card-back")).toContainText("really / true");
   await page.getByRole("button", { name: /^Hard/ }).click();
   await expect(
     page.getByRole("heading", { name: "A little more familiar.", exact: true }),
@@ -71,11 +103,62 @@ test("a card has human audio, native context, optional comparison, and four rati
   const state = await page.evaluate(async () =>
     (await import("/src/storage.ts")).loadLearning(),
   );
-  expect(state.events.filter((e) => e.kind === "imitation")).toHaveLength(3);
+  expect(state.events.filter((e) => e.kind === "imitation")).toHaveLength(2);
   expect(state.events.filter((e) => e.kind === "comprehension")).toHaveLength(
     0,
   );
   expect(state.sessions).toHaveLength(1);
+});
+
+test("Mandarin replacement examples play in cards and vocabulary while reviews still save", async ({
+  page,
+}) => {
+  await setup(page);
+  await page
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Mandarin", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Start today’s session", exact: true })
+    .click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("你");
+  await page.getByRole("button", { name: "Show meaning", exact: true }).click();
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("好");
+  await expect(page.locator(".example-unavailable")).toHaveCount(0);
+  await expect(page.locator(".sentence-practice")).toBeVisible();
+  await page
+    .getByRole("button", { name: "Listen to native sentence", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Listen to word", exact: true }),
+  ).toBeEnabled();
+  await page.getByRole("button", { name: "Show meaning", exact: true }).click();
+  await expect(page.locator(".card-back")).toContainText("good");
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("谢谢");
+  await page
+    .getByRole("button", { name: "Save and exit", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Words", exact: true }).click();
+  await page.getByRole("button", { name: /^All words/ }).click();
+  await page
+    .locator(".collection-word-toggle")
+    .filter({ has: page.getByText("好", { exact: true }) })
+    .click();
+  const word = page
+    .locator(".collection-word")
+    .filter({ has: page.getByText("好", { exact: true }) });
+  await expect(word.locator(".example-unavailable")).toHaveCount(0);
+  await expect(word.getByRole("button", { name: /^Listen to / })).toHaveCount(
+    2,
+  );
+  const state = await page.evaluate(async () =>
+    (await import("/src/storage.ts")).loadLearning(),
+  );
+  expect(
+    state.events.some((e) => e.targetId === "zh-good" && e.kind === "recall"),
+  ).toBe(true);
 });
 test("Japanese and Chinese keep separate paused cards and starter sets stay available", async ({
   page,
@@ -87,8 +170,9 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByLabel("Practice language", { exact: true })
-    .selectOption("zh");
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Mandarin", exact: true })
+    .click();
   await expect(
     page.getByRole("button", { name: "Continue your session", exact: true }),
   ).toHaveCount(0);
@@ -108,8 +192,9 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByLabel("Practice language", { exact: true })
-    .selectOption("ja");
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Japanese", exact: true })
+    .click();
   await page
     .getByRole("button", { name: "Continue your session", exact: true })
     .click();
@@ -118,13 +203,16 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByLabel("Practice language", { exact: true })
-    .selectOption("zh");
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Mandarin", exact: true })
+    .click();
   await page.reload();
   await expect(page.locator(".card-word-front h2")).toHaveText("好");
   await expect(
-    page.getByLabel("Practice language", { exact: true }),
-  ).toHaveValue("zh");
+    page
+      .getByRole("group", { name: "Practice language", exact: true })
+      .getByRole("button", { name: "Mandarin", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
 });
 test("failed card saves retain the revealed answer and retry without duplicate evidence", async ({
   page,
@@ -225,8 +313,9 @@ test("language treatments and prosody cards fit phones and pass accessibility ch
     .locator(".today-session .primary")
     .evaluate((e) => getComputedStyle(e).backgroundColor);
   await page
-    .getByLabel("Practice language", { exact: true })
-    .selectOption("zh");
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Mandarin", exact: true })
+    .click();
   const chinese = await page
     .locator(".today-session .primary")
     .evaluate((e) => getComputedStyle(e).backgroundColor);
@@ -290,8 +379,12 @@ test("each frequency expansion has playable native context and no fabricated iso
   await setup(page);
   for (const language of ["ja", "zh"]) {
     await page
-      .getByLabel("Practice language", { exact: true })
-      .selectOption(language);
+      .getByRole("group", { name: "Practice language", exact: true })
+      .getByRole("button", {
+        name: language === "ja" ? "Japanese" : "Mandarin",
+        exact: true,
+      })
+      .click();
     await page.getByRole("button", { name: "Words", exact: true }).click();
     await page
       .getByRole("button", { name: "Study Frequent words 1–10", exact: true })

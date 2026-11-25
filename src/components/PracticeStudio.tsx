@@ -352,21 +352,16 @@ export default function PracticeStudio({
                 </label>
               </div>
             </details>
-            <div className="chart-legend">
-              <span>
-                <i className="reference-dot" />
-                Original voice
-              </span>
-              <span>
-                <i className="attempt-dot" />
-                {recorded ? "Your voice" : "Your voice will appear here"}
-              </span>
-              <span className="chart-unit">
-                {absolute ? "FREQUENCY · Hz" : "RELATIVE PITCH · SEMITONES"}
-              </span>
-            </div>
+            <p className="chart-unit">
+              {absolute ? "Frequency · Hz" : "Relative pitch · semitones"}
+            </p>
             <PitchChart
               reference={reference}
+              referenceLabel={
+                selected.local || selected.blob
+                  ? "Your reference audio"
+                  : "Native example"
+              }
               attempt={recordState === "recording" ? null : recorded}
               live={live}
               absolute={absolute}

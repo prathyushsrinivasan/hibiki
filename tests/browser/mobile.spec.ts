@@ -86,22 +86,26 @@ test("guided learning supports a phone session, pausing, and resuming across lan
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByLabel("Practice language", { exact: true })
-    .selectOption("zh");
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Mandarin", exact: true })
+    .click();
   await page
     .getByRole("button", { name: "Start today’s session", exact: true })
     .click();
   await expect(
-    page.getByLabel("Practice language", { exact: true }),
-  ).toHaveValue("zh");
+    page
+      .getByRole("group", { name: "Practice language", exact: true })
+      .getByRole("button", { name: "Mandarin", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".card-word-front h2")).toHaveText("你");
   await expect(page.getByRole("alert")).toHaveCount(0);
   await page
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByLabel("Practice language", { exact: true })
-    .selectOption("ja");
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Japanese", exact: true })
+    .click();
   await page
     .getByRole("button", { name: "Continue your session", exact: true })
     .click();

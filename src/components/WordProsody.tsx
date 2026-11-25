@@ -26,8 +26,7 @@ export default function WordProsody({
         return <NativePitchContour url={sentenceUrl} range={range} />;
       return (
         <p className="learning-muted">
-          Listen to the native sentence for pitch and rhythm. A verified word
-          accent diagram is not available for this entry.
+          A verified word accent diagram is not available for this entry.
         </p>
       );
     }

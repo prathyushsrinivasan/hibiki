@@ -7,6 +7,10 @@ import { words, wordSets, expressions } from "../src/curriculum.ts";
 const read = (path: string) =>
   readFileSync(new URL("../" + path, import.meta.url));
 const pack = JSON.parse(read("src/frequency-pack.json").toString());
+const contextClips = [
+  ...pack.clips,
+  ...JSON.parse(read("src/card-examples.json").toString()).clips,
+];
 const attribution = JSON.parse(
   read("source-audio/frequency-attribution.json").toString(),
 );
@@ -14,7 +18,7 @@ const validation = JSON.parse(
   read("source-audio/frequency-audio-validation.json").toString(),
 );
 
-test("mixed sets include verbs, adjectives, and adverbs backed by existing native context", () => {
+test("mixed sets include verbs, adjectives, and adverbs backed by native context", () => {
   for (const set of wordSets.filter((set) =>
     ["ja-actions", "ja-describe", "zh-actions"].includes(set.id),
   )) {
@@ -28,7 +32,7 @@ test("mixed sets include verbs, adjectives, and adverbs backed by existing nativ
       );
     for (const word of selected) {
       assert.ok(
-        pack.clips.some(
+        contextClips.some(
           (clip: { id: string }) => clip.id === word.exampleClipId,
         ),
       );
@@ -40,7 +44,7 @@ test("mixed sets include verbs, adjectives, and adverbs backed by existing nativ
     }
   }
   for (const word of words.filter((word) => word.curated)) {
-    const clip = pack.clips.find(
+    const clip = contextClips.find(
       (clip: { id: string }) => clip.id === word.exampleClipId,
     );
     const form = word.note?.match(/uses (.+), a form/)?.[1] ?? word.text;
@@ -77,7 +81,7 @@ test("each language adds 100 distinct frequency-ranked words with complete conte
       ),
     );
     for (const word of additions) {
-      const clip = pack.clips.find(
+      const clip = contextClips.find(
         (clip: { id: string }) => clip.id === word.exampleClipId,
       );
       assert.ok(clip, word.id);

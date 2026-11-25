@@ -1,5 +1,17 @@
 # Hibiki for Android
 
+November 25 audio completion: `artifacts/hibiki-debug.apk` now includes 77 new
+native sentence recordings (27 Japanese, 50 Mandarin), covering all 232 cards
+with unique examples. Audio and license notices are bundled for offline use.
+The rebuilt debug APK is 24,540,712 bytes (23.40 MiB). The older build figures
+below predate the audio additions. Physical-device testing remains pending.
+
+November 25 update: `artifacts/hibiki-debug.apk` includes the Audio library,
+Japanese/Mandarin toggle, chart legends and solid user contour, and explicit
+unique-example gaps. Debug build, lint, signature verification, and byte-for-byte
+comparison of all 225 packaged production files passed. Size: 16.75 MiB.
+Physical-device testing remains pending.
+
 Hibiki has an installable Android app using Capacitor 8. It packages the word-card
 learning flow, 28 word sets with 232 words, all attributed context clips, 16 isolated human word
 recordings, fonts, audio workers, and local storage inside

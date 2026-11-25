@@ -1,5 +1,59 @@
 # Requested changes
 
+## November 25 unique audio completion
+
+- [x] Fill all 77 missing unique examples with new complete native human
+  recordings: 27 Japanese and 50 Mandarin. Reject normalized sentence and audio
+  duplicates against the existing library and between replacements.
+- [x] Preserve stable word IDs, review history, old library audio, and isolated
+  word recordings. Add 16 Tatoeba, 11 JSUT, and 50 AISHELL-3 examples with transcripts,
+  English meanings, reading aids, speaker evidence, source hashes, and license
+  notices. Keep the different audio/text terms visible in credits.
+- [x] Bundle all replacements and license notices for offline use. Current
+  coverage is 232/232 cards; `content/missing-word-examples.json` is empty.
+
+Audio validation: 38 unit/audio/content checks passed, along with TypeScript,
+production build, formatting, Android compilation/lint, and APK signature
+verification. All 305 packaged production files match `dist/`. The new APK is
+23.40 MiB. Source/playback hashes and detected speech are checked for all additions.
+All 39 desktop/mobile and five production-offline checks passed. The offline
+suite caught and verified a fix to serve cached license notices offline.
+
+## November 25 screenshot review
+
+- [x] Remove the persistent “Ready for offline practice” banner; retain actual
+  offline, update, and setup-failure notices.
+- [x] Explain and rename “Your audio” to “Audio library”: it contains bundled
+  references and imports. Add explicit All audio/My uploads filters, source
+  labels, an empty state, and a pointer to repeat recordings in Progress.
+- [x] Show each sentence on one word card and mark other examples as unavailable,
+  as requested after the coverage audit. Apply the same rule in the vocabulary
+  browser. Preserve word audio, readings, meanings, reviews, and historical data.
+  Text normalization and audio hashes catch duplicates under different IDs.
+  Current coverage: 232 unique examples for 232 words. The former 77 gaps now
+  have distinct new native recordings; `content/missing-word-examples.json` is empty.
+- [x] Replace the native language dropdown with Japanese/Mandarin toggle buttons.
+- [x] Put a visible native-example/your-voice/past-attempt legend inside the
+  shared chart so it appears in lessons and detailed speaking practice.
+- [x] Render the user's contour with a solid stroke. The former dashed stroke
+  was intentional styling, unrelated to recording quality. Keep real gaps for
+  pauses, unvoiced sounds, and undetected pitch; explain them beneath comparisons.
+- [x] Extend `AUDIO_SOURCES.md` with FLEURS, AISHELL-3, AISHELL-1, Common Voice,
+  JSUT, and a native-speaker recording proposal. Prioritize a curated FLEURS pilot
+  for both languages and AISHELL-3 for Mandarin. This is source research; new
+  recordings are not part of this change.
+
+Validation: 37 unit/audio/content tests passed. All 43 distinct browser, WebKit
+phone, offline, and simulated-native checks passed across the full run and a
+focused six-test rerun; one history page reload exceeded the initial timeout
+and passed on rerun. Production build, TypeScript, formatting, and whitespace
+checks passed. Phone screenshots cover 320 px and 390 px layouts. Android debug
+compilation and lint passed; the APK signature verifies and all 225 production
+files match `dist/`, including 192 WAVs. APK size: 17,565,985 bytes (16.75 MiB).
+Physical-phone testing remains pending. This change adds no audio payload.
+
+The sections below record the previous review.
+
 Recorded November 24, 2026.
 
 Implemented and researched November 24, 2026 after pulling GitHub revision

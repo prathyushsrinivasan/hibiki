@@ -18,6 +18,57 @@ would first need confirmed content permissions, authentication/rate limits, and
 download/cache terms. No provider calls, remote tracking, or additional media were
 added to the running app by this research.
 
-For the current build, expand vocabulary through already attributed recordings.
-This adds teaching variety without increasing the audio payload. Research results
-are separate from a decision to add an external service.
+## Additional candidates reviewed November 25, 2026
+
+| Source | Verified material and terms | Suggested use |
+|---|---|---|
+| [Google FLEURS](https://huggingface.co/datasets/google/fleurs) | Recorded speech and transcripts covering Japanese and Mandarin among 102 languages; dataset card lists CC BY 4.0 and supports streaming individual samples for preparation. | First dataset to pilot for both languages. Select short, useful sentences and review their readings, translations, audio quality, and attribution before bundling. Much of the text is informational rather than everyday dialogue. |
+| [AISHELL-3](https://www.openslr.org/93/) | Roughly 85 hours, 218 native Mandarin speakers, and 88,035 utterances; character and pinyin transcripts. OpenSLR lists Apache 2.0. | Strong Mandarin candidate for tone practice. Match missing words to complete recordings and check pinyin against the actual delivery. Curate a small subset rather than shipping the 19 GB archive. |
+| [AISHELL-1](https://www.openslr.org/33/) | Mandarin recordings and transcripts from 400 speakers. OpenSLR lists Apache 2.0 but its description also frames the data as free for academic use. | Useful secondary candidate; reconcile the archive's licence and provider wording before product distribution. |
+| [Mozilla Common Voice Japanese](https://mozilladatacollective.com/datasets/cmu5xbhnf00fmnq07z9p3aa70) and [language catalogue](https://commonvoice.mozilla.org/ja/datasets) | Japanese and Chinese datasets are available. The Japanese card labels the data CC0 but also expressly prohibits re-hosting/re-sharing the dataset and identifying speakers. | Potential preparation or evaluation resource. Do not assume the CC0 label alone settles permission to bundle selected clips; clarify the distribution terms first. Validation votes are useful quality signals, not proof of native pronunciation. |
+| [JSUT](https://sites.google.com/site/shinnosuketakamichi/publication/jsut) | Ten hours of native Japanese speech, including coverage of daily-use kanji pronunciations. Audio terms limit permitted uses and prohibit redistribution, with a limited website/blog excerpt allowance. | Relevant coverage reference. Offline-app bundling needs explicit permission; the text licence does not automatically cover the recordings. |
+
+My recommended order is FLEURS for shared Japanese/Mandarin preparation, followed
+by AISHELL-3 for Mandarin gaps. This is a fit assessment from provider documents,
+not a completed import or listening review. No new provider is contacted by the
+running app.
+
+For exact beginner vocabulary, commission native speakers to record the missing
+sentences and isolated words from an original script, with explicit permission
+for offline redistribution. This is a proposed production approach, not a claim
+that a free recording service exists. A small community contribution workflow
+could collect the same material with speaker consent and human review.
+
+## Unique-example policy
+
+Word cards and the vocabulary browser use `src/wordExamples.ts` to assign each
+sentence to one word. Duplicate sentence text (ignoring spacing/punctuation) and
+duplicate recording hashes are rejected even when clip IDs differ. The existing
+curriculum links remain as provenance; they are not fallback playback links.
+
+All 232 cards now have distinct complete human sentence examples. The former
+77 gaps are filled with 27 new Japanese and 50 new Mandarin recordings, excluded
+against the entire previous library by normalized sentence text and recording
+hashes. `content/missing-word-examples.json` is empty. Existing word IDs, isolated
+word audio, and review histories are preserved.
+
+The reviewed selections are in `scripts/card-example-selections.json`:
+
+- 16 Tatoeba recordings by Mizu and huizi99: CC BY-NC 4.0 audio and CC BY 2.0 FR
+  text, with authors and native-language evidence retained.
+- 11 JSUT basic5000 recordings by the corpus's native Japanese female speaker:
+  personal-use / noncommercial research audio terms, separately attributed CC
+  text terms. These recordings are not described as CC-licensed audio.
+- 50 AISHELL-3 recordings by identified native Mandarin corpus speakers: Apache
+  2.0. Source character/pinyin annotations and speaker metadata are retained.
+
+JSUT/AISHELL English meanings are Hibiki translations. Full originals are kept;
+playback is mono 16 kHz PCM with no sentence cuts. Corpus documentation, original
+and playback SHA-256 hashes, durations, and detected voiced frames are recorded in
+`source-audio/unique-card-attribution.json` and
+`source-audio/unique-card-audio-validation.json`. License copies/notices ship
+offline in `public/licenses/`.
+
+Before adding a replacement, match the intended reading and sense, listen to the
+complete recording, retain transcript and audio provenance, and check uniqueness
+against all cards. Keep full sentence audio distinct from isolated word audio.

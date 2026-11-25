@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { isNative } from "../native";
 export default function OfflineStatus({ busy }: { busy: boolean }) {
   const [offline, setOffline] = useState(!navigator.onLine),
-    [ready, setReady] = useState(isNative),
     [update, setUpdate] = useState<ServiceWorker | null>(null),
     [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -17,7 +16,6 @@ export default function OfflineStatus({ busy }: { busy: boolean }) {
     window.addEventListener("offline", online);
     const changed = () => {
       if (reloading) location.reload();
-      else setReady(true);
     };
     const activate = (event: Event) => {
       if ((event as CustomEvent).detail) {
@@ -33,21 +31,16 @@ export default function OfflineStatus({ busy }: { busy: boolean }) {
         .then((reg) => {
           registration = reg;
           if (disposed) return;
-          if (reg.active && navigator.serviceWorker.controller) setReady(true);
           if (reg.waiting) setUpdate(reg.waiting);
           reg.addEventListener("updatefound", () => {
             const worker = reg.installing;
             worker?.addEventListener("statechange", () => {
               if (!disposed && worker.state === "installed") {
                 if (navigator.serviceWorker.controller) setUpdate(worker);
-                else setReady(true);
               }
             });
           });
           return navigator.serviceWorker.ready;
-        })
-        .then(() => {
-          if (!disposed) setReady(true);
         })
         .catch(() => {
           if (!disposed) setFailed(true);
@@ -61,7 +54,7 @@ export default function OfflineStatus({ busy }: { busy: boolean }) {
       navigator.serviceWorker?.removeEventListener("controllerchange", changed);
     };
   }, []);
-  if (!offline && !ready && !update && !failed) return null;
+  if (!offline && !update && !failed) return null;
   return (
     <div className="offline-status" role="status">
       <span>
@@ -69,9 +62,7 @@ export default function OfflineStatus({ busy }: { busy: boolean }) {
           ? "You’re offline. Saved clips and recordings are available."
           : update
             ? "A new version is ready."
-            : failed
-              ? "Offline setup failed. Reconnect and reload to retry."
-              : "Ready for offline practice"}
+            : "Offline setup failed. Reconnect and reload to retry."}
       </span>
       {update && (
         <button

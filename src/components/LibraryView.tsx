@@ -30,14 +30,27 @@ function LibraryView(p: Props) {
   }, [p.clips, p.language, search, uploadsOnly]);
   return (
     <>
+      <p className="library-intro">
+        Browse native examples or add audio to use as a practice reference. Your
+        repeat recordings are saved in Progress.
+      </p>
       <div className="library-toolbar">
-        <button
-          className="button secondary"
-          aria-pressed={uploadsOnly}
-          onClick={() => setUploadsOnly(!uploadsOnly)}
-        >
-          My uploads
-        </button>
+        <div className="library-filters" role="group" aria-label="Audio source">
+          <button
+            className="button secondary"
+            aria-pressed={!uploadsOnly}
+            onClick={() => setUploadsOnly(false)}
+          >
+            All audio
+          </button>
+          <button
+            className="button secondary"
+            aria-pressed={uploadsOnly}
+            onClick={() => setUploadsOnly(true)}
+          >
+            My uploads
+          </button>
+        </div>
         <label className="search-box">
           <Search size={18} />
           <input
@@ -51,6 +64,11 @@ function LibraryView(p: Props) {
       <div className="library-grid">
         {clips.slice(0, limit).map((clip) => (
           <article className="library-card" key={clip.id}>
+            <small className="library-source">
+              {clip.blob || clip.local
+                ? "Your import"
+                : "Built-in native example"}
+            </small>
             <h2 lang={p.language}>{clip.text}</h2>
             <p className="romanization">{clip.reading}</p>
             <p>{clip.meaning || "Your imported audio"}</p>
@@ -102,7 +120,13 @@ function LibraryView(p: Props) {
         </button>
       )}
       {!clips.length && (
-        <p className="empty-inline">No matching clips. Try another search.</p>
+        <div className="empty-inline">
+          <p>
+            {uploadsOnly && !search
+              ? "No imported audio in this language yet. Add a clip to practice with your own reference audio."
+              : "No matching clips. Try another search."}
+          </p>
+        </div>
       )}
       <p className="source-note">
         Built-in voices retain their individual licenses.{" "}

@@ -13,6 +13,28 @@ test.beforeEach(async ({ page }) => {
   await visit(page);
 });
 
+test("audio library distinguishes built-in examples, imports, and saved repeat recordings", async ({
+  page,
+}) => {
+  await openLibrary(page);
+  await expect(
+    page.getByRole("heading", { name: "Audio library", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".library-intro")).toContainText(
+    "Your repeat recordings are saved in Progress",
+  );
+  await expect(page.locator(".library-source").first()).toHaveText(
+    "Built-in native example",
+  );
+  await page.getByRole("button", { name: "My uploads", exact: true }).click();
+  await expect(page.locator(".library-card")).toHaveCount(0);
+  await expect(page.locator(".empty-inline")).toContainText(
+    "No imported audio in this language yet",
+  );
+  await page.getByRole("button", { name: "All audio", exact: true }).click();
+  await expect(page.locator(".library-card").first()).toBeVisible();
+});
+
 test("unavailable database initialization can be retried without reloading", async ({
   page,
 }) => {
@@ -144,8 +166,12 @@ test("both languages include progressive sentences and replayable exchanges", as
   });
   for (const language of ["ja", "zh"]) {
     await page
-      .getByLabel("Practice language", { exact: true })
-      .selectOption(language);
+      .getByRole("group", { name: "Practice language", exact: true })
+      .getByRole("button", {
+        name: language === "ja" ? "Japanese" : "Mandarin",
+        exact: true,
+      })
+      .click();
     await ready(page);
     await openLibrary(page);
     await page.getByLabel("Search audio", { exact: true }).fill("exchange");
@@ -680,8 +706,9 @@ test("advanced chart settings persist without a second review queue", async ({
   await expect(page.getByLabel("Absolute Hz", { exact: true })).toBeChecked();
   await expect(page.locator(".review-session")).toHaveCount(0);
   await page
-    .getByLabel("Practice language", { exact: true })
-    .selectOption("zh");
+    .getByRole("group", { name: "Practice language", exact: true })
+    .getByRole("button", { name: "Mandarin", exact: true })
+    .click();
   await ready(page);
 });
 test("dialog focus stays inside, returns on Escape, and views have no serious accessibility violations", async ({

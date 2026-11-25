@@ -67,8 +67,9 @@ export default function Guide({
       <p>
         The additional 100 words per language are selected by subtitle frequency
         and availability of licensed native sentence audio. Ranks describe the
-        OpenSubtitles 2018 corpus, rather than a universal top-word list. A
-        sentence can illustrate several words.
+        OpenSubtitles 2018 corpus, rather than a universal top-word list. Each
+        sentence example appears on one word card. All 232 cards have a distinct
+        complete human recording.
       </p>
       <p>
         <a
@@ -106,11 +107,28 @@ export default function Guide({
         >
           ManyThings / Tatoeba
         </a>{" "}
-        · CC BY 2.0 FR, with individual authors below. Added sentence audio is
+        · CC BY 2.0 FR, with individual authors below. Tatoeba sentence audio is
         CC BY-NC 4.0 and requires noncommercial use. Reading aids for the new
         sentences are generated from text; follow the actual speaker for
         pronunciation. Verified Japanese accent diagrams are shown only where
         available.
+      </p>
+      <p>
+        Additional Mandarin examples are complete human recordings from{" "}
+        <a href="https://www.openslr.org/93/" target="_blank" rel="noreferrer">
+          AISHELL-3
+        </a>{" "}
+        under Apache 2.0. Additional Japanese examples come from{" "}
+        <a
+          href="https://sites.google.com/site/shinnosuketakamichi/publication/jsut"
+          target="_blank"
+          rel="noreferrer"
+        >
+          JSUT
+        </a>{" "}
+        under its personal-use / noncommercial research audio terms; its text
+        has separate CC terms. English meanings for these corpus examples are
+        translated by Hibiki. Individual credits and terms appear below.
       </p>
       <h3 className="credits-heading">Audio credits</h3>
       {nativeClips.map((c) => (

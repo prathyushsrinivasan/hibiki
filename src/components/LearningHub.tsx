@@ -30,6 +30,7 @@ import type { LearningState } from "../learning";
 import type { Clip } from "../storage";
 import WordProsody from "./WordProsody";
 import wordAudio from "../word-audio.json";
+import { wordExampleById } from "../wordExamples";
 const isolatedById: Record<string, { url: string }> = wordAudio;
 
 type Props = {
@@ -106,6 +107,9 @@ function SetCard({
     (id) => wordMemory(state.events, id).seen,
   ).length;
   const completed = seen === set.wordIds.length;
+  const exampleCount = set.wordIds.filter((id) =>
+    wordExampleById.get(id),
+  ).length;
   return (
     <article className="word-set-card">
       <div className="set-card-top">
@@ -133,7 +137,8 @@ function SetCard({
       </div>
       <div className="set-card-footer">
         <span>
-          {set.wordIds.length} words · {set.expressionIds.length} expressions
+          {set.wordIds.length} words · {exampleCount} sentence{" "}
+          {exampleCount === 1 ? "example" : "examples"}
         </span>
         <button
           className="learning-link"
@@ -266,7 +271,7 @@ export default function LearningHub(p: Props) {
       )}
       {p.browse && (
         <button className="button secondary" onClick={p.onAudio}>
-          Your audio
+          Audio library
         </button>
       )}
       <details className="learning-preferences">
@@ -459,9 +464,12 @@ export default function LearningHub(p: Props) {
           )}
           {visibleWords.map((word) => {
             const memory = wordMemory(p.state.events, word.id);
-            const examples = expressions.filter((e) =>
-              e.wordIds.includes(word.id),
+            const example = expressions.find(
+              (e) =>
+                e.clipId === wordExampleById.get(word.id) &&
+                e.wordIds.includes(word.id),
             );
+            const examples = example ? [example] : [];
             return (
               <article key={word.id} className="collection-word">
                 <button
@@ -506,10 +514,17 @@ export default function LearningHub(p: Props) {
                       </button>
                     )}
                     <WordProsody word={word} />
-                    <p>
-                      Meet this word in {examples.length}{" "}
-                      {examples.length === 1 ? "expression" : "expressions"}:
-                    </p>
+                    {examples.length ? (
+                      <p>
+                        Meet this word in {examples.length}{" "}
+                        {examples.length === 1 ? "expression" : "expressions"}:
+                      </p>
+                    ) : (
+                      <p className="example-unavailable">
+                        A unique sentence example is not available for this word
+                        yet.
+                      </p>
+                    )}
                     {examples.map((example) => {
                       const clip = p.clips.find(
                         (c) => c.id === example.clipId,

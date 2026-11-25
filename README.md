@@ -8,12 +8,14 @@ device. No account, server API, or generated speech is required.
 ## The app
 
 - **Learn:** one recommended session, due reviews, and one daily word goal.
-- **Words:** browse word sets, search vocabulary/due words, or open Your audio.
+- **Words:** browse word sets, search vocabulary/due words, or open Audio library.
 - **Progress:** words reviewed, due reviews, completed/recent sessions, and a local
   recording journal with playback, export, deletion, and failed-save recovery.
 
-Cards include a complete native sentence and word audio where an isolated
-recording exists. **Show meaning is available without recording.** Speaking
+Cards include a unique complete native sentence where available and word audio
+where an isolated recording exists. All 232 cards have their own complete human
+sentence recording, with no shared sentence text or playback recordings.
+**Show meaning is available without recording.** Speaking
 practice is optional and visible inside the card by default. Again, Hard, Good, and Easy
 schedule recall independently of acoustic scores. Sessions prioritize due words,
 advance through unseen words, and share one word limit. Japanese and Mandarin
@@ -34,7 +36,9 @@ recording/importing, and pitch feedback remain. Absolute Hz, time normalization,
 past-attempt overlays, and section loops are advanced options. There is no separate
 studio review queue, attempt/minute goal, library favorite, or filter toolbar.
 
-Your audio is a searchable, paginated list with an uploads toggle. Imports retain
+Audio library is a searchable, paginated list of bundled reference audio and
+imports, with explicit All audio and My uploads filters. Repeat recordings live
+in Progress. Imports retain
 waveform trimming, numeric boundaries, previews, quiet-edge snapping, metadata
 editing, and atomic deletion. Trimming preserves the original. Source limits:
 40 MB/10 minutes, with a 0.3–30 second selection. Attempt imports: 20 MB/60 seconds.
@@ -44,9 +48,11 @@ editing, and atomic deletion. Trimming preserves the original. Source limits:
 **232 words: 124 Japanese and 108 Mandarin, in 28 sets.** Each language adds 100
 frequency-ranked entries beyond its original eight starter words/chunks. Every
 addition has a gloss, reading aid, original frequency rank/count, dictionary
-attribution, and a complete native sentence with bundled human audio. Some
-sentences illustrate multiple words. Another 16 curated Japanese verbs,
-adjectives, and adverbs reuse those existing native sentences. Three mixed
+attribution, and a candidate sentence link. Each sentence is displayed on one
+word card only: all 232 words have unique examples. The former 77 gaps now have
+new recordings (27 Japanese and 50 Mandarin); `content/missing-word-examples.json`
+is empty. Another 16 curated Japanese
+verbs, adjectives, and adverbs add useful teaching senses. Three mixed
 vocabulary sets combine actions, descriptions, and connecting words in both
 languages. Teaching part-of-speech labels describe the selected sense, rather
 than every grammatical use. These additions live in `src/mixedVocabulary.ts`.
@@ -84,6 +90,17 @@ provider recordings retain separate terms; no open redistribution licence is
 claimed for JapanesePod101/ChineseClass101 material. Commons recordings retain
 their individual CC terms. All sources are available in Help and sources/on cards.
 
+The 77 replacement examples add 16 Tatoeba recordings (Mizu and huizi99,
+CC BY-NC 4.0), 11 JSUT recordings (personal-use audio terms, separate CC text
+terms), and 50 AISHELL-3 recordings (Apache 2.0). These are complete native human
+recordings. JSUT/AISHELL English meanings are translated by Hibiki. The current
+personal/noncommercial use restrictions still apply. Credits, source transcripts,
+speaker evidence, hashes, and processing details are retained in
+`source-audio/unique-card-attribution.json` and
+`source-audio/unique-card-audio-validation.json`; offline license notices ship in
+`public/licenses/`. Card IDs and existing review data are preserved.
+`src/card-examples.json` contains the replacement recordings and card assignments.
+
 `src/frequency-pack.json` holds the additional curriculum/clips.
 `source-audio/frequency-attribution.json` retains source hashes, dictionary entries,
 sentence/translation identities, native-language evidence, and original audio
@@ -97,6 +114,9 @@ python -m pip install -r scripts/content-requirements.txt
 python scripts/prepare-frequency-pack.py --download
 # With Vite running on localhost:5173:
 node scripts/convert-frequency-audio.mjs
+# To reproduce the 77 reviewed replacement examples:
+python scripts/prepare-unique-card-audio.py
+node scripts/convert-card-audio.mjs
 npm run format
 npm run build
 ```

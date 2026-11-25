@@ -1,7 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const pack = JSON.parse(await readFile("src/frequency-pack.json", "utf8"));
-const clips = [...JSON.parse(await readFile("src/samples.json", "utf8")), ...pack.clips];
+const replacements = JSON.parse(await readFile("src/card-examples.json", "utf8"));
+const clips = [...JSON.parse(await readFile("src/samples.json", "utf8")), ...pack.clips, ...replacements.clips];
 const manifest = {}, ids = new Set();
 for (const clip of clips) {
   if (ids.has(clip.id)) throw Error(`Duplicate clip: ${clip.id}`);

@@ -110,7 +110,7 @@ test("Android Back closes a dialog, returns to learning, then minimizes", async 
   await expect(page.locator("html")).toHaveAttribute("data-native", "true");
   await expect(
     page.getByRole("status").filter({ hasText: "Ready for offline practice" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await page
     .getByRole("button", { name: "Practice settings", exact: true })
     .click();

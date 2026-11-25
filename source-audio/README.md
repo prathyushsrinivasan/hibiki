@@ -43,3 +43,18 @@ Preparation: `python scripts/prepare-frequency-pack.py --download`, followed by
 `frequency-audio-validation.json` records full PCM hashes, durations, and voiced
 frames. Reading aids are generated from text, not synthesized audio. Original
 source datasets cache under the ignored `artifacts/content-cache/` directory.
+
+`unique-card-attribution.json` records 77 replacement examples: 16 Tatoeba
+recordings by Mizu/huizi99 (CC BY-NC 4.0), 11 JSUT basic5000 recordings (personal-use
+audio terms, separate CC text licenses), and 50 AISHELL-3 recordings (Apache 2.0).
+The originals use `ja-card-*` and `zh-card-*` names. Existing audio is preserved.
+`unique-card-audio-validation.json` records source/playback hashes, duration, sample
+rate, and detected voiced frames. No recordings are synthesized or sentence-cut.
+JSUT/AISHELL English meanings are Hibiki translations; source transcripts and
+Mandarin pinyin are preserved. Copies/notices of the terms ship in
+`public/licenses/`. JSUT audio is not CC licensed.
+
+Reproduce: `python scripts/prepare-unique-card-audio.py`, then, with Vite running,
+`node scripts/convert-card-audio.mjs`. Reviewed utterance IDs and English meanings
+are in `scripts/card-example-selections.json`. This preparation only adds new
+context; it does not change word identities or existing review histories.

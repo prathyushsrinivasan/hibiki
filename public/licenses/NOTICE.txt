@@ -1,0 +1,26 @@
+Hibiki additional native sentence recordings
+
+AISHELL-3
+Copyright Beijing Shell Shell Technology Co., Ltd.
+Source: https://www.openslr.org/93/
+Audio and transcripts: Apache License 2.0 (see aishell-3-LICENSE.txt).
+Human recordings are converted to mono 16 kHz PCM for playback. Complete
+utterances are retained. English meanings are translations by Hibiki.
+Individual speaker and utterance IDs are shown in the app's audio credits.
+
+JSUT basic5000
+Ryosuke Sonobe, Shinnosuke Takamichi, Hiroshi Saruwatari, University of Tokyo.
+Source and audio terms:
+https://sites.google.com/site/shinnosuketakamichi/publication/jsut
+Audio is used under the corpus's personal-use terms. It is not CC licensed.
+The publisher permits personal use and academic/noncommercial research;
+general redistribution is restricted, with a limited sample-publication
+exception. Commercial use requires arrangements with the publisher.
+Only 11 full recordings are included in this personal project.
+Text terms differ by underlying source; see jsut-text-LICENCE.txt.
+English meanings are translations by Hibiki. Playback is mono 16 kHz PCM.
+
+Tatoeba
+Individual audio creators, text authors, translation authors, sentence IDs,
+and source links are retained in the app's audio credits. These additional
+recordings retain CC BY-NC 4.0 terms, and their texts retain CC BY 2.0 FR.

@@ -24,7 +24,9 @@ export async function importAttempt(page: Page) {
 }
 export async function openLibrary(page: Page) {
   await page.getByRole("button", { name: "Words", exact: true }).click();
-  await page.getByRole("button", { name: "Your audio", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Audio library", exact: true })
+    .click();
   await expect(page.locator(".library-toolbar")).toBeVisible();
 }
 export async function uploadClip(page: Page, title = "My practice clip") {

@@ -3,6 +3,7 @@ import type { Analysis, PitchPoint } from "../audio";
 import { median, semitones } from "../audio";
 type Props = {
   reference: Analysis | null;
+  referenceLabel?: string;
   attempt: Analysis | null;
   baseline?: Analysis | null;
   live: PitchPoint[];
@@ -14,6 +15,7 @@ type Props = {
 };
 function PitchChart({
   reference,
+  referenceLabel = "Native example",
   attempt,
   baseline,
   live,
@@ -84,10 +86,34 @@ function PitchChart({
   }
   return (
     <div className="pitch-chart">
+      <div
+        className="pitch-legend"
+        role="group"
+        aria-label="Pitch chart legend"
+      >
+        {reference && (
+          <span>
+            <i className="pitch-key reference-key" />
+            {referenceLabel}
+          </span>
+        )}
+        {(attempt || live.length > 0) && (
+          <span>
+            <i className="pitch-key attempt-key" />
+            Your voice
+          </span>
+        )}
+        {baseline && (
+          <span>
+            <i className="pitch-key baseline-key" />
+            Past attempt
+          </span>
+        )}
+      </div>
       <svg
         viewBox={`0 0 ${width} 225`}
         role="img"
-        aria-label={`Pitch ${normalized ? "at normalized phrase positions" : "over elapsed time"}. Solid green: original. Dashed orange: your voice. Dotted blue: past attempt.`}
+        aria-label={`Pitch ${normalized ? "at normalized phrase positions" : "over elapsed time"}. Green: ${referenceLabel}. Orange: your voice. Dotted blue: past attempt. Gaps indicate unvoiced or undetected pitch.`}
         onClick={
           onSeek
             ? (e) => {
@@ -154,7 +180,8 @@ function PitchChart({
             fill="none"
             stroke="#b85d37"
             strokeWidth="3"
-            strokeDasharray="7 3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         )}
         {!!live.length && (
@@ -196,6 +223,14 @@ function PitchChart({
           />
         )}
       </svg>
+      {(attempt || live.length > 0) && (
+        <p className="pitch-gap-note">
+          Both voices use solid lines. Gaps mark pauses, unvoiced sounds, or
+          pitch that could not be detected. For clearer detection, try a quiet
+          room, move closer to the microphone, and check your voice range in
+          Practice settings.
+        </p>
+      )}
       {!reference && (
         <p className="chart-placeholder">
           Choose a clip to see its pitch contour.

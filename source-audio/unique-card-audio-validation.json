@@ -1,0 +1,618 @@
+{
+  "ja-card-tatoeba-2605209": {
+    "originalSha256": "89164316bbd96912aee007f1387ed4c461591ff012d78a053ed0081fbcb19de5",
+    "playbackSha256": "de5e5fdfb88fb42018929b3a024ff8d3e387b315b7a26088d48812eb7489dbd4",
+    "duration": 2.22,
+    "voicedFrames": 60,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2533636": {
+    "originalSha256": "d76c983be4cd8a4ada4e958c07c2d977cb88c37343296bd9adb289b497815aee",
+    "playbackSha256": "52719be513855a440724ce27b45b427cf628a4c941517cba8fee6b1255cc3719",
+    "duration": 2.97,
+    "voicedFrames": 92,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-4892684": {
+    "originalSha256": "cd72193bfe88e5b515864aed76e6620b0b1a19b5269f8fe8c1f7b30679b1d71d",
+    "playbackSha256": "676bd5d156f0331552bc94bfc0dd3bc7f2b6ef7876d6a4a9355d8bf127792c89",
+    "duration": 2.4335,
+    "voicedFrames": 76,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-0938": {
+    "originalSha256": "adb576df06643e334443bc0e6cdaf4b7b05a98a0a88284b476e7e4dd555076fe",
+    "playbackSha256": "199f508ee3f906efd85ac043022bba0fdd0530fda201c84dc16b92520e3da85f",
+    "duration": 3.37,
+    "voicedFrames": 88,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-2965": {
+    "originalSha256": "f5588d76c7649d744ccbefa8ed956752607e23588dbc7803300ab3cf94882c5d",
+    "playbackSha256": "c435146f25f23a380e3d5dae3eb09a00ccfe651232df677a90ba4c410b4bb0a0",
+    "duration": 3.36,
+    "voicedFrames": 79,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-2461": {
+    "originalSha256": "7cec0ac7985385aed22748961a16bd21b7a23a2586a12dfa912881a2df853c3b",
+    "playbackSha256": "b8f745a0f565e7f1bb3dcc2f12219928a19f4cfc90793f4147904494fd40a80d",
+    "duration": 3.06,
+    "voicedFrames": 100,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-4961": {
+    "originalSha256": "63f1512529b98a5c31c7c418e608b58fe22b74210ef246f954539443b283916a",
+    "playbackSha256": "00a80e31be83afba6f5e1d19c4c3ed8f11ce589c5bd9c8e893c5de023f83a7ed",
+    "duration": 4,
+    "voicedFrames": 123,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-2010": {
+    "originalSha256": "54d1d025674147678ad813cce48e55b77494adf06237cb26b009668d07c2b55f",
+    "playbackSha256": "4689b3a4c3fc430601bc4d8f7bda55ef5c43db67fd92d8d0606c41817c3cd949",
+    "duration": 2.91,
+    "voicedFrames": 68,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2196152": {
+    "originalSha256": "4e9815491e4bc0a918050df9f129bd6024c89023fedd20c53a545b348fecc573",
+    "playbackSha256": "a790dda2b7854ea1af0e38840dbcaab0c421d88e1ad03bbc5fb0c63ba6ec14d3",
+    "duration": 2.16,
+    "voicedFrames": 53,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2173170": {
+    "originalSha256": "c7fbfc5a2c937811adf543a0a5a14c899d5fcb5ba8072d3c684d0b232ff94db0",
+    "playbackSha256": "aa3b2eb6079be40b13696b946e18b66bb837d2b70e2a71862d8a80d690019d54",
+    "duration": 2.34,
+    "voicedFrames": 59,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-4773": {
+    "originalSha256": "473c95090dd021a393e4057145797daac6b6a327e6e938d2ce3e2986c6a186bc",
+    "playbackSha256": "65c9558a9acb56e9cbdd10ad81c3ac1174c2336a2d289f40293062f3fc12fc33",
+    "duration": 2.88,
+    "voicedFrames": 85,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-4549582": {
+    "originalSha256": "d8b7f3f6f2cf556f71d6c906f1d39ae656e8c4184acfa328cad2762e30c35816",
+    "playbackSha256": "f4554a563e9a671ffb2c140bd0ca5cbe45b78b7414d8d7b9cbb703dd6da1c285",
+    "duration": 2.029875,
+    "voicedFrames": 43,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-4898338": {
+    "originalSha256": "b71141c287cbbe535a6a3cb869eac907cb07153ece36971af45ddb5ade3435cd",
+    "playbackSha256": "52f6e42237b7dc39771f1ca4b58fcf610e8954747106c5963a0a4445dc45bbc3",
+    "duration": 2.279875,
+    "voicedFrames": 57,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-3362360": {
+    "originalSha256": "98e488e19dc05681b2ca4ab56a251debfc483637c95e3647dbee8c53f8764ac5",
+    "playbackSha256": "249ff7e0b0133b7cd7d81661ef26058d3bc6929dd198b93c385575b5f05a9544",
+    "duration": 1.80725,
+    "voicedFrames": 47,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-0759": {
+    "originalSha256": "b4232722cf0814015d132cdf6df8a2ad4b2be9942fd4bb9fc6ebd4696acdddc6",
+    "playbackSha256": "c9a25c72264be7c470e81de248d128d018794549c72d1d5d2ec6fbede57b6d6d",
+    "duration": 3.21,
+    "voicedFrames": 85,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2063330": {
+    "originalSha256": "72f818da4dc5d15cd593438f74c836ac46cf877c0adb60876ac4804e0af31146",
+    "playbackSha256": "84e9832328ca3b3f1d5228c08998efb98a896626d70b3a206980f88ffc6ca8a7",
+    "duration": 1.97,
+    "voicedFrames": 60,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2628983": {
+    "originalSha256": "2910f5d2111d126a0559a5807b7d13f67f3e31ea5e6ce69c8031a9613c3f100b",
+    "playbackSha256": "edab1d74e54e23ac2eebb20e1965e0a294ed118ab326e72a1104399a3e417e25",
+    "duration": 1.5743125,
+    "voicedFrames": 56,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-1028": {
+    "originalSha256": "6642c6f2a4203e38c58558d8392b284d5d329371e0d4da4aa8c6f3a1c45d5096",
+    "playbackSha256": "fe3f0e96a6d60b46260c4bb2e621007d944eeaff47674b4c5db00ef334dfa8b7",
+    "duration": 2.92,
+    "voicedFrames": 74,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-0443": {
+    "originalSha256": "7df566c47cc03534718bcdbf56f39c5e0ef44b66d62df8c9a95d3b7d339693e7",
+    "playbackSha256": "6129ac02f082d9e01dfabcc577e9690448cb23ac81cc026140aa539e8acbc2f1",
+    "duration": 2.62,
+    "voicedFrames": 74,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-189306": {
+    "originalSha256": "82d4fa8fa62ad7f72740fe29c37c6f92acdbea7526b31ed7b402b5d443bd53c5",
+    "playbackSha256": "0b799eba90489b2c50461f55f8de72f92305ad0662a5613e705e33af2c4df73d",
+    "duration": 2.22,
+    "voicedFrames": 48,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-0542": {
+    "originalSha256": "6db72a062b9af47b60603f539d582c6d18023e3a4a8a2c39713f1a78a087a192",
+    "playbackSha256": "79d005431dcd26a6488a91c24844b46974d58dda8a9f6a45a0660e223542e7c9",
+    "duration": 3.34,
+    "voicedFrames": 63,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-jsut-basic5000-2214": {
+    "originalSha256": "60a63fb12b4d5371fb812fc61f2ebe89675aa613c9b41752367d0cf2a056ab70",
+    "playbackSha256": "988ddfd2e3200a5a6263caa592ad7dc3df813a728be9e6a7d56025be1411fd01",
+    "duration": 5.91,
+    "voicedFrames": 173,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-4865678": {
+    "originalSha256": "9e74aa2720ddb28f40dd4ef069a8f17e60f432dc3aa98fb03e4d442233b23265",
+    "playbackSha256": "517d32da83f91ba28a590c7b55edf12cd1e66b30ffc3bd51f4e8aea399199869",
+    "duration": 2.37,
+    "voicedFrames": 61,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2706773": {
+    "originalSha256": "bba1d915c04159e465353ca867da3bae4be4e1d6b8a44cb8aa726e822ff86b20",
+    "playbackSha256": "09a159acdbdae08a2e4c14e1e18bae1a9c52af14311f444de2f92740bc570a68",
+    "duration": 1.97,
+    "voicedFrames": 51,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2962367": {
+    "originalSha256": "3cb358713f4be8a7de7bd76e7b4ee7f4f202d1efafc51769e85c6898ba435ac1",
+    "playbackSha256": "46a8cf235399b88d6f35c78e96d47157e6fb0d57aadc1cb0f0ce06d384065f4f",
+    "duration": 2.57,
+    "voicedFrames": 62,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2659118": {
+    "originalSha256": "910ac2671cbbfdad9581ee55bf2d031403d14a0b1d8bf67b33530e61320dfcee",
+    "playbackSha256": "6d05280d38cb4443485f83712704c22bdf5c5db055f6bfd39f3cd33f01dc9288",
+    "duration": 1.9896875,
+    "voicedFrames": 57,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "ja-card-tatoeba-2312276": {
+    "originalSha256": "6ab930acd8aa640c577b9cd596dd109ba6b707e1ed701739c1ed1d94b8da6a6c",
+    "playbackSha256": "078b123355c91d53a86fd749ef332cd3ec2bef03d1dded95b047ca62223d45f1",
+    "duration": 2.57,
+    "voicedFrames": 74,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb05900169": {
+    "originalSha256": "7c197addea045cdeabb42d673edf5ce4ee8762e66199f382072faa5f9066062f",
+    "playbackSha256": "12ea57717ab807d74f24ca9682329a795484cc98d57a53e574976d7a97e0817a",
+    "duration": 3.26,
+    "voicedFrames": 103,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00430116": {
+    "originalSha256": "71c24333e37cdef1e9fd83c019582e59d1a1f4e35f5a7b694b54302a691c12a9",
+    "playbackSha256": "61add6c31b08b65bb1264169b65a2143c42dc72acd9b81b656bb98b1d0098438",
+    "duration": 2.3100625,
+    "voicedFrames": 68,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03160010": {
+    "originalSha256": "7af90baddb9ee03f1c494f512d6dbab39b733c81ceb32201f081f6efcd587335",
+    "playbackSha256": "45200094e72755c2e62ebfa6c935fa49ab967debb02543a73f27ee768858d937",
+    "duration": 2.63,
+    "voicedFrames": 65,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00430369": {
+    "originalSha256": "bc046df0127c4a4a5cb364a7c7d8ef4fe4566bd490a24e35fbf1ce55a3e291d5",
+    "playbackSha256": "b4e174da4a663fb951dac08968a224cd7bf84d299d575eef8a746021c54f3571",
+    "duration": 3,
+    "voicedFrames": 99,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00380082": {
+    "originalSha256": "c71e4423766044624e9f1df36bb4932cd79be0ed361a42128b9abede5b814124",
+    "playbackSha256": "0808f04c8d584ae9e0f774fd9c5b58af24d9d9a2e14194658fb623b853f0e760",
+    "duration": 2.9128125,
+    "voicedFrames": 63,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03660096": {
+    "originalSha256": "f9b63c802a89819df0479c92054bf7b4b39904ddcb62f875d9b7cd18b5793588",
+    "playbackSha256": "0f3559f2454170eca75a7a7b0bc0c5d40b4d2cd5cd443e3851f8edba324a4d4a",
+    "duration": 2.87925,
+    "voicedFrames": 98,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00120059": {
+    "originalSha256": "74505628a7f2cd685f5f60f7861a84da17cc1cad0fca805902d5edb571363d75",
+    "playbackSha256": "09e75f610ee47bf14d1177a696e30c672c5b403ef2a48997579f76841d892bf1",
+    "duration": 3.439875,
+    "voicedFrames": 103,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03380253": {
+    "originalSha256": "e5d5ca607714fb40aecc4b5270ccaec54e9915ac4ba4b2a2778ced7e6795f504",
+    "playbackSha256": "a4247fd034cb0a84e4490cb82918d045d5acb07ffdf8d4b4030dbfdfa17bfcc0",
+    "duration": 3.26,
+    "voicedFrames": 90,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb02990412": {
+    "originalSha256": "5de74b4aa276ab0befb393717f27875e576561d1433906361be56e128ac9d7d4",
+    "playbackSha256": "d6e4a18edb41ac26fd2b6350237ed84a3cd01a4f8d45e442dd96b2e8c885bfed",
+    "duration": 3.629875,
+    "voicedFrames": 112,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb02990223": {
+    "originalSha256": "13572de5285ab72f2e06e3592d5cd92752c1795c046a525cdd7b33f86f5f55a5",
+    "playbackSha256": "194c1795c80f686dc7401a38f85afad1f5336cd36c8e1ae3c716f03bc6c8ec87",
+    "duration": 3.4499375,
+    "voicedFrames": 106,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb02990232": {
+    "originalSha256": "fa285c58e9ce3be1a10f210e1de6e10125d2900e2d53e14950167373b48efc97",
+    "playbackSha256": "5c6e88929eedf19754b1e1425230194db2b2caafd36e95066ee2792c761b931c",
+    "duration": 2.3700625,
+    "voicedFrames": 58,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb09660143": {
+    "originalSha256": "80cc4a0c7feac830cbd81122ccc34b700b8d7b252c21315b98212fba039ee000",
+    "playbackSha256": "e886eee99f16aa2f7c9eb1deee7a80b6b484b96b803272d81e5b56eec59c514f",
+    "duration": 3.119625,
+    "voicedFrames": 54,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03930260": {
+    "originalSha256": "6eabcbc3210d73ad27baa4b7945c670651dfd18e1f3da3001cf5866e60b3027a",
+    "playbackSha256": "1edeecf87a38d76fdf0db764b6f1334834975632eed4d820df8499a9a217645a",
+    "duration": 3.2098125,
+    "voicedFrames": 69,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb05780174": {
+    "originalSha256": "bcc1f1dab60c9a6ad6a5ad3e1ed830550bb52afa276e83e3cd5d41edbdee2c51",
+    "playbackSha256": "0df736ec72b713049491d155985ea88e8addc1c45868a65ce7d2e78c9ef92e06",
+    "duration": 3.1436875,
+    "voicedFrames": 82,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb06140143": {
+    "originalSha256": "d50aaa331621d9d450a4f0bdc9c1a31077297fa381b6db40cb9950327f0fd5c9",
+    "playbackSha256": "3e876616e69b9dd53e4c9c411ff344a88391ff585e65a0436a2292da99af0405",
+    "duration": 3.55025,
+    "voicedFrames": 93,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03790323": {
+    "originalSha256": "93e8992fe0d5da8e8e58e27ae720a6c85ac25c93cbbc5dc2e8f022d43972d83a",
+    "playbackSha256": "6ecb0e46db6c49a0e7d98324eb87f1b4d35cc792393f8da61adf16667a5089bc",
+    "duration": 2.909375,
+    "voicedFrames": 90,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb05880466": {
+    "originalSha256": "9a14a99b3a0109a0b9a16a3e3f4795dcef79218851614e75f96c7489eb2c1571",
+    "playbackSha256": "c1ad38e8917e6044e53fa245a6654e3488d25152c72fa57f44cb81f8a4af6da6",
+    "duration": 3.0490625,
+    "voicedFrames": 57,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00430271": {
+    "originalSha256": "f3bcbe6e468a8b151248837602da03b73c05fb7603700be203ba9dcc936b02f6",
+    "playbackSha256": "0c0eff89b93ce058a11b76e1e3430fc67ccd48579d3c8f2d8018db9562186a77",
+    "duration": 3.091375,
+    "voicedFrames": 106,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03750205": {
+    "originalSha256": "238ad08efbcbe8f16bc0af755af9860e79109c86b14446d492c908431a6a14bb",
+    "playbackSha256": "8478aeaf988ec0c6b665183271030bb475406bae8fe9d473115cb1479003a4a4",
+    "duration": 2.968,
+    "voicedFrames": 91,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00090134": {
+    "originalSha256": "a8f768332878fb668cae7f01904338908044e76d1d9e168bb45e469370389f61",
+    "playbackSha256": "2c654b227fb9db4be56b781f6568b0884b19869d3b594e0cc9eafbe1db0081b5",
+    "duration": 2.550375,
+    "voicedFrames": 46,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb16240298": {
+    "originalSha256": "b2b71a76a3e01ced29146722c3874c19a7ce89235b95c53b70cf0a483813d49d",
+    "playbackSha256": "b8d274fd5c27e08c7f719fa961f9a7e459cfb6a7a20515bf5e23627aa56fa8b3",
+    "duration": 2.66,
+    "voicedFrames": 67,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03750300": {
+    "originalSha256": "f46133d8c238602250a10db80434f2e2e7982df4d1b2c108c23dc40ab4b9150a",
+    "playbackSha256": "f4a5bc40dda3c19a54d0ecf799fe7645cdc6ff80910c295a2b21a9045b7b725d",
+    "duration": 2.982875,
+    "voicedFrames": 88,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03540339": {
+    "originalSha256": "a0b0e8c1b82b0bd1713b3e9c5a205d4fa06be7bc8acca30753c087dd2d50a58a",
+    "playbackSha256": "a9e6aae037b03fbf7a2fe8ef89da1a94d110ae1126d69ae0b27013fd07c8e4ab",
+    "duration": 4.19625,
+    "voicedFrames": 140,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03410268": {
+    "originalSha256": "83fbebe6777fc65d34f3ead1084f349dff6cf43b45a081dae1de8c0046738f8a",
+    "playbackSha256": "36251ec5d8f787c67a98d41563ff545de1c4202e9bbb0c00418ed3d51b042448",
+    "duration": 2.630125,
+    "voicedFrames": 56,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03660324": {
+    "originalSha256": "e5fe8cdb7ef6592654852cd943ade15281fc9ce9e6574dfea1fab1896ad6d0dd",
+    "playbackSha256": "06c0948151c5ba10b866d043887cf57c01ade7a86d311be0eed2c1d938a8b6dd",
+    "duration": 3.343625,
+    "voicedFrames": 109,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb02610496": {
+    "originalSha256": "87931fa1f69c1e83ad2049b9932de04cf1b074919fb425294cbc942cc0b20490",
+    "playbackSha256": "eb7fe4c36a97acadd9103d1f8038cab6869231ccfc186035567bb332fff0083b",
+    "duration": 2.659875,
+    "voicedFrames": 66,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00120363": {
+    "originalSha256": "a67a501444bc7004da8e363d24a706d99fbaee03eb10b14cea0d2cc1d8ddd6f1",
+    "playbackSha256": "f34bffdaffc7741e4ab055021249135aa25ffed308670ff34ae6c89870b3e091",
+    "duration": 2.7306875,
+    "voicedFrames": 72,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb06660213": {
+    "originalSha256": "39f7c09cc17350625e476b93c4a0f08279d621da084a7ec2746b7a5b5546b4c9",
+    "playbackSha256": "389df29dccbb5a8790580c837642df514cdc65ad83e7f8d440bea7e0f97dd608",
+    "duration": 3.4021875,
+    "voicedFrames": 74,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00120250": {
+    "originalSha256": "19fa8fe7cead5f42d9d156fc66c1ebb0717a7ebb5ba9bfcf5942bd3bce40a1af",
+    "playbackSha256": "f863b7d3e75561439b9bfab57e5bf16acf4123a7b5107d2e8019bcce6de5318c",
+    "duration": 3.5900625,
+    "voicedFrames": 124,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb01930058": {
+    "originalSha256": "3c7ab09759c5e001d00376beb0923962926c5ed32bd66702701ebd25ec1fc5fa",
+    "playbackSha256": "348d515bebf087584c4134e67278ca53594987d7439d53bc80900e5449d11205",
+    "duration": 1.6718125,
+    "voicedFrames": 32,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb05650068": {
+    "originalSha256": "9bf070b68a805b1004b44b5f457e4eb2710da0e2a27573a08f8bdd53dca94199",
+    "playbackSha256": "096442183cdcfe20c959f879880fb0b71a679dae79b617aac9eb16f6e8ea910c",
+    "duration": 2.461125,
+    "voicedFrames": 58,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb06140041": {
+    "originalSha256": "19da21cded283e786b55bc1e08ae64579f14946bdddc78805a68e87594753d10",
+    "playbackSha256": "cc91fa8680001f1e2ef59e5158b82bb10f0bd2d8abd9c3cacb15e0742e05aca1",
+    "duration": 3.5160625,
+    "voicedFrames": 80,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb06860168": {
+    "originalSha256": "1f456f9bbd068ee4a71ff07d252cc75ac802da36d46a03c2a5e336f17a1e358d",
+    "playbackSha256": "cafde318f87e02cc608b3987815ea694e1fc87bb7a72acb274d94c75c82e2205",
+    "duration": 2.88,
+    "voicedFrames": 54,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb15750007": {
+    "originalSha256": "11d2b23e1e793901e1c12d2be82bef2e9e08d9e3401c2a9cc6cf9ad54db53cb7",
+    "playbackSha256": "309c59f9892ee2bf72a676d29c3cb1e6ce47c70368e75a5f4106f8f3458e036b",
+    "duration": 2.2755,
+    "voicedFrames": 56,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb06010036": {
+    "originalSha256": "5e0c9356f223df368fcef236b7582ed558661d038ee993f7aa26e8754c23c7a0",
+    "playbackSha256": "bab19829ccb386d35aedc52015a1a490955cf9a135bc953014b8f66e8ad7f384",
+    "duration": 3.8,
+    "voicedFrames": 114,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb05340391": {
+    "originalSha256": "6dae5c728912aa37e24c51ae40ae6dbc588e598712fadad8beee81b6cd860a2b",
+    "playbackSha256": "7caab7004bdd27b59d6bbad6ae01de48a900e0a476dcb7d0b333cdae3c793dec",
+    "duration": 2.390125,
+    "voicedFrames": 80,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb09660236": {
+    "originalSha256": "8d4f54ea3d08e26d874173e202bc2b5d2d306d41bd95d7b445f450ba6ec1ecf0",
+    "playbackSha256": "0a8151bb0ae7207d92931936ce91332671d0f2b659bf9c892c4104c1b35b3456",
+    "duration": 3.874,
+    "voicedFrames": 69,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00120165": {
+    "originalSha256": "0870f4edf599d906d85fb9411a32ca29588f8155f9f2f1b08f841cf23326c74e",
+    "playbackSha256": "bdc88539431e584146980780e90619a1b92e1a864321e18396ff2ee787fa5150",
+    "duration": 2.900125,
+    "voicedFrames": 61,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb11000298": {
+    "originalSha256": "53e4bedbf9a4116016b6c8c02a3c020c1771c62a348f1aa5f02195aa6e6eeec5",
+    "playbackSha256": "8d33098912bac0e4b5bead8c83ccc0c4d261df8778ff68bab1d8ec10313e2425",
+    "duration": 2.85175,
+    "voicedFrames": 74,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb01390473": {
+    "originalSha256": "b5503388e6c29e7217f2392f3b9dc604f35abcb096f3cef4d1d76dcf373fcb40",
+    "playbackSha256": "94ffd8631878202190b1f75be1cf20f63e445c7af4553980cc5f26ed7c4334b3",
+    "duration": 2.25,
+    "voicedFrames": 44,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb07370064": {
+    "originalSha256": "45a36f733c16dbae244148895b39206fb935f448a5a26c77df38b251a61e2ea6",
+    "playbackSha256": "cd9e980f0628e0c9238d4f19e70b560863e7026a80b9f94fd1eec43b8903dbd5",
+    "duration": 3.05,
+    "voicedFrames": 48,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00330506": {
+    "originalSha256": "ff9f131b7bccab85dbd12c481f9250a15be27540726a398f419f1689a17cf4a6",
+    "playbackSha256": "e2dd3ad1246c91f1b7fcad2babf272ef5a903abf0e40af15f06c229cf0228161",
+    "duration": 2.5998125,
+    "voicedFrames": 84,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb02610372": {
+    "originalSha256": "6ca9b0122425e432d86f88f5b1a9ca915e745a2855bc28fb209ec424ca2f7cf8",
+    "playbackSha256": "1acb26c92a55529f5ad4810d247cdf32071bd7d594b1dd3a70c45e77ac2b0ecd",
+    "duration": 1.9965625,
+    "voicedFrames": 48,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb06070310": {
+    "originalSha256": "40e021c7821be9baef8461b7fb7856516d1b45abbdb55f5e3bb574f539a46b89",
+    "playbackSha256": "951ebd986d5197f562378009415e1e97de208cd5caa3aa2809f8a397a53a59be",
+    "duration": 2.45825,
+    "voicedFrames": 51,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03800366": {
+    "originalSha256": "3672e01f73a781a0523074d68dee8eeae18e739a94902115f93dac2506932eb0",
+    "playbackSha256": "0c46e5d0ff54a76db6b784e1dd857bb55a72885fdd5292613620b89801a51610",
+    "duration": 2.389875,
+    "voicedFrames": 70,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb05900224": {
+    "originalSha256": "bce996d461f189c66e9c7a1cd04d085ec1c1070067bc5fefefbca993335bb109",
+    "playbackSha256": "4b72fd7cec2c5bb118910758848b765b76457430dad5f18892c51bdb0339926c",
+    "duration": 3.23,
+    "voicedFrames": 107,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb02670286": {
+    "originalSha256": "d6fb2dfaf8acdfd61b970f102105f49a7f0d998083f33a44e79857659fcd59c6",
+    "playbackSha256": "0a244326b0d72a49731041e6dd3a12121463a6bfa3a4cc218d228c133c1788b2",
+    "duration": 2.0598125,
+    "voicedFrames": 47,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb03850012": {
+    "originalSha256": "c34252b3f01f2833bbef97224f4be9b8bcfef4ed863864e514e41af8f5267b5a",
+    "playbackSha256": "5aa1975d09c000fa314424cce20a2ac487d67ed34eb7c0e518b2981f921fc4c5",
+    "duration": 3.5380625,
+    "voicedFrames": 104,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb00120027": {
+    "originalSha256": "d8e218a4e5397413a4d45df02e1f6b53f43c3280cffa0d2081d45397b7e677be",
+    "playbackSha256": "e4f6e10c5a7c89762718e7327821609ad018309e820cccf7a523eae23ce03829",
+    "duration": 2.929875,
+    "voicedFrames": 89,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  },
+  "zh-card-aishell3-ssb02670236": {
+    "originalSha256": "66f630962f75d977181652d6c6cb0567ef9e1eec3a7e49f9c86971a4c1ce8361",
+    "playbackSha256": "1882ec87355133a150f56b3c138dfadb8e2c3bdc6b407dd91e27d3ab7219cba3",
+    "duration": 2.50825,
+    "voicedFrames": 52,
+    "sampleRate": 16000,
+    "processing": "Complete human utterance; mono PCM conversion. No cuts, synthesized speech, or timing changes."
+  }
+}

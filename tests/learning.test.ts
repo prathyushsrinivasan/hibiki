@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { bundledClips } from "../src/bundledAudio.ts";
 import {
   words,
   wordSets,
@@ -52,10 +53,7 @@ test("every starter word has its own human audio and a distinct complete context
   const audio = JSON.parse(
     readFileSync(new URL("../src/word-audio.json", import.meta.url), "utf8"),
   );
-  const samples = JSON.parse(
-    readFileSync(new URL("../src/samples.json", import.meta.url), "utf8"),
-  );
-  const clips = new Map(samples.map((clip: { id: string }) => [clip.id, clip]));
+  const clips = new Map(bundledClips.map((clip) => [clip.id, clip]));
   assert.equal(
     Object.keys(audio).length,
     words.filter((word) => !word.frequencyRank && !word.curated).length,

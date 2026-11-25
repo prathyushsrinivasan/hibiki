@@ -5,10 +5,10 @@ async function collect(directory) {
   for (const entry of await readdir(`dist/${directory}`, { withFileTypes: true })) {
     const path = `${directory}/${entry.name}`;
     if (entry.isDirectory()) await collect(path);
-    else if (!entry.name.endsWith(".txt")) files.push(path);
+    else if (directory === "licenses" || !entry.name.endsWith(".txt")) files.push(path);
   }
 }
-await collect("assets"); await collect("audio"); await collect("fonts");
+await collect("assets"); await collect("audio"); await collect("fonts"); await collect("licenses");
 const shell = ["/", "/icon.svg", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest", ...files.map(file => "/" + file)].sort();
 const hash = createHash("sha256");
 for (const path of [...shell, "/sw.js"]) hash.update(path).update(await readFile("dist/" + (path === "/" ? "index.html" : path.slice(1))));

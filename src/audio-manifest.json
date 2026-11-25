@@ -702,5 +702,313 @@
   "zh-frequency-426430": {
     "hash": "1a4aaf1f3675b909",
     "duration": 1.5150625
+  },
+  "ja-card-tatoeba-2605209": {
+    "hash": "de5e5fdfb88fb420",
+    "duration": 2.22
+  },
+  "ja-card-tatoeba-2533636": {
+    "hash": "52719be513855a44",
+    "duration": 2.97
+  },
+  "ja-card-tatoeba-4892684": {
+    "hash": "676bd5d156f03315",
+    "duration": 2.4335
+  },
+  "ja-card-jsut-basic5000-0938": {
+    "hash": "199f508ee3f906ef",
+    "duration": 3.37
+  },
+  "ja-card-jsut-basic5000-2965": {
+    "hash": "c435146f25f23a38",
+    "duration": 3.36
+  },
+  "ja-card-jsut-basic5000-2461": {
+    "hash": "b8f745a0f565e7f1",
+    "duration": 3.06
+  },
+  "ja-card-jsut-basic5000-4961": {
+    "hash": "00a80e31be83afba",
+    "duration": 4
+  },
+  "ja-card-jsut-basic5000-2010": {
+    "hash": "4689b3a4c3fc4306",
+    "duration": 2.91
+  },
+  "ja-card-tatoeba-2196152": {
+    "hash": "a790dda2b7854ea1",
+    "duration": 2.16
+  },
+  "ja-card-tatoeba-2173170": {
+    "hash": "aa3b2eb6079be40b",
+    "duration": 2.34
+  },
+  "ja-card-jsut-basic5000-4773": {
+    "hash": "65c9558a9acb56e9",
+    "duration": 2.88
+  },
+  "ja-card-tatoeba-4549582": {
+    "hash": "f4554a563e9a671f",
+    "duration": 2.029875
+  },
+  "ja-card-tatoeba-4898338": {
+    "hash": "52f6e42237b7dc39",
+    "duration": 2.279875
+  },
+  "ja-card-tatoeba-3362360": {
+    "hash": "249ff7e0b0133b7c",
+    "duration": 1.80725
+  },
+  "ja-card-jsut-basic5000-0759": {
+    "hash": "c9a25c72264be7c4",
+    "duration": 3.21
+  },
+  "ja-card-tatoeba-2063330": {
+    "hash": "84e9832328ca3b3f",
+    "duration": 1.97
+  },
+  "ja-card-tatoeba-2628983": {
+    "hash": "edab1d74e54e23ac",
+    "duration": 1.5743125
+  },
+  "ja-card-jsut-basic5000-1028": {
+    "hash": "fe3f0e96a6d60b46",
+    "duration": 2.92
+  },
+  "ja-card-jsut-basic5000-0443": {
+    "hash": "6129ac02f082d9e0",
+    "duration": 2.62
+  },
+  "ja-card-tatoeba-189306": {
+    "hash": "0b799eba90489b2c",
+    "duration": 2.22
+  },
+  "ja-card-jsut-basic5000-0542": {
+    "hash": "79d005431dcd26a6",
+    "duration": 3.34
+  },
+  "ja-card-jsut-basic5000-2214": {
+    "hash": "988ddfd2e3200a5a",
+    "duration": 5.91
+  },
+  "ja-card-tatoeba-4865678": {
+    "hash": "517d32da83f91ba2",
+    "duration": 2.37
+  },
+  "ja-card-tatoeba-2706773": {
+    "hash": "09a159acdbdae08a",
+    "duration": 1.97
+  },
+  "ja-card-tatoeba-2962367": {
+    "hash": "46a8cf235399b88d",
+    "duration": 2.57
+  },
+  "ja-card-tatoeba-2659118": {
+    "hash": "6d05280d38cb4443",
+    "duration": 1.9896875
+  },
+  "ja-card-tatoeba-2312276": {
+    "hash": "078b123355c91d53",
+    "duration": 2.57
+  },
+  "zh-card-aishell3-ssb05900169": {
+    "hash": "12ea57717ab807d7",
+    "duration": 3.26
+  },
+  "zh-card-aishell3-ssb00430116": {
+    "hash": "61add6c31b08b65b",
+    "duration": 2.3100625
+  },
+  "zh-card-aishell3-ssb03160010": {
+    "hash": "45200094e72755c2",
+    "duration": 2.63
+  },
+  "zh-card-aishell3-ssb00430369": {
+    "hash": "b4e174da4a663fb9",
+    "duration": 3
+  },
+  "zh-card-aishell3-ssb00380082": {
+    "hash": "0808f04c8d584ae9",
+    "duration": 2.9128125
+  },
+  "zh-card-aishell3-ssb03660096": {
+    "hash": "0f3559f2454170ec",
+    "duration": 2.87925
+  },
+  "zh-card-aishell3-ssb00120059": {
+    "hash": "09e75f610ee47bf1",
+    "duration": 3.439875
+  },
+  "zh-card-aishell3-ssb03380253": {
+    "hash": "a4247fd034cb0a84",
+    "duration": 3.26
+  },
+  "zh-card-aishell3-ssb02990412": {
+    "hash": "d6e4a18edb41ac26",
+    "duration": 3.629875
+  },
+  "zh-card-aishell3-ssb02990223": {
+    "hash": "194c1795c80f686d",
+    "duration": 3.4499375
+  },
+  "zh-card-aishell3-ssb02990232": {
+    "hash": "5c6e88929eedf197",
+    "duration": 2.3700625
+  },
+  "zh-card-aishell3-ssb09660143": {
+    "hash": "e886eee99f16aa2f",
+    "duration": 3.119625
+  },
+  "zh-card-aishell3-ssb03930260": {
+    "hash": "1edeecf87a38d76f",
+    "duration": 3.2098125
+  },
+  "zh-card-aishell3-ssb05780174": {
+    "hash": "0df736ec72b71304",
+    "duration": 3.1436875
+  },
+  "zh-card-aishell3-ssb06140143": {
+    "hash": "3e876616e69b9dd5",
+    "duration": 3.55025
+  },
+  "zh-card-aishell3-ssb03790323": {
+    "hash": "6ecb0e46db6c49a0",
+    "duration": 2.909375
+  },
+  "zh-card-aishell3-ssb05880466": {
+    "hash": "c1ad38e8917e6044",
+    "duration": 3.0490625
+  },
+  "zh-card-aishell3-ssb00430271": {
+    "hash": "0c0eff89b93ce058",
+    "duration": 3.091375
+  },
+  "zh-card-aishell3-ssb03750205": {
+    "hash": "8478aeaf988ec0c6",
+    "duration": 2.968
+  },
+  "zh-card-aishell3-ssb00090134": {
+    "hash": "2c654b227fb9db4b",
+    "duration": 2.550375
+  },
+  "zh-card-aishell3-ssb16240298": {
+    "hash": "b8d274fd5c27e08c",
+    "duration": 2.66
+  },
+  "zh-card-aishell3-ssb03750300": {
+    "hash": "f4a5bc40dda3c19a",
+    "duration": 2.982875
+  },
+  "zh-card-aishell3-ssb03540339": {
+    "hash": "a9e6aae037b03fbf",
+    "duration": 4.19625
+  },
+  "zh-card-aishell3-ssb03410268": {
+    "hash": "36251ec5d8f787c6",
+    "duration": 2.630125
+  },
+  "zh-card-aishell3-ssb03660324": {
+    "hash": "06c0948151c5ba10",
+    "duration": 3.343625
+  },
+  "zh-card-aishell3-ssb02610496": {
+    "hash": "eb7fe4c36a97acad",
+    "duration": 2.659875
+  },
+  "zh-card-aishell3-ssb00120363": {
+    "hash": "f34bffdaffc7741e",
+    "duration": 2.7306875
+  },
+  "zh-card-aishell3-ssb06660213": {
+    "hash": "389df29dccbb5a87",
+    "duration": 3.4021875
+  },
+  "zh-card-aishell3-ssb00120250": {
+    "hash": "f863b7d3e7556143",
+    "duration": 3.5900625
+  },
+  "zh-card-aishell3-ssb01930058": {
+    "hash": "348d515bebf08758",
+    "duration": 1.6718125
+  },
+  "zh-card-aishell3-ssb05650068": {
+    "hash": "096442183cdcfe20",
+    "duration": 2.461125
+  },
+  "zh-card-aishell3-ssb06140041": {
+    "hash": "cc91fa8680001f1e",
+    "duration": 3.5160625
+  },
+  "zh-card-aishell3-ssb06860168": {
+    "hash": "cafde318f87e02cc",
+    "duration": 2.88
+  },
+  "zh-card-aishell3-ssb15750007": {
+    "hash": "309c59f9892ee2bf",
+    "duration": 2.2755
+  },
+  "zh-card-aishell3-ssb06010036": {
+    "hash": "bab19829ccb386d3",
+    "duration": 3.8
+  },
+  "zh-card-aishell3-ssb05340391": {
+    "hash": "7caab7004bdd27b5",
+    "duration": 2.390125
+  },
+  "zh-card-aishell3-ssb09660236": {
+    "hash": "0a8151bb0ae7207d",
+    "duration": 3.874
+  },
+  "zh-card-aishell3-ssb00120165": {
+    "hash": "bdc88539431e5841",
+    "duration": 2.900125
+  },
+  "zh-card-aishell3-ssb11000298": {
+    "hash": "8d33098912bac0e4",
+    "duration": 2.85175
+  },
+  "zh-card-aishell3-ssb01390473": {
+    "hash": "94ffd86318782021",
+    "duration": 2.25
+  },
+  "zh-card-aishell3-ssb07370064": {
+    "hash": "cd9e980f0628e0c9",
+    "duration": 3.05
+  },
+  "zh-card-aishell3-ssb00330506": {
+    "hash": "e2dd3ad1246c91f1",
+    "duration": 2.5998125
+  },
+  "zh-card-aishell3-ssb02610372": {
+    "hash": "1acb26c92a55529f",
+    "duration": 1.9965625
+  },
+  "zh-card-aishell3-ssb06070310": {
+    "hash": "951ebd986d5197f5",
+    "duration": 2.45825
+  },
+  "zh-card-aishell3-ssb03800366": {
+    "hash": "0c46e5d0ff54a76d",
+    "duration": 2.389875
+  },
+  "zh-card-aishell3-ssb05900224": {
+    "hash": "4b72fd7cec2c5bb1",
+    "duration": 3.23
+  },
+  "zh-card-aishell3-ssb02670286": {
+    "hash": "0a244326b0d72a49",
+    "duration": 2.0598125
+  },
+  "zh-card-aishell3-ssb03850012": {
+    "hash": "5aa1975d09c000fa",
+    "duration": 3.5380625
+  },
+  "zh-card-aishell3-ssb00120027": {
+    "hash": "e4f6e10c5a7c8976",
+    "duration": 2.929875
+  },
+  "zh-card-aishell3-ssb02670236": {
+    "hash": "1882ec87355133a1",
+    "duration": 2.50825
   }
 }

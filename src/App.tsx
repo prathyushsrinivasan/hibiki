@@ -2,7 +2,6 @@ import {
   ArrowRight,
   AudioLines,
   ChartNoAxesCombined,
-  ChevronDown,
   CircleHelp,
   Library,
   Sprout,
@@ -18,12 +17,10 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { Analysis, Comparison } from "./audio";
 import { compare, decodeAudio, encodeWav } from "./audio";
 import { recordingQuality } from "./recordingQuality";
-import audioManifest from "./audio-manifest.json";
+import { bundledClips, audioManifest } from "./bundledAudio";
 import Dialog from "./components/Dialog";
 import OfflineStatus from "./components/OfflineStatus";
 import { usePreference } from "./preferences";
-import samples from "./samples.json";
-import frequencyPack from "./frequencyPack";
 import type { Attempt, Clip } from "./storage";
 import { all, put, remove } from "./storage";
 
@@ -69,9 +66,7 @@ const Guide = lazy(() => import("./components/Guide"));
 
 const bundledAssets: Record<string, { hash: string; duration: number }> =
   audioManifest;
-const nativeClips: Clip[] = (
-  [...samples, ...frequencyPack.clips] as Clip[]
-).map((clip) => ({
+const nativeClips: Clip[] = (bundledClips as Clip[]).map((clip) => ({
   ...clip,
   revision: bundledAssets[clip.id]?.hash,
   duration: bundledAssets[clip.id]?.duration,
@@ -911,21 +906,28 @@ export default function App() {
               >
                 <Settings2 size={20} />
               </button>
-              <label className="language-picker">
-                <span>{language === "ja" ? "🇯🇵" : "🇨🇳"}</span>
-                <select
-                  aria-label="Practice language"
-                  value={language}
-                  disabled={busy || learning.saving}
-                  onChange={(e) =>
-                    changeLanguage(e.target.value as "ja" | "zh")
-                  }
-                >
-                  <option value="ja">Japanese</option>
-                  <option value="zh">Mandarin</option>
-                </select>
-                <ChevronDown size={14} />
-              </label>
+              <div
+                className="language-switch"
+                role="group"
+                aria-label="Practice language"
+              >
+                {(
+                  [
+                    ["ja", "Japanese"],
+                    ["zh", "Mandarin"],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={language === id}
+                    disabled={busy || learning.saving}
+                    onClick={() => changeLanguage(id)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
           </header>
           <OfflineStatus busy={busy} />
@@ -942,7 +944,7 @@ export default function App() {
                       : view === "practice"
                         ? "Speaking practice"
                         : view === "library"
-                          ? "Your audio"
+                          ? "Audio library"
                           : "Progress"}
                 </h1>
               </div>

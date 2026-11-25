@@ -1,5 +1,19 @@
 # App size
 
+November 25 audio completion: 77 new complete sentence recordings bring the
+offline web bundle to 21,091,273 bytes (20.11 MiB). Audio totals 20,057,850 bytes
+(19.13 MiB) across 269 WAVs, including the original 16 isolated word recordings.
+The 77 new WAVs add 7,031,056 bytes (6.71 MiB). JS/CSS totals 928,562 bytes
+(210,609 bytes gzip). The older measurements below precede these additions.
+The rebuilt signed debug APK is 24,540,712 bytes (23.40 MiB).
+
+November 25 screenshot follow-up: the complete offline web bundle is 13,936,685
+bytes (13.29 MiB), including 818,825 bytes of JS/CSS (197,350 bytes gzip).
+Audio remains 13,026,794 bytes across 192 WAVs. The rebuilt signed debug APK is
+17,565,985 bytes (16.75 MiB). Unique-example enforcement changes which word cards
+expose existing recordings; it adds no recordings. The table below records the
+previous build.
+
 Every `npm run build` now prints total offline web size, audio/fonts/JS/CSS
 breakdowns, gzip size for code, and the change from the pulled `6f87be4` revision.
 `npm run size` repeats the report for the existing `dist/` output. The machine

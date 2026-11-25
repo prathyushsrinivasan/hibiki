@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Eye, Headphones, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { expressionById, setById, wordById } from "../curriculum";
+import { wordExampleById } from "../wordExamples";
 import type { LearningState, LearningEvent } from "../learning";
 import { ratingDelay } from "../learning";
 import type { Attempt, Clip } from "../storage";
@@ -73,11 +74,9 @@ function WordCard(p: Props) {
   const session = p.state.active!,
     step = session.steps[session.index];
   const word = wordById.get(step.targetId)!;
-  const clip = p.clips.find(
-    (c) => c.id === (word.exampleClipId ?? word.clipId),
-  )!;
+  const clip = p.clips.find((c) => c.id === wordExampleById.get(word.id));
   const example = [...expressionById.values()].find(
-    (e) => e.clipId === clip.id && e.wordIds.includes(word.id),
+    (e) => e.clipId === clip?.id && e.wordIds.includes(word.id),
   );
   const audio = isolated[word.id];
   const [revealed, setRevealed] = useState(false),
@@ -97,7 +96,8 @@ function WordCard(p: Props) {
   const firstPlayback = useRef(false);
   const autoOpened = useRef(false);
   const cardPlaying =
-    p.playing === `word:${word.id}` || p.playing === `lesson:${clip.id}`;
+    p.playing === `word:${word.id}` ||
+    (clip && p.playing === `lesson:${clip.id}`);
   useEffect(() => {
     if (cardPlaying && !firstPlayback.current) {
       firstPlayback.current = true;
@@ -161,81 +161,90 @@ function WordCard(p: Props) {
           Pitch / tone pattern
         </button>
         {prosodyOpen && (
-          <WordProsody word={word} sentenceUrl={clip.url} range={p.range} />
+          <WordProsody word={word} sentenceUrl={clip?.url} range={p.range} />
         )}
       </section>
-      <section
-        className="card-native-example"
-        aria-label="Native sentence example"
-      >
-        <h3>Listen to the sentence.</h3>
-        <button
-          className="button secondary"
-          disabled={recordingBusy}
-          onClick={() => p.onListen(clip.id)}
-        >
-          <Headphones size={18} />
-          {p.playing === `lesson:${clip.id}`
-            ? "Stop sentence audio"
-            : "Listen to native sentence"}
-        </button>
-        {showSentence && (
-          <p lang={word.language} className="card-example-text">
-            {clip.text}
-          </p>
-        )}
-        <button
-          className="learning-link"
-          aria-expanded={showSentence}
-          disabled={recordingBusy}
-          onClick={() => setShowSentence(!showSentence)}
-        >
-          {showSentence ? "Hide sentence" : "Reveal sentence"}
-        </button>
-        {showSentence && (
-          <>
+      {clip ? (
+        <>
+          <section
+            className="card-native-example"
+            aria-label="Native sentence example"
+          >
+            <h3>Listen to the sentence.</h3>
+            <button
+              className="button secondary"
+              disabled={recordingBusy}
+              onClick={() => p.onListen(clip.id)}
+            >
+              <Headphones size={18} />
+              {p.playing === `lesson:${clip.id}`
+                ? "Stop sentence audio"
+                : "Listen to native sentence"}
+            </button>
+            {showSentence && (
+              <p lang={word.language} className="card-example-text">
+                {clip.text}
+              </p>
+            )}
             <button
               className="learning-link"
-              aria-expanded={showReading}
+              aria-expanded={showSentence}
               disabled={recordingBusy}
-              onClick={() => setShowReading(!showReading)}
+              onClick={() => setShowSentence(!showSentence)}
             >
-              {showReading ? "Hide reading" : "Show reading"}
+              {showSentence ? "Hide sentence" : "Reveal sentence"}
             </button>
-            {showReading && (
-              <p className="card-example-reading">{clip.reading}</p>
+            {showSentence && (
+              <>
+                <button
+                  className="learning-link"
+                  aria-expanded={showReading}
+                  disabled={recordingBusy}
+                  onClick={() => setShowReading(!showReading)}
+                >
+                  {showReading ? "Hide reading" : "Show reading"}
+                </button>
+                {showReading && (
+                  <p className="card-example-reading">{clip.reading}</p>
+                )}
+              </>
             )}
-          </>
-        )}
-      </section>
-      <section
-        className="card-speaking"
-        aria-label="Speaking practice (optional)"
-      >
-        {practiceOpen && (
-          <SentencePractice
-            clip={clip}
-            range={p.range}
-            deviceId={p.deviceId}
-            onStop={p.onStop}
-            onAttempt={p.onAttempt}
-            onCompared={setAttempt}
-            onAttemptListen={p.onAttemptListen}
-            playing={p.playing}
-            onBusyChange={(busy) => {
-              setRecordingBusy(busy);
-              p.onBusyChange(busy);
-            }}
-          />
-        )}
-        <button
-          className="learning-link"
-          disabled={recordingBusy}
-          onClick={() => p.onMorePractice(clip)}
-        >
-          More practice options
-        </button>
-      </section>
+          </section>
+          <section
+            className="card-speaking"
+            aria-label="Speaking practice (optional)"
+          >
+            {practiceOpen && (
+              <SentencePractice
+                clip={clip}
+                range={p.range}
+                deviceId={p.deviceId}
+                onStop={p.onStop}
+                onAttempt={p.onAttempt}
+                onCompared={setAttempt}
+                onAttemptListen={p.onAttemptListen}
+                playing={p.playing}
+                onBusyChange={(busy) => {
+                  setRecordingBusy(busy);
+                  p.onBusyChange(busy);
+                }}
+              />
+            )}
+            <button
+              className="learning-link"
+              disabled={recordingBusy}
+              onClick={() => p.onMorePractice(clip)}
+            >
+              More practice options
+            </button>
+          </section>
+        </>
+      ) : (
+        <p className="example-unavailable" role="status">
+          A unique sentence example is not available for this word yet. You can
+          still review its reading and meaning.
+        </p>
+      )}
       {!revealed && (
         <div className="card-reveal">
           <button
@@ -254,8 +263,8 @@ function WordCard(p: Props) {
         <section className="card-back" aria-label="Card meaning">
           <span className="learning-kicker">MEANING</span>
           <h3>{word.meaning}</h3>
-          <p className="card-sentence-meaning">{clip.meaning}</p>
-          {word.note && <p className="lesson-note">{word.note}</p>}
+          {clip && <p className="card-sentence-meaning">{clip.meaning}</p>}
+          {clip && word.note && <p className="lesson-note">{word.note}</p>}
           <div className="anki-ratings">
             {(
               [
@@ -336,23 +345,27 @@ function WordCard(p: Props) {
             </a>
           </p>
         )}
-        <p>
-          <strong>Native sentence:</strong> {clip.author} ·{" "}
-          <a href={clip.source} target="_blank" rel="noreferrer">
-            Source
-          </a>{" "}
-          ·{" "}
-          <a href={clip.licenseUrl} target="_blank" rel="noreferrer">
-            {clip.license}
-          </a>
-        </p>
-        {clip.textLicense && (
-          <p>
-            Sentence text: {clip.textAuthor} ·{" "}
-            <a href={clip.textLicenseUrl} target="_blank" rel="noreferrer">
-              {clip.textLicense}
-            </a>
-          </p>
+        {clip && (
+          <>
+            <p>
+              <strong>Native sentence:</strong> {clip.author} ·{" "}
+              <a href={clip.source} target="_blank" rel="noreferrer">
+                Source
+              </a>{" "}
+              ·{" "}
+              <a href={clip.licenseUrl} target="_blank" rel="noreferrer">
+                {clip.license}
+              </a>
+            </p>
+            {clip.textLicense && (
+              <p>
+                Sentence text: {clip.textAuthor} ·{" "}
+                <a href={clip.textLicenseUrl} target="_blank" rel="noreferrer">
+                  {clip.textLicense}
+                </a>
+              </p>
+            )}
+          </>
         )}
       </details>
     </article>

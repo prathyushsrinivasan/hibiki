@@ -1,4 +1,5 @@
 import frequencyPack from "./frequencyPack.ts";
+import cardExamples from "./card-examples.json" with { type: "json" };
 import { additions, mixedSets, teachingParts } from "./mixedVocabulary.ts";
 export type LearningLanguage = "ja" | "zh";
 export type Word = {
@@ -404,6 +405,21 @@ wordSets.splice(
     }),
   ),
 );
+
+// Replace shared candidates without changing stable word IDs or saved reviews.
+for (const replacement of cardExamples.assignments) {
+  const word = words.find((word) => word.id === replacement.wordId)!;
+  word.exampleClipId = replacement.clipId;
+  word.note = replacement.note || undefined;
+  expressions.push({
+    id: `${word.id}-unique-context`,
+    language: word.language,
+    clipId: replacement.clipId,
+    wordIds: [word.id],
+    usage: cardExamples.clips.find((clip) => clip.id === replacement.clipId)!
+      .meaning,
+  });
+}
 
 export const wordById = new Map(words.map((word) => [word.id, word]));
 export const expressionById = new Map(

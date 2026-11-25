@@ -1,0 +1,2470 @@
+{
+  "assignments": [
+    {
+      "wordId": "ja-really",
+      "clipId": "ja-card-tatoeba-2605209",
+      "note": ""
+    },
+    {
+      "wordId": "ja-what",
+      "clipId": "ja-card-tatoeba-2533636",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0106",
+      "clipId": "ja-card-tatoeba-4892684",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0225",
+      "clipId": "ja-card-jsut-basic5000-0938",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0257",
+      "clipId": "ja-card-jsut-basic5000-2965",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0436",
+      "clipId": "ja-card-jsut-basic5000-2461",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0458",
+      "clipId": "ja-card-jsut-basic5000-4961",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0477",
+      "clipId": "ja-card-jsut-basic5000-2010",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0500",
+      "clipId": "ja-card-tatoeba-2196152",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0739",
+      "clipId": "ja-card-tatoeba-2173170",
+      "note": ""
+    },
+    {
+      "wordId": "ja-freq-0920",
+      "clipId": "ja-card-jsut-basic5000-4773",
+      "note": ""
+    },
+    {
+      "wordId": "ja-extra-go",
+      "clipId": "ja-card-tatoeba-4549582",
+      "note": "The sentence uses 行ってきます, a form of 行く."
+    },
+    {
+      "wordId": "ja-extra-return",
+      "clipId": "ja-card-tatoeba-4898338",
+      "note": "The sentence uses 帰った, a form of 帰る."
+    },
+    {
+      "wordId": "ja-extra-see",
+      "clipId": "ja-card-tatoeba-3362360",
+      "note": "The sentence uses 見た, a form of 見る."
+    },
+    {
+      "wordId": "ja-extra-hear",
+      "clipId": "ja-card-jsut-basic5000-0759",
+      "note": "The sentence uses 聞きなさい, a form of 聞く."
+    },
+    {
+      "wordId": "ja-extra-speak",
+      "clipId": "ja-card-tatoeba-2063330",
+      "note": "The sentence uses 話してください, a form of 話す."
+    },
+    {
+      "wordId": "ja-extra-read",
+      "clipId": "ja-card-tatoeba-2628983",
+      "note": "The sentence uses 読んでいる, a form of 読む."
+    },
+    {
+      "wordId": "ja-extra-expensive",
+      "clipId": "ja-card-jsut-basic5000-1028",
+      "note": ""
+    },
+    {
+      "wordId": "ja-extra-near",
+      "clipId": "ja-card-jsut-basic5000-0443",
+      "note": "近い describes time here: 近いうちに means sometime soon."
+    },
+    {
+      "wordId": "ja-extra-interesting",
+      "clipId": "ja-card-tatoeba-189306",
+      "note": "The sentence uses 面白かったです, a form of 面白い."
+    },
+    {
+      "wordId": "ja-extra-fun",
+      "clipId": "ja-card-jsut-basic5000-0542",
+      "note": "The sentence uses 楽しかった, a form of 楽しい."
+    },
+    {
+      "wordId": "ja-extra-sad",
+      "clipId": "ja-card-jsut-basic5000-2214",
+      "note": ""
+    },
+    {
+      "wordId": "ja-extra-often",
+      "clipId": "ja-card-tatoeba-4865678",
+      "note": ""
+    },
+    {
+      "wordId": "ja-extra-very",
+      "clipId": "ja-card-tatoeba-2706773",
+      "note": ""
+    },
+    {
+      "wordId": "ja-extra-again",
+      "clipId": "ja-card-tatoeba-2962367",
+      "note": ""
+    },
+    {
+      "wordId": "ja-extra-already",
+      "clipId": "ja-card-tatoeba-2659118",
+      "note": ""
+    },
+    {
+      "wordId": "ja-extra-not-much",
+      "clipId": "ja-card-tatoeba-2312276",
+      "note": ""
+    },
+    {
+      "wordId": "zh-good",
+      "clipId": "zh-card-aishell3-ssb05900169",
+      "note": ""
+    },
+    {
+      "wordId": "zh-thanks",
+      "clipId": "zh-card-aishell3-ssb00430116",
+      "note": ""
+    },
+    {
+      "wordId": "zh-eat",
+      "clipId": "zh-card-aishell3-ssb03160010",
+      "note": ""
+    },
+    {
+      "wordId": "zh-what",
+      "clipId": "zh-card-aishell3-ssb00430369",
+      "note": ""
+    },
+    {
+      "wordId": "zh-sit",
+      "clipId": "zh-card-aishell3-ssb00380082",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0026",
+      "clipId": "zh-card-aishell3-ssb03660096",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0030",
+      "clipId": "zh-card-aishell3-ssb00120059",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0031",
+      "clipId": "zh-card-aishell3-ssb03380253",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0040",
+      "clipId": "zh-card-aishell3-ssb02990412",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0042",
+      "clipId": "zh-card-aishell3-ssb02990223",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0057",
+      "clipId": "zh-card-aishell3-ssb02990232",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0059",
+      "clipId": "zh-card-aishell3-ssb09660143",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0068",
+      "clipId": "zh-card-aishell3-ssb03930260",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0078",
+      "clipId": "zh-card-aishell3-ssb05780174",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0094",
+      "clipId": "zh-card-aishell3-ssb06140143",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0099",
+      "clipId": "zh-card-aishell3-ssb03790323",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0104",
+      "clipId": "zh-card-aishell3-ssb05880466",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0114",
+      "clipId": "zh-card-aishell3-ssb00430271",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0125",
+      "clipId": "zh-card-aishell3-ssb03750205",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0127",
+      "clipId": "zh-card-aishell3-ssb00090134",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0128",
+      "clipId": "zh-card-aishell3-ssb16240298",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0129",
+      "clipId": "zh-card-aishell3-ssb03750300",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0131",
+      "clipId": "zh-card-aishell3-ssb03540339",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0135",
+      "clipId": "zh-card-aishell3-ssb03410268",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0153",
+      "clipId": "zh-card-aishell3-ssb03660324",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0171",
+      "clipId": "zh-card-aishell3-ssb02610496",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0184",
+      "clipId": "zh-card-aishell3-ssb00120363",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0185",
+      "clipId": "zh-card-aishell3-ssb06660213",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0206",
+      "clipId": "zh-card-aishell3-ssb00120250",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0207",
+      "clipId": "zh-card-aishell3-ssb01930058",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0209",
+      "clipId": "zh-card-aishell3-ssb05650068",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0221",
+      "clipId": "zh-card-aishell3-ssb06140041",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0223",
+      "clipId": "zh-card-aishell3-ssb06860168",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0228",
+      "clipId": "zh-card-aishell3-ssb15750007",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0259",
+      "clipId": "zh-card-aishell3-ssb06010036",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0273",
+      "clipId": "zh-card-aishell3-ssb05340391",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0298",
+      "clipId": "zh-card-aishell3-ssb09660236",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0335",
+      "clipId": "zh-card-aishell3-ssb00120165",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0433",
+      "clipId": "zh-card-aishell3-ssb11000298",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0467",
+      "clipId": "zh-card-aishell3-ssb01390473",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0594",
+      "clipId": "zh-card-aishell3-ssb07370064",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0613",
+      "clipId": "zh-card-aishell3-ssb00330506",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0661",
+      "clipId": "zh-card-aishell3-ssb02610372",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0672",
+      "clipId": "zh-card-aishell3-ssb06070310",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0710",
+      "clipId": "zh-card-aishell3-ssb03800366",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0713",
+      "clipId": "zh-card-aishell3-ssb05900224",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0721",
+      "clipId": "zh-card-aishell3-ssb02670286",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0883",
+      "clipId": "zh-card-aishell3-ssb03850012",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-0898",
+      "clipId": "zh-card-aishell3-ssb00120027",
+      "note": ""
+    },
+    {
+      "wordId": "zh-freq-1014",
+      "clipId": "zh-card-aishell3-ssb02670236",
+      "note": ""
+    }
+  ],
+  "clips": [
+    {
+      "id": "ja-card-tatoeba-2605209",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2605209.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "Mizu",
+      "source": "https://tatoeba.org/en/sentences/show/2605209",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/1498819",
+          "author": "Spamster"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "これは本当の話です。",
+      "reading": "koreha hontou no hanashi desu .",
+      "meaning": "This is a true story."
+    },
+    {
+      "id": "ja-card-tatoeba-2533636",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2533636.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "Mizu",
+      "source": "https://tatoeba.org/en/sentences/show/2533636",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/3636407",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "お父様は何をなさっているんですか？",
+      "reading": "o tousama ha naniwo nasatteirundesuka ？",
+      "meaning": "What's your father do?"
+    },
+    {
+      "id": "ja-card-tatoeba-4892684",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-4892684.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/4892684",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/4922932",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "それ全部一人で食べるつもり？",
+      "reading": "sore zenbu hitori de tabe rutsumori ？",
+      "meaning": "Do you plan to eat all of that yourself?"
+    },
+    {
+      "id": "ja-card-jsut-basic5000-0938",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-0938.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "奥さんが来れなかったなんて、至極残念です。",
+      "reading": "okusan ga kore nakattanante , shigoku zannen desu .",
+      "meaning": "It is very unfortunate that your wife could not come."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-2965",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-2965.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "ホブソンさんは、店を閉めて家に帰った。",
+      "reading": "hobuson sanha , mise wo shime te ie ni kaetsu ta .",
+      "meaning": "Mr. Hobson closed the shop and went home."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-2461",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-2461.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "時代の流れについていくのは容易ではない。",
+      "reading": "jidai no nagare nitsuiteikunoha youi dehanai .",
+      "meaning": "It is not easy to keep up with the times."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-4961",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-4961.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "今朝起きてみると、山の頂が、雪におおわれていた。",
+      "reading": "kesa oki temiruto , yama no itadaki ga , yuki nioowareteita .",
+      "meaning": "When I woke up this morning, the mountain peak was covered in snow."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-2010",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-2010.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "キツネは、穴があいた木の中へ隠れた。",
+      "reading": "kitsune ha , ana gaaita ki no naka he kakure ta .",
+      "meaning": "The fox hid inside a hollow tree."
+    },
+    {
+      "id": "ja-card-tatoeba-2196152",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2196152.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/2196152",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "bunbuku",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/37189",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "トムは最後に到着した。",
+      "reading": "tomu ha saigo ni touchaku shita .",
+      "meaning": "Tom arrived last."
+    },
+    {
+      "id": "ja-card-tatoeba-2173170",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2173170.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/2173170",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "bunbuku",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/1025868",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "トムは高校を中退した。",
+      "reading": "tomu ha koukou wo chuutai shita .",
+      "meaning": "Tom dropped out of high school."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-4773",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-4773.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "中止ということも、十分に考え得る。",
+      "reading": "chuushi toiukotomo , juubun ni kangae eru .",
+      "meaning": "Cancellation is also quite possible."
+    },
+    {
+      "id": "ja-card-tatoeba-4549582",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-4549582.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "Mizu",
+      "source": "https://tatoeba.org/en/sentences/show/4549582",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/2544760",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "ちょっとお手洗いに行ってきます。",
+      "reading": "chottoo tearai ni itte kimasu .",
+      "meaning": "I'm going to the restroom."
+    },
+    {
+      "id": "ja-card-tatoeba-4898338",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-4898338.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/4898338",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "huizi99",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/4629732",
+          "author": "Amastan"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "トムはひとりでうちに帰った。",
+      "reading": "tomu hahitorideuchini kaetsu ta .",
+      "meaning": "Tom went home alone."
+    },
+    {
+      "id": "ja-card-tatoeba-3362360",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-3362360.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/3362360",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "arnab",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/3122134",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "トムはその写真を見た。",
+      "reading": "tomu hasono shashin wo mita .",
+      "meaning": "Tom looked at the photograph."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-0759",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-0759.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "教科書を閉じて私の言うことを聞きなさい。",
+      "reading": "kyoukasho wo toji te watashi no iu kotowo kiki nasai .",
+      "meaning": "Close your textbooks and listen to what I say."
+    },
+    {
+      "id": "ja-card-tatoeba-2063330",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2063330.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/2063330",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "bunbuku",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/2800093",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "小さい声で話してください。",
+      "reading": "chiisai koe de hanashi tekudasai .",
+      "meaning": "Please speak quietly."
+    },
+    {
+      "id": "ja-card-tatoeba-2628983",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2628983.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/2628983",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/2203768",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "トムは本を読んでいる。",
+      "reading": "tomu ha hon wo yonde iru .",
+      "meaning": "Tom is reading."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-1028",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-1028.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "中古車にしては、この値段はやや高い。",
+      "reading": "chuukosha nishiteha , kono nedan hayaya takai .",
+      "meaning": "This price is rather high for a used car."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-0443",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-0443.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "また近いうちにお目にかかりましょう。",
+      "reading": "mata chikai uchinio meni kakarimashou .",
+      "meaning": "Let us meet again sometime soon."
+    },
+    {
+      "id": "ja-card-tatoeba-189306",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-189306.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "Mizu",
+      "source": "https://tatoeba.org/en/sentences/show/189306",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/1989721",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "映画は面白かったですか？",
+      "reading": "eiga ha omoshiroka ttadesuka ？",
+      "meaning": "Did you enjoy the movie?"
+    },
+    {
+      "id": "ja-card-jsut-basic5000-0542",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-0542.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "退屈するどころか、とても楽しかった。",
+      "reading": "taikutsu surudokoroka , totemo tanoshika tta .",
+      "meaning": "Far from being bored, I had a very good time."
+    },
+    {
+      "id": "ja-card-jsut-basic5000-2214",
+      "language": "ja",
+      "url": "/audio/ja-card-jsut-basic5000-2214.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "JSUT native Japanese female speaker · Saruwatari Lab, University of Tokyo",
+      "source": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "license": "JSUT audio terms · personal / noncommercial research use",
+      "licenseUrl": "https://sites.google.com/site/shinnosuketakamichi/publication/jsut",
+      "textAuthor": "JSUT corpus contributors; underlying Tanaka Corpus / Wikipedia / original texts",
+      "textLicense": "JSUT basic5000 text terms (CC BY 2.0 / CC BY-SA 3.0 / CC BY-SA 4.0)",
+      "textLicenseUrl": "https://huggingface.co/datasets/FluidInference/JSUT-basic5000/blob/main/LICENCE.txt",
+      "sources": [
+        {
+          "text": "JSUT transcript and utterance ID",
+          "url": "https://github.com/sarulab-speech/jsut-label/blob/master/text_kana/basic5000.yaml",
+          "author": "Saruwatari Lab"
+        }
+      ],
+      "note": "Complete native Japanese human recording from JSUT basic5000. Personal-use audio terms apply; audio is not CC licensed. English meaning translated by Hibiki. Mono PCM conversion; reading aid generated from text.",
+      "text": "愛されないのは悲しいことだが、愛することが出来ないのは、もっと悲しいことである。",
+      "reading": "aisa renainoha kanashii kotodaga , aisu rukotoga dekina inoha , motto kanashii kotodearu .",
+      "meaning": "It is sad not to be loved, but it is even sadder to be unable to love."
+    },
+    {
+      "id": "ja-card-tatoeba-4865678",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-4865678.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "Mizu",
+      "source": "https://tatoeba.org/en/sentences/show/4865678",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/619636",
+          "author": "ulyssemc1"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "ここにはよくいらっしゃるんですか？",
+      "reading": "kokonihayokuirassharundesuka ？",
+      "meaning": "Do you come here often?"
+    },
+    {
+      "id": "ja-card-tatoeba-2706773",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2706773.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/2706773",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/1024755",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "トムはとても背が高い。",
+      "reading": "tomu hatotemo sega takai .",
+      "meaning": "Tom is very tall."
+    },
+    {
+      "id": "ja-card-tatoeba-2962367",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2962367.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "Mizu",
+      "source": "https://tatoeba.org/en/sentences/show/2962367",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/252747",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "またお会いできて嬉しいです。",
+      "reading": "matao ai dekite ureshii desu .",
+      "meaning": "I'm glad to see you again."
+    },
+    {
+      "id": "ja-card-tatoeba-2659118",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2659118.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "huizi99",
+      "source": "https://tatoeba.org/en/sentences/show/2659118",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "OrangeTart",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/1025442",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "トムはもう家に帰った。",
+      "reading": "tomu hamou ie ni kaetsu ta .",
+      "meaning": "Tom has already gone home."
+    },
+    {
+      "id": "ja-card-tatoeba-2312276",
+      "language": "ja",
+      "url": "/audio/ja-card-tatoeba-2312276.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "Mizu",
+      "source": "https://tatoeba.org/en/sentences/show/2312276",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "textAuthor": "tommy_san",
+      "textLicense": "CC BY 2.0 FR",
+      "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "sources": [
+        {
+          "text": "English translation · CC BY 2.0 FR",
+          "url": "https://tatoeba.org/en/sentences/show/2548219",
+          "author": "CK"
+        }
+      ],
+      "note": "Complete human sentence by a self-identified native Japanese speaker. Noncommercial audio; mono PCM conversion. Reading aid generated from text.",
+      "text": "あまりお腹が空いてないんです。",
+      "reading": "amario hara ga ai tenaindesu .",
+      "meaning": "I'm not very hungry."
+    },
+    {
+      "id": "zh-card-aishell3-ssb05900169",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb05900169.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0590 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "这几天大家心情都不是太好",
+      "reading": "zhè jǐ tiān dà jiā xīn qíng dōu bú shì tài hǎo",
+      "meaning": "Everyone has been in a rather bad mood these past few days."
+    },
+    {
+      "id": "zh-card-aishell3-ssb00430116",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00430116.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0043 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "谢谢你们给我做早餐",
+      "reading": "xiè xie nǐ men géi wǒ zuò zǎo cān",
+      "meaning": "Thank you for making breakfast for me."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03160010",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03160010.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0316 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我觉得我请你吃晚餐才合适",
+      "reading": "wǒ jué de wó qíng nǐ chī wǎn cān cái hé shì",
+      "meaning": "I think it would be only right for me to treat you to dinner."
+    },
+    {
+      "id": "zh-card-aishell3-ssb00430369",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00430369.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0043 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "你走的那段日子发生了什么",
+      "reading": "ní zǒu de nà duàn rì zi fā shēng le shén me",
+      "meaning": "What happened while you were away?"
+    },
+    {
+      "id": "zh-card-aishell3-ssb00380082",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00380082.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0038 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "她坐在纯白色的冠军椅上",
+      "reading": "tā zuò zài chún bái sè de guàn jūn yǐ shàng",
+      "meaning": "She is sitting on a pure white champion's chair."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03660096",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03660096.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0366 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我们不妨先让他们解决问题",
+      "reading": "wǒ mén bù fáng xiān ràng tā men jiě jué wèn tí",
+      "meaning": "We might as well let them solve the problem first."
+    },
+    {
+      "id": "zh-card-aishell3-ssb00120059",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00120059.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0012 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "你相信自己是个值得爱的人",
+      "reading": "nǐ xiāng xìn zì jǐ shì gè zhí dé ài de rén",
+      "meaning": "You believe you are a person worthy of love."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03380253",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03380253.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0338 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "他会和我们在这呆一段时间",
+      "reading": "tā huì hé wǒ men zài zhè dāi yí duàn shí jiān",
+      "meaning": "He will stay here with us for a while."
+    },
+    {
+      "id": "zh-card-aishell3-ssb02990412",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb02990412.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0299 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我会给在座的三位每人一本",
+      "reading": "wǒ huì gěi zài zhuò de sān wèi měi rén yì běn",
+      "meaning": "I will give each of the three people here a copy."
+    },
+    {
+      "id": "zh-card-aishell3-ssb02990223",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb02990223.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0299 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我们可以顺便开到那看一眼",
+      "reading": "wǒ men ké yǐ shùn biàn kāi dào là kàn yì yǎn",
+      "meaning": "We can drive over there for a look along the way."
+    },
+    {
+      "id": "zh-card-aishell3-ssb02990232",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb02990232.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0299 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "如果谈不妥就不去了",
+      "reading": "rú guǒ tǎn bù tuǒ jiù bú qù le",
+      "meaning": "If we cannot reach an agreement, we will not go."
+    },
+    {
+      "id": "zh-card-aishell3-ssb09660143",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb09660143.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0966 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我们无法不让孩子们使用它",
+      "reading": "wǒ mén wú fǎ bú làng hái zì men shǐ yòng tā",
+      "meaning": "We cannot stop the children from using it."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03930260",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03930260.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0393 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我去看是不是能让这事过去",
+      "reading": "wǒ qù kàn shì bú shì néng ràng zhè shì guò qù",
+      "meaning": "I will see if I can put this matter behind us."
+    },
+    {
+      "id": "zh-card-aishell3-ssb05780174",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb05780174.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0578 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我不明白你为什么要带着他",
+      "reading": "wǒ bù míng bái nǐ wèi shén me yào dài zhe tā",
+      "meaning": "I do not understand why you have to bring him along."
+    },
+    {
+      "id": "zh-card-aishell3-ssb06140143",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb06140143.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0614 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "这曲子听着怎么这么耳熟呢",
+      "reading": "zhè qǔ zi tīng zhe zěn me zhè me ěr shú ne",
+      "meaning": "Why does this tune sound so familiar?"
+    },
+    {
+      "id": "zh-card-aishell3-ssb03790323",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03790323.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0379 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "她正是我喜欢的那种类型",
+      "reading": "tā zhèng shì wó xǐ huān de nà zhǒng lèi xíng",
+      "meaning": "She is exactly the type I like."
+    },
+    {
+      "id": "zh-card-aishell3-ssb05880466",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb05880466.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0588 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "你觉得这些符号有什么意义",
+      "reading": "nǐ jué de zhè xiē fú hào yǒu shén me yì yi",
+      "meaning": "What do you think these symbols mean?"
+    },
+    {
+      "id": "zh-card-aishell3-ssb00430271",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00430271.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0043 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "这里有太多来来往往的人",
+      "reading": "zhè lí yǒu tài duō lái lái wáng wǎng de rén",
+      "meaning": "There are too many people coming and going here."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03750205",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03750205.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0375 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "这些孩子在大本营里讨论你",
+      "reading": "zhè xiē hái zi zài dà běn yíng lí tǎo lùn nǐ",
+      "meaning": "These children are talking about you at base camp."
+    },
+    {
+      "id": "zh-card-aishell3-ssb00090134",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00090134.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0009 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我想改变一下生活方式",
+      "reading": "wó xiáng gǎi biàn yí xià shēng huó fāng shì",
+      "meaning": "I would like to make a change to my lifestyle."
+    },
+    {
+      "id": "zh-card-aishell3-ssb16240298",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb16240298.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB1624 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我们曾是那么亲近的朋友",
+      "reading": "wǒ men chén shì nà me qīn jìn de péng yǒu",
+      "meaning": "We used to be such close friends."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03750300",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03750300.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0375 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "他为我们点亮了所有的灯火",
+      "reading": "tā wèi wǒ men diǎn liàng le suó yǒu de dēng huǒ",
+      "meaning": "He lit all the lights for us."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03540339",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03540339.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0354 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我认为威廉干得很少而所得过多",
+      "reading": "wǒ rèn wéi wēi lián gàn de hén shǎo ér suǒ dé guò duō",
+      "meaning": "I think William does very little yet gets too much in return."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03410268",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03410268.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0341 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我用平板电脑工作",
+      "reading": "wǒ yòng píng bǎn diàn nǎo gōng zuò",
+      "meaning": "I use a tablet computer for work."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03660324",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03660324.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0366 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "他们结婚后将家安在了广州",
+      "reading": "tā men jié hūn hòu jiāng jiā ān zài le guǎng zhōu",
+      "meaning": "After getting married, they made their home in Guangzhou."
+    },
+    {
+      "id": "zh-card-aishell3-ssb02610496",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb02610496.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0261 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我现在不想讨论这个话题",
+      "reading": "wǒ xiàn zài bù xiáng tǎo lùn zhè gè huà tí",
+      "meaning": "I do not want to discuss this topic right now."
+    },
+    {
+      "id": "zh-card-aishell3-ssb00120363",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00120363.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0012 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "今天很可能会下雨",
+      "reading": "jīn tiān hén kě néng huì xià yǔ",
+      "meaning": "It is very likely to rain today."
+    },
+    {
+      "id": "zh-card-aishell3-ssb06660213",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb06660213.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0666 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我真是太爱这个小纪念品了",
+      "reading": "wǒ zhēn shì tài ài zhè gè xiǎo jì niàn pǐn le",
+      "meaning": "I really love this little souvenir."
+    },
+    {
+      "id": "zh-card-aishell3-ssb00120250",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00120250.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0012 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "你认为大家能听懂这个笑话吗",
+      "reading": "nǐ rèn wéi dà jiā néng tīng dǒng zhè gè xiào huà ma",
+      "meaning": "Do you think everyone can understand this joke?"
+    },
+    {
+      "id": "zh-card-aishell3-ssb01930058",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb01930058.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0193 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我想要一点糖果",
+      "reading": "wó xiǎng yào yì diǎn táng guǒ",
+      "meaning": "I would like a little candy."
+    },
+    {
+      "id": "zh-card-aishell3-ssb05650068",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb05650068.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0565 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我们主要活动都在那里举行",
+      "reading": "wǒ men zhǔ yào huó dòng dōu zài nà lí jǔ xíng",
+      "meaning": "Our main activities are all held there."
+    },
+    {
+      "id": "zh-card-aishell3-ssb06140041",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb06140041.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0614 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我们想不出来她到哪里去了",
+      "reading": "wǒ men xiǎng bù chū lái tā dào ná lǐ qù le",
+      "meaning": "We cannot figure out where she has gone."
+    },
+    {
+      "id": "zh-card-aishell3-ssb06860168",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb06860168.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0686 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我们将与参赛各方密切配合",
+      "reading": "wǒ men jiāng yǔ cān sài gè fāng mì qiè pèi hé",
+      "meaning": "We will work closely with all the participating sides."
+    },
+    {
+      "id": "zh-card-aishell3-ssb15750007",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb15750007.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB1575 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "跟他说我把书带来了",
+      "reading": "gēn tā shuō wó bǎ shū dài lái le",
+      "meaning": "Tell him I brought the book."
+    },
+    {
+      "id": "zh-card-aishell3-ssb06010036",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb06010036.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0601 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我们之前已经尝试过这种面条",
+      "reading": "wǒ men zhī qián yǐ jīng cháng shì guò zhè zhǒng miàn tiáo",
+      "meaning": "We have already tried this kind of noodle before."
+    },
+    {
+      "id": "zh-card-aishell3-ssb05340391",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb05340391.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0534 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我都还不知道你的名字",
+      "reading": "wǒ dōu hái bù zhī dào nǐ de míng zì",
+      "meaning": "I still do not even know your name."
+    },
+    {
+      "id": "zh-card-aishell3-ssb09660236",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb09660236.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0966 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "你从没有对我撒谎或重写我的程序",
+      "reading": "nǐ cóng méi yǒu duì wǒ sā huǎng huò chóng xié wǒ de chéng xù",
+      "meaning": "You have never lied to me or rewritten my programming."
+    },
+    {
+      "id": "zh-card-aishell3-ssb00120165",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00120165.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0012 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "这种事你见过多少次了",
+      "reading": "zhè zhǒng shì nǐ jiàn guò duō shǎo cì le",
+      "meaning": "How many times have you seen this kind of thing?"
+    },
+    {
+      "id": "zh-card-aishell3-ssb11000298",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb11000298.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB1100 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我该给他打电话还是发邮件",
+      "reading": "wǒ gāi gěi tā dǎ diàn huà hái shì fā yóu jiàn",
+      "meaning": "Should I call him or send an email?"
+    },
+    {
+      "id": "zh-card-aishell3-ssb01390473",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb01390473.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0139 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "当时门是开着的",
+      "reading": "dāng sí mén sì kāi ze de",
+      "meaning": "The door was open at the time."
+    },
+    {
+      "id": "zh-card-aishell3-ssb07370064",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb07370064.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0737 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我已经完成了所有你的要求",
+      "reading": "wó yǐ jīng wán chéng le suó yóu nǐ de yāo qiú",
+      "meaning": "I have already fulfilled all your requests."
+    },
+    {
+      "id": "zh-card-aishell3-ssb00330506",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00330506.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0033 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "你甚至不敢看他的眼睛",
+      "reading": "nǐ shèn zhì bù gǎn kàn tā de yǎn jīng",
+      "meaning": "You do not even dare to look him in the eye."
+    },
+    {
+      "id": "zh-card-aishell3-ssb02610372",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb02610372.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0261 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "他差点儿赢了你",
+      "reading": "tā chā diǎnr yíng le nǐ",
+      "meaning": "He almost beat you."
+    },
+    {
+      "id": "zh-card-aishell3-ssb06070310",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb06070310.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0607 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "你要好好照顾你自己",
+      "reading": "nǐ yāo háo hǎo zhào gù nǐ zì jǐ",
+      "meaning": "You must take good care of yourself."
+    },
+    {
+      "id": "zh-card-aishell3-ssb03800366",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03800366.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0380 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "我也希望能回答你",
+      "reading": "wó yě xī wàng néng huí dá nǐ",
+      "meaning": "I also hope I can answer you."
+    },
+    {
+      "id": "zh-card-aishell3-ssb05900224",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb05900224.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0590 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "在场的所有人都目标一致",
+      "reading": "zài chǎng de suó yǒu rén dōu mù biāo yí zhì",
+      "meaning": "Everyone present has the same goal."
+    },
+    {
+      "id": "zh-card-aishell3-ssb02670286",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb02670286.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0267 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "她女儿多么可爱呀",
+      "reading": "tā nǚ ér duó me kě ài ya",
+      "meaning": "Her daughter is so cute!"
+    },
+    {
+      "id": "zh-card-aishell3-ssb03850012",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb03850012.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0385 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "这不就到了单位附近了吗",
+      "reading": "zhè bù jiù dào le dān wèi fù jìn le mā",
+      "meaning": "Doesn't that bring us near the workplace?"
+    },
+    {
+      "id": "zh-card-aishell3-ssb00120027",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb00120027.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0012 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "孩子应该在母亲身边",
+      "reading": "hái zi yīng gāi zài mǔ qīn shēn biān",
+      "meaning": "Children should be by their mother's side."
+    },
+    {
+      "id": "zh-card-aishell3-ssb02670236",
+      "language": "zh",
+      "url": "/audio/zh-card-aishell3-ssb02670236.wav",
+      "category": "Unique word card examples",
+      "difficulty": "Intermediate",
+      "tags": ["sentence", "human-audio", "word-cards"],
+      "annotation": "Listen to the complete sentence. Optional comparison estimates pitch and pace only.",
+      "author": "AISHELL-3 native Mandarin speaker SSB0267 · Beijing Shell Shell Technology Co., Ltd.",
+      "source": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "textAuthor": "Beijing Shell Shell Technology Co., Ltd.",
+      "textLicense": "Apache-2.0",
+      "textLicenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sources": [
+        {
+          "text": "AISHELL-3 transcript and speaker metadata",
+          "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/content.txt",
+          "author": "Beijing Shell Shell Technology Co., Ltd."
+        }
+      ],
+      "note": "Complete native Mandarin human recording from AISHELL-3, not synthesized speech. English meaning translated by Hibiki. Source character-level pinyin retained; mono PCM conversion.",
+      "text": "她搞不好已经离开很久啦",
+      "reading": "tā gǎo bù hǎo yǐ jīng lí kāi hén jiǔ la",
+      "meaning": "She may well have left a long time ago."
+    }
+  ]
+}
