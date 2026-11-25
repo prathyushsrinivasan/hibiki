@@ -5,7 +5,7 @@
   "language": "ja",
   "level": "beginner-1",
   "title": "Beginner 1",
-  "status": "draft outside app bundle; unfinished audio is explicitly marked as placeholders",
+  "status": "all recordings file-verified; editorial draft outside app bundle",
   "levelBasis": "authored teaching progression; not a JLPT/HSK certification",
   "entries": [
     {
@@ -1632,14 +1632,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "ja",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/ja_jp/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
           "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/ja/13642041068916429199.wav",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "kind": "sentence",
+          "originalSha256": "c6db0e8ea5e968843a028d528115739dad568bc2a55a180809e0e84a4481e477",
+          "preparedSha256": "66739fb3ef693eef3ae95ca51d0d95565d0b8b5c14d0c6422b398a2724db4d84",
+          "pcmSha256": "5da9f365cc76574071caed2fca6ae2f9d8b97fc2fd8f4a22cf6475ce38c10610",
+          "originalBytes": 737338,
+          "preparedBytes": 73194,
+          "peak": 0.39819,
+          "rms": 0.04891,
+          "localPath": "audio/ja/sentences/ja-lex-4f0311747e23.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "ebd9138103ce97157c2b50acc35ea3c2415ab9dd73e3ae5db603d50fb2a42bb0",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "anteiiku chou no kagu ya teire no ikitodoi ta shikichi , puuru nado ga aru rekishi teki na furui tatemono ga butai kamo shire mase n .",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -1654,8 +1663,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -2338,5 +2346,5 @@
       ]
     }
   ],
-  "placeholderCount": 1
+  "placeholderCount": 0
 }

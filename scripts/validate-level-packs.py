@@ -25,6 +25,7 @@ def main():
     assert len(manifest["packs"]) == 12
     ids, sentences = set(), {"ja": set(), "zh": set()}
     word_audio = example_audio = prepared_audio = 0
+    pending = set()
     audio_hashes = {"word": set(), "sentence": set()}
     for inventory in manifest["packs"]:
         path = OUT / inventory["path"]
@@ -56,6 +57,7 @@ def main():
                         local = (OUT / audio["localPath"]).resolve()
                         assert local.is_relative_to(OUT.resolve()) and local.is_file(), word["text"]
                         assert hashlib.sha256(local.read_bytes()).hexdigest() == audio["preparedSha256"], word["text"]
+                        assert local.stat().st_size == audio["preparedBytes"], word["text"]
                         assert audio["pcmSha256"] not in audio_hashes[kind], "Duplicate recording: " + word["text"]
                         audio_hashes[kind].add(audio["pcmSha256"])
                         assert audio["duration"] > 0.12
@@ -64,15 +66,23 @@ def main():
                         raise AssertionError("Prepared recording missing: " + word["text"] + " " + kind)
                     else:
                         assert audio.get("placeholder") is True and audio.get("preparationNote"), "Unfinished audio must be an explicit placeholder: " + word["text"]
+                        pending.add((word["id"], kind))
             word_audio += bool(word["wordAudio"])
             example_audio += bool(example["audio"])
         assert inventory["wordAudioSources"] == sum(bool(w["wordAudio"]) for w in pack["entries"])
         assert inventory["exampleAudioSources"] == sum(bool(w["example"]["audio"]) for w in pack["entries"])
+        assert inventory["preparedWordAudio"] == sum(bool(w["wordAudio"].get("localPath")) for w in pack["entries"])
+        assert inventory["preparedSentenceAudio"] == sum(bool(w["example"]["audio"].get("localPath")) for w in pack["entries"])
+        assert inventory["audioBytes"] == sum(a.get("preparedBytes", 0) for w in pack["entries"] for a in (w["wordAudio"], w["example"]["audio"]))
+        assert pack["placeholderCount"] == sum(bool(a.get("placeholder")) for w in pack["entries"] for a in (w["wordAudio"], w["example"]["audio"]))
     assert len(ids) == 240
     assert (OUT / "hibiki-level-packs.xlsx").is_file()
     assert word_audio == example_audio == 240
     placeholders = json.loads((OUT / "placeholders.json").read_text(encoding="utf-8"))
     assert placeholders["count"] == len(placeholders["items"]) == 480 - prepared_audio
+    assert {(p["id"], p["role"]) for p in placeholders["items"]} == pending
+    assert manifest["placeholderCount"] == placeholders["count"]
+    assert manifest["preparedAudioCount"] == prepared_audio
     print(f"Validated 12 packs, 240 distinct words/examples, 240 human word recording sources and 240 human sentence recording sources.")
     print(f"Recording source gaps: 0. Prepared audio verified: {prepared_audio}/480. Native editorial/listening review remains separate from source and file verification.")
 

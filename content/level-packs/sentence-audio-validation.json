@@ -182,8 +182,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-4f0311747e23": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "c6db0e8ea5e968843a028d528115739dad568bc2a55a180809e0e84a4481e477",
+    "preparedSha256": "66739fb3ef693eef3ae95ca51d0d95565d0b8b5c14d0c6422b398a2724db4d84",
+    "pcmSha256": "5da9f365cc76574071caed2fca6ae2f9d8b97fc2fd8f4a22cf6475ce38c10610",
+    "originalBytes": 737338,
+    "preparedBytes": 73194,
+    "duration": 11.52,
+    "peak": 0.39819,
+    "rms": 0.04891,
+    "localPath": "audio/ja/sentences/ja-lex-4f0311747e23.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "ebd9138103ce97157c2b50acc35ea3c2415ab9dd73e3ae5db603d50fb2a42bb0"
   },
   "ja-lex-c8e79cdc2985": {
     "kind": "sentence",
@@ -606,12 +617,34 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-15d208d1b4c9": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "1b4637ac4082d8980298725fad6f9cbfecd361d4660744a5cd95e00cd12cb96b",
+    "preparedSha256": "66392bcffae12c5a4a749bb58cdd1d29e830d9c2447e64d2aa767e91f56daecf",
+    "pcmSha256": "59a44396a12f25dd5f8f20311f395752a8e08a066e3bad777d5e86474f85939d",
+    "originalBytes": 533818,
+    "preparedBytes": 52211,
+    "duration": 8.34,
+    "peak": 0.40982,
+    "rms": 0.05413,
+    "localPath": "audio/ja/sentences/ja-lex-15d208d1b4c9.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "8df6033323e0733e59d4a83f82acb35256e26265d42fddf2eff676ffd25e5539"
   },
   "ja-lex-ab2b1fa8a68b": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "34ef9229b6d93e9b3de6fbc572acc4c1a80b890a6a6f41ce881c818a2dd0d23a",
+    "preparedSha256": "525585ffc999e9341a26cff6b9da0a76b45f4de28c0ca39a3dd083ca48d4b157",
+    "pcmSha256": "c238758ec461e484c2a7e7801a2821502e30d72b127661e5ec14cbaa3851aef4",
+    "originalBytes": 729658,
+    "preparedBytes": 70846,
+    "duration": 11.4,
+    "peak": 0.21808,
+    "rms": 0.02606,
+    "localPath": "audio/ja/sentences/ja-lex-ab2b1fa8a68b.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "008db8f05211fee6fca45bf40ceee614f92c79cd80ded154d187117ce3097a09"
   },
   "ja-lex-f751bed20659": {
     "kind": "sentence",
@@ -628,8 +661,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-2c01205b05f1": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "d744c88b20504119b7942ee0c8dcf6f67f8e0057a3e7d4f2f71d0505e5f4887c",
+    "preparedSha256": "36c5a79589a35eff55b310c7ec27b0b14b2a48add1e432673d77cea92dd86770",
+    "pcmSha256": "1e4308c0ca0087d8f534e192cd092bef63d06c4541789a2e1fa301753380f6ed",
+    "originalBytes": 407098,
+    "preparedBytes": 40159,
+    "duration": 6.36,
+    "peak": 0.43042,
+    "rms": 0.04939,
+    "localPath": "audio/ja/sentences/ja-lex-2c01205b05f1.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "a92259b3c4c2c2293b4e82080ea62007b717c9abc523dedf2e5d66ca923bcd01"
   },
   "ja-lex-162459c6ef3e": {
     "kind": "sentence",
@@ -772,16 +816,49 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-91a3c41d8025": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "802c6c7db92eb26d42be745b186c178c8d504606396697f825cd272c99b0e14a",
+    "preparedSha256": "db521a62235a869af3776b0818c706a3fa1feb12ab2c5e03790c3c55903cb9eb",
+    "pcmSha256": "63da1d92cd71556e46944ba5ac69ecf433a81e04e920780c24830f9d55030703",
+    "originalBytes": 518458,
+    "preparedBytes": 50658,
+    "duration": 8.1,
+    "peak": 0.21423,
+    "rms": 0.0259,
+    "localPath": "audio/ja/sentences/ja-lex-91a3c41d8025.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "b7b076338cb00c7cd8d57bd57ac6529def152d4535a7561489a3dde53c424e2d"
   },
   "ja-lex-7a1159e6097d": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "c89748eaeb2176666c990a0612c1a9bce92122e0f794ce3f6c28977708e83aac",
+    "preparedSha256": "33b12a94774af12b1b6daa8403169bc6900f146a7db2fc49ad24078e472e0a53",
+    "pcmSha256": "8f780ed557a632678e334f81ff4f44ab82e51752085c38258f746d33326d7b5a",
+    "originalBytes": 437818,
+    "preparedBytes": 43253,
+    "duration": 6.84,
+    "peak": 0.64642,
+    "rms": 0.06743,
+    "localPath": "audio/ja/sentences/ja-lex-7a1159e6097d.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "bc30b8d4b1ffeca1a313eb91d3d06d6ea8673fbf3f886a0637d70af969cb6cb0"
   },
   "ja-lex-fba18681418f": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "f05a46eea459f89dfd9f23a605e6bafa903f5f69acbdd54ae3803a9a094c1283",
+    "preparedSha256": "bd5a7685bca42d6c0c955b1d4bcef8e8e716f9775737c8970f86f2bf343bae32",
+    "pcmSha256": "a3a898dac8a1ef9c469078dc8336d6519e1a284cf5b95e1293482e066ce8cbb8",
+    "originalBytes": 422458,
+    "preparedBytes": 41498,
+    "duration": 6.6,
+    "peak": 0.40292,
+    "rms": 0.04119,
+    "localPath": "audio/ja/sentences/ja-lex-fba18681418f.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "17d3d721c46053477b6c57cf0965194b2c7ec66c630c3bed68f87765059db3a0"
   },
   "ja-lex-b4afe7e1b506": {
     "kind": "sentence",
@@ -840,8 +917,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-7aab9166a665": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "2f64b11e6e717e4a269d6408aa63ae43e38d2062345fbe57a236c61c6d0c3a86",
+    "preparedSha256": "6dcbad0c2f400c7dee87c7901b693ce437a0f9bb3174ee851d111de146ea9525",
+    "pcmSha256": "a1515f0c1f96c99015fc28f3451974b963ce53711e8e5b085bf7901642bea3ac",
+    "originalBytes": 399418,
+    "preparedBytes": 40210,
+    "duration": 6.24,
+    "peak": 0.40414,
+    "rms": 0.03947,
+    "localPath": "audio/ja/sentences/ja-lex-7aab9166a665.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "8646d49aa0e6b9bfbe0734dc414fa54c6f7e0b2416e43b1c6e8c73c9ffd4b835"
   },
   "ja-lex-463920d541ba": {
     "kind": "sentence",
@@ -914,8 +1002,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-6c39e4b0ecb7": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "e09ad652b4f53ce040b3aa28bb4d43a083a8610b3051285514a86b4be0e801fb",
+    "preparedSha256": "0200a5c22e501a09b1395f2865090c8e87af7d47c8c3104987ea8c76044dfd46",
+    "pcmSha256": "d41c97782944d4836db5fe90723a5fecc39866936d2bae0ce601ef7be6e2f740",
+    "originalBytes": 929338,
+    "preparedBytes": 91154,
+    "duration": 14.52,
+    "peak": 1.0,
+    "rms": 0.13538,
+    "localPath": "audio/ja/sentences/ja-lex-6c39e4b0ecb7.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "f07ff4ab3b3679722d6ab7bedd35175b09c3e15a60617d13df2e5a7e201a2128"
   },
   "ja-lex-2c447a42beb6": {
     "kind": "sentence",
@@ -946,8 +1045,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-0ed14e4ba7a3": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "a20222eb279dd2f73d20033ddcf141abd1818f2f05982d82b1afc0faafd0e01b",
+    "preparedSha256": "1c4bc5b6cbe85e22ad4e82b829087d88df8c02febef048a8275038f2da4e0960",
+    "pcmSha256": "09df7d8cdeb8f42ede9016ae09c106fe230107f193b234d4dc785c5a1d05735a",
+    "originalBytes": 656698,
+    "preparedBytes": 64137,
+    "duration": 10.26,
+    "peak": 0.56134,
+    "rms": 0.06375,
+    "localPath": "audio/ja/sentences/ja-lex-0ed14e4ba7a3.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "d363b38a3f70cc39b18adc48e62108f31f4245733169e0ddf924c8f5d990599b"
   },
   "ja-lex-1f38d9770ac0": {
     "kind": "sentence",
@@ -1006,20 +1116,64 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-fd3990928435": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "70d05f350c3fe4585fa6be747cd00de46b84a270517527df8b271e2f0f4cca8c",
+    "preparedSha256": "23ac505022acb47953075a20fab9a0c81e83bf24c297b065c4799b634bd725c9",
+    "pcmSha256": "340bc1f56485f7531c29c67f1f777dc10cf6f3743abc6b0667e5a9e9f3bd074e",
+    "originalBytes": 445498,
+    "preparedBytes": 44295,
+    "duration": 6.96,
+    "peak": 0.00937,
+    "rms": 0.00107,
+    "localPath": "audio/ja/sentences/ja-lex-fd3990928435.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "a9f61981b32af31be08e0ba56dca24001a2b86816ac528c74e753408d91acce1"
   },
   "ja-lex-628de6dceaa3": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "a2cab4c974a256599f75a0498c831932d428ff6482825284bc9d1de1150c13bc",
+    "preparedSha256": "3a1bf73655e5f23820935f0d49de122a23ec097320bde07fbd781d54bc644518",
+    "pcmSha256": "6940e9c4d0a3d77a8b9e2655207b564061173f8806b572263f6b1a04fdf64b17",
+    "originalBytes": 764218,
+    "preparedBytes": 77779,
+    "duration": 11.94,
+    "peak": 0.65497,
+    "rms": 0.05178,
+    "localPath": "audio/ja/sentences/ja-lex-628de6dceaa3.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "20f1d456929e3b802d52beb8b8c479d5e2ac3ad95ecf98bcf851311ff16683d9"
   },
   "ja-lex-33b6b4eba50c": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "300740c9fa97d2d3fa486a9f5546eb08a8bac9fa7af16ae5feb2a64a040258f9",
+    "preparedSha256": "586578e2e101ce936109de73892929a21cd0a61472578e125b46c8e91358ea8b",
+    "pcmSha256": "ff65a33ad27d629e1bcb905b805df686c44cd82aee89a6cdf4dce0328cc65c43",
+    "originalBytes": 675898,
+    "preparedBytes": 66434,
+    "duration": 10.56,
+    "peak": 0.38809,
+    "rms": 0.05242,
+    "localPath": "audio/ja/sentences/ja-lex-33b6b4eba50c.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "e363d0bceaab0d7b9f972e27b942ffd74f530751aaa0f48374871cdcb5938614"
   },
   "ja-lex-f3c91499f53c": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "6682950c556c0f849fb86639120417f293da9b3bb6e9613daad9337cc0b81899",
+    "preparedSha256": "78c68e4f9e95a34cfd42bf5df11ba4f9709a5ab8be063387b93b566ac421a9e8",
+    "pcmSha256": "a534bd06e634ffe045df84ad4c7f6bc04c414a537a816d2f83f1587410c5174c",
+    "originalBytes": 852538,
+    "preparedBytes": 83150,
+    "duration": 13.32,
+    "peak": 0.05029,
+    "rms": 0.00517,
+    "localPath": "audio/ja/sentences/ja-lex-f3c91499f53c.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "463fb8a002ccb205c290187a41f3aa6f81e2be2672c6e1915035c77a300413eb"
   },
   "ja-lex-8d917a498a49": {
     "kind": "sentence",
@@ -1064,8 +1218,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-1846fd906662": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "e01c528e3a45b0bf50b9c399d5e270e3124a347896b7d4cbf6606233ee2cb10f",
+    "preparedSha256": "482ed11268521578b95a40938bb2259c087ba8b32901b58ffc74259decb3eef8",
+    "pcmSha256": "91b19420e211ecf42b3a82086dc4aebc5796a5bb1ad4e9aa613f2ff4ddbb073f",
+    "originalBytes": 860218,
+    "preparedBytes": 83231,
+    "duration": 13.44,
+    "peak": 0.19534,
+    "rms": 0.02483,
+    "localPath": "audio/ja/sentences/ja-lex-1846fd906662.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "030cabd7fec2d114d35d9ea8b166a536f1412d7c81d24622d55a760fee36a44d"
   },
   "ja-lex-0918ccf43afe": {
     "kind": "sentence",
@@ -1082,16 +1247,49 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-9247e661ab2c": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "eb273d50599141a6a38745fe90807c4b3535201be4ba1576cf168c8681a49543",
+    "preparedSha256": "d4ae0681e3542ba7f47f7688afc96475963f6e97ef6a63d2743e270fa4604bc1",
+    "pcmSha256": "4cf89486dc37754429f93e182345854e0c2ae0159ce91cc5c5e40e04ad5a8b4c",
+    "originalBytes": 748858,
+    "preparedBytes": 72900,
+    "duration": 11.7,
+    "peak": 0.84332,
+    "rms": 0.0772,
+    "localPath": "audio/ja/sentences/ja-lex-9247e661ab2c.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "13a34f8094b1637a5c74a8481d92128fa796cb24f28e4d3a445bdc53259af95a"
   },
   "ja-lex-042e734fccc5": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "9fcd74018076ac5e9ff24a297c7eaf26f7741263e50cd74e499a6be1f0c6a57f",
+    "preparedSha256": "93618dd782b63a079f8eff368328bbc87ac751fef80b7a0fcd2db5baecfb1e46",
+    "pcmSha256": "8557770b70b7f252b4f6bb950b04b245141f36fd6c788c3fb02913bf1ba39c08",
+    "originalBytes": 445498,
+    "preparedBytes": 43979,
+    "duration": 6.96,
+    "peak": 0.23013,
+    "rms": 0.02619,
+    "localPath": "audio/ja/sentences/ja-lex-042e734fccc5.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "6869fe99f65d37d59cb526c91a78692115714dec8b595daaeadb990b35aad8af"
   },
   "ja-lex-63ef2f53f759": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "97574f5a28d3a5c008f6b6b96680a9590e8874953b9610eb5ea30dfcd7a67c27",
+    "preparedSha256": "af264cda0f3b1d5746c0c116e4069edef5613f8bf97aedc6e16e8c33c9e77dae",
+    "pcmSha256": "5fead9b4a26c918c855dfadf638516ea514db589a8c19c10c8358b21a9680542",
+    "originalBytes": 814138,
+    "preparedBytes": 83211,
+    "duration": 12.72,
+    "peak": 1.0,
+    "rms": 0.06513,
+    "localPath": "audio/ja/sentences/ja-lex-63ef2f53f759.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "b2f63545489db802b2fb0e332ad69753025d042e7bae89214e0a2fee58fc0fa3"
   },
   "ja-lex-8e37cd5f7f76": {
     "kind": "sentence",
@@ -1136,8 +1334,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-0a0507f9e68e": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "2d54ad94fb8cfcbfa6f3192dfeaef7581ea69b460c17ea0bce12f03113e34543",
+    "preparedSha256": "c1a523458f23f5fe39b4280855b146c4ac0254e4af3d2ac9254c5b0ff34bff03",
+    "pcmSha256": "ec811777290dcd03bc0f93ca01515de2354ee258444dde3b8964b75889c247cf",
+    "originalBytes": 794938,
+    "preparedBytes": 77123,
+    "duration": 12.42,
+    "peak": 0.21744,
+    "rms": 0.02593,
+    "localPath": "audio/ja/sentences/ja-lex-0a0507f9e68e.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "6dc09f2cfa7717674c7d26acc1767184091c3d310b3c68de6bc91e31579b4101"
   },
   "ja-lex-5b56f3a3e890": {
     "kind": "sentence",
@@ -1182,8 +1391,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-b9ecf1f1a024": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "698a54d75e22712baa9b86c12bade5bdd19f307ee4caf383c2b1f959082936be",
+    "preparedSha256": "8c48daf4e5ed6b1ac24513e5c9b8260dadc8b9fb812131a2d7a71ba32ae98d01",
+    "pcmSha256": "376f5fe4d35832c9f123a7bd5fa0d5254b559733a72d84e17159e7f7aea14334",
+    "originalBytes": 971578,
+    "preparedBytes": 94257,
+    "duration": 15.18,
+    "peak": 0.22659,
+    "rms": 0.02648,
+    "localPath": "audio/ja/sentences/ja-lex-b9ecf1f1a024.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "a76547943e577743be5ebb65ec7aa2f2eeff89c74acf6864bdca0b549853bac4"
   },
   "ja-lex-d9e29a5341ef": {
     "kind": "sentence",
@@ -1200,8 +1420,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-170c2dbdb893": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "c310d7c7992dd89edc1b59a158c8e6f0b7888c68acdcd8d4eba6063a6edbad29",
+    "preparedSha256": "04c7ea43628eff25e2e9c17943ebecd43dcd9eb19bd34cfabfcf4992124b5e1f",
+    "pcmSha256": "00d0b0068d2ab9e1a0b5b8deca0debd2b4546196d8eb6960764ad9f28db99f80",
+    "originalBytes": 710458,
+    "preparedBytes": 69465,
+    "duration": 11.1,
+    "peak": 0.06125,
+    "rms": 0.00659,
+    "localPath": "audio/ja/sentences/ja-lex-170c2dbdb893.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "e2e75ec89424227ce5a8989571744aa5f326d074b0ba05333911c3e25b8f45d6"
   },
   "ja-lex-f66e80b2f28c": {
     "kind": "sentence",
@@ -1218,8 +1449,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-53ff29bd1507": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "94fb50212637f6768a3de3d03a0577f4306318e2e15c685a151670f22e062566",
+    "preparedSha256": "28044af42a1485c712debc80e36501c345b6305707674813dfd9784982976c33",
+    "pcmSha256": "436744b373fd31070b8897cd1bf8cb876ccac1b8fb5482034e7ab61911be89b2",
+    "originalBytes": 1125178,
+    "preparedBytes": 109722,
+    "duration": 17.58,
+    "peak": 0.06622,
+    "rms": 0.00568,
+    "localPath": "audio/ja/sentences/ja-lex-53ff29bd1507.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "bec286c4ee1d21e8cb3bc3de56754cf38f7297d14891ae4f791573572a03883a"
   },
   "ja-lex-8d0f5e154dd2": {
     "kind": "sentence",
@@ -1306,8 +1548,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-c43b493ce382": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "42deec5003c9c57acaaf025f2247131ece1254c3b2f90361843797440f577b57",
+    "preparedSha256": "0e299315bfef5983681ba0b4841868383181a90eb47fd1c2a6be2717e5ef93f0",
+    "pcmSha256": "a420d44107735c4adb88bced80c19a3383e2f13b759f24a241a3f8725d8ea0d2",
+    "originalBytes": 672058,
+    "preparedBytes": 67252,
+    "duration": 10.5,
+    "peak": 0.34009,
+    "rms": 0.04834,
+    "localPath": "audio/ja/sentences/ja-lex-c43b493ce382.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "7bdf16c73570ba1f25d14018aea822acfc25df4bdc3f5d5d0df46602d4d9586d"
   },
   "ja-lex-e1667d068258": {
     "kind": "sentence",
@@ -1338,8 +1591,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "ja-lex-33fb463c5607": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "9e6c9b859820225cedcb31a19aed9945689ecd00a52f18b1fd6609e12c48dca2",
+    "preparedSha256": "6267e27f0225eac5b07600caab0ddfe6ebb9784996463c32f6f4db54dcac4bc1",
+    "pcmSha256": "8977873cd366b3242794b190f67305072de9a751bff345120826c2556ff0a197",
+    "originalBytes": 937018,
+    "preparedBytes": 91742,
+    "duration": 14.64,
+    "peak": 0.04984,
+    "rms": 0.00507,
+    "localPath": "audio/ja/sentences/ja-lex-33fb463c5607.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "acda3a30df35f414f23042d1cb5ce5982a8b5eabef629e0d6721941c764bf3f8"
   },
   "ja-lex-aa0d6ef0efd1": {
     "kind": "sentence",
@@ -1482,8 +1746,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-dc6e2aafeb9e": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "be54b49289a988a6b462c8d7a4a39b24c2be3e6724fba622d3c069eb8e612747",
+    "preparedSha256": "736a375bb21ea203f310a0e17e827f32fe624f855659efeefef76c95cba11782",
+    "pcmSha256": "86366101c641f336b61991a9bae7244d18b0d740f3b1a1ed160c58ef46e5fae6",
+    "originalBytes": 710458,
+    "preparedBytes": 69916,
+    "duration": 11.1,
+    "peak": 0.07605,
+    "rms": 0.00959,
+    "localPath": "audio/zh/sentences/zh-lex-dc6e2aafeb9e.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "cdbb1a17cd51000f126fb61c45136db49804a3b014c5180755da0416809ce7d4"
   },
   "zh-lex-1be968f12524": {
     "kind": "sentence",
@@ -1584,8 +1859,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-6a7339bb7597": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "f3d8bc0c6b5c613b243a20173cba2be287cd7636626bccee43b9004acd8bc3c5",
+    "preparedSha256": "658c16e2582ccc0ee539b52bc4495ae58f6bfac615d9043d996d197625bc113a",
+    "pcmSha256": "d4e8df9611093e05d4137b86844c4f24203bfe864899d1598888a3facf0d4696",
+    "originalBytes": 211258,
+    "preparedBytes": 22205,
+    "duration": 3.3,
+    "peak": 0.3157,
+    "rms": 0.04058,
+    "localPath": "audio/zh/sentences/zh-lex-6a7339bb7597.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "b5d7d98c2545eab48c3ed0d10208252565da586a1344b9ffd2168066f2427b6f"
   },
   "zh-lex-3cc493bc5b3b": {
     "kind": "sentence",
@@ -1756,8 +2042,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-4d947325473f": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "0c9d5087d008235e00f50b07a65d801c069728af65decb35cc35ea17c862e02c",
+    "preparedSha256": "13d49e3c5d34aeea735bfd221033eec92bd69a4b214eb10c4c135a4ff8632bd4",
+    "pcmSha256": "a9befffd5348313e11bcf69c4edad4941d40313b1dc42e25a10befbcac49f0d7",
+    "originalBytes": 337978,
+    "preparedBytes": 33538,
+    "duration": 5.28,
+    "peak": 0.34915,
+    "rms": 0.04773,
+    "localPath": "audio/zh/sentences/zh-lex-4d947325473f.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "66f68d50da531a9a3435a0068d95a55973de047d8e722c2336c30e3ae79606c8"
   },
   "zh-lex-2cd2507d65de": {
     "kind": "sentence",
@@ -2278,8 +2575,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-b3704ea84af4": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "dc9106d34aa6c8e6a63020c7afe9d6ba2f963751c3ee71c1bc9ed29d27e85770",
+    "preparedSha256": "c5d9da4867f7b18118e6bff0cd0eb168f028f6bcc81d9dd93b02a50e25e98306",
+    "pcmSha256": "979e4cd3ea987c2613dac23f9095d6752e6eccc6884480273709d99e894f4282",
+    "originalBytes": 522298,
+    "preparedBytes": 53847,
+    "duration": 8.16,
+    "peak": 0.35919,
+    "rms": 0.02174,
+    "localPath": "audio/zh/sentences/zh-lex-b3704ea84af4.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "0b3dec0a8fbb55b2cfff7e527db704960d97541bdb75ea5f0c26677fd7293214"
   },
   "zh-lex-9c6f7c9b854a": {
     "kind": "sentence",
@@ -2310,8 +2618,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-fb8791a7645e": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "2861dae20608cd70c815bae5bda3a7052149b67da2453d66ad3abd9831a1a819",
+    "preparedSha256": "732280ea4529666196180c0702d4da436967d1ce192571290a14d5b93789329f",
+    "pcmSha256": "6b3acff23af7dd7d77564cad570ce1663bfdcb81cd05526b9eb2ce9dbae40f30",
+    "originalBytes": 510778,
+    "preparedBytes": 51136,
+    "duration": 7.98,
+    "peak": 0.83353,
+    "rms": 0.09491,
+    "localPath": "audio/zh/sentences/zh-lex-fb8791a7645e.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "9925558e609cf26f639bd91430df16018e6e04937a3e74b8f59553630963f2bd"
   },
   "zh-lex-886e56c63ae5": {
     "kind": "sentence",
@@ -2538,8 +2857,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-f23dbc7c9044": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "ec911ca6cc8cd3d216da3efa627a4c16aff9d2667b0032aabca3b7caa3d8aa17",
+    "preparedSha256": "687fd7a4bf077c8cfec7e29f5dac0d5462f4172f2794f3a26eb8515204896a4b",
+    "pcmSha256": "4c0f1b3fd698000dfea16f633538f6018c9ee27dd2df86993b48999041084773",
+    "originalBytes": 629818,
+    "preparedBytes": 67906,
+    "duration": 9.84,
+    "peak": 0.19479,
+    "rms": 0.02162,
+    "localPath": "audio/zh/sentences/zh-lex-f23dbc7c9044.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "ea235e024a4535cdd3f0d421711ed870a25700352a7d95d69a7efe211b830316"
   },
   "zh-lex-8d917a498a49": {
     "kind": "sentence",
@@ -2570,8 +2900,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-a5e413e97132": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "bc56f945afe2ce7d9000cf03f245ffa9ec4154bb3f8f6b1ed6169aaf241e0ffb",
+    "preparedSha256": "8ab625d797bc9dfb16a9752d9b7e9cb8b8cb573a639d2d4f8418a68f83fbdc13",
+    "pcmSha256": "b8247bd6d2425f340f0d6a812a04ebc37b045019d90c8c7b3ee7d09c7670f422",
+    "originalBytes": 564538,
+    "preparedBytes": 56290,
+    "duration": 8.82,
+    "peak": 0.69553,
+    "rms": 0.05991,
+    "localPath": "audio/zh/sentences/zh-lex-a5e413e97132.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "4e393b721e575d8e9354d4ba30b89ab5e43ad0af60e90e2cff5d1d7abab7a791"
   },
   "zh-lex-349f57465790": {
     "kind": "sentence",
@@ -2602,8 +2943,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-1fe9d18bb48b": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "1bd5237a5c9ab8672660911d163d7b9cd0fc62d48392004e96d688ee0be5e9a5",
+    "preparedSha256": "5827aa1b3dd3c8251c4583d7d43e61430ae486bbee7710b5e5c5c42417584a20",
+    "pcmSha256": "000e12cb0c766539e4b27c5f3552243d7282b5601e79fb1efa497a9d191d569e",
+    "originalBytes": 844858,
+    "preparedBytes": 88059,
+    "duration": 13.2,
+    "peak": 0.42194,
+    "rms": 0.02255,
+    "localPath": "audio/zh/sentences/zh-lex-1fe9d18bb48b.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "25653f1802f9ffe5392eae511d923b64e970bc2c15515545b5cf8500e7fe00cc"
   },
   "zh-lex-0fc3f061173f": {
     "kind": "sentence",
@@ -2662,8 +3014,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-73eb0e14e307": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "d207356467ac8fc2d8636e05e34b3df48d255de22fff9818bdf472b0b18220bf",
+    "preparedSha256": "00fbd0f193bcb84e073e6f2c20715c96cf8aac8b0930dda70db73076957e3ed5",
+    "pcmSha256": "97676d6bc8d3e5d0a1ec2e5b5ada13a11e4618861ba9773fe223b2c55eaf85d2",
+    "originalBytes": 433978,
+    "preparedBytes": 46332,
+    "duration": 6.78,
+    "peak": 0.23853,
+    "rms": 0.03054,
+    "localPath": "audio/zh/sentences/zh-lex-73eb0e14e307.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "85811a3d8c1c42f7dd289328ed002d87fe0ac17696d78a5509d966202555594b"
   },
   "zh-lex-e282693cbcad": {
     "kind": "sentence",
@@ -2792,12 +3155,34 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-8d0f5e154dd2": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "c1d36d75467fff84363dcb166822dc48b52aa9332219e22ea5f4f5f015c20938",
+    "preparedSha256": "f80a5ec3c1f9b4260aca44df5ccbf69aab700d7aa00ef9eb4862e2182a516e12",
+    "pcmSha256": "f132e647651bdc1e55231c349102b17cca258ae3a11dabd362d40dd9f4412585",
+    "originalBytes": 810298,
+    "preparedBytes": 80732,
+    "duration": 12.66,
+    "peak": 0.44879,
+    "rms": 0.05166,
+    "localPath": "audio/zh/sentences/zh-lex-8d0f5e154dd2.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "e7928d07e2089853d9c79970bfe07790b728f65c45b94f4b4ff2af00b0b1f0a7"
   },
   "zh-lex-8a2de4cd2c43": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "f94d7afe7a83bcf11464e066ac56f556c43cf4c55b80402535d27d13f14edd03",
+    "preparedSha256": "628be6875fe999a5917fb921c85bec946322a4cc31af0afb37e66df2ce876c32",
+    "pcmSha256": "769813c39212f6e5e042011a4189bf098f351ee17521010e280905268bf6d274",
+    "originalBytes": 674618,
+    "preparedBytes": 69582,
+    "duration": 10.54,
+    "peak": 0.51053,
+    "rms": 0.03851,
+    "localPath": "audio/zh/sentences/zh-lex-8a2de4cd2c43.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "d6e6162ff89ac58f468953b2dc2c0b3ba92285ce3c42c94c03192d1c715a5679"
   },
   "zh-lex-b185ee7edb1f": {
     "kind": "sentence",
@@ -2870,8 +3255,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-8d3d19f5e106": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "4e61430381920f044cb8381b995eb445368be3786a927482f425c9ee28177b7e",
+    "preparedSha256": "8ba0f54ffcb612a9592baeec629d43b7953f531ce6b0d18a3e1e36d79befdc00",
+    "pcmSha256": "b93ad0446b346452640aa95a39614d03e6dce6872eada5eb0f35feb294b59572",
+    "originalBytes": 510778,
+    "preparedBytes": 52731,
+    "duration": 7.98,
+    "peak": 0.05789,
+    "rms": 0.00799,
+    "localPath": "audio/zh/sentences/zh-lex-8d3d19f5e106.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "c9b0013508d6bbaf1c06f566f5e6846d9e6b65f17b5833c990e51cf518a28a56"
   },
   "zh-lex-9b8d90eddb29": {
     "kind": "sentence",
@@ -2888,8 +3284,19 @@
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."
   },
   "zh-lex-c9b6c1714f05": {
-    "error": "Selected archive member not extracted yet",
-    "kind": "sentence"
+    "kind": "sentence",
+    "originalSha256": "7129d888e83e857e058eb4d54e4eba30b4b8acfa77431f2555ff677a09a4fa9d",
+    "preparedSha256": "958ebf9ebf18c38f6d2536b53c71557bfb109a5d91be8fed6be586f6d93f5f6f",
+    "pcmSha256": "3e7b13c3e662be920d19f2d4f259f6874135d83069b68fa536c705bae7b1a7ad",
+    "originalBytes": 925498,
+    "preparedBytes": 91182,
+    "duration": 14.46,
+    "peak": 0.06503,
+    "rms": 0.00826,
+    "localPath": "audio/zh/sentences/zh-lex-c9b6c1714f05.m4a",
+    "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
+    "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+    "sourceFingerprint": "e62289a3e3f330ea4bc11702efdcf247b99a5a193005708982407b14a406b832"
   },
   "zh-lex-be9fd3ff0018": {
     "kind": "sentence",

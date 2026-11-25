@@ -91,8 +91,9 @@ same GitHub release URL. If browser fetch is blocked, use a CORS-enabled object
 store/CDN for web pack bytes while retaining GitHub as the source of releases.
 Keep optional packs outside the app shell's blanket service-worker precache.
 
-Before publishing, complete the recording gaps and review described in
-[README.md](README.md). The current draft manifest intentionally lacks archive
+All 480 recordings are now prepared and file-verified. Before publishing, complete
+the native editorial/listening review described in [README.md](README.md).
+The current draft manifest intentionally lacks archive
 URLs/sizes and release-archive checksums because no release archive exists.
-Individual prepared clips have their own hashes; unfinished clips are explicitly
-marked as placeholders and must remain unavailable for playback.
+Individual prepared clips have their own hashes. The placeholder list is empty;
+future unfinished clips must remain explicitly marked and unavailable for playback.

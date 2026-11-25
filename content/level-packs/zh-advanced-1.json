@@ -5,7 +5,7 @@
   "language": "zh",
   "level": "advanced-1",
   "title": "Advanced 1",
-  "status": "draft outside app bundle; unfinished audio is explicitly marked as placeholders",
+  "status": "all recordings file-verified; editorial draft outside app bundle",
   "levelBasis": "authored teaching progression; not a JLPT/HSK certification",
   "entries": [
     {
@@ -40,15 +40,25 @@
         "bytes": 109356,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/LL-Q9192_%28cmn%29-Fake_estate-%E4%BE%9D%E6%8D%AE.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.1386666666666667,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "e1045ad911d8e38e6fff222a1a6a4aeca51d2f38d8270e06c8965e0c27b8e275",
+        "preparedSha256": "ad808ed40e0d1eacd5e15318bf1ec2963ae882fa077e37a1dcba612e8cd0768f",
+        "pcmSha256": "fe5744ec2e000145d100bfeda665290adbf273ecc7ee08d606a506eb081481ca",
+        "originalBytes": 20696,
+        "preparedBytes": 8285,
+        "duration": 1.1386875,
+        "peak": 0.21411,
+        "rms": 0.03085,
+        "localPath": "audio/zh/words/zh-lex-2e9f01174398.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "ba48719c02c28b8c2fc87197252e4636e43d2d1c6646788d7ea828c144c71481",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E4%BE%9D%E6%8D%AE+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -141,8 +151,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -177,15 +186,25 @@
         "bytes": 117548,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/LL-Q9192_%28cmn%29-Fake_estate-%E4%BA%89%E8%AE%AE.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.224,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "24f2fe4d0bee04bdd18015f186ccfb3bbf75367ff640450b15ed6bc736e683d1",
+        "preparedSha256": "903c38b2cf4e45eb4d1946e7e28dcedd7d7d1a5c75aa4ce4371e431143740b41",
+        "pcmSha256": "4a6534a952b84fab1d1a075444d99021e05bde6c7649324278bbb2aead5f9c61",
+        "originalBytes": 24348,
+        "preparedBytes": 8786,
+        "duration": 1.224,
+        "peak": 0.34985,
+        "rms": 0.03649,
+        "localPath": "audio/zh/words/zh-lex-ab5963af5ccc.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "20be6a46822d10bcba0e0fc7de29cd80ce6349d96d407b607bd0ebbdb107f367",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E4%BA%89%E8%AE%AE+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -264,8 +283,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -300,15 +318,25 @@
         "bytes": 117548,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/LL-Q9192_%28cmn%29-Fake_estate-%E5%80%BE%E5%90%91.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.224,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "26d00413ec2e69ccae41054ff39f12eb0306253bc12aa62ef4f26225b95fac10",
+        "preparedSha256": "a55151b4dd2600098d06cdc4175c826c383dd765fb89a892ee7a0ea961640761",
+        "pcmSha256": "eacf085896da425df8e89bf6988b21a975c09e3c85f85cd04e4865a602fe1f4e",
+        "originalBytes": 23934,
+        "preparedBytes": 8783,
+        "duration": 1.224,
+        "peak": 0.26688,
+        "rms": 0.02873,
+        "localPath": "audio/zh/words/zh-lex-f23dbc7c9044.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "e6212357abe2a29f8e5888d1f3ad6caddae36ed89e68f96f66f2f0edb157b2c3",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E5%80%BE%E5%90%91+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -343,13 +371,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "zh",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/2693855585619181785.wav",
+          "kind": "sentence",
+          "originalSha256": "ec911ca6cc8cd3d216da3efa627a4c16aff9d2667b0032aabca3b7caa3d8aa17",
+          "preparedSha256": "687fd7a4bf077c8cfec7e29f5dac0d5462f4172f2794f3a26eb8515204896a4b",
+          "pcmSha256": "4c0f1b3fd698000dfea16f633538f6018c9ee27dd2df86993b48999041084773",
+          "originalBytes": 629818,
+          "preparedBytes": 67906,
+          "peak": 0.19479,
+          "rms": 0.02162,
+          "localPath": "audio/zh/sentences/zh-lex-f23dbc7c9044.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "ea235e024a4535cdd3f0d421711ed870a25700352a7d95d69a7efe211b830316",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "zhè yàng de chéng gōng gù shì ràng rén men duì biàn huà de kǒng jù gǎn jiǎn qīng le ， tóng shí wèi wèi lái de biàn gé yíng zào chū zhèng miàn de qīng xiàng 。",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -364,8 +402,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -398,16 +435,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
         "bytes": 15455,
         "description": "Pronunciation of \"máodùn\" (矛盾) in Chinese. Female voice. Speaker from Liaoning, China.",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "voiceType": "human",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Zh-m%C3%A1od%C3%B9n.ogg",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.25,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "1f825859d867bcc13bc23e5e4feed2803614e65bcb08456fadbba996bc68d177",
+        "preparedSha256": "f61a5fdae66ab03420f9d8eb1f9f0ef222f3975f4be2f33d44fb55b2d9e1b2ab",
+        "pcmSha256": "2defba7cd46f5d9e5af3b8599285041267434727b627999301deadea13c49723",
+        "originalBytes": 22465,
+        "preparedBytes": 9027,
+        "duration": 1.261125,
+        "peak": 0.58734,
+        "rms": 0.10337,
+        "localPath": "audio/zh/words/zh-lex-8d917a498a49.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "23876a97c9022260e200cbafd2a0b942827cabb70fc9b07a4144490be19261b9",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E7%9F%9B%E7%9B%BE+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -494,8 +541,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -530,15 +576,25 @@
         "bytes": 98604,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/LL-Q9192_%28cmn%29-Jouketou-%E5%BD%B1%E5%93%8D.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.0266666666666666,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "9263e7d6480682b0a9878894195ea4bcd216cb1209f761969a4575743ef1a316",
+        "preparedSha256": "48338821e6406c4bcbab315a145a31927b703e7b35328e1dc2ac65dd7103bd8e",
+        "pcmSha256": "5ab4206cdbc1caf8fb86962ddce7338790b7ae61e4d1131a175172a2dacf839b",
+        "originalBytes": 17979,
+        "preparedBytes": 7480,
+        "duration": 1.0266875,
+        "peak": 0.36496,
+        "rms": 0.03782,
+        "localPath": "audio/zh/words/zh-lex-dfdcd4e5e7bb.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "21792c657f47c5987d87ceba5d2810c7fea1673b0f0fc6c6ad21d398df0067bc",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E5%BD%B1%E5%93%8D+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -615,8 +671,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -649,16 +704,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
         "bytes": 16458,
         "description": "Pronunciation of \"cùjìn\" (促进) in Chinese. Female voice. Speaker from Liaoning, China.",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "voiceType": "human",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Zh-c%C3%B9j%C3%ACn.ogg",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.4,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "7ca64344b83fc65de77bc21263ded6444d4d8a0b9a4f8f32e085c40c034aea0e",
+        "preparedSha256": "37ebc1a1a4f882850033e78607a022cca2ddedc7dd68a62187fa0c38003c7a55",
+        "pcmSha256": "990d387ca0d77b020599fa5e4388f369ab64276c754ea133020276b4dd8d7983",
+        "originalBytes": 25390,
+        "preparedBytes": 9898,
+        "duration": 1.4120625,
+        "peak": 0.46036,
+        "rms": 0.08065,
+        "localPath": "audio/zh/words/zh-lex-a5e413e97132.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "4c36aab69ed7a37d4ab2f98d5e65e84ea1d1705323bc4868d20857553f5b4867",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E4%BF%83%E8%BF%9B+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -693,13 +758,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "zh",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/17702170570141654937.wav",
+          "kind": "sentence",
+          "originalSha256": "bc56f945afe2ce7d9000cf03f245ffa9ec4154bb3f8f6b1ed6169aaf241e0ffb",
+          "preparedSha256": "8ab625d797bc9dfb16a9752d9b7e9cb8b8cb573a639d2d4f8418a68f83fbdc13",
+          "pcmSha256": "b8247bd6d2425f340f0d6a812a04ebc37b045019d90c8c7b3ee7d09c7670f422",
+          "originalBytes": 564538,
+          "preparedBytes": 56290,
+          "peak": 0.69553,
+          "rms": 0.05991,
+          "localPath": "audio/zh/sentences/zh-lex-a5e413e97132.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "4e393b721e575d8e9354d4ba30b89ab5e43ad0af60e90e2cff5d1d7abab7a791",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "lì rú ， yǒu rén kě néng huì shuō ， qì chē bì rán huì cù jìn dào lù de fā zhǎn 。",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -714,8 +789,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -750,15 +824,25 @@
         "bytes": 117548,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/LL-Q9192_%28cmn%29-Fake_estate-%E4%BE%B5%E7%8A%AF.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.224,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "1087d185933464d527f7c5616d282c6d3f5e4f159f43d8e31b08c67ce0214b0c",
+        "preparedSha256": "0c13b8ef526996e61297662c9c6d464247a6de568be0e5a6830c4685631d8414",
+        "pcmSha256": "7a6f80021f0141897637dd6af1f4a83d1510f05ef551d70e863ad30a01f29ee4",
+        "originalBytes": 22886,
+        "preparedBytes": 8774,
+        "duration": 1.224,
+        "peak": 0.30826,
+        "rms": 0.0244,
+        "localPath": "audio/zh/words/zh-lex-349f57465790.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "414167ec199b704e0f2de80d9be08f44869c507f73d45c1e2be49336e076b577",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E4%BE%B5%E7%8A%AF+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -845,8 +929,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -881,15 +964,25 @@
         "bytes": 101164,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/LL-Q9192_%28cmn%29-Fake_estate-%E5%BC%A5%E8%A1%A5.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.0533333333333332,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "c15877f31254b26523becd950393b55e6fc212b6169528a11feed53ba5e02bb6",
+        "preparedSha256": "239d092e4267ef4bfa05d422c3b6eed02f5ca045d72613d78452b187669f3db9",
+        "pcmSha256": "323e4772bdb57f170daf407220225e03d0f7d10fccd0a0e8d925c2687af465cb",
+        "originalBytes": 18187,
+        "preparedBytes": 7737,
+        "duration": 1.053375,
+        "peak": 0.1756,
+        "rms": 0.01701,
+        "localPath": "audio/zh/words/zh-lex-6895897a85c4.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "0228ab16e86580a5624e92c748f7af42b29d68a31483f88f476fb47b630fed1a",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E5%BC%A5%E8%A1%A5+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -978,8 +1071,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1014,15 +1106,25 @@
         "bytes": 109356,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/LL-Q9192_%28cmn%29-Fake_estate-%E5%9B%9E%E9%A1%BE.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.1386666666666667,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "4e2586a408de476dd2a47f73ffb556e9c34e11e594a4f8471dd98396e614227d",
+        "preparedSha256": "e35034051b764340d24a9553d78033a07ad13c5850ec4f6f3e0b9f51d5d5cf34",
+        "pcmSha256": "e05a28055f03f05f64a6a67f20c1abad20fa918bc4627be601815a27e58c67b5",
+        "originalBytes": 22472,
+        "preparedBytes": 8315,
+        "duration": 1.1386875,
+        "peak": 0.3349,
+        "rms": 0.03324,
+        "localPath": "audio/zh/words/zh-lex-1fe9d18bb48b.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "5952cc6341213895e85b367b7cb113a9cdcf7359f624019eb61a8df545b0e64d",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E5%9B%9E%E9%A1%BE+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -1057,13 +1159,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "zh",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/test.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/3301332850967638732.wav",
+          "kind": "sentence",
+          "originalSha256": "1bd5237a5c9ab8672660911d163d7b9cd0fc62d48392004e96d688ee0be5e9a5",
+          "preparedSha256": "5827aa1b3dd3c8251c4583d7d43e61430ae486bbee7710b5e5c5c42417584a20",
+          "pcmSha256": "000e12cb0c766539e4b27c5f3552243d7282b5601e79fb1efa497a9d191d569e",
+          "originalBytes": 844858,
+          "preparedBytes": 88059,
+          "peak": 0.42194,
+          "rms": 0.02255,
+          "localPath": "audio/zh/sentences/zh-lex-1fe9d18bb48b.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "25653f1802f9ffe5392eae511d923b64e970bc2c15515545b5cf8500e7fe00cc",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "yǐ xū nǐ fāng shì fēn xiǎng shí dì kǎo chá ， yě shì huí gù xíng chéng yǐ jí yǔ yǐ hòu bān jí fēn xiǎng jīng yàn de hǎo bàn fǎ 。",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -1078,8 +1190,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1114,15 +1225,25 @@
         "bytes": 109356,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/LL-Q9192_%28cmn%29-Fake_estate-%E4%BC%B4%E9%9A%8F.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.1386666666666667,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "1194cbe615ee83ac746223f89ff66aac03fe8102a3980315698565404dd1a907",
+        "preparedSha256": "ef6da2b70d907e2f8f878954f552c71175ef77f1a6eef526c6747379d42108bf",
+        "pcmSha256": "0e798e275af049064d01d43c40da6f2713e8ac517012a7d6a041edd22dbfff0b",
+        "originalBytes": 22211,
+        "preparedBytes": 8273,
+        "duration": 1.1386875,
+        "peak": 0.38757,
+        "rms": 0.02854,
+        "localPath": "audio/zh/words/zh-lex-0fc3f061173f.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "4ee0f70a5a6688b8a58b7cf475b83b5da1bdb496b94802af75add84e672217f1",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E4%BC%B4%E9%9A%8F+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -1211,8 +1332,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1247,15 +1367,25 @@
         "bytes": 117548,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/LL-Q9192_%28cmn%29-Fake_estate-%E8%BE%89%E7%85%8C.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.224,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "3f800b717fdf6a09200c5bd1f142108b174a0e95f9db72257256dcb110a9e814",
+        "preparedSha256": "c47694c4ce4299ab8a7ecfb99458bb9c9cd10eb0ba563e385c391ec95035c979",
+        "pcmSha256": "9ce4a39a8edefe3444f1465a336e522f31fe30e53aad41a01ac2d1f17c0c66f6",
+        "originalBytes": 22886,
+        "preparedBytes": 8825,
+        "duration": 1.224,
+        "peak": 0.33273,
+        "rms": 0.03642,
+        "localPath": "audio/zh/words/zh-lex-5bfb70efd232.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "5a53175c02b2c7a5bb32c154783534705f9ea2eb0882bd24718fd10b6c9fd19d",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E8%BE%89%E7%85%8C+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -1342,8 +1472,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1378,15 +1507,25 @@
         "bytes": 101164,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/LL-Q9192_%28cmn%29-Fake_estate-%E6%81%B0%E5%BD%93.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.0533333333333332,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "92863f215875fe82ce28d4ad506370557b3c6f60b7d33c2389b73ac2bfc8ba8d",
+        "preparedSha256": "2835809fd0f82130af77e3362c0ecd822861c235830367d68e9c8248c8cf7352",
+        "pcmSha256": "1fc1b0465adb1e7219a872b42ca749efe4e01dfb7db03e072d197edd05edf566",
+        "originalBytes": 21168,
+        "preparedBytes": 7642,
+        "duration": 1.053375,
+        "peak": 0.41025,
+        "rms": 0.0272,
+        "localPath": "audio/zh/words/zh-lex-514479014bb4.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "c00ad41126b7073d1854977f1f92918af11e1d1695047215b3b8ba826c742c67",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E6%81%B0%E5%BD%93+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -1463,8 +1602,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1497,16 +1635,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
         "bytes": 16456,
         "description": "Pronunciation of \"línghuó\" (灵活) in Chinese. Female voice. Speaker from Liaoning, China.",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "voiceType": "human",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Zh-l%C3%ADnghu%C3%B3.ogg",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.35,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "2e5ac2c642e08c7a5199014c77e44d0e9ac78524c10040e5b9ba0c372668866a",
+        "preparedSha256": "7a6e51d0973ce61830d52f68ea51a7b0d2ab72869ab2c58c38cc0c7878fce44b",
+        "pcmSha256": "39a14a0bd36a27a8bb0c64a74dc42eee01b9704f08aa05fdb5dc3490748faf6e",
+        "originalBytes": 24606,
+        "preparedBytes": 9524,
+        "duration": 1.354,
+        "peak": 0.62564,
+        "rms": 0.15578,
+        "localPath": "audio/zh/words/zh-lex-4021039a64cf.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "3f55aee3e7a814000ac767ab8e91101cfa9d184d4f19d91347f93b802a5c4c38",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E7%81%B5%E6%B4%BB+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -1599,8 +1747,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1635,15 +1782,25 @@
         "bytes": 90668,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LL-Q9192_%28cmn%29-CanonNi-%E4%B8%A5%E9%87%8D.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 0.944,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "9afdd386c53a167c4d0ac6e327d758741aad05e8f705bc018811377481e1d95d",
+        "preparedSha256": "bd9c45673c05aeb26f306ccef410ea2ed587db060f06d5cfe546c2bf64981495",
+        "pcmSha256": "79da4ab70b37e16a08851e14c087d7d133a3e5d5998d1f18c0d8bd65c6b27a6e",
+        "originalBytes": 20231,
+        "preparedBytes": 7186,
+        "duration": 0.944,
+        "peak": 0.32935,
+        "rms": 0.03338,
+        "localPath": "audio/zh/words/zh-lex-73eb0e14e307.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "d969757aad41088d029b7a5510b657902b1d382eacce6eed60937cb70012ba66",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E4%B8%A5%E9%87%8D+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -1678,13 +1835,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "zh",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/12956551406460960403.wav",
+          "kind": "sentence",
+          "originalSha256": "d207356467ac8fc2d8636e05e34b3df48d255de22fff9818bdf472b0b18220bf",
+          "preparedSha256": "00fbd0f193bcb84e073e6f2c20715c96cf8aac8b0930dda70db73076957e3ed5",
+          "pcmSha256": "97676d6bc8d3e5d0a1ec2e5b5ada13a11e4618861ba9773fe223b2c55eaf85d2",
+          "originalBytes": 433978,
+          "preparedBytes": 46332,
+          "peak": 0.23853,
+          "rms": 0.03054,
+          "localPath": "audio/zh/sentences/zh-lex-73eb0e14e307.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "85811a3d8c1c42f7dd289328ed002d87fe0ac17696d78a5509d966202555594b",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "zài gāi shì de bèi yòng xiàn lù jí huán chéng gāo sù gōng lù shàng ， méi yǒu chū xiàn yán zhòng de jiāo tōng yán wù 。",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -1699,8 +1866,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1735,15 +1901,25 @@
         "bytes": 109356,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/LL-Q9192_%28cmn%29-Fake_estate-%E8%AD%A6%E6%83%95.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.1386666666666667,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "a64d8c62ce78dbdca074ae695b2bb582edb3e040addea5ab115a94828bf3a3c8",
+        "preparedSha256": "92bd8d99e081c052c3ccb891f7df3b0cc37230a2e4a5637298ba68d0d66a8c75",
+        "pcmSha256": "bd7c8413a0d6d47e3f258b4006a1127b923ef877055bc6c093ded4a2fdb1f411",
+        "originalBytes": 22340,
+        "preparedBytes": 8365,
+        "duration": 1.1386875,
+        "peak": 0.22357,
+        "rms": 0.02118,
+        "localPath": "audio/zh/words/zh-lex-e282693cbcad.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "f7eb66a3ec7b4a689006d4572250ae5542e44c9056cf9cb02001d0c544081977",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E8%AD%A6%E6%83%95+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -1828,8 +2004,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1864,15 +2039,25 @@
         "bytes": 101164,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/LL-Q9192_%28cmn%29-Fake_estate-%E5%AE%81%E6%84%BF.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.0533333333333332,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "8540dea2e7397744a2f052d90a6034745d3281fa7394dd24f83b313c3fb341fa",
+        "preparedSha256": "602d58ef169ede7ac021af365b9f587c584a550abf3e907ef6941a86eccd9e7d",
+        "pcmSha256": "49f934d71b03647ed89170811af50a2912920328e0e5c35a5bd7b197fd083745",
+        "originalBytes": 20070,
+        "preparedBytes": 7647,
+        "duration": 1.053375,
+        "peak": 0.30289,
+        "rms": 0.03258,
+        "localPath": "audio/zh/words/zh-lex-f8aa75e79203.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "dd920bcfea2bbc6a95c456ffb6284a63e09867a86bd741c99190f34eb7cba70a",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E5%AE%81%E6%84%BF+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -1965,8 +2150,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -2001,15 +2185,25 @@
         "bytes": 109356,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/LL-Q9192_%28cmn%29-Fake_estate-%E4%BC%98%E5%85%88.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.1386666666666667,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "b7dac2d60effac720ef729804b8515112bc129a297ad71103c4cfef7b2867711",
+        "preparedSha256": "613a72bfe4ee68a9b10f3a377acb5865e0ea96a28e054df6019680f934906c27",
+        "pcmSha256": "110a08bf8d5f38b97f30bdb7066c8bee534823500eac1166574328ea88c20283",
+        "originalBytes": 21217,
+        "preparedBytes": 8218,
+        "duration": 1.1386875,
+        "peak": 0.23901,
+        "rms": 0.03283,
+        "localPath": "audio/zh/words/zh-lex-1a93c20d40a9.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "e1d7d475cddfc9363ce7f7879c55eb135092c8b7e6495f9323afc22b1368e4dc",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E4%BC%98%E5%85%88+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -2090,8 +2284,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -2126,15 +2319,25 @@
         "bytes": 101164,
         "description": "Audio pronunciation file from the Lingua Libre  project. ",
         "voiceType": "human",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/LL-Q9192_%28cmn%29-Fake_estate-%E4%B8%80%E8%B4%AF.wav",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.0533333333333332,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "3a9b3a735e471f55826fbc504c7d0ca4310a13c8eabba084527f9e618720ac1d",
+        "preparedSha256": "360641170277097046bb3904e40cc1c466c793b99a48f2d1a4164be3b3669163",
+        "pcmSha256": "0953fb37d05ca28e2829e39fe2ff1b75ec5621c201afa4e0f5138b9a846845f3",
+        "originalBytes": 19862,
+        "preparedBytes": 7832,
+        "duration": 1.053375,
+        "peak": 0.3248,
+        "rms": 0.02975,
+        "localPath": "audio/zh/words/zh-lex-23b8af7a9c96.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "9f3753709f3608071021c611f10859adc56837de8e1e7a768235c41fcc857c50",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E4%B8%80%E8%B4%AF+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -2227,8 +2430,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -2261,16 +2463,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
         "bytes": 16044,
         "description": "Pronunciation of \"zhújiàn\" (逐渐) in Chinese. Female voice. Speaker from Liaoning, China.",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "voiceType": "human",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Zh-zh%C3%BAji%C3%A0n.ogg",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.35,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "6341b3cde50d4e031d7ff1183ba3351867c3ee22091bd90d365cc672b45aa805",
+        "preparedSha256": "2c7a207135e68cc28192e02aa3f15bc6bad1e54a58a1ab3f4669e48800dbef5e",
+        "pcmSha256": "3c555202b5c8635ca9dbdee991d55ef4cfcfc6c7390f5360db9da6d7433e6b89",
+        "originalBytes": 24292,
+        "preparedBytes": 9497,
+        "duration": 1.3569375,
+        "peak": 0.32922,
+        "rms": 0.06172,
+        "localPath": "audio/zh/words/zh-lex-6fab4535df33.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "28ad0f6c113cc10d813dc8c8050c22231395790f377f09a3728806284b95a6f3",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E9%80%90%E6%B8%90+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -2355,8 +2567,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -2389,16 +2600,26 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
         "bytes": 15490,
         "description": "Pronunciation of \"bìrán\" (必然) in Chinese. Female voice. Speaker from Liaoning, China.",
-        "status": "published isolated recording and explicit reuse terms located; file validation follows",
+        "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
         "voiceType": "human",
         "speakerEvidence": "Human pronunciation contribution; language/transcription reported on the linked Commons file page. Independent native/accent review not claimed.",
         "originalDownloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Zh-b%C3%ACr%C3%A1n.ogg",
         "downloadVariant": "Commons-published MP3 derivative of the complete original pronunciation",
         "sourceDuration": 1.3,
-        "placeholder": true,
-        "localPath": null,
-        "preparationStatus": "placeholder: source located, local audio unfinished",
-        "preparationNote": "Download and prepare the located recording before enabling playback."
+        "kind": "word",
+        "originalSha256": "fb64b70313711bfd51d3e7d673a1f2160406e20142b1dd83d36ebfecd6cc7247",
+        "preparedSha256": "5c8c88307c49a4b825072ec21ca4e4799c1859219512e2b553f9bd5f1c81f94c",
+        "pcmSha256": "8308d786b7762336078ffa21c646e7904afa797405fd09bc9dbb47982f29b919",
+        "originalBytes": 22516,
+        "preparedBytes": 9256,
+        "duration": 1.3075625,
+        "peak": 0.6416,
+        "rms": 0.13727,
+        "localPath": "audio/zh/words/zh-lex-23fb1d474f91.m4a",
+        "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+        "sourceFingerprint": "d6b8b24598fa56f69b6c5315ede53855be76439e64ed297dcf9da00793cec8e6",
+        "placeholder": false,
+        "preparationStatus": "prepared and file-verified"
       },
       "alternativeWordAudio": [],
       "wordAudioDiscovery": "https://commons.wikimedia.org/w/index.php?search=%E5%BF%85%E7%84%B6+Mandarin+pronunciation&title=Special%3AMediaSearch&type=audio",
@@ -2477,10 +2698,9 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     }
   ],
-  "placeholderCount": 24
+  "placeholderCount": 0
 }

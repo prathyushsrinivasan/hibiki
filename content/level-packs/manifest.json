@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "0.2.0",
   "preparedOn": "2026-11-25",
-  "status": "draft outside app bundle; all sources referenced; unfinished audio explicitly marked as placeholders",
+  "status": "draft outside app bundle; all audio file-verified; native editorial/listening review pending",
   "packs": [
     {
       "id": "ja-beginner-1",
@@ -11,10 +11,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "c178d5222bec1d1e800f5d42daea0ab925ed76449a7d5944be16cae2eaa64f4f",
+      "sha256": "009c327f24870335be4dc48b6466296e503d2a3deeaca7cc20323aa420445e39",
       "preparedWordAudio": 20,
-      "preparedSentenceAudio": 19,
-      "audioBytes": 360648,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 433842,
       "noncommercialSentenceRecordings": 18
     },
     {
@@ -24,7 +24,7 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "47d448f236754ea68c253431a70bb2a544fe6a3a6154cd774bf11d30f706c555",
+      "sha256": "59453a9b088efc1d57fc7d74fd75a8ca2afbbf558b901e56f2c9a661d84cf179",
       "preparedWordAudio": 20,
       "preparedSentenceAudio": 20,
       "audioBytes": 447778,
@@ -37,10 +37,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "fe3282cfca7ad857fe6e6ce57016136ac5fe7400ed544bbafeb5acac8ba255dc",
+      "sha256": "1330ca897eed3451b7afd98c08cadcb3f32cfaeabe1ca0a1899da85273d81112",
       "preparedWordAudio": 20,
-      "preparedSentenceAudio": 15,
-      "audioBytes": 426133,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 683260,
       "noncommercialSentenceRecordings": 9
     },
     {
@@ -50,10 +50,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "1514fd36973d2cd7efe535696f7b4c0bd7600a66072e2531eba110281dd46835",
+      "sha256": "cd2ac5c796e49b5fd69cb40987df4f161d4bfc6a8660330bcf7e8675ddfc0c4a",
       "preparedWordAudio": 20,
-      "preparedSentenceAudio": 15,
-      "audioBytes": 570036,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 851330,
       "noncommercialSentenceRecordings": 3
     },
     {
@@ -63,10 +63,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "e221a9e30779a20d4da254f7eab5dc82a650896bc6bd02982ad496a4b0257958",
+      "sha256": "07c37e60acb2519494d194334ca2bd8058af87fc6aded1d05b7e93aaaa5ae4c1",
       "preparedWordAudio": 20,
-      "preparedSentenceAudio": 11,
-      "audioBytes": 656939,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 1339003,
       "noncommercialSentenceRecordings": 1
     },
     {
@@ -76,10 +76,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "cb9388bc956c97f9109abe76e3458054f0153ff375796bfc1d9f6191ff0b5b3c",
+      "sha256": "89defdb1b6d2695e8854014327a22b0f3508a44872ccd2eecbe505d4715253bb",
       "preparedWordAudio": 20,
-      "preparedSentenceAudio": 16,
-      "audioBytes": 778970,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 1117151,
       "noncommercialSentenceRecordings": 0
     },
     {
@@ -89,10 +89,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "4e3f12eb05d83c86491d4e4c6bddf5b92dce349e36d32c6d4d1351fe9d588d5e",
+      "sha256": "8ad4cce0641f897b0249b7b9254ac1d1b345b89e8488a7d8a1a4a3182cfc7c35",
       "preparedWordAudio": 20,
-      "preparedSentenceAudio": 18,
-      "audioBytes": 377247,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 469368,
       "noncommercialSentenceRecordings": 9
     },
     {
@@ -102,10 +102,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "7bd06406a6fc934dec70ec2555fdea39e80f2d1404c4bafc281df731d6f33896",
+      "sha256": "acb82d14d66b057d3ed32981a2a6f4980c424981d6a4879f0798554b43ca21c3",
       "preparedWordAudio": 20,
-      "preparedSentenceAudio": 19,
-      "audioBytes": 438083,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 471621,
       "noncommercialSentenceRecordings": 4
     },
     {
@@ -115,10 +115,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "86e6c1dcf8cd1bbd71e0e706b9c39c6ef2e6958a72a272f9948072cc792a43f3",
-      "preparedWordAudio": 1,
+      "sha256": "fd5d4801a1e47e253762397cc070df574bb6de9b88babf5b8d94dc1a4a239819",
+      "preparedWordAudio": 20,
       "preparedSentenceAudio": 20,
-      "audioBytes": 309674,
+      "audioBytes": 455754,
       "noncommercialSentenceRecordings": 0
     },
     {
@@ -128,10 +128,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "6e55af51c1487be6b64ceb08266b69aa4c48fb8a91cd2ace568a2a215337758a",
-      "preparedWordAudio": 0,
-      "preparedSentenceAudio": 18,
-      "audioBytes": 355482,
+      "sha256": "b105a071e36c0eed0a26a9b46624bd70cca5035acfbc4ef979e7cdae7dc86c44",
+      "preparedWordAudio": 20,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 619496,
       "noncommercialSentenceRecordings": 0
     },
     {
@@ -141,10 +141,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "d5c5e5337bd97cf36056f38e274005fdecbae428598142a51317a5c3a8cfe02b",
-      "preparedWordAudio": 0,
-      "preparedSentenceAudio": 16,
-      "audioBytes": 367738,
+      "sha256": "03b05c1de12a82aff536b908867012fe4684e9b460d1caf26daab8bec912f3d6",
+      "preparedWordAudio": 20,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 795675,
       "noncommercialSentenceRecordings": 0
     },
     {
@@ -154,10 +154,10 @@
       "wordAudioSources": 20,
       "exampleSentences": 20,
       "exampleAudioSources": 20,
-      "sha256": "4bc7d096bf9f6199041bc7cf510437a87354287cadb3def5c7e4ddd48bcc5253",
-      "preparedWordAudio": 0,
-      "preparedSentenceAudio": 16,
-      "audioBytes": 362822,
+      "sha256": "a5bf1bce752cf02b506d29728a20943492efe2f1bfcbe947cb721a93d1ec91f9",
+      "preparedWordAudio": 20,
+      "preparedSentenceAudio": 20,
+      "audioBytes": 817042,
       "noncommercialSentenceRecordings": 0
     }
   ],
@@ -168,6 +168,6 @@
     "pairs-zh": "d606361aa7312dcdfb15ef4fc51cb1e7ed8bc2dc608a7b192626cd36e8403106",
     "audio-index": "b45f2ef458530ed2a731dc2c31ed6c92eee44be5076194e2bb3acf4a51240a18"
   },
-  "placeholderCount": 116,
-  "preparedAudioCount": 364
+  "placeholderCount": 0,
+  "preparedAudioCount": 480
 }

@@ -5,7 +5,7 @@
   "language": "zh",
   "level": "beginner-1",
   "title": "Beginner 1",
-  "status": "draft outside app bundle; unfinished audio is explicitly marked as placeholders",
+  "status": "all recordings file-verified; editorial draft outside app bundle",
   "levelBasis": "authored teaching progression; not a JLPT/HSK certification",
   "entries": [
     {
@@ -432,13 +432,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "zh",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/3777236788391306771.wav",
+          "kind": "sentence",
+          "originalSha256": "be54b49289a988a6b462c8d7a4a39b24c2be3e6724fba622d3c069eb8e612747",
+          "preparedSha256": "736a375bb21ea203f310a0e17e827f32fe624f855659efeefef76c95cba11782",
+          "pcmSha256": "86366101c641f336b61991a9bae7244d18b0d740f3b1a1ed160c58ef46e5fae6",
+          "originalBytes": 710458,
+          "preparedBytes": 69916,
+          "peak": 0.07605,
+          "rms": 0.00959,
+          "localPath": "audio/zh/sentences/zh-lex-dc6e2aafeb9e.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "cdbb1a17cd51000f126fb61c45136db49804a3b014c5180755da0416809ce7d4",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "zī xún xué xiào jí nǐ xī wàng liú xué de guó jiā de yí mín jú ， yǐ liǎo jiě xiáng xì yāo qiú 。",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -453,8 +463,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1351,13 +1360,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "zh",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/1400416384246593997.wav",
+          "kind": "sentence",
+          "originalSha256": "f3d8bc0c6b5c613b243a20173cba2be287cd7636626bccee43b9004acd8bc3c5",
+          "preparedSha256": "658c16e2582ccc0ee539b52bc4495ae58f6bfac615d9043d996d197625bc113a",
+          "pcmSha256": "d4e8df9611093e05d4137b86844c4f24203bfe864899d1598888a3facf0d4696",
+          "originalBytes": 211258,
+          "preparedBytes": 22205,
+          "peak": 0.3157,
+          "rms": 0.04058,
+          "localPath": "audio/zh/sentences/zh-lex-6a7339bb7597.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "b5d7d98c2545eab48c3ed0d10208252565da586a1344b9ffd2168066f2427b6f",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "guāng zi shèn zhì bǐ gòu chéng yuán zi de wù zhì hái yào xiǎo ！",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -1372,8 +1391,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -2326,5 +2344,5 @@
       ]
     }
   ],
-  "placeholderCount": 2
+  "placeholderCount": 0
 }

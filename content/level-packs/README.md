@@ -9,30 +9,33 @@ Each level mixes nouns, verbs, adjectives, and adverbs/modifiers. Temporal nouns
 used adverbially are labelled separately. Levels are editorial, not certified
 JLPT/HSK mappings.
 
-## Current completion and placeholders
+## Current completion and review
 
 All **240 isolated-word and 240 sentence recording sources** are referenced,
 with source URLs, authors, licences, transcripts, and archive/excerpt information
-where needed. Source references do not mean every local clip is finished.
+where needed. All 480 local clips are now prepared and file-verified.
 
 | Audio | Prepared and file-verified | Explicit placeholders |
 |---|---:|---:|
-| Isolated words | 161 | 79 |
-| Complete sentences | 203 | 37 |
-| Total | 364 | 116 |
+| Isolated words | 240 | 0 |
+| Complete sentences | 240 | 0 |
+| Total | 480 | 0 |
 
-The user requested finishing quickly with placeholders for unfinished work.
-Those entries have `placeholder: true`, no local playback path, a preparation
-status/note, and retained source references. They are **not silent or synthetic
-audio substitutes**. [placeholders.json](placeholders.json) lists every pending
-item; the workbook and CSVs expose the same status. A future importer must not
-enable playback for these entries until the actual files are prepared.
+The previous handoff contained 116 explicit placeholders: 79 isolated words and
+37 sentences. Those recordings are now prepared from the retained human sources,
+and [placeholders.json](placeholders.json) is empty. No vocabulary or examples
+were replaced during this continuation. Future missing, corrupt, or changed
+recordings are exported as `placeholder: true`, with no local playback path and
+a preparation note. A future importer must keep such entries unavailable until
+their actual recordings are prepared and verified.
 
-Prepared AAC files are under `audio/` (about 5.2 MiB total), with duration,
+Prepared AAC files are under `audio/` (8,501,320 bytes; 8.11 MiB total), with duration,
 signal checks, source/prepared hashes, and local paths in the validation ledgers.
 Checks establish decoding, duration, and signal presence; they do not certify
 native pronunciation, exact acoustic alignment, reading aids, or translation
-quality. Native editorial/listening review remains outstanding for the packs.
+quality. All 480 prepared AAC files also pass an independent decode/signal check,
+with source duration preserved within 43 ms. Strict `--require-audio` validation
+passes. Native editorial/listening review remains outstanding for the packs.
 
 ## Content and changes
 
@@ -82,9 +85,12 @@ or word cuts from sentence recordings are substituted for isolated words.
 
 ## Resume preparation
 
-Install `scripts/pack-source-requirements.txt` if needed. Preparation uses the
-existing `artifacts/content-cache/` dictionary/corpus snapshots and indexes under
-`artifacts/pack-sourcing/`. No network work runs when building the app.
+Install `scripts/pack-source-requirements.txt` if needed. Audio preparation uses
+the checked-in recording sources and downloads cached under
+`artifacts/pack-sourcing/`. Refreshing the audio exports preserves the existing
+vocabulary, examples, stable IDs, and dictionary/corpus snapshot hashes; it does
+not require the previous machine's dictionary/corpus cache. No network work runs
+when building the app.
 
 ```powershell
 # Optional: complete remaining source downloads and archive extraction first.
@@ -93,11 +99,25 @@ python scripts/extract-fleurs-pack-clips.py
 python scripts/verify-pack-audio.py --words
 python scripts/verify-pack-audio.py
 # Regenerate exports and verify prepared clips plus explicit placeholders:
-python scripts/create-level-packs.py
+python scripts/create-level-packs.py --refresh-audio
 python scripts/validate-level-packs.py
 # Require every clip to be prepared before a playable release:
 python scripts/validate-level-packs.py --require-audio
+# Offline regression checks for preparation and export refresh:
+python -m unittest discover -s tests -p test_pack_preparation.py
 ```
+
+Archive downloads resume partial files and verify the full SHA-256 before
+extraction. They use bounded parallel range requests; add `--connections 1` if
+the host does not support ranges. Audio preparation reuses only verified local
+files whose selected source still matches, and checkpoints progress after each
+result. Add `--force` to reprepare verified files. Missing, corrupt, or changed
+recordings remain explicit placeholders when refreshing exports.
+
+To rebuild the vocabulary selections themselves, use
+`python scripts/create-level-packs.py` without `--refresh-audio`; that full rebuild
+requires `artifacts/content-cache/` dictionary/corpus snapshots and the research
+indexes described above.
 
 Edit source selections/overrides before regenerating; CSV/Excel changes do not
 merge back automatically. Source research/indexing helpers remain in `scripts/`.

@@ -6,6 +6,8 @@ Run research-level-pack-audio.py afterwards, then rerun this script to merge
 verified Commons word-audio metadata. Nothing is release-ready without review.
 """
 import collections
+import argparse
+import copy
 import csv
 import gzip
 import hashlib
@@ -21,7 +23,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-for folder in ("artifacts/python-deps", "artifacts/level-pack-deps"):
+for folder in ("artifacts/catalogue-deps", "artifacts/python-deps", "artifacts/level-pack-deps"):
     sys.path.insert(0, str(ROOT / folder))
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
@@ -29,6 +31,7 @@ from pypinyin import lazy_pinyin, Style
 from pypinyin.contrib.tone_convert import to_tone
 
 helpers = runpy.run_path(str(ROOT / "scripts/create-content-catalogue.py"))
+audio_checks = runpy.run_path(str(ROOT / "scripts/verify-pack-audio.py"))
 OUT = ROOT / "content/level-packs"
 CACHE = ROOT / "artifacts/content-cache"
 SELECTIONS = json.loads((OUT / "selections.json").read_text(encoding="utf-8"))
@@ -182,7 +185,14 @@ def prepare_word(lang, text, group, dictionary):
 
 
 def main():
-    dictionary = dictionaries()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh-audio", action="store_true", help="Preserve exported vocabulary and source snapshots; refresh audio ledgers and exports without corpus caches")
+    args = parser.parse_args()
+    previous = json.loads((OUT / "manifest.json").read_text(encoding="utf-8")) if (OUT / "manifest.json").exists() else None
+    if args.refresh_audio and not previous:
+        parser.error("--refresh-audio requires existing exported packs and their manifest")
+    existing = {w["id"]: w for p in previous["packs"] for w in json.loads((OUT / p["path"]).read_text(encoding="utf-8"))["entries"]} if previous else {}
+    dictionary = None if args.refresh_audio else dictionaries()
     sourced_words = json.loads((OUT / "isolated-recording-sources.json").read_text(encoding="utf-8")) if (OUT / "isolated-recording-sources.json").exists() else {}
     sourced_sentences = json.loads((OUT / "sentence-recording-sources.json").read_text(encoding="utf-8")) if (OUT / "sentence-recording-sources.json").exists() else {}
     word_validation = json.loads((OUT / "word-audio-validation.json").read_text(encoding="utf-8")) if (OUT / "word-audio-validation.json").exists() else {}
@@ -191,29 +201,31 @@ def main():
     research = {(r["language"], r["word"]): r["candidates"] for r in json.loads(research_file.read_text(encoding="utf-8"))} if research_file.exists() else {}
     workbook = Workbook()
     workbook.remove(workbook.active)
-    manifest = {"schemaVersion": 1, "version": "0.2.0", "preparedOn": "2026-11-25", "status": "all recordings sourced; native editorial review pending; outside app bundle", "packs": [], "sourceSnapshots": {name: hashlib.sha256((CACHE / name).read_bytes()).hexdigest() for name in ("jmdict", "cedict", "pairs-ja", "pairs-zh", "audio-index")}}
+    snapshots = previous["sourceSnapshots"] if args.refresh_audio else {name: hashlib.sha256((CACHE / name).read_bytes()).hexdigest() for name in ("jmdict", "cedict", "pairs-ja", "pairs-zh", "audio-index")}
+    manifest = {"schemaVersion": 1, "version": "0.2.0", "preparedOn": "2026-11-25", "status": "all recordings sourced; native editorial review pending; outside app bundle", "packs": [], "sourceSnapshots": snapshots}
     all_entries = []
     for lang, levels in SELECTIONS.items():
-        sentences = sentence_candidates(lang)
+        sentences = [] if args.refresh_audio else sentence_candidates(lang)
         used = set()
         for level, groups in levels.items():
             entries = []
             for group, text_list in groups.items():
                 for text in text_list.split():
-                    word = prepare_word(lang, text, group, dictionary)
+                    word = copy.deepcopy(existing[word_id(lang, text)]) if args.refresh_audio else prepare_word(lang, text, group, dictionary)
                     candidates = research.get((lang, text), [])
                     word["wordAudio"] = sourced_words.get(word["id"]) or (candidates[0] if candidates else None)
-                    if word["id"] in word_validation and "error" not in word_validation[word["id"]]:
+                    old = existing.get(word["id"], {})
+                    if audio_checks["reusable"]((word["id"], lang, "word", word["wordAudio"]), word_validation.get(word["id"]), old.get("wordAudio"), out=OUT):
                         word["wordAudio"] = {**word["wordAudio"], **word_validation[word["id"]], "placeholder": False, "preparationStatus": "prepared and file-verified"}
                     elif word["wordAudio"]:
-                        word["wordAudio"] = {**word["wordAudio"], "placeholder": True, "localPath": None, "preparationStatus": "placeholder: source located, local audio unfinished", "preparationNote": word_validation.get(word["id"], {}).get("error", "Download and prepare the located recording before enabling playback.")}
+                        word["wordAudio"] = {**word["wordAudio"], "placeholder": True, "localPath": None, "preparationStatus": "placeholder: source located, local audio unfinished", "preparationNote": word_validation.get(word["id"], {}).get("error", "Run verify-pack-audio.py --words to prepare the current source and verify its local file.")}
                     word["alternativeWordAudio"] = candidates[1:]
                     word["wordAudioDiscovery"] = "https://commons.wikimedia.org/w/index.php?" + urllib.parse.urlencode({"search": text + (" Japanese pronunciation" if lang == "ja" else " Mandarin pronunciation"), "title": "Special:MediaSearch", "type": "audio"})
-                    word["example"] = sourced_sentences.get(word["id"]) or choose_example(word, sentences, used)
-                    if word["id"] in sentence_validation and "error" not in sentence_validation[word["id"]]:
+                    word["example"] = sourced_sentences.get(word["id"]) or (word["example"] if args.refresh_audio else choose_example(word, sentences, used))
+                    if word["example"] and word["example"].get("audio") and audio_checks["reusable"]((word["id"], lang, "sentence", word["example"]["audio"]), sentence_validation.get(word["id"]), old.get("example", {}).get("audio"), out=OUT):
                         word["example"] = {**word["example"], "audio": {**word["example"]["audio"], **sentence_validation[word["id"]], "placeholder": False, "preparationStatus": "prepared and file-verified"}}
                     elif word["example"] and word["example"].get("audio"):
-                        word["example"] = {**word["example"], "audio": {**word["example"]["audio"], "placeholder": True, "localPath": None, "preparationStatus": "placeholder: source located, local audio unfinished", "preparationNote": sentence_validation.get(word["id"], {}).get("error", "Download and prepare the located recording before enabling playback.")}}
+                        word["example"] = {**word["example"], "audio": {**word["example"]["audio"], "placeholder": True, "localPath": None, "preparationStatus": "placeholder: source located, local audio unfinished", "preparationNote": sentence_validation.get(word["id"], {}).get("error", "Run verify-pack-audio.py to prepare the current source and verify its local file.")}}
                     if not word["example"]:
                         draft_text, draft_meaning = AUTHORED[lang][text]
                         word["example"] = {"text": draft_text, "meaning": draft_meaning,
@@ -238,7 +250,7 @@ def main():
                         word["releaseBlockers"].append("unfinished audio placeholders: prepare and verify files before enabling playback")
                     entries.append(word)
             pack_id = lang + "-" + level
-            pack = {"schemaVersion": 1, "id": pack_id, "version": "0.2.0", "language": lang, "level": level, "title": level.replace("-", " ").title(), "status": "all recordings sourced; editorial draft outside app bundle", "levelBasis": "authored teaching progression; not a JLPT/HSK certification", "entries": entries}
+            pack = {"schemaVersion": 1, "id": pack_id, "version": "0.2.0", "language": lang, "level": level, "title": level.replace("-", " ").title(), "status": "all recordings file-verified; editorial draft outside app bundle", "levelBasis": "authored teaching progression; not a JLPT/HSK certification", "entries": entries}
             pack["placeholderCount"] = sum(bool(a.get("placeholder")) for w in entries for a in (w["wordAudio"], w["example"]["audio"]))
             if pack["placeholderCount"]:
                 pack["status"] = "draft outside app bundle; unfinished audio is explicitly marked as placeholders"
@@ -277,9 +289,9 @@ def main():
             print(pack_id, manifest["packs"][-1]["exampleAudioSources"], "/ 20 sentence audio sources", flush=True)
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     pending = [{"id": w["id"], "language": w["language"], "word": w["text"], "role": role, "status": "placeholder", "source": audio["source"], "downloadUrl": audio["downloadUrl"], "note": audio["preparationNote"]} for w in all_entries for role, audio in (("word", w["wordAudio"]), ("sentence", w["example"]["audio"])) if audio.get("placeholder")]
-    manifest.update({"placeholderCount": len(pending), "preparedAudioCount": 480 - len(pending), "status": "draft outside app bundle; all sources referenced; unfinished audio explicitly marked as placeholders"})
+    manifest.update({"placeholderCount": len(pending), "preparedAudioCount": 480 - len(pending), "status": "draft outside app bundle; all sources referenced; unfinished audio explicitly marked as placeholders" if pending else "draft outside app bundle; all audio file-verified; native editorial/listening review pending"})
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (OUT / "placeholders.json").write_text(json.dumps({"status": "Explicit unfinished audio placeholders, authorized by user on 2026-11-25", "count": len(pending), "items": pending}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT / "placeholders.json").write_text(json.dumps({"status": "Explicit unfinished audio placeholders, authorized by user on 2026-11-25" if pending else "No unfinished audio placeholders; native editorial/listening review remains pending", "count": len(pending), "items": pending}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     workbook.save(OUT / "hibiki-level-packs.xlsx")
     print("Prepared", len(all_entries), "words;", sum(bool(w["wordAudio"]) for w in all_entries), "isolated audio sources")
 

@@ -21,8 +21,6 @@ import urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "artifacts/media-deps"))
-import imageio_ffmpeg
-FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 r = runpy.run_path(str(ROOT / "scripts/research-pack-corpus.py"))
 OUT = ROOT / "content/level-packs"
 CACHE = r["CACHE"] / "audio-originals"
@@ -34,6 +32,33 @@ last_commons = 0.0
 def digest(path):
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def source_fingerprint(source):
+    fields = ("downloadUrl", "archiveMember", "startSample", "endSample", "sampleRate")
+    identity = {key: source[key] for key in fields if key in source}
+    return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+
+
+def reusable(item, validation, exported_source=None, *, out=None):
+    word_id, lang, kind, source = item
+    if not source or not validation or "error" in validation or validation.get("kind") != kind:
+        return False
+    expected = f"audio/{lang}/{'words' if kind == 'word' else 'sentences'}/{word_id}.m4a"
+    if validation.get("localPath") != expected:
+        return False
+    fingerprint = validation.get("sourceFingerprint")
+    if not fingerprint and exported_source and exported_source.get("placeholder") is not True:
+        fingerprint = source_fingerprint(exported_source)
+    path = (out if out is not None else OUT) / expected
+    return (fingerprint == source_fingerprint(source) and path.is_file()
+            and digest(path) == validation.get("preparedSha256"))
+
+
+def checkpoint(path, results):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
 
 
 def download(url):
@@ -73,6 +98,8 @@ def download(url):
 
 
 def prepare(item):
+    import imageio_ffmpeg
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     word_id, lang, kind, source = item
     if source.get("cachedOriginal") and (ROOT / source["cachedOriginal"]).is_file():
         original = ROOT / source["cachedOriginal"]
@@ -86,7 +113,7 @@ def prepare(item):
     segment = []
     if "startSample" in source:
         segment = ["-ss", str(source["startSample"] / source["sampleRate"]), "-t", str((source["endSample"] - source["startSample"]) / source["sampleRate"])]
-    command = [FFMPEG, "-hide_banner", "-loglevel", "error", *segment, "-i", str(original), "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"]
+    command = [ffmpeg, "-hide_banner", "-loglevel", "error", *segment, "-i", str(original), "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"]
     pcm = subprocess.run(command, check=True, capture_output=True).stdout
     samples = struct.unpack("<" + "h" * (len(pcm) // 2), pcm)
     duration = len(samples) / 16000
@@ -97,8 +124,11 @@ def prepare(item):
     relative = f"audio/{lang}/{'words' if kind == 'word' else 'sentences'}/{word_id}.m4a"
     output = OUT / relative
     output.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", *segment, "-i", str(original), "-vn", "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(output)], check=True, capture_output=True)
+    temp_output = output.with_suffix(".tmp.m4a")
+    subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-y", *segment, "-i", str(original), "-vn", "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(temp_output)], check=True, capture_output=True)
+    temp_output.replace(output)
     validation = {"kind": kind, "originalSha256": digest(original), "preparedSha256": digest(output), "pcmSha256": hashlib.sha256(pcm).hexdigest(), "originalBytes": original.stat().st_size, "preparedBytes": output.stat().st_size, "duration": duration, "peak": round(peak, 5), "rms": round(rms, 5), "localPath": relative, "status": "source downloaded; complete selected region decoded; signal and duration checks passed", "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences."}
+    validation["sourceFingerprint"] = source_fingerprint(source)
     print(kind, word_id, round(duration, 2), "seconds verified", flush=True)
     return word_id, validation
 
@@ -106,11 +136,21 @@ def prepare(item):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--words", action="store_true")
+    parser.add_argument("--force", action="store_true", help="Reprepare even files whose source and output hashes still match")
     args = parser.parse_args()
     sources = json.loads((OUT / "isolated-recording-sources.json").read_text(encoding="utf-8")) if args.words else {key: {**s["audio"], "language": s["language"]} for key, s in json.loads((OUT / "sentence-recording-sources.json").read_text(encoding="utf-8")).items()}
     items = [(key, source["language"], "word" if args.words else "sentence", source) for key, source in sources.items()]
-    results, errors = {}, []
     path = OUT / ("word-audio-validation.json" if args.words else "sentence-audio-validation.json")
+    results = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    exported = {}
+    for pack_path in OUT.glob("*.json"):
+        if pack_path.name.startswith(("ja-", "zh-")):
+            for word in json.loads(pack_path.read_text(encoding="utf-8"))["entries"]:
+                exported[word["id"]] = word["wordAudio"] if args.words else word["example"]["audio"]
+    pending = [item for item in items if args.force or not reusable(item, results.get(item[0]), exported.get(item[0]))]
+    print("Reusing", len(items) - len(pending), "verified files; preparing", len(pending), flush=True)
+    results = {key: value for key, value in results.items() if key in sources}
+    errors = []
     def safe(item):
         try:
             return prepare(item)
@@ -118,14 +158,12 @@ def main():
             print("RETRY NEEDED", item[0], str(error), flush=True)
             return item[0], {"error": str(error), "kind": item[2]}
     with concurrent.futures.ThreadPoolExecutor(max_workers=1 if args.words else 3) as pool:
-        for key, result in pool.map(safe, items):
+        for key, result in pool.map(safe, pending):
             results[key] = result
             if "error" in result:
                 errors.append(key)
-            temp = path.with_suffix(".tmp")
-            temp.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            temp.replace(path)
-    path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            checkpoint(path, results)
+    checkpoint(path, results)
     print("Verified", len(results) - len(errors), "/", len(results), "audio files; unresolved:", errors, flush=True)
     if errors:
         sys.exit(1)

@@ -5,7 +5,7 @@
   "language": "zh",
   "level": "beginner-2",
   "title": "Beginner 2",
-  "status": "draft outside app bundle; unfinished audio is explicitly marked as placeholders",
+  "status": "all recordings file-verified; editorial draft outside app bundle",
   "levelBasis": "authored teaching progression; not a JLPT/HSK certification",
   "entries": [
     {
@@ -557,13 +557,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "zh",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/14494583634412774673.wav",
+          "kind": "sentence",
+          "originalSha256": "0c9d5087d008235e00f50b07a65d801c069728af65decb35cc35ea17c862e02c",
+          "preparedSha256": "13d49e3c5d34aeea735bfd221033eec92bd69a4b214eb10c4c135a4ff8632bd4",
+          "pcmSha256": "a9befffd5348313e11bcf69c4edad4941d40313b1dc42e25a10befbcac49f0d7",
+          "originalBytes": 337978,
+          "preparedBytes": 33538,
+          "peak": 0.34915,
+          "rms": 0.04773,
+          "localPath": "audio/zh/sentences/zh-lex-4d947325473f.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "66f68d50da531a9a3435a0068d95a55973de047d8e722c2336c30e3ae79606c8",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "pí tè màn rèn wéi tiān qì qíng kuàng yào dào xià zhōu cái néng gǎi shàn 。",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -578,8 +588,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -2390,5 +2399,5 @@
       ]
     }
   ],
-  "placeholderCount": 1
+  "placeholderCount": 0
 }

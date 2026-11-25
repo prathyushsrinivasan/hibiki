@@ -1,5 +1,24 @@
 # Done and remaining
 
+November 25 optional-pack continuation after pulling `e62772f`: completed the
+remaining 79 isolated words and 37 sentences. All 240 isolated words and 240
+sentences are now prepared and file-verified (480/480 total), with no audio
+placeholders. The twelve draft packs contain 8,501,320 bytes (8.11 MiB) of AAC
+audio outside the application bundle. Stable lexical IDs, readings, senses,
+levels, and sentence examples match the pulled revision. The production web
+bundle remains 20.12 MiB; this work adds no installed app content.
+
+Preparation now resumes partial archives, verifies cached archive hashes, reuses
+unchanged verified audio, and checkpoints results without dropping prior work.
+`create-level-packs.py --refresh-audio` regenerates JSON/CSV/Excel without the
+previous machine's dictionary/corpus caches; missing, corrupt, or changed sources
+remain explicit placeholders. Eleven preparation regression checks, 38 app unit
+checks, all 45 browser/mobile/offline/native-simulation checks, production build,
+formatting, whitespace, and strict `--require-audio` checks passed. All 480
+prepared AAC files decode with non-silent signal and source duration within
+43 ms. Native editorial/listening review and optional-download implementation
+remain outstanding for these packs.
+
 November 25 audio follow-up: all 77 cards awaiting a unique recording now have
 new complete native human sentences (27 Japanese, 50 Mandarin). Coverage is
 232/232 cards with no shared sentence text or playback bytes. The additions use

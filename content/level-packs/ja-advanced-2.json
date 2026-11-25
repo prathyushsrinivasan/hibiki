@@ -5,7 +5,7 @@
   "language": "ja",
   "level": "advanced-2",
   "title": "Advanced 2",
-  "status": "draft outside app bundle; unfinished audio is explicitly marked as placeholders",
+  "status": "all recordings file-verified; editorial draft outside app bundle",
   "levelBasis": "authored teaching progression; not a JLPT/HSK certification",
   "entries": [
     {
@@ -86,14 +86,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "ja",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/ja_jp/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
           "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/ja/12079681040396068256.wav",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "kind": "sentence",
+          "originalSha256": "c310d7c7992dd89edc1b59a158c8e6f0b7888c68acdcd8d4eba6063a6edbad29",
+          "preparedSha256": "04c7ea43628eff25e2e9c17943ebecd43dcd9eb19bd34cfabfcf4992124b5e1f",
+          "pcmSha256": "00d0b0068d2ab9e1a0b5b8deca0debd2b4546196d8eb6960764ad9f28db99f80",
+          "originalBytes": 710458,
+          "preparedBytes": 69465,
+          "peak": 0.06125,
+          "rms": 0.00659,
+          "localPath": "audio/ja/sentences/ja-lex-170c2dbdb893.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "e2e75ec89424227ce5a8989571744aa5f326d074b0ba05333911c3e25b8f45d6",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "sukii no gainen wa hijou ni furuku , doukutsu ni egaka re ta sukiiyaa no e wa kigenzen 5000 nen ni made sakanobori masu .",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -108,8 +117,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -298,14 +306,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "ja",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/ja_jp/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
           "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/ja/10952446546766688047.wav",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "kind": "sentence",
+          "originalSha256": "94fb50212637f6768a3de3d03a0577f4306318e2e15c685a151670f22e062566",
+          "preparedSha256": "28044af42a1485c712debc80e36501c345b6305707674813dfd9784982976c33",
+          "pcmSha256": "436744b373fd31070b8897cd1bf8cb876ccac1b8fb5482034e7ab61911be89b2",
+          "originalBytes": 1125178,
+          "preparedBytes": 109722,
+          "peak": 0.06622,
+          "rms": 0.00568,
+          "localPath": "audio/ja/sentences/ja-lex-53ff29bd1507.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "bec286c4ee1d21e8cb3bc3de56754cf38f7297d14891ae4f791573572a03883a",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "tokuni , furansugo ken no berugii ya suisu no bangou taikei wa , furansu de hanasa re te iru furansugo to wa kotonaru jakkan no tokushu sei o shimeshi , ichibu no tango no hatsuon mo bimyou ni kotonatte i masu .",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -320,8 +337,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1050,14 +1066,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "ja",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/ja_jp/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
           "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/ja/15030209769589729996.wav",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "kind": "sentence",
+          "originalSha256": "42deec5003c9c57acaaf025f2247131ece1254c3b2f90361843797440f577b57",
+          "preparedSha256": "0e299315bfef5983681ba0b4841868383181a90eb47fd1c2a6be2717e5ef93f0",
+          "pcmSha256": "a420d44107735c4adb88bced80c19a3383e2f13b759f24a241a3f8725d8ea0d2",
+          "originalBytes": 672058,
+          "preparedBytes": 67252,
+          "peak": 0.34009,
+          "rms": 0.04834,
+          "localPath": "audio/ja/sentences/ja-lex-c43b493ce382.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "7bdf16c73570ba1f25d14018aea822acfc25df4bdc3f5d5d0df46602d4d9586d",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "kono hakken wa , 2 tsuki shojun made ni suu nin ga kotonaru haadouea to sofutouea o shiyou shi te kenshou shi , kayoubi ni happyou sa re mashi ta .",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -1072,8 +1097,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -1370,14 +1394,23 @@
           "author": "Google FLEURS contributors; Conneau et al. (2022)",
           "language": "ja",
           "voiceType": "human",
-          "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
+          "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
           "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/ja_jp/audio/train.tar.gz",
           "downloadKind": "tar.gz archive; extract archiveMember before playback",
           "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/ja/18354056842036318713.wav",
-          "placeholder": true,
-          "localPath": null,
-          "preparationStatus": "placeholder: source located, local audio unfinished",
-          "preparationNote": "Selected archive member not extracted yet"
+          "kind": "sentence",
+          "originalSha256": "9e6c9b859820225cedcb31a19aed9945689ecd00a52f18b1fd6609e12c48dca2",
+          "preparedSha256": "6267e27f0225eac5b07600caab0ddfe6ebb9784996463c32f6f4db54dcac4bc1",
+          "pcmSha256": "8977873cd366b3242794b190f67305072de9a751bff345120826c2556ff0a197",
+          "originalBytes": 937018,
+          "preparedBytes": 91742,
+          "peak": 0.04984,
+          "rms": 0.00507,
+          "localPath": "audio/ja/sentences/ja-lex-33fb463c5607.m4a",
+          "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
+          "sourceFingerprint": "acda3a30df35f414f23042d1cb5ce5982a8b5eabef629e0d6721941c764bf3f8",
+          "placeholder": false,
+          "preparationStatus": "prepared and file-verified"
         },
         "reading": "samui kisetsu ni guriin rando o otozureru baai , ( hokujou suru hodo samuku naru koto o kangaeru to ) juubun ni atatakai irui o motte iku koto ga fukaketsu desu .",
         "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -1392,8 +1425,7 @@
         "status": "fulfilled by the located recordings"
       },
       "releaseBlockers": [
-        "native editorial and listening review; verify redistribution terms",
-        "unfinished audio placeholders: prepare and verify files before enabling playback"
+        "native editorial and listening review; verify redistribution terms"
       ]
     },
     {
@@ -2156,5 +2188,5 @@
       ]
     }
   ],
-  "placeholderCount": 4
+  "placeholderCount": 0
 }

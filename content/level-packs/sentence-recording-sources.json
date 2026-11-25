@@ -4462,7 +4462,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/3777236788391306771.wav"
     },
     "reading": "zī xún xué xiào jí nǐ xī wàng liú xué de guó jiā de yí mín jú ， yǐ liǎo jiě xiáng xì yāo qiú 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -4774,7 +4775,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/1400416384246593997.wav"
     },
     "reading": "guāng zi shèn zhì bǐ gòu chéng yuán zi de wù zhì hái yào xiǎo ！",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -5301,7 +5303,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/14494583634412774673.wav"
     },
     "reading": "pí tè màn rèn wéi tiān qì qíng kuàng yào dào xià zhōu cái néng gǎi shàn 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -7101,7 +7104,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/16398701459391342150.wav"
     },
     "reading": "bì jìng ， lǐng dǎo zhě duì tuán duì de chéng bài fù yǒu zuì zhōng zé rèn 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -7246,7 +7250,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/12692238939190263232.wav"
     },
     "reading": "shí jiān yě shì wǒ men yòng lái bǐ jiào shì jiàn chí xù shí jiān （ cháng dù ） de fāng shì 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -8195,7 +8200,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/2693855585619181785.wav"
     },
     "reading": "zhè yàng de chéng gōng gù shì ràng rén men duì biàn huà de kǒng jù gǎn jiǎn qīng le ， tóng shí wèi wèi lái de biàn gé yíng zào chū zhèng miàn de qīng xiàng 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -8346,7 +8352,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/17702170570141654937.wav"
     },
     "reading": "lì rú ， yǒu rén kě néng huì shuō ， qì chē bì rán huì cù jìn dào lù de fā zhǎn 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -8509,7 +8516,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/test.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/3301332850967638732.wav"
     },
     "reading": "yǐ xū nǐ fāng shì fēn xiǎng shí dì kǎo chá ， yě shì huí gù xíng chéng yǐ jí yǔ yǐ hòu bān jí fēn xiǎng jīng yàn de hǎo bàn fǎ 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -8790,7 +8798,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/12956551406460960403.wav"
     },
     "reading": "zài gāi shì de bèi yòng xiàn lù jí huán chéng gāo sù gōng lù shàng ， méi yǒu chū xiàn yán zhòng de jiāo tōng yán wù 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -9384,7 +9393,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/3246002095958096301.wav"
     },
     "reading": "shén mì zhǔ yì zhuī qiú yǔ zhōng jí xiàn shí 、 shén xìng 、 jīng shén zhēn lǐ huò shàng dì jìn xíng jiāo liú 、 rèn tóng huò dá chéng zhī jué yì shí 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -9423,7 +9433,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/test.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/13475286188810937584.wav"
     },
     "reading": "jù jué nán rén shí yào jiān dìng ， bié hài pà jiān chí zì jǐ de lì chǎng （ bù guǎn wén huà yǒu wú chā yì ， dōu yào guǒ duàn huí jué ！）。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -9773,7 +9784,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/119453253356115620.wav"
     },
     "reading": "xìn tú men xún qiú yī zhǒng duì shén shèng de xiàn shí / shén xìng huò zhū shén de zhí jiē tǐ yàn 、 zhí jué huò zhě dùn wù 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",
@@ -9865,7 +9877,8 @@
       "voiceType": "human",
       "status": "Exact filename, sentence ID, transcript, licence, and split verified in official FLEURS index",
       "downloadUrl": "https://huggingface.co/datasets/google/fleurs/resolve/main/data/cmn_hans_cn/audio/train.tar.gz",
-      "downloadKind": "tar.gz archive; extract archiveMember before playback"
+      "downloadKind": "tar.gz archive; extract archiveMember before playback",
+      "cachedOriginal": "artifacts/pack-sourcing/fleurs-clips/zh/13365940196618902041.wav"
     },
     "reading": "yǒu qù de shì ， tā zài gǔ dài bìng bù bèi rèn wéi shì jǔ zú qīng zhòng de rén wù ， ér qiě bù bèi jì lù yú dà duō shù gǔ dài guó wáng de míng dān 。",
     "readingStatus": "Generated reading aid; verify against the located human recording",

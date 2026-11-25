@@ -67,7 +67,8 @@ status. It is separate from the 232 words currently shipped in the app.
 [Six level packs per language](content/level-packs/README.md) contain 240 draft
 entries in Excel, CSV, and JSON, outside the application bundle. Each has a word,
 reading, meaning, teaching part of speech, complete example, and separate audio
-provenance and explicit status for unfinished audio placeholders. See the [optional-download proposal](content/level-packs/DOWNLOADS.md)
+provenance. All 480 word/sentence recordings are prepared and file-verified;
+native editorial/listening review remains pending. See the [optional-download proposal](content/level-packs/DOWNLOADS.md)
 for a small starter install with user-selected offline content from GitHub Releases.
 
 Selection follows [FrequencyWords / OpenSubtitles 2018](https://github.com/hermitdave/FrequencyWords)
