@@ -1,0 +1,34 @@
+{
+  "ja": {
+    "せっかく": ["せっかく来たので、少し散歩しましょう。", "Since we made the trip here, let's take a short walk."],
+    "矛盾": ["その説明には矛盾があります。", "There is a contradiction in that explanation."],
+    "顕著": ["練習の成果が顕著に表れています。", "The results of practice are clearly showing."],
+    "一概に": ["値段だけで品質が悪いとは一概に言えません。", "You cannot simply say the quality is poor based on price alone."],
+    "必然的に": ["参加者が増えれば、必要な費用も必然的に増えます。", "If the number of participants grows, the costs inevitably increase too."],
+    "格差": ["地域による教育の格差を減らしたいです。", "I want to reduce regional disparities in education."],
+    "培う": ["毎日の対話を通して、信頼を培うことが大切です。", "It is important to build trust through daily conversation."],
+    "踏まえる": ["前回の反省を踏まえると、計画を変える必要があります。", "Taking the lessons from last time into account, we need to change the plan."],
+    "検証する": ["新しい方法の効果を検証する必要があります。", "We need to verify the effectiveness of the new method."],
+    "緻密": ["彼女は緻密な計画を立てました。", "She drew up a meticulous plan."],
+    "おのずと": ["練習を続ければ、おのずと自信がついてきます。", "If you keep practicing, confidence will come naturally."],
+    "ひいては": ["この改善は、作業時間の短縮、ひいては費用の削減につながります。", "This improvement will shorten working hours and, in turn, reduce costs."]
+  },
+  "zh": {
+    "约定": ["我们有一个明天见面的约定。", "We have an agreement to meet tomorrow."],
+    "比如": ["我喜欢户外活动，比如散步和骑自行车。", "I like outdoor activities, such as walking and cycling."],
+    "反而": ["他没有生气，反而笑了。", "He smiled instead of getting angry."],
+    "特意": ["我特意早点来，想和你聊一会儿。", "I came early especially so I could talk with you for a while."],
+    "矛盾": ["这两种说法存在矛盾。", "There is a contradiction between these two accounts."],
+    "反思": ["我们需要反思这次失败的原因。", "We need to reflect on the reasons for this failure."],
+    "一概": ["不能因为一次失败就一概否定他过去的努力。", "We cannot dismiss all his past efforts because of one failure."],
+    "差距": ["两地的收入差距正在缩小。", "The income gap between the two regions is narrowing."],
+    "推翻": ["新的证据可能会推翻原来的结论。", "New evidence may overturn the original conclusion."],
+    "缜密": ["这个方案体现了她缜密的思考。", "This proposal reflects her meticulous thinking."],
+    "新颖": ["这个设计不仅实用，而且很新颖。", "This design is practical and original."],
+    "不可或缺": ["信任是团队合作中不可或缺的因素。", "Trust is an indispensable part of teamwork."],
+    "严谨": ["这位研究员的工作态度非常严谨。", "This researcher takes a very rigorous approach to work."],
+    "多样": ["这里的文化活动丰富多样。", "The cultural activities here are rich and varied."],
+    "自然而然": ["相处久了，我们自然而然地成了朋友。", "After spending time together, we naturally became friends."],
+    "进而": ["我们先了解问题，进而寻找解决办法。", "We first understand the problem and then look for a solution."]
+  }
+}

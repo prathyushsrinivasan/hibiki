@@ -29,6 +29,8 @@ import {
 import type { LearningState } from "../learning";
 import type { Clip } from "../storage";
 import WordProsody from "./WordProsody";
+import NativePitchContour from "./NativePitchContour";
+import type { VoiceRange } from "../analysisClient";
 import wordAudio from "../word-audio.json";
 import { wordExampleById } from "../wordExamples";
 const isolatedById: Record<string, { url: string }> = wordAudio;
@@ -41,6 +43,9 @@ type Props = {
   language: LearningLanguage;
   saving: boolean;
   clips: Clip[];
+  playing: string;
+  cursor: number;
+  range: VoiceRange;
   onStart: (id: string, reviewOnly?: boolean) => void;
   onResume: () => void;
   onEnd: () => void;
@@ -169,6 +174,7 @@ export default function LearningHub(p: Props) {
   const [search, setSearch] = useState("");
   const [onlyDue, setOnlyDue] = useState(false);
   const [expandedWord, setExpandedWord] = useState("");
+  const [sentenceGraphWord, setSentenceGraphWord] = useState("");
   const due = dueWords(p.state, p.language, p.now);
   const recommended = recommendedSet(p.state, p.language, p.now);
   const preview =
@@ -342,7 +348,6 @@ export default function LearningHub(p: Props) {
       {tab === "today" && (
         <section className="today-session" aria-label="Today’s learning">
           <div>
-            <span className="learning-kicker">A FEW WORDS. A REAL VOICE.</span>
             <h2>
               {p.state.active
                 ? "Continue your session"
@@ -506,20 +511,18 @@ export default function LearningHub(p: Props) {
                     {isolatedById[word.id] && (
                       <button
                         className="button secondary"
-                        onClick={() =>
-                          p.onWordListen(isolatedById[word.id].url, word.id)
-                        }
+                        onClick={() => {
+                          setSentenceGraphWord("");
+                          p.onWordListen(isolatedById[word.id].url, word.id);
+                        }}
                       >
                         <Volume2 size={17} /> Listen to word
                       </button>
                     )}
-                    <WordProsody word={word} />
-                    {examples.length ? (
-                      <p>
-                        Meet this word in {examples.length}{" "}
-                        {examples.length === 1 ? "expression" : "expressions"}:
-                      </p>
-                    ) : (
+                    {sentenceGraphWord !== word.id && (
+                      <WordProsody word={word} />
+                    )}
+                    {!examples.length && (
                       <p className="example-unavailable">
                         A unique sentence example is not available for this word
                         yet.
@@ -536,10 +539,22 @@ export default function LearningHub(p: Props) {
                           <button
                             className="icon-button"
                             aria-label={`Listen to ${clip.meaning}`}
-                            onClick={() => p.onListen(example.clipId)}
+                            onClick={() => {
+                              setSentenceGraphWord(word.id);
+                              p.onListen(example.clipId);
+                            }}
                           >
                             <Volume2 size={18} />
                           </button>
+                          {sentenceGraphWord === word.id && clip.url && (
+                            <NativePitchContour
+                              url={clip.url}
+                              range={p.range}
+                              cursor={
+                                p.playing === `lesson:${clip.id}` ? p.cursor : 0
+                              }
+                            />
+                          )}
                         </div>
                       );
                     })}

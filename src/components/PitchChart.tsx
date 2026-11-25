@@ -9,6 +9,8 @@ type Props = {
   live: PitchPoint[];
   absolute: boolean;
   cursor: number;
+  showCursor?: boolean;
+  cursorColor?: string;
   normalized?: boolean;
   cursorDuration?: number;
   onSeek?: (time: number) => void;
@@ -21,6 +23,8 @@ function PitchChart({
   live,
   absolute,
   cursor,
+  showCursor = false,
+  cursorColor = "#193e33",
   normalized = false,
   cursorDuration,
   onSeek,
@@ -109,6 +113,12 @@ function PitchChart({
             Past attempt
           </span>
         )}
+        {showCursor && (
+          <span>
+            <i className="pitch-key" style={{ background: cursorColor }} />
+            Playback position
+          </span>
+        )}
       </div>
       <svg
         viewBox={`0 0 ${width} 225`}
@@ -192,8 +202,10 @@ function PitchChart({
             strokeWidth="3"
           />
         )}
-        {cursor > 0 && (
+        {(showCursor || cursor > 0) && (
           <line
+            className="pitch-playhead"
+            aria-label="Playback position"
             x1={
               left +
               Math.min(
@@ -218,8 +230,8 @@ function PitchChart({
             }
             y1="25"
             y2="183"
-            stroke="#193e33"
-            strokeWidth="1.5"
+            stroke={cursorColor}
+            strokeWidth="2.5"
           />
         )}
       </svg>

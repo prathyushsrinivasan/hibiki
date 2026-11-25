@@ -931,7 +931,14 @@ export default function App() {
             </div>
           </header>
           <OfflineStatus busy={busy} />
-          <main>
+          <main className={view === "learn" ? "learn-page" : undefined}>
+            {view === "learn" && (
+              <div className="learn-ambience" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
+            )}
             <div
               className={`page-heading ${view === "learn" && languageSession && lessonOpen ? "lesson-page-heading" : ""}`}
             >
@@ -1029,6 +1036,7 @@ export default function App() {
                   saving={learning.saving}
                   busy={busy}
                   playing={playing}
+                  cursor={cursor}
                   range={voiceRange}
                   deviceId={deviceId}
                   speed={speed}
@@ -1058,6 +1066,9 @@ export default function App() {
                 />
               ) : (
                 <LearningHub
+                  playing={playing}
+                  cursor={cursor}
+                  range={voiceRange}
                   browse={view === "words"}
                   onBrowse={() => setView("words")}
                   onAudio={() => setView("library")}

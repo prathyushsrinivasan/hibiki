@@ -24,10 +24,11 @@ retain separate paused sessions across reloads and backups.
 Sentence text, reading, and meaning start hidden until explicitly revealed.
 Starting out shows the reading with the revealed sentence; I know a little keeps
 the reading hidden until requested. Both preserve the word and its reading on
-the card front. The pitch/tone panel opens for the first audio playback on each
-card, closes when playback stops, and can be reopened. Japanese accent diagrams
-use verified references; other Japanese entries show a measured native sentence
-contour. Mandarin diagrams show dictionary tones and contextual guidance.
+the card front. The pitch/tone panel opens during audio playback,
+closes when playback stops, and can be reopened. Sentence playback shows the
+measured complete sentence contour in both languages, with a purple playhead
+following the audio time and resetting on stop/end. Isolated word playback uses
+Japanese accent references or Mandarin dictionary tones and contextual guidance.
 Session options persist switches for speaking controls and automatic prosody.
 No microphone is requested until the user chooses to record.
 
@@ -62,6 +63,12 @@ audio APIs. [App size](APP_SIZE.md) explains the per-build payload/growth report
 The [content catalogue](IDEAS.md#content-catalogue) adds 6,160 planning entries
 across both languages in Excel and CSV, with source credits and preparation
 status. It is separate from the 232 words currently shipped in the app.
+
+[Six level packs per language](content/level-packs/README.md) contain 240 draft
+entries in Excel, CSV, and JSON, outside the application bundle. Each has a word,
+reading, meaning, teaching part of speech, complete example, and separate audio
+provenance and explicit status for unfinished audio placeholders. See the [optional-download proposal](content/level-packs/DOWNLOADS.md)
+for a small starter install with user-selected offline content from GitHub Releases.
 
 Selection follows [FrequencyWords / OpenSubtitles 2018](https://github.com/hermitdave/FrequencyWords)
 token ranks, constrained to dictionary headwords with suitable licensed native

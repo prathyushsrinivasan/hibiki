@@ -170,13 +170,6 @@ export default function WordProsody({
           吃, rather than a full dip.
         </p>
       )}
-      <details>
-        <summary>About these tones</summary>
-        <small>
-          The curves show tone categories, not an exact target for every voice.
-          Neutral syllables stay light and take their pitch from context.
-        </small>
-      </details>
     </div>
   );
 }

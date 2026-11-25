@@ -428,7 +428,7 @@ test("each frequency expansion has playable native context and no fabricated iso
   }
 });
 
-test("listening keeps sentence help hidden and first playback opens then closes prosody", async ({
+test("listening keeps sentence help hidden and playback opens then closes prosody", async ({
   page,
 }) => {
   await start(page);
@@ -455,13 +455,89 @@ test("listening keeps sentence help hidden and first playback opens then closes 
   ).toBeVisible();
   await expect(pattern).toHaveAttribute("aria-expanded", "false");
   await pattern.click();
-  await expect(page.locator(".word-prosody")).toBeVisible();
+  await expect(page.locator(".native-pitch-contour")).toBeVisible();
   await page
     .getByRole("button", { name: "Reveal sentence", exact: true })
     .click();
   await expect(page.locator(".card-example-text")).toBeVisible();
   await expect(page.locator(".card-example-reading")).toBeVisible();
   await expect(page.locator(".card-back")).toHaveCount(0);
+});
+
+test("sentence pitch follows playback and resets for both languages", async ({
+  page,
+}) => {
+  await setup(page);
+  for (const language of ["Japanese", "Mandarin"]) {
+    await page
+      .getByRole("group", { name: "Practice language", exact: true })
+      .getByRole("button", { name: language, exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Start today’s session", exact: true })
+      .click();
+    const contour = page.locator(".card-prosody .native-pitch-contour");
+    const playhead = contour.locator(".pitch-playhead");
+    // Analysis starts with the card, before the first playback.
+    await expect(playhead).toBeAttached();
+    const recordingDuration = await page.evaluate(async (language) => {
+      const { bundledClips } = await import("/src/bundledAudio.ts");
+      const { wordExampleById } = await import("/src/wordExamples.ts");
+      const { decodeAudio } = await import("/src/audio.ts");
+      const id = wordExampleById.get(
+        language === "Japanese" ? "ja-hello" : "zh-you",
+      );
+      const clip = bundledClips.find((clip) => clip.id === id)!;
+      return (await decodeAudio(await (await fetch(clip.url)).blob())).duration;
+    }, language);
+    // The axis covers the complete recording, including quiet edges that are
+    // removed for voice comparison. This keeps playback and pitch aligned.
+    await expect(contour.locator("svg > text").last()).toHaveText(
+      `${recordingDuration.toFixed(1)}s`,
+    );
+    await page
+      .getByRole("button", { name: "Listen to native sentence", exact: true })
+      .click();
+    await expect(contour).toBeVisible();
+    await expect(page.locator(".word-prosody")).toHaveCount(0);
+    await expect(playhead).toHaveAttribute("stroke", "#9b4b83");
+    await expect
+      .poll(async () => Number(await playhead.getAttribute("x1")))
+      .toBeGreaterThan(110);
+    await page
+      .getByRole("button", { name: "Stop sentence audio", exact: true })
+      .click();
+    await expect(playhead).toHaveAttribute("x1", "100");
+    await page
+      .getByRole("button", { name: "Pitch / tone pattern", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Listen to native sentence", exact: true })
+      .click();
+    await expect
+      .poll(async () => Number(await playhead.getAttribute("x1")))
+      .toBeGreaterThan(110);
+    await expect(
+      page.getByRole("button", {
+        name: "Listen to native sentence",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(playhead).toHaveAttribute("x1", "100");
+    await expect(contour).toBeHidden();
+    await page
+      .getByRole("button", { name: "Pitch / tone pattern", exact: true })
+      .click();
+    await expect(contour).toBeVisible();
+    await page
+      .getByRole("button", { name: "Listen to word", exact: true })
+      .click();
+    await expect(contour).toBeHidden();
+    await expect(page.locator(".word-prosody")).toBeVisible();
+    await page
+      .getByRole("button", { name: "Save and exit", exact: true })
+      .click();
+  }
 });
 
 test("session defaults can be disabled and preferences survive reload", async ({
@@ -492,7 +568,7 @@ test("session defaults can be disabled and preferences survive reload", async ({
     .uncheck();
   await page
     .getByRole("checkbox", {
-      name: "Open pitch / tone on first playback",
+      name: "Show pitch / tone during playback",
       exact: true,
     })
     .uncheck();

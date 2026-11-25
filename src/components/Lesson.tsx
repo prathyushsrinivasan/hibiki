@@ -9,6 +9,7 @@ import type { VoiceRange } from "../analysisClient";
 import wordAudio from "../word-audio.json";
 import SentencePractice from "./SentencePractice";
 import WordProsody from "./WordProsody";
+import NativePitchContour from "./NativePitchContour";
 import { usePreference } from "../preferences";
 
 export type CardAudio = {
@@ -26,6 +27,7 @@ type Props = {
   saving: boolean;
   busy: boolean;
   playing: string;
+  cursor: number;
   range: VoiceRange;
   deviceId: string;
   speed: number;
@@ -93,23 +95,22 @@ function WordCard(p: Props) {
   );
   const [showSentence, setShowSentence] = useState(false);
   const [prosodyOpen, setProsodyOpen] = useState(false);
-  const firstPlayback = useRef(false);
+  const [prosodyTarget, setProsodyTarget] = useState<"word" | "sentence">(
+    audio ? "word" : "sentence",
+  );
   const autoOpened = useRef(false);
   const cardPlaying =
     p.playing === `word:${word.id}` ||
     (clip && p.playing === `lesson:${clip.id}`);
   useEffect(() => {
-    if (cardPlaying && !firstPlayback.current) {
-      firstPlayback.current = true;
-      if (autoProsody) {
-        autoOpened.current = true;
-        setProsodyOpen(true);
-      }
+    if (cardPlaying && autoProsody) {
+      autoOpened.current = true;
+      setProsodyOpen(true);
     } else if (!cardPlaying && autoOpened.current) {
       autoOpened.current = false;
       setProsodyOpen(false);
     }
-  }, [cardPlaying, autoProsody]);
+  }, [cardPlaying, autoProsody, prosodyTarget]);
   const [recordingBusy, setRecordingBusy] = useState(false),
     [showReading, setShowReading] = useState(
       p.state.onboarding?.level === "starting",
@@ -139,7 +140,10 @@ function WordCard(p: Props) {
           <button
             className="button secondary"
             disabled={recordingBusy}
-            onClick={() => p.onWordListen(audio.url, word.id)}
+            onClick={() => {
+              setProsodyTarget("word");
+              p.onWordListen(audio.url, word.id);
+            }}
           >
             <Volume2 size={18} />
             {p.playing === `word:${word.id}`
@@ -160,7 +164,16 @@ function WordCard(p: Props) {
         >
           Pitch / tone pattern
         </button>
-        {prosodyOpen && (
+        {clip?.url && (
+          <div hidden={!prosodyOpen || prosodyTarget !== "sentence"}>
+            <NativePitchContour
+              url={clip.url}
+              range={p.range}
+              cursor={p.playing === `lesson:${clip.id}` ? p.cursor : 0}
+            />
+          </div>
+        )}
+        {prosodyOpen && prosodyTarget === "word" && (
           <WordProsody word={word} sentenceUrl={clip?.url} range={p.range} />
         )}
       </section>
@@ -174,7 +187,10 @@ function WordCard(p: Props) {
             <button
               className="button secondary"
               disabled={recordingBusy}
-              onClick={() => p.onListen(clip.id)}
+              onClick={() => {
+                setProsodyTarget("sentence");
+                p.onListen(clip.id);
+              }}
             >
               <Headphones size={18} />
               {p.playing === `lesson:${clip.id}`
@@ -308,7 +324,7 @@ function WordCard(p: Props) {
             checked={autoProsody}
             onChange={(e) => setAutoProsody(e.target.checked)}
           />{" "}
-          Open pitch / tone on first playback
+          Show pitch / tone during playback
         </label>
       </details>
       <details className="lesson-credits">

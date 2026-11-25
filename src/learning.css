@@ -1,3 +1,55 @@
+.learn-page {
+  position: relative;
+  isolation: isolate;
+}
+.learn-ambience {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 24px;
+}
+.learn-ambience i {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #adc39b26, #adc39b00 70%);
+  top: 4%;
+  left: -180px;
+  animation: learn-drift 38s ease-in-out infinite alternate;
+}
+.learn-ambience i:nth-child(2) {
+  background: radial-gradient(circle, #d8b29220, #d8b29200 70%);
+  top: 25%;
+  left: auto;
+  right: -170px;
+  animation-duration: 46s;
+  animation-delay: -17s;
+}
+.learn-ambience i:nth-child(3) {
+  top: 58%;
+  left: 35%;
+  width: 320px;
+  height: 320px;
+  animation-duration: 54s;
+  animation-delay: -29s;
+}
+@keyframes learn-drift {
+  from {
+    transform: translate3d(-15px, -24px, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(55px, 65px, 0) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn-ambience i {
+    animation: none;
+  }
+}
+
 .learning-hub,
 .lesson,
 .learning-onboarding,

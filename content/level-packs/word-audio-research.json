@@ -1,0 +1,3529 @@
+[
+  {
+    "language": "ja",
+    "word": "根拠",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "課題",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "傾向",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "矛盾",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "影響",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-えいきょう.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%88%E3%81%84%E3%81%8D%E3%82%87%E3%81%86.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%88%E3%81%84%E3%81%8D%E3%82%87%E3%81%86.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 117548,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-影響.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%BD%B1%E9%9F%BF.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%BD%B1%E9%9F%BF.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 119084,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "促す",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "損なう",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "補う",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-おぎなう.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8A%E3%81%8E%E3%81%AA%E3%81%86.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8A%E3%81%8E%E3%81%AA%E3%81%86.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 117548,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-補う.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%A3%9C%E3%81%86.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%A3%9C%E3%81%86.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 117036,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "見直す",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "伴う",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "顕著",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "妥当",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "柔軟",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-柔軟.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%9F%94%E8%BB%9F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9F%94%E8%BB%9F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 107820,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "深刻",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "慎重",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "あえて",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-あえて.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%82%E3%81%88%E3%81%A6.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%88%E3%81%A6.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 102188,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "あらかじめ",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-あらかじめ.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%82%E3%82%89%E3%81%8B%E3%81%98%E3%82%81.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%82%89%E3%81%8B%E3%81%98%E3%82%81.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 137772,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "一概に",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-いちがいに.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%84%E3%81%A1%E3%81%8C%E3%81%84%E3%81%AB.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%A1%E3%81%8C%E3%81%84%E3%81%AB.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 137516,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-一概に.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/LL-Q5287_%28jpn%29-Fukujinzuke-%E4%B8%80%E6%A6%82%E3%81%AB.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%B8%80%E6%A6%82%E3%81%AB.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 144428,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "徐々に",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "必然的に",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "概念",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "妥協",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "格差",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "真相",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "見解",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "覆す",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "培う",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "踏まえる",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "把握する",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "検証する",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "緻密",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "斬新",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "不可欠",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "厳密",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "多様",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "おのずと",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "ひいては",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "もっぱら",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "いかに",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-いかに.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%84%E3%81%8B%E3%81%AB.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%8B%E3%81%AB.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 106028,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "かろうじて",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "水",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-みず.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%BF%E3%81%9A.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BF%E3%81%9A.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 98348,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-水.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%B0%B4.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%B0%B4.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 92716,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "人",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Ja-hito.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Ja-hito.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ja-hito.ogg",
+        "author": "Tofugu and WaniKani",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "bytes": 14911,
+        "description": "Pronunciation of the Japanese word 「人」(ひと, hito, \"person\"), by a male native Japanese voice actor with Tokyo accent; professional recording.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-人.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/LL-Q5287_%28jpn%29-Fukujinzuke-%E4%BA%BA.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%BA%BA.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 63788,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "家",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-いえ.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%84%E3%81%88.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%88.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 77868,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-家.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%AE%B6.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%AE%B6.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 81708,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "学校",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Ja-gakkō.oga",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Ja-gakk%C5%8D.oga",
+        "source": "https://commons.wikimedia.org/wiki/File:Ja-gakk%C5%8D.oga",
+        "author": "Tofugu and WaniKani",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "bytes": 22703,
+        "description": "Pronunciation of the Japanese word 「学校」(がっこう, gakkō, \"school\"), by a male native Japanese voice actor with Tokyo accent; professional recording.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-がっこう.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8C%E3%81%A3%E3%81%93%E3%81%86.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8C%E3%81%A3%E3%81%93%E3%81%86.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 113964,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-学校.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%AD%A6%E6%A0%A1.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%AD%A6%E6%A0%A1.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 120108,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "本",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-ほん.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%BB%E3%82%93.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BB%E3%82%93.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 77100,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-本.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%9C%AC.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9C%AC.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 74540,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "食べる",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-たべる.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%9F%E3%81%B9%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9F%E3%81%B9%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 97580,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-食べる.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/LL-Q5287_%28jpn%29-Fukujinzuke-%E9%A3%9F%E3%81%B9%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%A3%9F%E3%81%B9%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 94764,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "飲む",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-のむ.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%AE%E3%82%80.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AE%E3%82%80.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 91692,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-飲む.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/LL-Q5287_%28jpn%29-Fukujinzuke-%E9%A3%B2%E3%82%80.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%A3%B2%E3%82%80.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 87084,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "行く",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-いく.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%84%E3%81%8F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%8F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 89900,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-行く.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%A1%8C%E3%81%8F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%A1%8C%E3%81%8F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 89132,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "来る",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-来る.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%9D%A5%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9D%A5%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 79404,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "見る",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-みる.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%BF%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BF%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 87596,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-見る.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%A6%8B%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%A6%8B%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 80684,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "大きい",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-おおきい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8A%E3%81%8A%E3%81%8D%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8A%E3%81%8A%E3%81%8D%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 111660,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-大きい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%A4%A7%E3%81%8D%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%A4%A7%E3%81%8D%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 110636,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "小さい",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-ちいさい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%A1%E3%81%84%E3%81%95%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A1%E3%81%84%E3%81%95%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 111404,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-小さい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%B0%8F%E3%81%95%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%B0%8F%E3%81%95%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 102188,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "新しい",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-あたらしい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%82%E3%81%9F%E3%82%89%E3%81%97%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%9F%E3%82%89%E3%81%97%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 127276,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-新しい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%96%B0%E3%81%97%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%96%B0%E3%81%97%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 127532,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "古い",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-ふるい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%B5%E3%82%8B%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%B5%E3%82%8B%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 88108,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-古い.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%8F%A4%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%8F%A4%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 88620,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "いい",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-いい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%84%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 75308,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "今",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-いま.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%84%E3%81%BE.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%BE.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 85036,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-今.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/LL-Q5287_%28jpn%29-Fukujinzuke-%E4%BB%8A.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%BB%8A.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 83756,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "今日",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-きょう.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8D%E3%82%87%E3%81%86.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%82%87%E3%81%86.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 77356,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-今日.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/LL-Q5287_%28jpn%29-Fukujinzuke-%E4%BB%8A%E6%97%A5.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%BB%8A%E6%97%A5.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 76076,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "明日",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-あした.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%82%E3%81%97%E3%81%9F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%97%E3%81%9F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 100652,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-明日.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%98%8E%E6%97%A5.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%98%8E%E6%97%A5.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 104492,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "とても",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-とても.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%A8%E3%81%A6%E3%82%82.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A8%E3%81%A6%E3%82%82.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 99372,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "ゆっくり",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-ゆっくり.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 111148,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "友達",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-ともだち.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%A8%E3%82%82%E3%81%A0%E3%81%A1.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%A8%E3%82%82%E3%81%A0%E3%81%A1.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 123180,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "仕事",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Ja-shigoto.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Ja-shigoto.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Ja-shigoto.ogg",
+        "author": "Tofugu and WaniKani",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "bytes": 15732,
+        "description": "Pronunciation of the Japanese word 「仕事」(しごと, shigoto, \"job\"), by a male native Japanese voice actor with Tokyo accent; professional recording.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-仕事.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/LL-Q5287_%28jpn%29-Fukujinzuke-%E4%BB%95%E4%BA%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%BB%95%E4%BA%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 111148,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "電車",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-電車.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/LL-Q5287_%28jpn%29-Fukujinzuke-%E9%9B%BB%E8%BB%8A.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%9B%BB%E8%BB%8A.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 103980,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "時間",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Ja-jikan-anglonative.oga",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Ja-jikan-anglonative.oga",
+        "source": "https://commons.wikimedia.org/wiki/File:Ja-jikan-anglonative.oga",
+        "author": "FreeMediaKid!",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "bytes": 40764,
+        "description": "Standard Japanese pronunciation of 時間 (hiragana じかん, rōmaji jikan), from a non-native speaker.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-じかん.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%98%E3%81%8B%E3%82%93.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%98%E3%81%8B%E3%82%93.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 99372,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-時間.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%99%82%E9%96%93.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%99%82%E9%96%93.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 99884,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "天気",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-天気.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%A4%A9%E6%B0%97.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%A4%A9%E6%B0%97.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 107308,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "買う",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-かう.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8B%E3%81%86.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B%E3%81%86.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 84524,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-買う.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%B2%B7%E3%81%86.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%B2%B7%E3%81%86.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 86060,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "読む",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-よむ.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%82%88%E3%82%80.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%88%E3%82%80.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 84524,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-読む.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%AA%AD%E3%82%80.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%AA%AD%E3%82%80.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 90156,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "書く",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-かく.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8B%E3%81%8F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B%E3%81%8F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 83500,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-書く.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%9B%B8%E3%81%8F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9B%B8%E3%81%8F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 86828,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "聞く",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-きく.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8D%E3%81%8F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%81%8F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 82220,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-聞く.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%81%9E%E3%81%8F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%81%9E%E3%81%8F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 88108,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "話す",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-はなす.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%AF%E3%81%AA%E3%81%99.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%AF%E3%81%AA%E3%81%99.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 109100,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-話す.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%A9%B1%E3%81%99.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%A9%B1%E3%81%99.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 103212,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "高い",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-たかい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%9F%E3%81%8B%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%9F%E3%81%8B%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 95788,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-高い.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/LL-Q5287_%28jpn%29-Fukujinzuke-%E9%AB%98%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%AB%98%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 93484,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "安い",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-安い.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%AE%89%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%AE%89%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 104492,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "暑い",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-あつい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%82%E3%81%A4%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%A4%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 100396,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-暑い.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%9A%91%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9A%91%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 96044,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "寒い",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "忙しい",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-いそがしい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%84%E3%81%9D%E3%81%8C%E3%81%97%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%9D%E3%81%8C%E3%81%97%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 130092,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-忙しい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%BF%99%E3%81%97%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%BF%99%E3%81%97%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 132652,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "いつも",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-いつも.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%84%E3%81%A4%E3%82%82.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%84%E3%81%A4%E3%82%82.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 102444,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "時々",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-時々.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%99%82%E3%80%85.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%99%82%E3%80%85.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 117292,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "もう",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-もう.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%82%82%E3%81%86.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%82%82%E3%81%86.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 81196,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "まだ",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-まだ.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%BE%E3%81%A0.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%BE%E3%81%A0.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 86316,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "一緒に",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "予定",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-予定.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/LL-Q5287_%28jpn%29-Fukujinzuke-%E4%BA%88%E5%AE%9A.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E4%BA%88%E5%AE%9A.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 113708,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "約束",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-約束.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/LL-Q5287_%28jpn%29-Fukujinzuke-%E7%B4%84%E6%9D%9F.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%B4%84%E6%9D%9F.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 130092,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "経験",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-経験.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/LL-Q5287_%28jpn%29-Fukujinzuke-%E7%B5%8C%E9%A8%93.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%B5%8C%E9%A8%93.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 109868,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "理由",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-理由.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/LL-Q5287_%28jpn%29-Fukujinzuke-%E7%90%86%E7%94%B1.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%90%86%E7%94%B1.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 103212,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "生活",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-生活.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/LL-Q5287_%28jpn%29-Fukujinzuke-%E7%94%9F%E6%B4%BB.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%94%9F%E6%B4%BB.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 116268,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "決める",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-きめる.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8D%E3%82%81%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%82%81%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 96044,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-決める.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%B1%BA%E3%82%81%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%B1%BA%E3%82%81%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 97836,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "続ける",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-続ける.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/LL-Q5287_%28jpn%29-Fukujinzuke-%E7%B6%9A%E3%81%91%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%B6%9A%E3%81%91%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 115500,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "選ぶ",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-えらぶ.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%88%E3%82%89%E3%81%B6.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%88%E3%82%89%E3%81%B6.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 95788,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-選ぶ.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/LL-Q5287_%28jpn%29-Fukujinzuke-%E9%81%B8%E3%81%B6.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%81%B8%E3%81%B6.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 99372,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "調べる",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "手伝う",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "必要",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-必要.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%BF%85%E8%A6%81.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%BF%85%E8%A6%81.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 96812,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "大切",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-大切.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%A4%A7%E5%88%87.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%A4%A7%E5%88%87.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 119596,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "簡単",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-かんたん.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8B%E3%82%93%E3%81%9F%E3%82%93.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B%E3%82%93%E3%81%9F%E3%82%93.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 106028,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-簡単.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/LL-Q5287_%28jpn%29-Fukujinzuke-%E7%B0%A1%E5%8D%98.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%B0%A1%E5%8D%98.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 106796,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "複雑",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-複雑.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%A4%87%E9%9B%91.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%A4%87%E9%9B%91.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 107308,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "自由",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-自由.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%87%AA%E7%94%B1.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%87%AA%E7%94%B1.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 101420,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "たぶん",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "きっと",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-きっと.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8D%E3%81%A3%E3%81%A8.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%81%A3%E3%81%A8.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 100396,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "最近",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-最近.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%9C%80%E8%BF%91.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9C%80%E8%BF%91.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 118316,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "例えば",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "特に",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "環境",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-環境.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/LL-Q5287_%28jpn%29-Fukujinzuke-%E7%92%B0%E5%A2%83.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%92%B0%E5%A2%83.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 114220,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "関係",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-かんけい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8B%E3%82%93%E3%81%91%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8B%E3%82%93%E3%81%91%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 117804,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-関係.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/LL-Q5287_%28jpn%29-Fukujinzuke-%E9%96%A2%E4%BF%82.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E9%96%A2%E4%BF%82.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 119852,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "責任",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-責任.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/LL-Q5287_%28jpn%29-Fukujinzuke-%E8%B2%AC%E4%BB%BB.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E8%B2%AC%E4%BB%BB.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 112940,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "習慣",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-しゅうかん.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%97%E3%82%85%E3%81%86%E3%81%8B%E3%82%93.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%97%E3%82%85%E3%81%86%E3%81%8B%E3%82%93.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 119852,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-習慣.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/LL-Q5287_%28jpn%29-Fukujinzuke-%E7%BF%92%E6%85%A3.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E7%BF%92%E6%85%A3.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 112172,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "機会",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-きかい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8D%E3%81%8B%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8D%E3%81%8B%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 72748,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-機会.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%A9%9F%E4%BC%9A.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%A9%9F%E4%BC%9A.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 74796,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "比べる",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-くらべる.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%8F%E3%82%89%E3%81%B9%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%8F%E3%82%89%E3%81%B9%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 108588,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-比べる.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%AF%94%E3%81%B9%E3%82%8B.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%AF%94%E3%81%B9%E3%82%8B.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 118828,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "認める",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "断る",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "伝える",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "防ぐ",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "適切",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "正確",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "具体的",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "積極的",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "曖昧",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-あいまい.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%82%E3%81%84%E3%81%BE%E3%81%84.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%82%E3%81%84%E3%81%BE%E3%81%84.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 111148,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      },
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-曖昧.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/LL-Q5287_%28jpn%29-Fukujinzuke-%E6%9B%96%E6%98%A7.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E6%9B%96%E6%98%A7.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 115244,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "むしろ",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "ついに",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "せっかく",
+    "candidates": []
+  },
+  {
+    "language": "ja",
+    "word": "うっかり",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-うっかり.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/LL-Q5287_%28jpn%29-Fukujinzuke-%E3%81%86%E3%81%A3%E3%81%8B%E3%82%8A.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E3%81%86%E3%81%A3%E3%81%8B%E3%82%8A.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 111148,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "ja",
+    "word": "必ずしも",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:LL-Q5287 (jpn)-Fukujinzuke-必ずしも.wav",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/LL-Q5287_%28jpn%29-Fukujinzuke-%E5%BF%85%E3%81%9A%E3%81%97%E3%82%82.wav",
+        "source": "https://commons.wikimedia.org/wiki/File:LL-Q5287_(jpn)-Fukujinzuke-%E5%BF%85%E3%81%9A%E3%81%97%E3%82%82.wav",
+        "author": "Speaker: Fukujinzuke\nRecorder: Fukujinzuke",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "bytes": 138540,
+        "description": "Audio pronunciation file from the Lingua Libre  project. ",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "依据",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "挑战",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "趋势",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "矛盾",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-máodùn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Zh-m%C3%A1od%C3%B9n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-m%C3%A1od%C3%B9n.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15455,
+        "description": "Pronunciation of \"máodùn\" (矛盾) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "影响",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-yǐngxiǎng.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Zh-y%C7%90ngxi%C7%8Eng.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-y%C7%90ngxi%C7%8Eng.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15704,
+        "description": "Pronunciation of \"yǐngxiǎng\" (影响) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "促进",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-cùjìn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Zh-c%C3%B9j%C3%ACn.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-c%C3%B9j%C3%ACn.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 16458,
+        "description": "Pronunciation of \"cùjìn\" (促进) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "损害",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "弥补",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "反思",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "伴随",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-bànsuí.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Zh-b%C3%A0nsu%C3%AD.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-b%C3%A0nsu%C3%AD.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 16701,
+        "description": "Pronunciation of \"bànsuí\" (伴随) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "显著",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "合理",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "灵活",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-línghuó.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Zh-l%C3%ADnghu%C3%B3.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-l%C3%ADnghu%C3%B3.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 16456,
+        "description": "Pronunciation of \"línghuó\" (灵活) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "严重",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-yánzhòng.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Zh-y%C3%A1nzh%C3%B2ng.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-y%C3%A1nzh%C3%B2ng.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 14563,
+        "description": "Pronunciation of \"yánzhòng\" (严重) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "谨慎",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "宁可",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "预先",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "一概",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "逐渐",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-zhújiàn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Zh-zh%C3%BAji%C3%A0n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-zh%C3%BAji%C3%A0n.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 16044,
+        "description": "Pronunciation of \"zhújiàn\" (逐渐) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "必然",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-bìrán.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Zh-b%C3%ACr%C3%A1n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-b%C3%ACr%C3%A1n.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15490,
+        "description": "Pronunciation of \"bìrán\" (必然) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "概念",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-gàiniàn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Zh-g%C3%A0ini%C3%A0n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-g%C3%A0ini%C3%A0n.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15214,
+        "description": "Pronunciation of \"gàiniàn\" (概念) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "妥协",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "差距",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "真相",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "见解",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "推翻",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "培养",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "立足",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "掌握",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-zhǎngwò.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Zh-zh%C7%8Engw%C3%B2.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-zh%C7%8Engw%C3%B2.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14644,
+        "description": "Pronunciation of \"zhǎngwò\" (掌握) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "验证",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-yànzhèng.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Zh-y%C3%A0nzh%C3%A8ng.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-y%C3%A0nzh%C3%A8ng.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 14831,
+        "description": "Pronunciation of \"yànzhèng\" (验证) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "缜密",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "新颖",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "不可或缺",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "严谨",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "多样",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "自然而然",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "进而",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "专门",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "究竟",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "勉强",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "水",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-shuǐ.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Zh-shu%C7%90.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-shu%C7%90.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14549,
+        "description": "Pronunciation of \"shuǐ\" (水) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "人",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-rén.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Zh-r%C3%A9n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-r%C3%A9n.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 13390,
+        "description": "Pronunciation of \"rén\" (人) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "家",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-jiā.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Zh-ji%C4%81.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-ji%C4%81.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 11702,
+        "description": "Pronunciation of \"jiā\" (加) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "学校",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-xuéxiào.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Zh-xu%C3%A9xi%C3%A0o.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-xu%C3%A9xi%C3%A0o.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15961,
+        "description": "Pronunciation of \"xuéxiào\" (学校) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "书",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-shū.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Zh-sh%C5%AB.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-sh%C5%AB.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 12017,
+        "description": "Pronunciation of \"shū\" (书) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "吃",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-chī.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Zh-ch%C4%AB.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-ch%C4%AB.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 12968,
+        "description": "Pronunciation of \"chī\" (吃) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "喝",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-hē.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Zh-h%C4%93.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-h%C4%93.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 11935,
+        "description": "Pronunciation of \"hē\" (喝) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "去",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-qù.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Zh-q%C3%B9.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-q%C3%B9.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 12427,
+        "description": "Pronunciation of \"qù\" (去) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "来",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-lái.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Zh-l%C3%A1i.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-l%C3%A1i.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 12710,
+        "description": "Pronunciation of \"lái\" (来) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "看",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-kàn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Zh-k%C3%A0n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-k%C3%A0n.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 11009,
+        "description": "Pronunciation of \"kàn\" (看) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "大",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-dà.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Zh-d%C3%A0.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-d%C3%A0.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 10594,
+        "description": "Pronunciation of \"dà\" (大) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "小",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-xiǎo.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Zh-xi%C7%8Eo.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-xi%C7%8Eo.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14188,
+        "description": "Pronunciation of \"xiǎo\" (小) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "新",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-xīn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Zh-x%C4%ABn.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-x%C4%ABn.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 12746,
+        "description": "Pronunciation of \"xīn\" (新) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "老",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-lǎo.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Zh-l%C7%8Eo.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-l%C7%8Eo.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14289,
+        "description": "Pronunciation of \"lǎo\" (老) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "好",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-hǎo.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Zh-h%C7%8Eo.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-h%C7%8Eo.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 13835,
+        "description": "Pronunciation of \"hǎo\" (好) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "现在",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-xiànzài.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Zh-xi%C3%A0nz%C3%A0i.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-xi%C3%A0nz%C3%A0i.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15051,
+        "description": "Pronunciation of \"xiànzài\" (现在) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "今天",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-jīntiān.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Zh-j%C4%ABnti%C4%81n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-j%C4%ABnti%C4%81n.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 19497,
+        "description": "Pronunciation of \"jīntiān\" (今天) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "明天",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-míngtiān.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Zh-m%C3%ADngti%C4%81n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-m%C3%ADngti%C4%81n.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 17584,
+        "description": "Pronunciation of \"míngtiān\" (明天) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "很",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-hěn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Zh-h%C4%9Bn.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-h%C4%9Bn.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14486,
+        "description": "Pronunciation of \"hěn\" (很) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "慢慢",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "朋友",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-péngyou.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Zh-p%C3%A9ngyou.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-p%C3%A9ngyou.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15569,
+        "description": "Pronunciation of \"péngyou\" (朋友) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "工作",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-gōngzuò.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Zh-g%C5%8Dngzu%C3%B2.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-g%C5%8Dngzu%C3%B2.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15321,
+        "description": "Pronunciation of \"gōngzuò\" (工作) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "火车",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-huǒchē.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Zh-hu%C7%92ch%C4%93.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-hu%C7%92ch%C4%93.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15532,
+        "description": "Pronunciation of \"huǒchē\" (火车) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "时间",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-shíjiān.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Zh-sh%C3%ADji%C4%81n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-sh%C3%ADji%C4%81n.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15567,
+        "description": "Pronunciation of \"shíjiān\" (时间) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "天气",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-tiānqì.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Zh-ti%C4%81nq%C3%AC.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-ti%C4%81nq%C3%AC.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14627,
+        "description": "Pronunciation of \"tiānqì\" (天气) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "买",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-mǎi.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Zh-m%C7%8Ei.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-m%C7%8Ei.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15916,
+        "description": "Pronunciation of \"mǎi\" (买) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "读",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-dú.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Zh-d%C3%BA.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-d%C3%BA.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 13291,
+        "description": "Pronunciation of \"dú\" (读) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "写",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-xiě.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Zh-xi%C4%9B.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-xi%C4%9B.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 16608,
+        "description": "Pronunciation of \"xiě\" (写) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "听",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-tīng.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Zh-t%C4%ABng.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-t%C4%ABng.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 11356,
+        "description": "Pronunciation of \"tīng\" (听) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "说",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-shuō.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Zh-shu%C5%8D.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-shu%C5%8D.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 11840,
+        "description": "Pronunciation of \"shuō\" (说) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "贵",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-guì.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Zh-gu%C3%AC.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-gu%C3%AC.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 11589,
+        "description": "Pronunciation of \"guì\" (贵) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "便宜",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-piányi.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Zh-pi%C3%A1nyi.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-pi%C3%A1nyi.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 16655,
+        "description": "Pronunciation of \"piányi\" (便宜) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "热",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-rè.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Zh-r%C3%A8.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-r%C3%A8.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 12830,
+        "description": "Pronunciation of \"rè\" (热) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "冷",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-lěng.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Zh-l%C4%9Bng.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-l%C4%9Bng.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14009,
+        "description": "Pronunciation of \"lěng\" (冷) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "忙",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-máng.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Zh-m%C3%A1ng.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-m%C3%A1ng.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 13464,
+        "description": "Pronunciation of \"máng\" (忙) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "总是",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-zǒngshì.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Zh-z%C7%92ngsh%C3%AC.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-z%C7%92ngsh%C3%AC.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15159,
+        "description": "Pronunciation of \"zǒngshì\" (总是) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "有时",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "已经",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "还",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-hái.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Zh-h%C3%A1i.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-h%C3%A1i.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 11599,
+        "description": "Pronunciation of \"hái\" (还) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "一起",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "计划",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-jìhuà.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Zh-j%C3%AChu%C3%A0.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-j%C3%AChu%C3%A0.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14436,
+        "description": "Pronunciation of \"jìhuà\" (计划) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "约定",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "经验",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-jīngyàn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Zh-j%C4%ABngy%C3%A0n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-j%C4%ABngy%C3%A0n.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15079,
+        "description": "Pronunciation of \"jīngyàn\" (经验) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "原因",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-yuányīn.oga",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Zh-yu%C3%A1ny%C4%ABn.oga",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-yu%C3%A1ny%C4%ABn.oga",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15701,
+        "description": "Pronunciation of \"yuányīn\" (原因) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "生活",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-shēnghuó.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Zh-sh%C4%93nghu%C3%B3.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-sh%C4%93nghu%C3%B3.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 17167,
+        "description": "Pronunciation of \"shēnghuó\" (生活) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "决定",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-juédìng.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Zh-ju%C3%A9d%C3%ACng.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-ju%C3%A9d%C3%ACng.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15132,
+        "description": "Pronunciation of \"juédìng\" (决定) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "继续",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-jìxù.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Zh-j%C3%ACx%C3%B9.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-j%C3%ACx%C3%B9.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15419,
+        "description": "Pronunciation of \"jìxù\" (继续) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "选择",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "调查",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-diàochá.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Zh-di%C3%A0och%C3%A1.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-di%C3%A0och%C3%A1.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 16687,
+        "description": "Pronunciation of \"diàochá\" (调查) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "帮助",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-bāngzhù.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Zh-b%C4%81ngzh%C3%B9.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-b%C4%81ngzh%C3%B9.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14566,
+        "description": "Pronunciation of \"bāngzhù\" (帮助) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "必要",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-bìyào.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Zh-b%C3%ACy%C3%A0o.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-b%C3%ACy%C3%A0o.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 14823,
+        "description": "Pronunciation of \"bìyào\" (必要) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "重要",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-zhòngyào.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Zh-zh%C3%B2ngy%C3%A0o.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-zh%C3%B2ngy%C3%A0o.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14861,
+        "description": "Pronunciation of \"zhòngyào\" (重要) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "简单",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-jiǎndān.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Zh-ji%C7%8End%C4%81n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-ji%C7%8End%C4%81n.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15893,
+        "description": "Pronunciation of \"jiǎndān\" (简单) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "复杂",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-fùzá.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Zh-f%C3%B9z%C3%A1.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-f%C3%B9z%C3%A1.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 18858,
+        "description": "Pronunciation of \"fùzá\" (复杂) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "自由",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-zìyóu.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Zh-z%C3%ACy%C3%B3u.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-z%C3%ACy%C3%B3u.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 16596,
+        "description": "Pronunciation of \"zìyóu\" (自由) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "也许",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-yěxǔ.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Zh-y%C4%9Bx%C7%94.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-y%C4%9Bx%C7%94.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15436,
+        "description": "Pronunciation of \"yěxǔ\" (也许) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "一定",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "最近",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-zuìjìn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Zh-zu%C3%ACj%C3%ACn.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-zu%C3%ACj%C3%ACn.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14191,
+        "description": "Pronunciation of \"zuìjìn\" (最近) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "比如",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "特别",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-tèbié.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Zh-t%C3%A8bi%C3%A9.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-t%C3%A8bi%C3%A9.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15527,
+        "description": "Pronunciation of \"tèbié\" (特别) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "环境",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-huánjìng.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Zh-hu%C3%A1nj%C3%ACng.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-hu%C3%A1nj%C3%ACng.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15510,
+        "description": "Pronunciation of \"huánjìng\" (环境) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "关系",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-guānxi.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Zh-gu%C4%81nxi.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-gu%C4%81nxi.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 15266,
+        "description": "Pronunciation of \"guānxi\" (关系) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "责任",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-zérèn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Zh-z%C3%A9r%C3%A8n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-z%C3%A9r%C3%A8n.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15934,
+        "description": "Pronunciation of \"zérèn\" (责任) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "习惯",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-xíguàn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Zh-x%C3%ADgu%C3%A0n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-x%C3%ADgu%C3%A0n.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 16300,
+        "description": "Pronunciation of \"xíguàn\" (习惯) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "机会",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-jīhuì.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Zh-j%C4%ABhu%C3%AC.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-j%C4%ABhu%C3%AC.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14424,
+        "description": "Pronunciation of \"jīhuì\" (机会) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "比较",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-bǐjiào.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Zh-b%C7%90ji%C3%A0o.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-b%C7%90ji%C3%A0o.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14569,
+        "description": "Pronunciation of \"bǐjiào\" (比较) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "承认",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-chéngrèn.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Zh-ch%C3%A9ngr%C3%A8n.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-ch%C3%A9ngr%C3%A8n.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15733,
+        "description": "Pronunciation of \"chéngrèn\" (承认) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "拒绝",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-jùjué.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Zh-j%C3%B9ju%C3%A9.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-j%C3%B9ju%C3%A9.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15883,
+        "description": "Pronunciation of \"jùjué\" (拒绝) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "表达",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "避免",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "合适",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-héshì.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Zh-h%C3%A9sh%C3%AC.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-h%C3%A9sh%C3%AC.ogg",
+        "author": "Wei Gao, Vion Nicolas",
+        "license": "CC BY 2.0 fr",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/deed.en",
+        "bytes": 14367,
+        "description": "Pronunciation of \"héshì\" (合适) in Chinese. Male voice. Speaker from Pekin, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "准确",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "具体",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "积极",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "模糊",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "反而",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "终于",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "特意",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-tèyì.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Zh-t%C3%A8y%C3%AC.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-t%C3%A8y%C3%AC.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 15615,
+        "description": "Pronunciation of \"tèyì\" (特意) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "word": "偶然",
+    "candidates": []
+  },
+  {
+    "language": "zh",
+    "word": "未必",
+    "candidates": [
+      {
+        "provider": "Wikimedia Commons",
+        "filename": "File:Zh-wèibì.ogg",
+        "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Zh-w%C3%A8ib%C3%AC.ogg",
+        "source": "https://commons.wikimedia.org/wiki/File:Zh-w%C3%A8ib%C3%AC.ogg",
+        "author": "Yue Tan",
+        "license": "CC BY-SA 3.0 us",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+        "bytes": 14943,
+        "description": "Pronunciation of \"wèibì\" (未必) in Chinese. Female voice. Speaker from Liaoning, China.",
+        "status": "file and licence metadata verified; native pronunciation and selected sense need listening review"
+      }
+    ]
+  }
+]

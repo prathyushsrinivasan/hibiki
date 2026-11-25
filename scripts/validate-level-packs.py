@@ -1,0 +1,81 @@
+"""Check draft curriculum completeness, provenance fields and inventory hashes."""
+import hashlib
+import json
+import pathlib
+import urllib.parse
+import argparse
+import unicodedata
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = ROOT / "content/level-packs"
+
+
+def https_url(value):
+    parsed = urllib.parse.urlparse(value)
+    return parsed.scheme == "https" and bool(parsed.netloc)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--require-audio", action="store_true")
+    args = parser.parse_args()
+    manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+    expected = {lang + "-" + level for lang in ("ja", "zh") for level in ("beginner-1", "beginner-2", "intermediate-1", "intermediate-2", "advanced-1", "advanced-2")}
+    assert {p["id"] for p in manifest["packs"]} == expected
+    assert len(manifest["packs"]) == 12
+    ids, sentences = set(), {"ja": set(), "zh": set()}
+    word_audio = example_audio = prepared_audio = 0
+    audio_hashes = {"word": set(), "sentence": set()}
+    for inventory in manifest["packs"]:
+        path = OUT / inventory["path"]
+        assert path.resolve().parent == OUT.resolve()
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == inventory["sha256"], path
+        pack = json.loads(path.read_text(encoding="utf-8"))
+        assert pack["id"] == inventory["id"] and len(pack["entries"]) == inventory["wordCount"] == 20
+        assert "draft" in pack["status"]
+        assert (OUT / (pack["id"] + ".csv")).is_file()
+        for word in pack["entries"]:
+            assert word["id"] not in ids, word["id"]
+            ids.add(word["id"])
+            assert all(word[key] for key in ("text", "reading", "meaning", "partOfSpeech", "dictionaryId", "dictionarySource", "dictionaryLicense", "recordingBrief", "releaseBlockers")), word["text"]
+            assert word["language"] == pack["language"]
+            example = word["example"]
+            assert all(example[key] for key in ("text", "reading", "meaning", "source", "reviewStatus")), word["text"]
+            normalized = "".join(c for c in unicodedata.normalize("NFKC", example["text"]) if not unicodedata.category(c).startswith(("P", "Z")) and not c.isspace())
+            assert normalized not in sentences[word["language"]], word["text"]
+            sentences[word["language"]].add(normalized)
+            assert word["wordAudio"] and example["audio"], "Recording source missing: " + word["text"]
+            for kind, audio in (("word", word["wordAudio"]), ("sentence", example["audio"])):
+                if audio:
+                    assert all(audio[key] for key in ("author", "source", "license", "status")), word["text"]
+                    assert https_url(audio["downloadUrl"]), word["text"]
+                    assert audio.get("voiceType") == "human", word["text"]
+                    assert not any(token in audio["status"] for token in ("not recorded", "commission", "needs sourcing")), word["text"]
+                    if audio.get("localPath"):
+                        assert audio.get("placeholder") is False, word["text"]
+                        local = (OUT / audio["localPath"]).resolve()
+                        assert local.is_relative_to(OUT.resolve()) and local.is_file(), word["text"]
+                        assert hashlib.sha256(local.read_bytes()).hexdigest() == audio["preparedSha256"], word["text"]
+                        assert audio["pcmSha256"] not in audio_hashes[kind], "Duplicate recording: " + word["text"]
+                        audio_hashes[kind].add(audio["pcmSha256"])
+                        assert audio["duration"] > 0.12
+                        prepared_audio += 1
+                    elif args.require_audio:
+                        raise AssertionError("Prepared recording missing: " + word["text"] + " " + kind)
+                    else:
+                        assert audio.get("placeholder") is True and audio.get("preparationNote"), "Unfinished audio must be an explicit placeholder: " + word["text"]
+            word_audio += bool(word["wordAudio"])
+            example_audio += bool(example["audio"])
+        assert inventory["wordAudioSources"] == sum(bool(w["wordAudio"]) for w in pack["entries"])
+        assert inventory["exampleAudioSources"] == sum(bool(w["example"]["audio"]) for w in pack["entries"])
+    assert len(ids) == 240
+    assert (OUT / "hibiki-level-packs.xlsx").is_file()
+    assert word_audio == example_audio == 240
+    placeholders = json.loads((OUT / "placeholders.json").read_text(encoding="utf-8"))
+    assert placeholders["count"] == len(placeholders["items"]) == 480 - prepared_audio
+    print(f"Validated 12 packs, 240 distinct words/examples, 240 human word recording sources and 240 human sentence recording sources.")
+    print(f"Recording source gaps: 0. Prepared audio verified: {prepared_audio}/480. Native editorial/listening review remains separate from source and file verification.")
+
+
+if __name__ == "__main__":
+    main()

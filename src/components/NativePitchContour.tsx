@@ -8,9 +8,11 @@ import PitchChart from "./PitchChart";
 export default function NativePitchContour({
   url,
   range,
+  cursor = 0,
 }: {
   url: string;
   range: VoiceRange;
+  cursor?: number;
 }) {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [error, setError] = useState("");
@@ -33,7 +35,18 @@ export default function NativePitchContour({
           range,
           controller.signal,
         );
-        if (!controller.signal.aborted) setAnalysis(result);
+        if (!controller.signal.aborted)
+          setAnalysis({
+            ...result,
+            // Comparison analysis trims quiet edges. Restore the recording's
+            // timeline so the playhead stays aligned through those pauses.
+            points: result.points.map((point) => ({
+              ...point,
+              t: point.t + (result.offset ?? 0),
+            })),
+            duration: buffer.duration,
+            offset: 0,
+          });
       } catch (error) {
         if (!controller.signal.aborted)
           setError(
@@ -54,8 +67,10 @@ export default function NativePitchContour({
           attempt={null}
           live={[]}
           absolute={false}
-          cursor={0}
-          normalized
+          cursor={cursor}
+          showCursor
+          cursorColor="#9b4b83"
+          referenceLabel="Native sentence"
         />
       ) : (
         <p role="status">{error || "Preparing the pitch contour…"}</p>
