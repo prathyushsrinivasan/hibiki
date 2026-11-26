@@ -1,5 +1,6 @@
 import { words } from "./curriculum.ts";
 import { bundledClips, audioManifest } from "./bundledAudio.ts";
+import { optionalPacks } from "./optionalContent.ts";
 
 type Candidate = { id: string; clipId: string; exampleClipId?: string };
 type Example = { id: string; language: string; text: string; url: string };
@@ -40,3 +41,6 @@ export const wordExampleById = assignWordExamples(
   bundledClips,
   audioManifest,
 );
+for (const pack of optionalPacks)
+  for (const entry of pack.entries)
+    wordExampleById.set(entry.word.id, entry.clip.id);

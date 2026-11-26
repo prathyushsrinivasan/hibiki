@@ -1,8 +1,17 @@
 import frequencyPack from "./frequencyPack.ts";
 import cardExamples from "./card-examples.json" with { type: "json" };
 import { additions, mixedSets, teachingParts } from "./mixedVocabulary.ts";
+import {
+  optionalWords,
+  optionalSets,
+  optionalExpressions,
+  isWordAvailable,
+  isSetAvailable,
+  canonicalWordId,
+} from "./optionalContent.ts";
 export type LearningLanguage = "ja" | "zh";
 export type Word = {
+  packId?: string;
   id: string;
   language: LearningLanguage;
   text: string;
@@ -29,6 +38,7 @@ export type Expression = {
   usage: string;
 };
 export type WordSet = {
+  packId?: string;
   id: string;
   language: LearningLanguage;
   title: string;
@@ -421,8 +431,40 @@ for (const replacement of cardExamples.assignments) {
   });
 }
 
-export const wordById = new Map(words.map((word) => [word.id, word]));
-export const expressionById = new Map(
-  expressions.map((expression) => [expression.id, expression]),
+export const wordById = new Map(
+  [...words, ...optionalWords].map((word) => [word.id, word]),
 );
-export const setById = new Map(wordSets.map((set) => [set.id, set]));
+export const expressionById = new Map(
+  [...expressions, ...optionalExpressions].map((expression) => [
+    expression.id,
+    expression,
+  ]),
+);
+export const setById = new Map(
+  [...wordSets, ...optionalSets].map((set) => [set.id, set]),
+);
+export function availableWords() {
+  const installed = optionalWords.filter(isWordAvailable);
+  const replacements = new Set(
+    installed.map((word) => canonicalWordId(word.id)),
+  );
+  return [...words.filter((word) => !replacements.has(word.id)), ...installed];
+}
+export const availableSets = () => [
+  ...wordSets,
+  ...optionalSets.filter(isSetAvailable).map((set) => {
+    const wordIds = set.wordIds.filter((id) =>
+      isWordAvailable(wordById.get(id)!),
+    );
+    return {
+      ...set,
+      wordIds,
+      description: `${wordIds.length} words with separate human word and complete sentence recordings.`,
+      expressionIds: set.expressionIds.filter((id) =>
+        expressionById
+          .get(id)!
+          .wordIds.every((wordId) => isWordAvailable(wordById.get(wordId)!)),
+      ),
+    };
+  }),
+];

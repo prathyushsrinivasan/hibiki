@@ -5,6 +5,7 @@
 @import "./learning.css";
 @import "./cards.css";
 @import "./compact.css";
+@import "./lesson-flow.css";
 
 html[data-native] body {
   padding-top: env(safe-area-inset-top);

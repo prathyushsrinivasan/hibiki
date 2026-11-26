@@ -157,11 +157,6 @@ export default function SentencePractice(p: Props) {
   }
   return (
     <section className="sentence-practice" aria-label="Repeat and compare">
-      <div className="card-step-title">
-        <span>03</span>
-        <h3>Repeat the sentence.</h3>
-      </div>
-      <p>Optional: repeat, then compare your pitch and pace.</p>
       <div className="inline-record-controls">
         <button
           className={`button ${recorder.recordState === "recording" ? "stop-button" : "primary"}`}
@@ -191,8 +186,12 @@ export default function SentencePractice(p: Props) {
                     ? "Repeat again"
                     : "Repeat sentence"}
         </button>
-        <label className="button secondary file-button">
-          <Upload size={16} /> Import a recording
+        <label
+          className="button secondary file-button"
+          title="Import a recording"
+        >
+          <Upload size={18} />
+          <span className="sr-only">Import a recording</span>
           <input
             aria-label="Import a sentence recording"
             type="file"

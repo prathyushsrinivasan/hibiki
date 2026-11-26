@@ -1,0 +1,72 @@
+.pack-manager {
+  margin: 0 0 24px;
+  padding: 18px;
+  border: 1px solid var(--line, #dce3dc);
+  border-radius: 16px;
+  background: var(--card, #fff);
+}
+.pack-manager > summary {
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.pack-manager p {
+  line-height: 1.6;
+}
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 14px;
+}
+.pack-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line, #dce3dc);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pack-card h3,
+.pack-card p {
+  margin: 0;
+}
+.pack-card .button {
+  white-space: normal;
+  min-height: 44px;
+}
+.pack-card details summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pack-file {
+  display: block;
+  font-size: 13px;
+}
+.pack-file input {
+  display: block;
+  max-width: 100%;
+  margin-top: 8px;
+}
+.pack-progress progress {
+  width: 100%;
+  accent-color: #386b56;
+}
+.pack-progress {
+  display: grid;
+  gap: 8px;
+}
+.pack-installed {
+  color: #315e47;
+  font-size: 13px;
+}
+.pack-error {
+  color: #9e352c;
+}
+.pack-remove {
+  display: grid;
+  gap: 8px;
+}

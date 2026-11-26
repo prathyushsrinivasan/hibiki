@@ -1,5 +1,11 @@
 # App size
 
+November 26 optional-pack integration: the production web shell is approximately
+20.67 MiB, including metadata for optional packs. Optional audio stays outside
+the shell and APK: 8.25 MiB for all AAC editions, or 39.23 MiB for the WAV
+compatibility editions. The app downloads only the chosen edition of each pack.
+The per-build report remains authoritative; figures below describe earlier builds.
+
 November 25 audio completion: 77 new complete sentence recordings bring the
 offline web bundle to 21,091,273 bytes (20.11 MiB). Audio totals 20,057,850 bytes
 (19.13 MiB) across 269 WAVs, including the original 16 isolated word recordings.

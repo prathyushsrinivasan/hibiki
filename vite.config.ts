@@ -7,6 +7,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.endsWith("/src/frequency-pack.json")) return "frequency-pack";
+          if (id.endsWith("/src/optional-pack-catalogue.json")) return "optional-pack-catalogue";
         },
       },
     },

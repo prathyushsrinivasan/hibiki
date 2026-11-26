@@ -1,27 +1,29 @@
 # Six vocabulary levels
 
-Prepared November 25, 2026. These packs stay **outside the app bundle**. They do
-not add vocabulary, downloads, or audio to the installed app.
+Updated November 26, 2026. All twelve packs are integrated as **optional downloads**
+in Words. The application ships their catalogue and learning identities; the 960
+recordings download only when a user chooses a pack. Installed packs work offline.
+See [the integration guide](../../OPTIONAL_PACKS.md) for installation and hosting.
 
 Open [hibiki-level-packs.xlsx](hibiki-level-packs.xlsx) for twelve sheets: six
-levels each for Japanese and Mandarin, with 20 words per level (240 total).
+levels each for Japanese and Mandarin, with 40 words per level (480 total).
 Each level mixes nouns, verbs, adjectives, and adverbs/modifiers. Temporal nouns
 used adverbially are labelled separately. Levels are editorial, not certified
 JLPT/HSK mappings.
 
 ## Current completion and review
 
-All **240 isolated-word and 240 sentence recording sources** are referenced,
+All **480 isolated-word and 480 sentence recording sources** are referenced,
 with source URLs, authors, licences, transcripts, and archive/excerpt information
-where needed. All 480 local clips are now prepared and file-verified.
+where needed. All 960 local clips are prepared and file-verified for release.
 
 | Audio | Prepared and file-verified | Explicit placeholders |
 |---|---:|---:|
-| Isolated words | 240 | 0 |
-| Complete sentences | 240 | 0 |
-| Total | 480 | 0 |
+| Isolated words | 480 | 0 |
+| Complete sentences | 480 | 0 |
+| Total | 960 | 0 |
 
-The previous handoff contained 116 explicit placeholders: 79 isolated words and
+The earlier 20-word-pack handoff contained 116 explicit placeholders: 79 isolated words and
 37 sentences. Those recordings are now prepared from the retained human sources,
 and [placeholders.json](placeholders.json) is empty. No vocabulary or examples
 were replaced during this continuation. Future missing, corrupt, or changed
@@ -29,12 +31,12 @@ recordings are exported as `placeholder: true`, with no local playback path and
 a preparation note. A future importer must keep such entries unavailable until
 their actual recordings are prepared and verified.
 
-Prepared AAC files are under `audio/` (8,501,320 bytes; 8.11 MiB total), with duration,
+Prepared AAC files are under `audio/`, with exact byte counts in the manifest, duration,
 signal checks, source/prepared hashes, and local paths in the validation ledgers.
 Checks establish decoding, duration, and signal presence; they do not certify
 native pronunciation, exact acoustic alignment, reading aids, or translation
-quality. All 480 prepared AAC files also pass an independent decode/signal check,
-with source duration preserved within 43 ms. Strict `--require-audio` validation
+quality. The release validates prepared recordings against their source and audio hashes;
+complete source durations are preserved. Strict `--require-audio` validation
 passes. Native editorial/listening review remains outstanding for the packs.
 
 ## Content and changes
@@ -42,8 +44,30 @@ passes. Native editorial/listening review remains outstanding for the packs.
 JSON/CSV exports contain stable lexical IDs, word readings/meanings, teaching
 parts of speech, complete examples with readings/translations, and separate
 word/sentence provenance. Mandarin entries include numeric pinyin and tones.
-Word IDs do not depend on level; existing app IDs still need an alias map if
-packs are integrated later.
+Word IDs do not depend on level. The generated app catalogue maps overlapping
+words to their existing learning identities, sharing recall without deleting or
+rewriting saved events. With every pack installed, 57 overlaps share reviews and
+the vocabulary browser shows 655 distinct available words;
+all 480 pack entries retain their own examples and audio.
+
+Five Japanese examples were corrected during text review: 人 now uses the reading
+ひと, 家 refers to a house, 本 refers to a book, 聞く means listening, and いつも
+means always/as usual. Intermediate and advanced complete sentences are retained,
+including longer intermediate and advanced examples. These corrections and file
+checks do not substitute for native listening review.
+
+In the earlier 1.0.1 release, fourteen sentences were replaced to avoid sharing examples with
+other bundled words. The expanded installed vocabulary also has unique sentence
+ownership. A PCM WAV compatibility edition is prepared for each level; the app
+selects it only when its AAC decoding probe fails. These optional containers live
+under `compatibility/` and remain outside both the app shell and APK.
+
+Version 1.1.0 adds 20 entries to every pack, retaining each original entry's order,
+identity, reading, meaning, example, and recording. The additions are recorded in
+`expansion-selections.json`, `expansion-glosses.json`, and `expansion-examples.json`.
+Existing 20-word installations remain usable until an explicit update succeeds;
+uninstalled additional words stay out of lessons. See `release.json` for the
+archive version, entry count, and bounded maximum installation size.
 
 The user authorized replacements only for recording gaps. The 54 replacements
 are recorded in [recording-gap-replacements.json](recording-gap-replacements.json);

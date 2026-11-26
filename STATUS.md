@@ -1,5 +1,86 @@
 # Done and remaining
 
+November 26 optional-pack expansion: all twelve Japanese/Mandarin sets now have
+40 entries, giving 480 entries and 960 separate human word/sentence recordings.
+The original 20 entries in each set retain their order, IDs, readings, meanings,
+examples, and recordings. Fifty-seven overlaps share existing recall identities;
+installing every pack gives 655 distinct words, with the 232 bundled words
+unchanged. Existing 20-word installations remain usable until an explicit update
+succeeds, and only their installed words can enter lessons. Updates preserve
+saved reviews and paused sessions.
+
+The 1.1.0 preview is published in the public content repository at immutable tag
+[`packs-v1.1.0`](https://github.com/prathyushsrinivasan/hibiki-content/releases/tag/packs-v1.1.0),
+commit `caa5e1c`, with 24 AAC/WAV archives plus the catalogue and notice as release
+assets. Older tags and archives remain unchanged. The twelve AAC packs total
+17,396,810 bytes; WAV editions total 82,614,522 bytes. The largest archive is
+12,352,184 bytes, within the 16 MiB bound. The production app shell is 21.21 MiB
+and still includes no optional audio. The updated app catalogue is required to
+offer these 40-word downloads.
+
+Validation passed: 46 unit/audio/content tests, 11 preparation regression tests,
+strict verification of all 960 recordings, TypeScript, production build,
+formatting, and all 15 pack browser tests across Chromium, mobile WebKit, and
+production offline mode. Browser coverage includes the new words, 20-to-40-word
+updates, failed updates, cancellation, removal/reinstall, review preservation,
+and cross-tab refresh. A real production-app GitHub download also passed,
+followed by offline reload, word/sentence playback, and saving a rating.
+All 24 hosted archives and the live catalogue were fetched anonymously and
+verified against their pinned sizes, full recording indexes, hashes, and CORS
+headers after publication.
+These remain preview packs pending native editorial/listening review and
+physical-phone acceptance checks.
+
+The earlier integration record follows.
+
+November 26 optional-pack integration: all twelve 20-entry Japanese/Mandarin
+packs are available in Words as optional downloads and file installs. The app
+ships metadata only; installed media persists separately and works offline.
+Downloads have progress, cancellation, retry, pinned file/hash checks, and atomic
+installation/update/removal. Failed updates retain the working installed edition.
+Review history and personal recordings survive removal and reinstall; restored
+sessions wait for missing packs. Other tabs refresh pack availability without
+restarting the tab performing an install.
+
+The 240 pack entries and all 480 human recordings are prepared. Thirty-three
+overlaps share existing recall identities, giving 439 distinct words when all
+packs are installed. Five Japanese sense/reading mismatches and fourteen examples
+shared with other bundled words were corrected. All 439 installed word cards
+have distinct sentence text. Intermediate/advanced complete examples are retained,
+including audio up to 17.58 seconds.
+
+Public content hosting is separate from the private app source:
+`prathyushsrinivasan/hibiki-content`, immutable tag `packs-v1.0.1`. Twelve AAC
+archives total 8.25 MiB. Browsers whose real AAC decoding probe fails automatically
+select optional PCM WAV editions (39.23 MiB across all twelve). Neither edition
+is included in the app shell or APK. Source attribution and individual terms are
+retained. These are preview packs: native listening/editorial review and the
+physical-phone acceptance checks remain pending.
+
+Validation: 42 unit/audio/content checks, 11 preparation regression checks, strict
+480/480 audio validation, TypeScript, production build, formatting, and whitespace
+checks passed. Browser validation combined the existing suite with focused
+reruns: storage initialization passed after correction, and all twelve new pack
+scenarios passed across Chromium, WebKit phone emulation, and production offline
+mode, including a focused WebKit rerun. Coverage includes installing every pack,
+long-sentence comparison, failed version updates, retry, cancellation, removal,
+reinstall, recall preservation, and synchronization with another tab. The Windows
+WebKit build lacks Web Audio, so its PCM decoding/comparison and storage checks
+do not certify installed audio playback on physical Safari.
+
+All 24 published AAC/WAV archives were downloaded anonymously and independently
+checked against their expected hashes, file indexes, and CORS response headers.
+The production app also passed a real GitHub download followed by offline
+restart, complete-sentence decoding, and playback. The public preview release is
+https://github.com/prathyushsrinivasan/hibiki-content/releases/tag/packs-v1.0.1
+with 26 assets (24 audio archives, catalogue, and notices).
+
+Android 1.1.0 (versionCode 2): debug compilation and lint passed. The signed debug
+APK is 24,767,768 bytes (23.62 MiB). All 309 packaged production files match the
+final `dist/` bytes, all 269 bundled WAVs remain included, and optional archives
+are excluded. APK SHA-256:
+`097fbfcda02bf51887c17c601cde24035d8c12a20766b112fb531ec379e7884c`.
+
 November 25 optional-pack continuation after pulling `e62772f`: completed the
 remaining 79 isolated words and 37 sentences. All 240 isolated words and 240
 sentences are now prepared and file-verified (480/480 total), with no audio

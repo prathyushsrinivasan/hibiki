@@ -13,15 +13,28 @@ import {
 export default function WordProsody({
   word,
   sentenceUrl,
+  wordUrl,
+  cursor = 0,
   range = "wide",
 }: {
   word: Word;
   sentenceUrl?: string;
+  wordUrl?: string;
+  cursor?: number;
   range?: VoiceRange;
 }) {
   if (word.language === "ja") {
     const pattern = japaneseAccents[word.id];
     if (!pattern) {
+      if (wordUrl)
+        return (
+          <NativePitchContour
+            url={wordUrl}
+            range={range}
+            cursor={cursor}
+            label="Native word"
+          />
+        );
       if (sentenceUrl)
         return <NativePitchContour url={sentenceUrl} range={range} />;
       return (

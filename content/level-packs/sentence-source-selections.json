@@ -1,184 +1,914 @@
 {
   "ja": {
-    "古い": ["fleurs", 749],
-    "安い": ["kokoro", "eijitsu-syohin-by-soseki-natsume-00900", "Ibuka judged that it must be inexpensive."],
-    "忙しい": ["kokoro", "kokoro-by-soseki-natsume-02424", "My older brother had a busy job. My younger sister was pregnant."],
-    "時々": ["kokoro", "garasudono-uchi-by-natsume-soseki-00010", "But my mind sometimes works."],
-    "約束": ["kokoro", "kokoro-by-soseki-natsume-03218", "This was an agreement made before I left for Tokyo."],
-    "生活": ["fleurs", 1610],
-    "決める": ["fleurs", 1010],
-    "続ける": ["kokoro", "gan-by-ogai-mori-00140", "Then they went on talking and laughing."],
-    "選ぶ": ["fleurs", 332],
-    "大切": ["kokoro", "garasudono-uchi-by-natsume-soseki-00310", "She lamented that doing so would gradually wear away this precious memory."],
-    "簡単": ["kokoro", "meian-by-soseki-natsume-08755", "The wording of the letter was, of course, simple."],
-    "複雑": ["kokoro", "meian-by-soseki-natsume-10957", "But the natural course of events was a little more complicated."],
-    "たぶん": ["kokoro", "gan-by-ogai-mori-02516", "He was probably concerned about the wild goose."],
-    "例えば": ["fleurs", 1063],
-    "特に": ["fleurs", 1034],
-    "環境": ["fleurs", 505],
-    "習慣": ["kokoro", "kokoro-by-soseki-natsume-05856", "We had a habit of getting up before seven."],
-    "機会": ["kokoro", "kokoro-by-soseki-natsume-05546", "I waited quietly for an opportunity."],
-    "比べる": ["fleurs", 609],
-    "断る": ["kokoro", "meian-by-soseki-natsume-09201", "Even so, refusing was even more difficult."],
-    "伝える": ["kokoro", "meian-by-soseki-natsume-05597", "And so the misunderstanding was passed on to Kyoto unchanged."],
-    "防ぐ": ["kokoro", "umareizuru-nayami-by-takeo-arishima-00793", "The aim was to do whatever possible to prevent the boat from capsizing."],
-    "適当": ["kokoro", "kusamakura-by-soseki-natsume-00071", "Rather than saying I was walking along a road, it would be more appropriate to say I was crossing a riverbed."],
-    "正確": ["fleurs", 1884],
-    "大胆": ["kokoro", "kokoro-by-soseki-natsume-04078", "Bold as he was, he said yes."],
-    "敏感": ["kokoro", "umareizuru-nayami-by-takeo-arishima-00818", "At the same time, they turned around, bracing with the alertness of a wild animal."],
-    "曖昧": ["fleurs", 93],
-    "むしろ": ["kokoro", "meian-by-soseki-natsume-05323", "But deep down, it was rather the opposite."],
-    "一旦": ["kokoro", "meian-by-soseki-natsume-09641", "Kobayashi himself set out again after first suffering a setback."],
-    "せっかく": ["kokoro", "kokoro-by-soseki-natsume-00030", "After making the effort to come, I was left alone."],
-    "うっかり": ["kokoro", "meian-by-soseki-natsume-03567", "I don't know. Asking me something so sudden! Auntie, a scatterbrain like me wouldn't know, but I'm sure Onobu would."],
-    "必ずしも": ["fleurs", 1731],
-    "根拠": ["fleurs", 637],
-    "課題": ["fleurs", 170],
-    "傾向": ["fleurs", 1503],
-    "矛盾": ["kokoro", "meian-by-soseki-natsume-05483", "She felt irritated by this contradiction."],
-    "促す": ["kokoro", "kokoro-by-soseki-natsume-00141", "After a while, Sensei shifted his posture as if rising in the sea and urged me, 'Shall we go back now?'"],
-    "損なう": ["fleurs", 1468],
-    "補う": ["kokoro", "meian-by-soseki-natsume-00348", "Even if his father was not wealthy, he was not so hard up that he could not pay a little each month to make up the young couple's living expenses."],
-    "見直す": ["fleurs", 453],
-    "伴う": ["fleurs", 204],
-    "甚大": ["fleurs", 1280],
-    "明白": ["kokoro", "botchan-by-soseki-natsume-2-01495", "With something this obvious, the principal should deal with it at once. What a lack of decisiveness."],
-    "柔軟": ["kokoro", "meian-by-soseki-natsume-03760", "From Onobu's point of view, her sense of superiority after living under the same roof for so long had gradually shaped this pliable cousin that way."],
-    "深刻": ["kokoro", "nowaki-by-soseki-natsume-01603", "Two utterly selfish good people were engaged in a serious game in a beautifully decorated room."],
-    "慎重": ["fleurs", 952],
-    "あえて": ["kokoro", "kokoro-by-soseki-natsume-06040", "There could be no calculation of gain or loss in my deliberately refraining from doing that."],
-    "あらかじめ": ["kokoro", "kokoro-by-soseki-natsume-01866", "I had drawn up a schedule in advance for my return home, so I also had to obtain the books needed to carry it out."],
-    "極めて": ["kokoro", "eijitsu-syohin-by-soseki-natsume-00689", "Yet for all its vastness, the sea was extremely calm."],
-    "徐々": ["fleurs", 201],
-    "到底": ["kokoro", "botchan-by-soseki-natsume-2-02950", "He is not the sort of fellow one could ever beat in a battle of wits."],
-    "概念": ["fleurs", 1147],
-    "妥協": ["kokoro", "meian-by-soseki-natsume-09179", "He had moved a step closer to the point that would satisfy him. He explicitly used the word compromise."],
-    "体系": ["fleurs", 972],
-    "真理": ["kokoro", "meian-by-soseki-natsume-03769", "For her, those words ultimately became an eternal truth."],
-    "解釈": ["kokoro", "meian-by-soseki-natsume-07071", "And it could always be interpreted in two different ways."],
-    "欺く": ["kokoro", "gan-by-ogai-mori-02634", "Sure enough, my imagination had not deceived me."],
-    "償う": ["kokoro", "nowaki-by-soseki-natsume-01787", "It is no different from taking on new debt every month for the purpose of repaying debt."],
-    "遮る": ["kokoro", "kokoro-by-soseki-natsume-00067", "Between the two of us, many dark heads moved about, blocking the view."],
-    "悟る": ["kokoro", "meian-by-soseki-natsume-08980", "But he could not grasp its meaning."],
-    "検証する": ["fleurs", 1148],
-    "巧妙": ["kokoro", "botchan-by-soseki-natsume-2-02556", "The scheme itself is remarkably clever, but its execution is remarkably clumsy."],
-    "斬新": ["kokoro", "eijitsu-syohin-by-soseki-natsume-00031", "For me, who knew nothing about the musical accompaniment, it was troublesome, but it also held the appeal of novelty. I agreed to sing."],
-    "不可欠": ["fleurs", 657],
-    "克明": ["kokoro", "meian-by-soseki-natsume-09468", "To be frank, he did not want to show Kobayashi how scrupulously he observed his obligations."],
-    "固有": ["kokoro", "kusamakura-by-soseki-natsume-02846", "But if the main aim is to depict Japanese landscapes, we too must bring out the atmosphere and colors unique to Japan."],
-    "自ずから": ["kokoro", "kusamakura-by-soseki-natsume-00781", "The ripples of the tatami naturally carry the vision back."],
-    "即ち": ["kokoro", "gan-by-ogai-mori-02596", "That is, a road from the south through the cutting and one from the north through Muenzaka; these two form a circle with its center in the Iwasaki estate."],
-    "もっぱら": ["kokoro", "kusamakura-by-soseki-natsume-02677", "Pure whiteness seems deliberately designed to capture people's eyes. The color of magnolia is not like that."],
-    "いかに": ["kokoro", "botchan-by-soseki-natsume-2-03048", "Even the Tenchu party would get bored just like anyone else."],
-    "現に": ["kokoro", "kokoro-by-soseki-natsume-03437", "Wasn't I in fact excited?"]
+    "古い": [
+      "fleurs",
+      749
+    ],
+    "安い": [
+      "kokoro",
+      "eijitsu-syohin-by-soseki-natsume-00900",
+      "Ibuka judged that it must be inexpensive."
+    ],
+    "忙しい": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-02424",
+      "My older brother had a busy job. My younger sister was pregnant."
+    ],
+    "時々": [
+      "kokoro",
+      "garasudono-uchi-by-natsume-soseki-00010",
+      "But my mind sometimes works."
+    ],
+    "約束": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-03218",
+      "This was an agreement made before I left for Tokyo."
+    ],
+    "生活": [
+      "fleurs",
+      1610
+    ],
+    "決める": [
+      "fleurs",
+      1010
+    ],
+    "続ける": [
+      "kokoro",
+      "gan-by-ogai-mori-00140",
+      "Then they went on talking and laughing."
+    ],
+    "選ぶ": [
+      "fleurs",
+      332
+    ],
+    "大切": [
+      "kokoro",
+      "garasudono-uchi-by-natsume-soseki-00310",
+      "She lamented that doing so would gradually wear away this precious memory."
+    ],
+    "簡単": [
+      "kokoro",
+      "meian-by-soseki-natsume-08755",
+      "The wording of the letter was, of course, simple."
+    ],
+    "複雑": [
+      "kokoro",
+      "meian-by-soseki-natsume-10957",
+      "But the natural course of events was a little more complicated."
+    ],
+    "たぶん": [
+      "kokoro",
+      "gan-by-ogai-mori-02516",
+      "He was probably concerned about the wild goose."
+    ],
+    "例えば": [
+      "fleurs",
+      1063
+    ],
+    "特に": [
+      "fleurs",
+      1034
+    ],
+    "環境": [
+      "fleurs",
+      505
+    ],
+    "習慣": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-05856",
+      "We had a habit of getting up before seven."
+    ],
+    "機会": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-05546",
+      "I waited quietly for an opportunity."
+    ],
+    "比べる": [
+      "fleurs",
+      609
+    ],
+    "断る": [
+      "kokoro",
+      "meian-by-soseki-natsume-09201",
+      "Even so, refusing was even more difficult."
+    ],
+    "伝える": [
+      "kokoro",
+      "meian-by-soseki-natsume-05597",
+      "And so the misunderstanding was passed on to Kyoto unchanged."
+    ],
+    "防ぐ": [
+      "kokoro",
+      "umareizuru-nayami-by-takeo-arishima-00793",
+      "The aim was to do whatever possible to prevent the boat from capsizing."
+    ],
+    "適当": [
+      "kokoro",
+      "kusamakura-by-soseki-natsume-00071",
+      "Rather than saying I was walking along a road, it would be more appropriate to say I was crossing a riverbed."
+    ],
+    "正確": [
+      "fleurs",
+      1884
+    ],
+    "大胆": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-04078",
+      "Bold as he was, he said yes."
+    ],
+    "敏感": [
+      "kokoro",
+      "umareizuru-nayami-by-takeo-arishima-00818",
+      "At the same time, they turned around, bracing with the alertness of a wild animal."
+    ],
+    "曖昧": [
+      "fleurs",
+      93
+    ],
+    "むしろ": [
+      "kokoro",
+      "meian-by-soseki-natsume-05323",
+      "But deep down, it was rather the opposite."
+    ],
+    "一旦": [
+      "kokoro",
+      "meian-by-soseki-natsume-09641",
+      "Kobayashi himself set out again after first suffering a setback."
+    ],
+    "せっかく": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-00030",
+      "After making the effort to come, I was left alone."
+    ],
+    "うっかり": [
+      "kokoro",
+      "meian-by-soseki-natsume-03567",
+      "I don't know. Asking me something so sudden! Auntie, a scatterbrain like me wouldn't know, but I'm sure Onobu would."
+    ],
+    "必ずしも": [
+      "fleurs",
+      1731
+    ],
+    "根拠": [
+      "fleurs",
+      637
+    ],
+    "課題": [
+      "fleurs",
+      170
+    ],
+    "傾向": [
+      "fleurs",
+      1503
+    ],
+    "矛盾": [
+      "kokoro",
+      "meian-by-soseki-natsume-05483",
+      "She felt irritated by this contradiction."
+    ],
+    "促す": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-00141",
+      "After a while, Sensei shifted his posture as if rising in the sea and urged me, 'Shall we go back now?'"
+    ],
+    "損なう": [
+      "fleurs",
+      1468
+    ],
+    "補う": [
+      "kokoro",
+      "meian-by-soseki-natsume-00348",
+      "Even if his father was not wealthy, he was not so hard up that he could not pay a little each month to make up the young couple's living expenses."
+    ],
+    "見直す": [
+      "fleurs",
+      453
+    ],
+    "伴う": [
+      "fleurs",
+      204
+    ],
+    "甚大": [
+      "fleurs",
+      1280
+    ],
+    "明白": [
+      "kokoro",
+      "botchan-by-soseki-natsume-2-01495",
+      "With something this obvious, the principal should deal with it at once. What a lack of decisiveness."
+    ],
+    "柔軟": [
+      "kokoro",
+      "meian-by-soseki-natsume-03760",
+      "From Onobu's point of view, her sense of superiority after living under the same roof for so long had gradually shaped this pliable cousin that way."
+    ],
+    "深刻": [
+      "kokoro",
+      "nowaki-by-soseki-natsume-01603",
+      "Two utterly selfish good people were engaged in a serious game in a beautifully decorated room."
+    ],
+    "慎重": [
+      "fleurs",
+      952
+    ],
+    "あえて": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-06040",
+      "There could be no calculation of gain or loss in my deliberately refraining from doing that."
+    ],
+    "あらかじめ": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-01866",
+      "I had drawn up a schedule in advance for my return home, so I also had to obtain the books needed to carry it out."
+    ],
+    "極めて": [
+      "kokoro",
+      "eijitsu-syohin-by-soseki-natsume-00689",
+      "Yet for all its vastness, the sea was extremely calm."
+    ],
+    "徐々": [
+      "fleurs",
+      201
+    ],
+    "到底": [
+      "kokoro",
+      "botchan-by-soseki-natsume-2-02950",
+      "He is not the sort of fellow one could ever beat in a battle of wits."
+    ],
+    "概念": [
+      "fleurs",
+      1147
+    ],
+    "妥協": [
+      "kokoro",
+      "meian-by-soseki-natsume-09179",
+      "He had moved a step closer to the point that would satisfy him. He explicitly used the word compromise."
+    ],
+    "体系": [
+      "fleurs",
+      972
+    ],
+    "真理": [
+      "kokoro",
+      "meian-by-soseki-natsume-03769",
+      "For her, those words ultimately became an eternal truth."
+    ],
+    "解釈": [
+      "kokoro",
+      "meian-by-soseki-natsume-07071",
+      "And it could always be interpreted in two different ways."
+    ],
+    "欺く": [
+      "kokoro",
+      "gan-by-ogai-mori-02634",
+      "Sure enough, my imagination had not deceived me."
+    ],
+    "償う": [
+      "kokoro",
+      "nowaki-by-soseki-natsume-01787",
+      "It is no different from taking on new debt every month for the purpose of repaying debt."
+    ],
+    "遮る": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-00067",
+      "Between the two of us, many dark heads moved about, blocking the view."
+    ],
+    "悟る": [
+      "kokoro",
+      "meian-by-soseki-natsume-08980",
+      "But he could not grasp its meaning."
+    ],
+    "検証する": [
+      "fleurs",
+      1148
+    ],
+    "巧妙": [
+      "kokoro",
+      "botchan-by-soseki-natsume-2-02556",
+      "The scheme itself is remarkably clever, but its execution is remarkably clumsy."
+    ],
+    "斬新": [
+      "kokoro",
+      "eijitsu-syohin-by-soseki-natsume-00031",
+      "For me, who knew nothing about the musical accompaniment, it was troublesome, but it also held the appeal of novelty. I agreed to sing."
+    ],
+    "不可欠": [
+      "fleurs",
+      657
+    ],
+    "克明": [
+      "kokoro",
+      "meian-by-soseki-natsume-09468",
+      "To be frank, he did not want to show Kobayashi how scrupulously he observed his obligations."
+    ],
+    "固有": [
+      "kokoro",
+      "kusamakura-by-soseki-natsume-02846",
+      "But if the main aim is to depict Japanese landscapes, we too must bring out the atmosphere and colors unique to Japan."
+    ],
+    "自ずから": [
+      "kokoro",
+      "kusamakura-by-soseki-natsume-00781",
+      "The ripples of the tatami naturally carry the vision back."
+    ],
+    "即ち": [
+      "kokoro",
+      "gan-by-ogai-mori-02596",
+      "That is, a road from the south through the cutting and one from the north through Muenzaka; these two form a circle with its center in the Iwasaki estate."
+    ],
+    "もっぱら": [
+      "kokoro",
+      "kusamakura-by-soseki-natsume-02677",
+      "Pure whiteness seems deliberately designed to capture people's eyes. The color of magnolia is not like that."
+    ],
+    "いかに": [
+      "kokoro",
+      "botchan-by-soseki-natsume-2-03048",
+      "Even the Tenchu party would get bored just like anyone else."
+    ],
+    "現に": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-03437",
+      "Wasn't I in fact excited?"
+    ],
+    "家": [
+      "kokoro",
+      "inakakyoshi-by-katai-tayama-01121",
+      "At night, I bought sweets and went to Ikuji's house."
+    ],
+    "本": [
+      "kokoro",
+      "meian-by-soseki-natsume-04566",
+      "Then that afternoon, Yoshio went out of his way to bring me the book I wanted."
+    ],
+    "いつも": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-00420",
+      "Sensei looked happier than usual."
+    ],
+    "聞く": [
+      "kokoro",
+      "inakakyoshi-by-katai-tayama-00860",
+      "The students silently listened to the principal's words."
+    ],
+    "人": [
+      "kokoro",
+      "inakakyoshi-by-katai-tayama-03604",
+      "People came streaming in from near and far."
+    ],
+    "時間": [
+      "kokoro",
+      "kokoro-by-soseki-natsume-02876",
+      "I stole some extra time to devote to it."
+    ]
   },
   "zh": {
-    "水": ["aishell", "SSB10960504", "Drink a little more water."],
-    "学校": ["fleurs", 935],
-    "书": ["app", "zh-card-aishell3-ssb15750007"],
-    "喝": ["aishell", "SSB10960263", "Would you like to go for a drink?"],
-    "大": ["aishell", "SSB00380320", "They all feel under a lot of pressure."],
-    "小": ["fleurs", 362],
-    "新": ["aishell", "SSB06140465", "It is just like new."],
-    "老": ["aishell", "SSB01930032", "The elderly person was the second one."],
-    "现在": ["app", "zh-card-aishell3-ssb02610496"],
-    "明天": ["aishell", "SSB05880182", "They will go to collect the goods tomorrow."],
-    "马上": ["aishell", "SSB03940281", "We can eat very soon."],
-    "朋友": ["app", "zh-card-aishell3-ssb16240298"],
-    "火车": ["aishell", "SSB06070447", "I want to take the nine o'clock train."],
-    "时间": ["app", "zh-card-aishell3-ssb03380253"],
-    "天气": ["fleurs", 86],
-    "读": ["aishell", "SSB07460313", "I've read her reports."],
-    "写": ["app", "zh-card-aishell3-ssb09660236"],
-    "听": ["aishell", "SSB00160168", "I want to listen to English songs."],
-    "贵": ["aishell", "SSB05880287", "Both of these books are expensive."],
-    "便宜": ["aishell", "SSB10200483", "The things inside must be cheap."],
-    "热": ["aishell", "SSB07460091", "I am so hot I am about to faint."],
-    "忙": ["aishell", "SSB16250353", "I am busy all day without a break."],
-    "总是": ["aishell", "SSB03160312", "The postman always rings the wrong bell."],
-    "又": ["aishell", "SSB04070199", "I am very glad to see you again."],
-    "已经": ["app", "zh-card-aishell3-ssb07370064"],
-    "还": ["app", "zh-card-aishell3-ssb05340391"],
-    "一起": ["aishell", "SSB02610094", "We are not together."],
-    "计划": ["aishell", "SSB01120092", "I have other plans."],
-    "约会": ["aishell", "SSB11000045", "Your date went very well."],
-    "经验": ["aishell", "SSB03420368", "The athlete has extensive competition experience."],
-    "原因": ["aishell", "SSB03930269", "There must be another reason."],
-    "生活": ["app", "zh-card-aishell3-ssb00090134"],
-    "决定": ["aishell", "SSB05880088", "I decided to come and see you."],
-    "继续": ["aishell", "SSB00430193", "Please carry on with your report."],
-    "选择": ["aishell", "SSB01930330", "You will have to make a choice sooner or later."],
-    "调查": ["aishell", "SSB00430002", "Do you want to stop the investigation?"],
-    "帮助": ["aishell", "SSB03380400", "Can you help me persuade him?"],
-    "必要": ["aishell", "SSB00180147", "There is no need for us to go back."],
-    "重要": ["aishell", "SSB07460223", "First impressions are very important."],
-    "简单": ["aishell", "SSB01120366", "I like things a little simpler."],
-    "复杂": ["aishell", "SSB03410067", "This will get very complicated."],
-    "自由": ["aishell", "SSB06030152", "I will buy your freedom."],
-    "也许": ["aishell", "SSB10560503", "Perhaps he went to get help."],
-    "一定": ["aishell", "SSB02610130", "He will definitely be furious."],
-    "最近": ["aishell", "SSB03660211", "Things haven't been going very well for me lately."],
-    "比如": ["aishell", "SSB05900283", "For example, you mentioned that he was very rich."],
-    "特别": ["aishell", "SSB12030072", "I am particularly dissatisfied with my performance."],
-    "环境": ["aishell", "SSB00570359", "Environmental issues affect people's livelihoods."],
-    "关系": ["aishell", "SSB02990452", "That matter has nothing to do with you."],
-    "责任": ["fleurs", 1310],
-    "习惯": ["aishell", "SSB16860440", "It is also a very good habit."],
-    "机会": ["aishell", "SSB06860346", "I will only give him a few opportunities."],
-    "比较": ["fleurs", 609],
-    "承认": ["aishell", "SSB06320323", "He admitted that the house was hard to sell at the moment."],
-    "拒绝": ["aishell", "SSB03540040", "We have every reason to refuse."],
-    "表示": ["aishell", "SSB00800211", "I just want to show my support."],
-    "防止": ["aishell", "SSB06290292", "Resolutely prevent pollution from spreading to rural areas."],
-    "合适": ["aishell", "SSB07620493", "I know a suitable candidate."],
-    "准确": ["aishell", "SSB12530265", "All the information about her is accurate."],
-    "详细": ["aishell", "SSB02670214", "The details are still under further investigation."],
-    "积极": ["aishell", "SSB09350067", "Keep a positive attitude."],
-    "类似": ["aishell", "SSB00160385", "Several similar incidents have already occurred."],
-    "却": ["aishell", "SSB00180484", "But I cannot see it."],
-    "终于": ["aishell", "SSB06230319", "We can finally leave this place."],
-    "特意": ["aishell", "SSB01970192", "Apple specifically established special provisions to comply with the legal standards of the country concerned."],
-    "偶尔": ["aishell", "SSB06660022", "Earrings should occasionally be taken off and cleaned."],
-    "未必": ["aishell", "SSB07860254", "Using a domestically produced one may not be safe either."],
-    "依据": ["aishell", "SSB06680412", "These facts are an important basis for understanding this case."],
-    "争议": ["aishell", "SSB10240438", "There is still considerable controversy."],
-    "倾向": ["fleurs", 624],
-    "矛盾": ["aishell", "SSB00800202", "Did you two have a disagreement over this?"],
-    "影响": ["aishell", "SSB07840471", "What effect does this have on you?"],
-    "促进": ["fleurs", 1063],
-    "侵犯": ["aishell", "SSB02990430", "They do not think that this law infringes privacy rights."],
-    "弥补": ["aishell", "SSB07940397", "We hope to make up for the shortcomings and regrets from last time."],
-    "回顾": ["fleurs", 1881],
-    "伴随": ["aishell", "SSB09660345", "Higher returns also come with higher risks."],
-    "辉煌": ["aishell", "SSB03930319", "They achieved one brilliant result after another."],
-    "恰当": ["aishell", "SSB06860492", "Nothing one could say would be appropriate."],
-    "灵活": ["aishell", "SSB03150099", "Mayweather won easily through agile movement and defense."],
-    "严重": ["fleurs", 261],
-    "警惕": ["aishell", "SSB01490051", "We remain highly vigilant about this."],
-    "宁愿": ["aishell", "SSB05440321", "They would rather lower their prices themselves than accept buyers using housing provident fund loans."],
-    "优先": ["aishell", "SSB05340347", "They can even be given priority for a stock-market listing."],
-    "一贯": ["aishell", "SSB06070309", "The China Securities Regulatory Commission has consistently attached importance to protecting investors' rights and interests."],
-    "逐渐": ["aishell", "SSB02730193", "Only then did the number of cars on the road gradually begin to increase."],
-    "必然": ["aishell", "SSB03820084", "The market's recovery is inevitable."],
-    "概念": ["aishell", "SSB02880239", "This is a very good concept."],
-    "妥协": ["aishell", "SSB06140121", "There is still a possibility that mediation by a third party could lead both sides to a compromise."],
-    "分歧": ["aishell", "SSB01220017", "A disagreement over tax payments arose with the local tax department."],
-    "真理": ["fleurs", 482],
-    "立场": ["fleurs", 1873],
-    "推翻": ["aishell", "SSB05880141", "Everything I once believed has been overturned."],
-    "赋予": ["aishell", "SSB18370062", "It gives investors more time and opportunities to reassess the market."],
-    "依托": ["aishell", "SSB12530018", "Property developers also need to rely on their own strengths."],
-    "掌握": ["aishell", "SSB16700093", "The initiative is in Ding Lei's hands."],
-    "验证": ["aishell", "SSB03070005", "Only time will tell whether Broughton's optimism is justified."],
-    "神圣": ["fleurs", 483],
-    "高尚": ["aishell", "SSB11000173", "This is a very noble job."],
-    "举足轻重": ["fleurs", 408],
-    "荒谬": ["aishell", "SSB01120306", "I mean, they do not know how absurd that is."],
-    "纯粹": ["aishell", "SSB12180375", "So the cooperation comes purely from a kind of tacit understanding."],
-    "侥幸": ["aishell", "SSB10200392", "Colin cannot expect to get away by luck this time."],
-    "终究": ["aishell", "SSB03390429", "In the end, they will show their abilities."],
-    "专门": ["aishell", "SSB05650202", "The China Securities Regulatory Commission will issue a dedicated notice."],
-    "究竟": ["aishell", "SSB06140476", "Where on earth has John gone?"],
-    "勉强": ["aishell", "SSB05650103", "You do not have to force yourself to live with us."]
+    "水": [
+      "aishell",
+      "SSB10960504",
+      "Drink a little more water."
+    ],
+    "学校": [
+      "fleurs",
+      935
+    ],
+    "书": [
+      "aishell",
+      "SSB04070008",
+      "I prepared another book."
+    ],
+    "喝": [
+      "aishell",
+      "SSB10960263",
+      "Would you like to go for a drink?"
+    ],
+    "大": [
+      "aishell",
+      "SSB00380320",
+      "They all feel under a lot of pressure."
+    ],
+    "小": [
+      "fleurs",
+      362
+    ],
+    "新": [
+      "aishell",
+      "SSB06140465",
+      "It is just like new."
+    ],
+    "老": [
+      "aishell",
+      "SSB01930032",
+      "The elderly person was the second one."
+    ],
+    "现在": [
+      "aishell",
+      "SSB05880465",
+      "We are here now."
+    ],
+    "明天": [
+      "aishell",
+      "SSB05880182",
+      "They will go to collect the goods tomorrow."
+    ],
+    "马上": [
+      "aishell",
+      "SSB03940281",
+      "We can eat very soon."
+    ],
+    "朋友": [
+      "aishell",
+      "SSB06070413",
+      "She is just a friend."
+    ],
+    "火车": [
+      "aishell",
+      "SSB06070447",
+      "I want to take the nine o'clock train."
+    ],
+    "时间": [
+      "aishell",
+      "SSB03540505",
+      "I don't have time to come over today."
+    ],
+    "天气": [
+      "fleurs",
+      86
+    ],
+    "读": [
+      "aishell",
+      "SSB07460313",
+      "I've read her reports."
+    ],
+    "写": [
+      "aishell",
+      "SSB05340151",
+      "And I wrote a new book."
+    ],
+    "听": [
+      "aishell",
+      "SSB00160168",
+      "I want to listen to English songs."
+    ],
+    "贵": [
+      "aishell",
+      "SSB05880287",
+      "Both of these books are expensive."
+    ],
+    "便宜": [
+      "aishell",
+      "SSB10200483",
+      "The things inside must be cheap."
+    ],
+    "热": [
+      "aishell",
+      "SSB07460091",
+      "I am so hot I am about to faint."
+    ],
+    "忙": [
+      "aishell",
+      "SSB16250353",
+      "I am busy all day without a break."
+    ],
+    "总是": [
+      "aishell",
+      "SSB03160312",
+      "The postman always rings the wrong bell."
+    ],
+    "又": [
+      "aishell",
+      "SSB04070199",
+      "I am very glad to see you again."
+    ],
+    "已经": [
+      "aishell",
+      "SSB09870291",
+      "I already told you."
+    ],
+    "还": [
+      "aishell",
+      "SSB03160408",
+      "They are still outside."
+    ],
+    "一起": [
+      "aishell",
+      "SSB02610094",
+      "We are not together."
+    ],
+    "计划": [
+      "aishell",
+      "SSB01120092",
+      "I have other plans."
+    ],
+    "约会": [
+      "aishell",
+      "SSB11000045",
+      "Your date went very well."
+    ],
+    "经验": [
+      "aishell",
+      "SSB03420368",
+      "The athlete has extensive competition experience."
+    ],
+    "原因": [
+      "aishell",
+      "SSB03930269",
+      "There must be another reason."
+    ],
+    "生活": [
+      "aishell",
+      "SSB07460030",
+      "The cost of living has gone up."
+    ],
+    "决定": [
+      "aishell",
+      "SSB05880088",
+      "I decided to come and see you."
+    ],
+    "继续": [
+      "aishell",
+      "SSB00430193",
+      "Please carry on with your report."
+    ],
+    "选择": [
+      "aishell",
+      "SSB01930330",
+      "You will have to make a choice sooner or later."
+    ],
+    "调查": [
+      "aishell",
+      "SSB00430002",
+      "Do you want to stop the investigation?"
+    ],
+    "帮助": [
+      "aishell",
+      "SSB03380400",
+      "Can you help me persuade him?"
+    ],
+    "必要": [
+      "aishell",
+      "SSB00180147",
+      "There is no need for us to go back."
+    ],
+    "重要": [
+      "aishell",
+      "SSB07460223",
+      "First impressions are very important."
+    ],
+    "简单": [
+      "aishell",
+      "SSB01120366",
+      "I like things a little simpler."
+    ],
+    "复杂": [
+      "aishell",
+      "SSB03410067",
+      "This will get very complicated."
+    ],
+    "自由": [
+      "aishell",
+      "SSB06030152",
+      "I will buy your freedom."
+    ],
+    "也许": [
+      "aishell",
+      "SSB10560503",
+      "Perhaps he went to get help."
+    ],
+    "一定": [
+      "aishell",
+      "SSB02610130",
+      "He will definitely be furious."
+    ],
+    "最近": [
+      "aishell",
+      "SSB03660211",
+      "Things haven't been going very well for me lately."
+    ],
+    "比如": [
+      "aishell",
+      "SSB05900283",
+      "For example, you mentioned that he was very rich."
+    ],
+    "特别": [
+      "aishell",
+      "SSB12030072",
+      "I am particularly dissatisfied with my performance."
+    ],
+    "环境": [
+      "aishell",
+      "SSB00570359",
+      "Environmental issues affect people's livelihoods."
+    ],
+    "关系": [
+      "aishell",
+      "SSB02990452",
+      "That matter has nothing to do with you."
+    ],
+    "责任": [
+      "fleurs",
+      1310
+    ],
+    "习惯": [
+      "aishell",
+      "SSB16860440",
+      "It is also a very good habit."
+    ],
+    "机会": [
+      "aishell",
+      "SSB06860346",
+      "I will only give him a few opportunities."
+    ],
+    "比较": [
+      "fleurs",
+      609
+    ],
+    "承认": [
+      "aishell",
+      "SSB06320323",
+      "He admitted that the house was hard to sell at the moment."
+    ],
+    "拒绝": [
+      "aishell",
+      "SSB03540040",
+      "We have every reason to refuse."
+    ],
+    "表示": [
+      "aishell",
+      "SSB00800211",
+      "I just want to show my support."
+    ],
+    "防止": [
+      "aishell",
+      "SSB06290292",
+      "Resolutely prevent pollution from spreading to rural areas."
+    ],
+    "合适": [
+      "aishell",
+      "SSB07620493",
+      "I know a suitable candidate."
+    ],
+    "准确": [
+      "aishell",
+      "SSB12530265",
+      "All the information about her is accurate."
+    ],
+    "详细": [
+      "aishell",
+      "SSB02670214",
+      "The details are still under further investigation."
+    ],
+    "积极": [
+      "aishell",
+      "SSB09350067",
+      "Keep a positive attitude."
+    ],
+    "类似": [
+      "aishell",
+      "SSB00160385",
+      "Several similar incidents have already occurred."
+    ],
+    "却": [
+      "aishell",
+      "SSB00180484",
+      "But I cannot see it."
+    ],
+    "终于": [
+      "aishell",
+      "SSB06230319",
+      "We can finally leave this place."
+    ],
+    "特意": [
+      "aishell",
+      "SSB01970192",
+      "Apple specifically established special provisions to comply with the legal standards of the country concerned."
+    ],
+    "偶尔": [
+      "aishell",
+      "SSB06660022",
+      "Earrings should occasionally be taken off and cleaned."
+    ],
+    "未必": [
+      "aishell",
+      "SSB07860254",
+      "Using a domestically produced one may not be safe either."
+    ],
+    "依据": [
+      "aishell",
+      "SSB06680412",
+      "These facts are an important basis for understanding this case."
+    ],
+    "争议": [
+      "aishell",
+      "SSB10240438",
+      "There is still considerable controversy."
+    ],
+    "倾向": [
+      "fleurs",
+      624
+    ],
+    "矛盾": [
+      "aishell",
+      "SSB00800202",
+      "Did you two have a disagreement over this?"
+    ],
+    "影响": [
+      "aishell",
+      "SSB07840471",
+      "What effect does this have on you?"
+    ],
+    "促进": [
+      "fleurs",
+      1063
+    ],
+    "侵犯": [
+      "aishell",
+      "SSB02990430",
+      "They do not think that this law infringes privacy rights."
+    ],
+    "弥补": [
+      "aishell",
+      "SSB07940397",
+      "We hope to make up for the shortcomings and regrets from last time."
+    ],
+    "回顾": [
+      "fleurs",
+      1881
+    ],
+    "伴随": [
+      "aishell",
+      "SSB09660345",
+      "Higher returns also come with higher risks."
+    ],
+    "辉煌": [
+      "aishell",
+      "SSB03930319",
+      "They achieved one brilliant result after another."
+    ],
+    "恰当": [
+      "aishell",
+      "SSB06860492",
+      "Nothing one could say would be appropriate."
+    ],
+    "灵活": [
+      "aishell",
+      "SSB03150099",
+      "Mayweather won easily through agile movement and defense."
+    ],
+    "严重": [
+      "fleurs",
+      261
+    ],
+    "警惕": [
+      "aishell",
+      "SSB01490051",
+      "We remain highly vigilant about this."
+    ],
+    "宁愿": [
+      "aishell",
+      "SSB05440321",
+      "They would rather lower their prices themselves than accept buyers using housing provident fund loans."
+    ],
+    "优先": [
+      "aishell",
+      "SSB05340347",
+      "They can even be given priority for a stock-market listing."
+    ],
+    "一贯": [
+      "aishell",
+      "SSB06070309",
+      "The China Securities Regulatory Commission has consistently attached importance to protecting investors' rights and interests."
+    ],
+    "逐渐": [
+      "aishell",
+      "SSB02730193",
+      "Only then did the number of cars on the road gradually begin to increase."
+    ],
+    "必然": [
+      "aishell",
+      "SSB03820084",
+      "The market's recovery is inevitable."
+    ],
+    "概念": [
+      "aishell",
+      "SSB02880239",
+      "This is a very good concept."
+    ],
+    "妥协": [
+      "aishell",
+      "SSB06140121",
+      "There is still a possibility that mediation by a third party could lead both sides to a compromise."
+    ],
+    "分歧": [
+      "aishell",
+      "SSB01220017",
+      "A disagreement over tax payments arose with the local tax department."
+    ],
+    "真理": [
+      "fleurs",
+      482
+    ],
+    "立场": [
+      "fleurs",
+      1873
+    ],
+    "推翻": [
+      "aishell",
+      "SSB05880141",
+      "Everything I once believed has been overturned."
+    ],
+    "赋予": [
+      "aishell",
+      "SSB18370062",
+      "It gives investors more time and opportunities to reassess the market."
+    ],
+    "依托": [
+      "aishell",
+      "SSB12530018",
+      "Property developers also need to rely on their own strengths."
+    ],
+    "掌握": [
+      "aishell",
+      "SSB16700093",
+      "The initiative is in Ding Lei's hands."
+    ],
+    "验证": [
+      "aishell",
+      "SSB03070005",
+      "Only time will tell whether Broughton's optimism is justified."
+    ],
+    "神圣": [
+      "fleurs",
+      483
+    ],
+    "高尚": [
+      "aishell",
+      "SSB11000173",
+      "This is a very noble job."
+    ],
+    "举足轻重": [
+      "fleurs",
+      408
+    ],
+    "荒谬": [
+      "aishell",
+      "SSB01120306",
+      "I mean, they do not know how absurd that is."
+    ],
+    "纯粹": [
+      "aishell",
+      "SSB12180375",
+      "So the cooperation comes purely from a kind of tacit understanding."
+    ],
+    "侥幸": [
+      "aishell",
+      "SSB10200392",
+      "Colin cannot expect to get away by luck this time."
+    ],
+    "终究": [
+      "aishell",
+      "SSB03390429",
+      "In the end, they will show their abilities."
+    ],
+    "专门": [
+      "aishell",
+      "SSB05650202",
+      "The China Securities Regulatory Commission will issue a dedicated notice."
+    ],
+    "究竟": [
+      "aishell",
+      "SSB06140476",
+      "Where on earth has John gone?"
+    ],
+    "勉强": [
+      "aishell",
+      "SSB05650103",
+      "You do not have to force yourself to live with us."
+    ],
+    "吃": [
+      "aishell",
+      "SSB07840368",
+      "Go and eat now."
+    ],
+    "来": [
+      "aishell",
+      "SSB03380035",
+      "No wonder you came late."
+    ],
+    "看": [
+      "aishell",
+      "SSB03160018",
+      "The whole family is lying together watching a movie."
+    ],
+    "好": [
+      "aishell",
+      "SSB03540428",
+      "The weather is very nice today."
+    ],
+    "冷": [
+      "aishell",
+      "SSB16240387",
+      "It may be cold outside."
+    ]
   }
 }

@@ -1,5 +1,14 @@
 # Hibiki for Android
 
+November 26 optional-pack integration: `artifacts/hibiki-debug.apk` is version
+1.1.0 (versionCode 2), 24,767,768 bytes (23.62 MiB). It includes the optional-pack
+catalogue and installer, with separate persistent downloaded media. The twelve
+AAC/WAV pack editions are excluded from the APK. All 309 production files match
+`dist/`, all 269 bundled WAVs remain included, Android compilation/lint passed,
+and the APK signature verifies. See [OPTIONAL_PACKS.md](OPTIONAL_PACKS.md) for
+downloads, file installation, updates, and review preservation. Physical-device
+acceptance remains pending. Earlier build figures below are historical.
+
 November 25 audio completion: `artifacts/hibiki-debug.apk` now includes 77 new
 native sentence recordings (27 Japanese, 50 Mandarin), covering all 232 cards
 with unique examples. Audio and license notices are bundled for offline use.

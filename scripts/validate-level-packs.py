@@ -20,6 +20,9 @@ def main():
     parser.add_argument("--require-audio", action="store_true")
     args = parser.parse_args()
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+    release = json.loads((OUT / "release.json").read_text(encoding="utf-8"))
+    words_per_pack = release["wordsPerPack"]
+    total = words_per_pack * 12
     expected = {lang + "-" + level for lang in ("ja", "zh") for level in ("beginner-1", "beginner-2", "intermediate-1", "intermediate-2", "advanced-1", "advanced-2")}
     assert {p["id"] for p in manifest["packs"]} == expected
     assert len(manifest["packs"]) == 12
@@ -32,8 +35,8 @@ def main():
         assert path.resolve().parent == OUT.resolve()
         assert hashlib.sha256(path.read_bytes()).hexdigest() == inventory["sha256"], path
         pack = json.loads(path.read_text(encoding="utf-8"))
-        assert pack["id"] == inventory["id"] and len(pack["entries"]) == inventory["wordCount"] == 20
-        assert "draft" in pack["status"]
+        assert pack["id"] == inventory["id"] and len(pack["entries"]) == inventory["wordCount"] == words_per_pack
+        assert "draft" in pack["status"] or "optional preview" in pack["status"]
         assert (OUT / (pack["id"] + ".csv")).is_file()
         for word in pack["entries"]:
             assert word["id"] not in ids, word["id"]
@@ -75,16 +78,16 @@ def main():
         assert inventory["preparedSentenceAudio"] == sum(bool(w["example"]["audio"].get("localPath")) for w in pack["entries"])
         assert inventory["audioBytes"] == sum(a.get("preparedBytes", 0) for w in pack["entries"] for a in (w["wordAudio"], w["example"]["audio"]))
         assert pack["placeholderCount"] == sum(bool(a.get("placeholder")) for w in pack["entries"] for a in (w["wordAudio"], w["example"]["audio"]))
-    assert len(ids) == 240
+    assert len(ids) == total
     assert (OUT / "hibiki-level-packs.xlsx").is_file()
-    assert word_audio == example_audio == 240
+    assert word_audio == example_audio == total
     placeholders = json.loads((OUT / "placeholders.json").read_text(encoding="utf-8"))
-    assert placeholders["count"] == len(placeholders["items"]) == 480 - prepared_audio
+    assert placeholders["count"] == len(placeholders["items"]) == total * 2 - prepared_audio
     assert {(p["id"], p["role"]) for p in placeholders["items"]} == pending
     assert manifest["placeholderCount"] == placeholders["count"]
     assert manifest["preparedAudioCount"] == prepared_audio
-    print(f"Validated 12 packs, 240 distinct words/examples, 240 human word recording sources and 240 human sentence recording sources.")
-    print(f"Recording source gaps: 0. Prepared audio verified: {prepared_audio}/480. Native editorial/listening review remains separate from source and file verification.")
+    print(f"Validated 12 packs, {total} distinct words/examples, {total} human word recording sources and {total} human sentence recording sources.")
+    print(f"Recording source gaps: 0. Prepared audio verified: {prepared_audio}/{total * 2}. Native editorial/listening review remains separate from source and file verification.")
 
 
 if __name__ == "__main__":

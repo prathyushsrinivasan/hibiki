@@ -1,12 +1,23 @@
-import { ArrowLeft, ArrowRight, Eye, Headphones, Volume2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  AudioLines,
+  Eye,
+  EyeOff,
+  Headphones,
+  Languages,
+  Settings2,
+  Volume2,
+  Square,
+} from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import { expressionById, setById, wordById } from "../curriculum";
 import { wordExampleById } from "../wordExamples";
 import type { LearningState, LearningEvent } from "../learning";
 import { ratingDelay } from "../learning";
 import type { Attempt, Clip } from "../storage";
 import type { VoiceRange } from "../analysisClient";
-import wordAudio from "../word-audio.json";
+import { wordAudioFor } from "../wordAudio";
 import SentencePractice from "./SentencePractice";
 import WordProsody from "./WordProsody";
 import NativePitchContour from "./NativePitchContour";
@@ -20,7 +31,6 @@ export type CardAudio = {
   licenseUrl: string;
   kind: string;
 };
-const isolated: Record<string, CardAudio> = wordAudio;
 type Props = {
   state: LearningState;
   clips: Clip[];
@@ -48,8 +58,16 @@ type Props = {
 export default function Lesson(p: Props) {
   const session = p.state.active!;
   const set = setById.get(session.setId)!;
+  const lessonRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    lessonRef.current?.scrollIntoView({ block: "start" });
+  }, [session.id, session.index]);
   return (
-    <section className="lesson anki-session" aria-label="Word card session">
+    <section
+      ref={lessonRef}
+      className="lesson anki-session"
+      aria-label="Word card session"
+    >
       <div className="lesson-toolbar">
         <button
           className="learning-link"
@@ -80,7 +98,7 @@ function WordCard(p: Props) {
   const example = [...expressionById.values()].find(
     (e) => e.clipId === clip?.id && e.wordIds.includes(word.id),
   );
-  const audio = isolated[word.id];
+  const audio = wordAudioFor(word.id);
   const [revealed, setRevealed] = useState(false),
     [attempt, setAttempt] = useState<Attempt | null>(null);
   const [practiceOpen, setPracticeOpen] = usePreference(
@@ -116,13 +134,80 @@ function WordCard(p: Props) {
       p.state.onboarding?.level === "starting",
     );
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const meaningRef = useRef<HTMLHeadingElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  const contentId = useId();
   useEffect(() => {
-    titleRef.current?.focus();
+    titleRef.current?.focus({ preventScroll: true });
     return p.onStop;
   }, [p.onStop]);
+  useEffect(() => {
+    if (revealed) {
+      meaningRef.current?.focus({ preventScroll: true });
+      cardRef.current?.closest(".lesson")?.scrollIntoView({ block: "start" });
+    }
+  }, [revealed]);
   return (
-    <article className="lesson-card word-study-card">
+    <article
+      ref={cardRef}
+      className={`lesson-card word-study-card${revealed ? " is-revealed" : ""}`}
+    >
+      <div className="card-stages" role="group" aria-label="Card steps">
+        <span aria-current={!revealed ? "step" : undefined}>
+          1 <span>Practice</span>
+        </span>
+        <span className="card-stage-line" aria-hidden="true" />
+        <span aria-current={revealed ? "step" : undefined}>
+          2 <span>Remember</span>
+        </span>
+      </div>
       <div className="card-word-front">
+        <div className="card-block-header">
+          <span className="card-block-label">Word</span>
+          <div className="card-icon-controls">
+            {audio && (
+              <button
+                className="card-icon-button"
+                aria-label={
+                  p.playing === `word:${word.id}`
+                    ? "Stop word audio"
+                    : "Listen to word"
+                }
+                title={
+                  p.playing === `word:${word.id}`
+                    ? "Stop word audio"
+                    : "Listen to word"
+                }
+                disabled={recordingBusy}
+                onClick={() => {
+                  setProsodyTarget("word");
+                  p.onWordListen(audio.url, word.id);
+                }}
+              >
+                {p.playing === `word:${word.id}` ? (
+                  <Square size={19} />
+                ) : (
+                  <Volume2 size={21} />
+                )}
+              </button>
+            )}
+            {!revealed && (
+              <button
+                className="card-icon-button"
+                aria-label="Pitch / tone pattern"
+                title="Pitch / tone pattern"
+                aria-expanded={prosodyOpen}
+                aria-controls={`${contentId}-prosody`}
+                onClick={() => {
+                  autoOpened.current = false;
+                  setProsodyOpen(!prosodyOpen);
+                }}
+              >
+                <AudioLines size={21} />
+              </button>
+            )}
+          </div>
+        </div>
         <h2 tabIndex={-1} ref={titleRef} lang={word.language}>
           {word.text}
         </h2>
@@ -130,164 +215,198 @@ function WordCard(p: Props) {
         {word.partOfSpeech && (
           <small className="word-part">{word.partOfSpeech}</small>
         )}
-      </div>
-      {audio && (
-        <div className="card-isolated">
-          <div className="card-step-title">
-            <span>01</span>
-            <h3>Listen to the word.</h3>
-          </div>
-          <button
-            className="button secondary"
-            disabled={recordingBusy}
-            onClick={() => {
-              setProsodyTarget("word");
-              p.onWordListen(audio.url, word.id);
-            }}
-          >
-            <Volume2 size={18} />
-            {p.playing === `word:${word.id}`
-              ? "Stop word audio"
-              : "Listen to word"}
-          </button>
-          <small>Isolated human recording</small>
-        </div>
-      )}
-      <section className="card-prosody">
-        <button
-          className="learning-link"
-          aria-expanded={prosodyOpen}
-          onClick={() => {
-            autoOpened.current = false;
-            setProsodyOpen(!prosodyOpen);
-          }}
+        <section
+          className="card-prosody"
+          id={`${contentId}-prosody`}
+          hidden={revealed || !prosodyOpen}
         >
-          Pitch / tone pattern
-        </button>
-        {clip?.url && (
-          <div hidden={!prosodyOpen || prosodyTarget !== "sentence"}>
-            <NativePitchContour
-              url={clip.url}
+          {clip?.url && (
+            <div hidden={!prosodyOpen || prosodyTarget !== "sentence"}>
+              <NativePitchContour
+                url={clip.url}
+                range={p.range}
+                cursor={p.playing === `lesson:${clip.id}` ? p.cursor : 0}
+              />
+            </div>
+          )}
+          {prosodyOpen && prosodyTarget === "word" && (
+            <WordProsody
+              word={word}
+              sentenceUrl={clip?.url}
+              wordUrl={word.packId ? audio?.url : undefined}
+              cursor={p.playing === `word:${word.id}` ? p.cursor : 0}
               range={p.range}
-              cursor={p.playing === `lesson:${clip.id}` ? p.cursor : 0}
             />
-          </div>
+          )}
+        </section>
+      </div>
+      <div className="card-practice-step" hidden={revealed}>
+        {clip ? (
+          <>
+            <section
+              className="card-native-example"
+              aria-label="Native sentence example"
+            >
+              <div className="card-block-header">
+                <h3 className="card-block-label">Sentence</h3>
+                <div className="card-icon-controls">
+                  <button
+                    className="card-icon-button"
+                    aria-label={
+                      p.playing === `lesson:${clip.id}`
+                        ? "Stop sentence audio"
+                        : "Listen to native sentence"
+                    }
+                    title={
+                      p.playing === `lesson:${clip.id}`
+                        ? "Stop sentence audio"
+                        : "Listen to native sentence"
+                    }
+                    disabled={recordingBusy}
+                    onClick={() => {
+                      setProsodyTarget("sentence");
+                      p.onListen(clip.id);
+                    }}
+                  >
+                    {p.playing === `lesson:${clip.id}` ? (
+                      <Square size={19} />
+                    ) : (
+                      <Headphones size={21} />
+                    )}
+                  </button>
+                  <button
+                    className="card-icon-button"
+                    aria-label={
+                      showSentence ? "Hide sentence" : "Reveal sentence"
+                    }
+                    title={showSentence ? "Hide sentence" : "Reveal sentence"}
+                    aria-expanded={showSentence}
+                    aria-controls={`${contentId}-sentence`}
+                    disabled={recordingBusy}
+                    onClick={() => setShowSentence(!showSentence)}
+                  >
+                    {showSentence ? <EyeOff size={21} /> : <Eye size={21} />}
+                  </button>
+                  {showSentence && (
+                    <>
+                      <button
+                        className="card-icon-button"
+                        aria-label={
+                          showReading ? "Hide reading" : "Show reading"
+                        }
+                        title={showReading ? "Hide reading" : "Show reading"}
+                        aria-expanded={showReading}
+                        aria-controls={`${contentId}-reading`}
+                        disabled={recordingBusy}
+                        onClick={() => setShowReading(!showReading)}
+                      >
+                        <Languages size={21} />
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+              <div
+                className="card-sentence-content"
+                id={`${contentId}-sentence`}
+              >
+                {showSentence ? (
+                  <>
+                    <p lang={word.language} className="card-example-text">
+                      {clip.text}
+                    </p>
+                    <p
+                      id={`${contentId}-reading`}
+                      className="card-example-reading"
+                      hidden={!showReading}
+                    >
+                      {clip.reading}
+                    </p>
+                  </>
+                ) : (
+                  <span
+                    className="card-sentence-hidden"
+                    aria-label="Sentence hidden"
+                  >
+                    •••
+                  </span>
+                )}
+              </div>
+            </section>
+            <section
+              className="card-speaking"
+              aria-label="Speaking practice (optional)"
+            >
+              {practiceOpen && (
+                <SentencePractice
+                  clip={clip}
+                  range={p.range}
+                  deviceId={p.deviceId}
+                  onStop={p.onStop}
+                  onAttempt={p.onAttempt}
+                  onCompared={setAttempt}
+                  onAttemptListen={p.onAttemptListen}
+                  playing={p.playing}
+                  onBusyChange={(busy) => {
+                    setRecordingBusy(busy);
+                    p.onBusyChange(busy);
+                  }}
+                />
+              )}
+            </section>
+          </>
+        ) : (
+          <p className="example-unavailable" role="status">
+            A unique sentence example is not available for this word yet. You
+            can still review its reading and meaning.
+          </p>
         )}
-        {prosodyOpen && prosodyTarget === "word" && (
-          <WordProsody word={word} sentenceUrl={clip?.url} range={p.range} />
-        )}
-      </section>
-      {clip ? (
-        <>
-          <section
-            className="card-native-example"
-            aria-label="Native sentence example"
-          >
-            <h3>Listen to the sentence.</h3>
+        {!revealed && (
+          <div className="card-reveal">
             <button
-              className="button secondary"
+              className="button primary"
               disabled={recordingBusy}
               onClick={() => {
-                setProsodyTarget("sentence");
-                p.onListen(clip.id);
+                p.onStop();
+                setRevealed(true);
               }}
             >
-              <Headphones size={18} />
-              {p.playing === `lesson:${clip.id}`
-                ? "Stop sentence audio"
-                : "Listen to native sentence"}
+              Show meaning <ArrowRight size={18} />
             </button>
-            {showSentence && (
-              <p lang={word.language} className="card-example-text">
-                {clip.text}
-              </p>
-            )}
-            <button
-              className="learning-link"
-              aria-expanded={showSentence}
-              disabled={recordingBusy}
-              onClick={() => setShowSentence(!showSentence)}
-            >
-              {showSentence ? "Hide sentence" : "Reveal sentence"}
-            </button>
-            {showSentence && (
-              <>
-                <button
-                  className="learning-link"
-                  aria-expanded={showReading}
-                  disabled={recordingBusy}
-                  onClick={() => setShowReading(!showReading)}
-                >
-                  {showReading ? "Hide reading" : "Show reading"}
-                </button>
-                {showReading && (
-                  <p className="card-example-reading">{clip.reading}</p>
-                )}
-              </>
-            )}
-          </section>
-          <section
-            className="card-speaking"
-            aria-label="Speaking practice (optional)"
-          >
-            {practiceOpen && (
-              <SentencePractice
-                clip={clip}
-                range={p.range}
-                deviceId={p.deviceId}
-                onStop={p.onStop}
-                onAttempt={p.onAttempt}
-                onCompared={setAttempt}
-                onAttemptListen={p.onAttemptListen}
-                playing={p.playing}
-                onBusyChange={(busy) => {
-                  setRecordingBusy(busy);
-                  p.onBusyChange(busy);
-                }}
-              />
-            )}
-            <button
-              className="learning-link"
-              disabled={recordingBusy}
-              onClick={() => p.onMorePractice(clip)}
-            >
-              More practice options
-            </button>
-          </section>
-        </>
-      ) : (
-        <p className="example-unavailable" role="status">
-          A unique sentence example is not available for this word yet. You can
-          still review its reading and meaning.
-        </p>
-      )}
-      {!revealed && (
-        <div className="card-reveal">
-          <button
-            className="button primary"
-            disabled={recordingBusy}
-            onClick={() => {
-              setShowSentence(true);
-              setRevealed(true);
-            }}
-          >
-            <Eye size={18} /> Show meaning
-          </button>
-        </div>
-      )}
+          </div>
+        )}
+      </div>
       {revealed && (
         <section className="card-back" aria-label="Card meaning">
-          <span className="learning-kicker">MEANING</span>
-          <h3>{word.meaning}</h3>
-          {clip && <p className="card-sentence-meaning">{clip.meaning}</p>}
-          {clip && word.note && <p className="lesson-note">{word.note}</p>}
+          <div className="card-meaning-pair">
+            <h3 className="card-block-label" ref={meaningRef} tabIndex={-1}>
+              Word meaning
+            </h3>
+            <p className="card-word-meaning">{word.meaning}</p>
+          </div>
+          {clip && (
+            <div className="card-meaning-pair">
+              <h3 className="card-block-label">Sentence meaning</h3>
+              <p className="card-recall-sentence" lang={word.language}>
+                {clip.text}
+              </p>
+              <p className="card-sentence-meaning">{clip.meaning}</p>
+            </div>
+          )}
+          {clip && word.note && (
+            <details className="card-usage-note">
+              <summary>Usage note</summary>
+              <p className="lesson-note">{word.note}</p>
+            </details>
+          )}
+          <h3 className="card-rating-question">How well did you remember?</h3>
           <div className="anki-ratings">
             {(
               [
-                ["again", "Again", "10 minutes"],
-                ["hard", "Hard", "1 day"],
-                ["good", "Good", "Keep learning"],
-                ["easy", "Easy", "Longer interval"],
+                ["again", "Again"],
+                ["hard", "Hard"],
+                ["good", "Good"],
+                ["easy", "Easy"],
               ] as const
             ).map(([rating, label]) => (
               <button
@@ -301,14 +420,25 @@ function WordCard(p: Props) {
               >
                 <strong>{p.saving ? "Saving…" : label}</strong>
                 <small>{ratingDelay(p.state, word.id, rating)}</small>
-                <ArrowRight size={14} />
               </button>
             ))}
           </div>
+          <button
+            className="learning-link card-back-to-practice"
+            disabled={p.saving}
+            onClick={() => {
+              setRevealed(false);
+              titleRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            <ArrowLeft size={16} /> Back to practice
+          </button>
         </section>
       )}
       <details className="session-options">
-        <summary>Session options</summary>
+        <summary>
+          <Settings2 size={16} /> Session options
+        </summary>
         <label>
           <input
             type="checkbox"
@@ -326,6 +456,15 @@ function WordCard(p: Props) {
           />{" "}
           Show pitch / tone during playback
         </label>
+        {clip && (
+          <button
+            className="learning-link"
+            disabled={recordingBusy}
+            onClick={() => p.onMorePractice(clip)}
+          >
+            More practice options
+          </button>
+        )}
       </details>
       <details className="lesson-credits">
         <summary>Audio sources and credits</summary>
@@ -347,6 +486,19 @@ function WordCard(p: Props) {
             <a href={word.frequencySource} target="_blank" rel="noreferrer">
               Frequency source · CC BY-SA 4.0
             </a>
+          </p>
+        )}
+        {word.packId && (
+          <p>
+            Word reading and meaning:{" "}
+            <a href={word.dictionarySource} target="_blank" rel="noreferrer">
+              {word.language === "ja"
+                ? "JMdict / James William Breen and EDRDG"
+                : "CC-CEDICT contributors and MDBG"}{" "}
+              · CC BY-SA 4.0
+            </a>
+            . Teaching level and reading aid have not had native editorial
+            review.
           </p>
         )}
         {audio && (

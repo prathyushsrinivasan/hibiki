@@ -14,8 +14,12 @@ inventory = json.loads((CACHE / "pronunciations.json").read_text(encoding="utf-8
 existing = {(w["language"], w["word"]): w["candidates"] for w in json.loads((OUT / "word-audio-research.json").read_text(encoding="utf-8"))}
 aliases = {"たぶん": "多分", "せっかく": "折角", "もっぱら": "専ら", "むしろ": "寧ろ", "あらかじめ": "予め", "あえて": "敢えて"}
 selected, titles = {}, set()
+prepared_sources = json.loads((OUT / "isolated-recording-sources.json").read_text(encoding="utf-8")) if (OUT / "isolated-recording-sources.json").exists() else {}
 for word in words:
     lang, text = word["language"], word["text"]
+    if word["id"] in prepared_sources:
+        selected[word["id"]] = prepared_sources[word["id"]]
+        continue
     candidates = inventory[lang].get(text, []) or inventory[lang].get(aliases.get(text), [])
     if lang == "ja":
         candidates = candidates or inventory[lang].get(word["kana"], [])

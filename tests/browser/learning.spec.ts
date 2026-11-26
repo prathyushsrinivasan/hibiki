@@ -98,7 +98,7 @@ test("a card has human audio, native context, optional comparison, and four rati
   await expect(page.locator(".card-back")).toContainText("really / true");
   await page.getByRole("button", { name: /^Hard/ }).click();
   await expect(
-    page.getByRole("heading", { name: "A little more familiar.", exact: true }),
+    page.getByRole("heading", { name: "Daily goal complete.", exact: true }),
   ).toBeVisible();
   const state = await page.evaluate(async () =>
     (await import("/src/storage.ts")).loadLearning(),
@@ -355,13 +355,26 @@ test("a compact card can be reviewed without requesting the microphone", async (
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".mobile-nav button")).toHaveCount(3);
   await expect(page.locator(".sentence-practice")).toBeVisible();
-  await page
-    .getByRole("button", { name: "Repeat sentence", exact: true })
-    .scrollIntoViewIfNeeded();
   await expect(
     page.getByRole("button", { name: "Repeat sentence", exact: true }),
   ).toBeInViewport();
+  await expect(
+    page.getByRole("button", { name: "Show meaning", exact: true }),
+  ).toBeInViewport();
+  const wordAudio = page.getByRole("button", {
+    name: "Listen to word",
+    exact: true,
+  });
+  await expect(wordAudio).toHaveText("");
+  await expect(page.locator(".card-word-front .card-prosody")).toHaveCount(1);
   await page.getByRole("button", { name: "Show meaning", exact: true }).click();
+  await expect(page.locator(".card-practice-step")).toBeHidden();
+  await expect(page.locator(".card-word-meaning")).toHaveText("hello");
+  for (const rating of ["Again", "Hard", "Good", "Easy"]) {
+    const button = page.getByRole("button", { name: new RegExp(`^${rating}`) });
+    await expect(button).toBeInViewport();
+    await expect(button.locator("svg")).toHaveCount(0);
+  }
   await page.getByRole("button", { name: /^Good/ }).click();
   await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
   expect(await page.evaluate(() => (window as any).microphoneRequests)).toBe(0);
@@ -371,6 +384,57 @@ test("a compact card can be reviewed without requesting the microphone", async (
   expect(
     state.events.filter((event) => event.kind === "imitation"),
   ).toHaveLength(0);
+});
+
+test("the daily goal celebrates Again ratings, waits for reviews, and resets tomorrow", async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date(2026, 10, 26, 9) });
+  await start(page);
+  for (const rating of ["Again", "Again", "Good"]) {
+    await page
+      .getByRole("button", { name: "Show meaning", exact: true })
+      .click();
+    await page.getByRole("button", { name: new RegExp(`^${rating}`) }).click();
+  }
+  await expect(page.locator(".lesson-summary h2")).toHaveText(
+    "Daily goal complete.",
+  );
+  await expect(page.locator(".lesson-summary")).toContainText(
+    "Saved for review",
+  );
+  await page
+    .getByRole("button", { name: "Back to learning", exact: true })
+    .click();
+  const today = page.locator(".today-session");
+  await expect(today).toContainText("3 of 3 words practiced today");
+  await expect(today).toContainText("Your next review is in 10 minutes");
+  await expect(today.locator(".session-preview")).toHaveCount(0);
+  await expect(today.locator(".primary")).toHaveCount(0);
+  await page.reload();
+  await expect(today.getByRole("heading")).toHaveText("Daily goal complete.");
+  await expect(today.locator(".primary")).toHaveCount(0);
+  await page.clock.fastForward(601000);
+  await page
+    .getByRole("button", { name: "Review 2 words", exact: true })
+    .click();
+  await expect(page.locator(".lesson-toolbar")).toContainText("Card 1 of 2");
+  for (let i = 0; i < 2; i++) {
+    await page
+      .getByRole("button", { name: "Show meaning", exact: true })
+      .click();
+    await page.getByRole("button", { name: /^Good/ }).click();
+  }
+  await page
+    .getByRole("button", { name: "Back to learning", exact: true })
+    .click();
+  await expect(today).toContainText("3 of 3 words practiced today");
+  await expect(today.locator(".primary")).toHaveCount(0);
+  await page.clock.fastForward(86400000);
+  await expect(today).toContainText("0 of 3 words practiced today");
+  await expect(
+    page.getByRole("button", { name: "Start today’s session", exact: true }),
+  ).toBeVisible();
 });
 
 test("each frequency expansion has playable native context and no fabricated isolated audio", async ({
@@ -559,7 +623,7 @@ test("session defaults can be disabled and preferences survive reload", async ({
   await page
     .getByRole("button", { name: "Reveal sentence", exact: true })
     .click();
-  await expect(page.locator(".card-example-reading")).toHaveCount(0);
+  await expect(page.locator(".card-example-reading")).toBeHidden();
   await page.getByRole("button", { name: "Show reading", exact: true }).click();
   await expect(page.locator(".card-example-reading")).toBeVisible();
   await page.locator(".session-options > summary").click();

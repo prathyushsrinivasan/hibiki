@@ -13,7 +13,7 @@ device. No account, server API, or generated speech is required.
   recording journal with playback, export, deletion, and failed-save recovery.
 
 Cards include a unique complete native sentence where available and word audio
-where an isolated recording exists. All 232 cards have their own complete human
+where an isolated recording exists. All 232 bundled cards have their own complete human
 sentence recording, with no shared sentence text or playback recordings.
 **Show meaning is available without recording.** Speaking
 practice is optional and visible inside the card by default. Again, Hard, Good, and Easy
@@ -46,7 +46,7 @@ editing, and atomic deletion. Trimming preserves the original. Source limits:
 
 ## Vocabulary and recording sources
 
-**232 words: 124 Japanese and 108 Mandarin, in 28 sets.** Each language adds 100
+**232 bundled words: 124 Japanese and 108 Mandarin, in 28 sets.** Each language adds 100
 frequency-ranked entries beyond its original eight starter words/chunks. Every
 addition has a gloss, reading aid, original frequency rank/count, dictionary
 attribution, and a candidate sentence link. Each sentence is displayed on one
@@ -64,12 +64,17 @@ The [content catalogue](IDEAS.md#content-catalogue) adds 6,160 planning entries
 across both languages in Excel and CSV, with source credits and preparation
 status. It is separate from the 232 words currently shipped in the app.
 
-[Six level packs per language](content/level-packs/README.md) contain 240 draft
-entries in Excel, CSV, and JSON, outside the application bundle. Each has a word,
+[Six level packs per language](content/level-packs/README.md) contain 480 preview
+entries in Excel, CSV, and JSON, available through optional downloads in Words. Each has a word,
 reading, meaning, teaching part of speech, complete example, and separate audio
-provenance. All 480 word/sentence recordings are prepared and file-verified;
-native editorial/listening review remains pending. See the [optional-download proposal](content/level-packs/DOWNLOADS.md)
-for a small starter install with user-selected offline content from GitHub Releases.
+provenance. All 960 word/sentence recordings are prepared and file-verified;
+native editorial/listening review remains pending. The app includes pack metadata;
+audio downloads only on request and works offline after installation. With every
+pack installed there are 655 distinct words, with shared reviews for 57 overlaps.
+Each pack now contains 40 words; existing 20-word installations remain playable
+until the user updates, preserving their original entries and saved reviews.
+See the [optional-pack guide](OPTIONAL_PACKS.md) for downloads, file installation,
+removal, backups, hosting, and longer complete sentence recordings.
 
 Selection follows [FrequencyWords / OpenSubtitles 2018](https://github.com/hermitdave/FrequencyWords)
 token ranks, constrained to dictionary headwords with suitable licensed native

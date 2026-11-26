@@ -2,9 +2,14 @@ import {
   expressionById,
   setById,
   wordById,
-  wordSets,
-  words,
+  availableWords,
+  availableSets,
 } from "./curriculum.ts";
+import {
+  canonicalWordId,
+  isSetAvailable,
+  isWordAvailable,
+} from "./optionalContent.ts";
 import type { LearningLanguage, WordSet } from "./curriculum.ts";
 
 export type EvidenceKind =
@@ -109,7 +114,7 @@ export function wordMemory(events: LearningEvent[], wordId: string) {
     .filter(
       (e) =>
         e.targetType === "word" &&
-        e.targetId === wordId &&
+        canonicalWordId(e.targetId) === canonicalWordId(wordId) &&
         ["recognition", "recall"].includes(e.kind) &&
         e.outcome !== "skipped",
     )
@@ -138,7 +143,7 @@ export function wordMemory(events: LearningEvent[], wordId: string) {
     seen: events.some(
       (e) =>
         e.targetType === "word" &&
-        e.targetId === wordId &&
+        canonicalWordId(e.targetId) === canonicalWordId(wordId) &&
         e.outcome !== "skipped",
     ),
     recognized: retrievals.some(
@@ -153,7 +158,7 @@ export function dueWords(
   language: LearningLanguage,
   now = Date.now(),
 ) {
-  return words
+  return availableWords()
     .filter((word) => word.language === language)
     .map((word) => ({ word, memory: wordMemory(state.events, word.id) }))
     .filter(({ memory }) => memory.seen && memory.due <= now)
@@ -173,7 +178,8 @@ export function ratingDelay(
   const event: LearningEvent = {
     id: "preview",
     sessionId: "preview",
-    setId: wordSets.find((set) => set.wordIds.includes(wordId))!.id,
+    setId: [...setById.values()].find((set) => set.wordIds.includes(wordId))!
+      .id,
     targetId: wordId,
     targetType: "word",
     kind: "recall",
@@ -193,12 +199,65 @@ export function ratingDelay(
       : `${Math.ceil(delay / DAY)} ${Math.ceil(delay / DAY) === 1 ? "day" : "days"}`;
 }
 
+export function dailyLearning(
+  state: LearningState,
+  language: LearningLanguage,
+  now = Date.now(),
+) {
+  const goal = state.onboarding?.dailyWords ?? 3;
+  const practiced = new Set(
+    state.events
+      .filter(
+        (event) =>
+          event.targetType === "word" &&
+          event.outcome !== "skipped" &&
+          setById.get(event.setId)?.language === language &&
+          new Date(event.date).toDateString() === new Date(now).toDateString(),
+      )
+      .map((event) => canonicalWordId(event.targetId)),
+  ).size;
+  const nextReviewAt = availableWords()
+    .filter((word) => word.language === language)
+    .map((word) => wordMemory(state.events, word.id))
+    .filter((memory) => memory.seen && memory.due > now)
+    .reduce((next, memory) => Math.min(next, memory.due), Infinity);
+  return {
+    goal,
+    practiced,
+    remaining: Math.max(0, goal - practiced),
+    complete: practiced >= goal,
+    nextReviewAt: Number.isFinite(nextReviewAt) ? nextReviewAt : undefined,
+  };
+}
+
+export function startDailyLesson(
+  state: LearningState,
+  language: LearningLanguage,
+  now = Date.now(),
+  sessionId: string = crypto.randomUUID(),
+): LearningState {
+  const progress = dailyLearning(state, language, now);
+  const reviewOnly = dueWords(state, language, now).length > 0;
+  if (progress.complete && !reviewOnly)
+    throw new Error(
+      "Your daily goal is complete. Come back when a review is ready.",
+    );
+  return startLesson(
+    state,
+    recommendedSet(state, language, now).id,
+    now,
+    sessionId,
+    reviewOnly,
+    progress.complete ? progress.goal : progress.remaining,
+  );
+}
+
 export function recommendedSet(
   state: LearningState,
   language: LearningLanguage,
   now = Date.now(),
 ): WordSet {
-  const sets = wordSets.filter((set) => set.language === language);
+  const sets = availableSets().filter((set) => set.language === language);
   const due = dueWords(state, language, now);
   return (
     sets.find((set) => due.some((word) => set.wordIds.includes(word.id))) ??
@@ -224,18 +283,20 @@ export function startLesson(
   now = Date.now(),
   sessionId: string = crypto.randomUUID(),
   reviewOnly = false,
+  wordLimit: number = state.onboarding?.dailyWords ?? 3,
 ): LearningState {
   const set = setById.get(setId);
   if (!set) throw new Error("This word set is unavailable.");
+  if (!isSetAvailable(set))
+    throw new Error(
+      "Install this vocabulary pack before starting its lessons.",
+    );
   state = activateSession(state, set.language);
   if (state.active)
     throw new Error(
       "Finish or end your current lesson in this language before starting another.",
     );
-  const due = dueWords(state, set.language, now).slice(
-    0,
-    state.onboarding?.dailyWords ?? 3,
-  );
+  const due = dueWords(state, set.language, now).slice(0, wordLimit);
   const steps: LessonStep[] = due.map((word) => ({
     kind: "card",
     targetId: word.id,
@@ -243,16 +304,17 @@ export function startLesson(
   }));
   if (!reviewOnly) {
     const selectedWords = set.wordIds
-      .filter((id) => !due.some((word) => word.id === id))
+      .filter(
+        (id) =>
+          isWordAvailable(wordById.get(id)!) &&
+          !due.some((word) => canonicalWordId(word.id) === canonicalWordId(id)),
+      )
       .sort(
         (a, b) =>
           Number(wordMemory(state.events, a).seen) -
           Number(wordMemory(state.events, b).seen),
       )
-      .slice(
-        0,
-        Math.max(0, (state.onboarding?.dailyWords ?? 3) - steps.length),
-      );
+      .slice(0, Math.max(0, wordLimit - steps.length));
     steps.push(
       ...selectedWords.map(
         (id): LessonStep => ({ kind: "card", targetId: id }),
@@ -352,7 +414,10 @@ export function learningEvidence(
   state: LearningState,
   language: LearningLanguage,
 ) {
-  const ownWords = words.filter((word) => word.language === language);
+  const ownWords = [...wordById.values()].filter(
+    (word) =>
+      word.language === language && canonicalWordId(word.id) === word.id,
+  );
   const events = state.events.filter(
     (event) => setById.get(event.setId)?.language === language,
   );

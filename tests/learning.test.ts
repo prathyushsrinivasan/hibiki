@@ -14,6 +14,7 @@ import {
   activeSession,
   advanceLesson,
   dueWords,
+  dailyLearning,
   emptyLearning,
   endLesson,
   learningEvidence,
@@ -21,6 +22,7 @@ import {
   ratingDelay,
   recommendedSet,
   startLesson,
+  startDailyLesson,
   validateLearning,
   wordMemory,
 } from "../src/learning.ts";
@@ -310,4 +312,60 @@ test("new ten-word sets advance to unseen words and respect one word goal includ
   state = startLesson(state, set.id, now + 2 * DAY, "frequency-review");
   assert.equal(state.active!.steps.length, 3);
   assert.ok(state.active!.steps.every((step) => step.review));
+});
+
+test("finishing the daily goal with Again ratings stops new words and offers only due reviews", () => {
+  const morning = new Date(2026, 10, 26, 9).getTime();
+  let state = startDailyLesson(emptyLearning(), "ja", morning, "daily-goal");
+  const targets = state.active!.steps.map((step) => step.targetId);
+  for (const rating of ["again", "again", "good"] as const)
+    state = advanceLesson(
+      state,
+      rating === "again" ? "again" : "correct",
+      morning,
+      false,
+      rating,
+    );
+  assert.equal(state.active, undefined);
+  assert.deepEqual(dailyLearning(state, "ja", morning), {
+    goal: 3,
+    practiced: 3,
+    remaining: 0,
+    complete: true,
+    nextReviewAt: morning + 600000,
+  });
+  assert.throws(
+    () => startDailyLesson(state, "ja", morning + 1000),
+    /daily goal is complete/,
+  );
+  state = startDailyLesson(state, "ja", morning + 600000, "daily-review");
+  assert.deepEqual(
+    state.active!.steps.map((step) => step.targetId).sort(),
+    targets.slice(0, 2).sort(),
+  );
+  assert.ok(state.active!.steps.every((step) => step.review));
+  for (let i = 0; i < 2; i++)
+    state = advanceLesson(state, "correct", morning + 600000, false, "good");
+  assert.equal(dailyLearning(state, "ja", morning + 600000).practiced, 3);
+  assert.throws(
+    () => startDailyLesson(state, "ja", morning + 601000),
+    /daily goal is complete/,
+  );
+  const tomorrow = startDailyLesson(state, "ja", morning + DAY, "tomorrow");
+  assert.equal(dailyLearning(state, "ja", morning + DAY).complete, false);
+  assert.equal(tomorrow.active!.steps.length, 1);
+  assert.equal(tomorrow.active!.steps[0].review, true);
+});
+
+test("the daily session uses only the remaining goal and keeps languages independent", () => {
+  const morning = new Date(2026, 10, 26, 9).getTime();
+  let state = startDailyLesson(emptyLearning(), "ja", morning, "partial");
+  state = advanceLesson(state, "correct", morning, false, "good");
+  state = endLesson(state, "ja");
+  state = startDailyLesson(state, "ja", morning + 1000, "remaining");
+  assert.equal(state.active!.steps.length, 2);
+  assert.ok(state.active!.steps.every((step) => step.targetId !== "ja-hello"));
+  assert.equal(dailyLearning(state, "zh", morning).practiced, 0);
+  const chinese = startDailyLesson(state, "zh", morning + 1000, "chinese");
+  assert.equal(chinese.active!.steps.length, 3);
 });

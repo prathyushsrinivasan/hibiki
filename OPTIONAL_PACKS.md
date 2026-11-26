@@ -1,0 +1,100 @@
+# Optional vocabulary packs
+
+Words → Optional vocabulary packs offers Beginner 1/2, Intermediate 1/2, and
+Advanced 1/2 for Japanese and Mandarin. Each of the twelve packs contains 40
+entries and 80 separate human recordings: 480 entries and 960 recordings in total.
+Complete intermediate/advanced examples
+can be longer; none is shortened to meet a beginner sentence length.
+
+The 232 bundled words remain available without downloading. Optional packs add
+423 distinct words (57 overlap bundled vocabulary), for 655 distinct words with
+every pack installed, without growing the bundled audio library.
+Overlaps share recall scheduling through an explicit alias map; existing events
+and word IDs are preserved. Optional sets retain their own words and examples.
+
+## Install and use
+
+Select Download beside a level. The app shows exact size, progress, cancellation,
+and errors with retry. A successful install adds the set to Word sets and its
+vocabulary to All words. The full cards support word/sentence playback, measured
+pitch, optional recording, ratings, paused sessions, journal entries, and backups.
+Installed content works offline after restarting the web app or Android app.
+
+The 1.1.0 content release expands every level from 20 to 40 words. Existing
+20-word downloads remain playable until an explicit update succeeds. Only their
+installed words enter lessons or appear in downloaded-set previews; updating
+unlocks the extra 20 words without resetting reviews or paused lessons. The
+original 20 entries keep their order, IDs, readings, meanings, examples, and audio.
+
+Install from file accepts the matching `.hibikipack` archive, including on
+Android's file picker. It is useful for offline transfer or restricted networks.
+The app rejects unsupported versions, altered bytes, and incomplete media. An
+embedded silent probe checks actual AAC decoding without a network request or
+microphone. Engines without AAC automatically use the larger PCM WAV edition;
+the displayed download size changes accordingly. For file installation in those
+browsers, choose the `-wav.hibikipack` edition.
+
+Removal deletes downloaded audio only. Recall events and personal recordings
+remain in the main learning database. Finish or end a paused session before
+removing the pack it needs. A restored session whose pack is missing waits for
+reinstallation. Optional media is not duplicated into JSON learning backups;
+reinstall it after restoring. Another open tab refreshes installed content when
+packs change. Browser/app data clearing still removes local data.
+
+## Hosting and versions
+
+Public content repository: `prathyushsrinivasan/hibiki-content`. App source stays
+private. Versioned archives and full per-recording source JSON are published
+separately. The updated app catalogue uses the `packs-v1.1.0` Git tag on `raw.githubusercontent.com` for
+anonymous CORS-enabled downloads; matching GitHub Release assets provide manual
+downloads. No personal token is embedded in the application.
+
+The app's catalogue pins expected bytes, SHA-256, schema, pack version, and every
+audio hash. Changing a published file cannot silently change installed content.
+The initial `packs-v1` preview remains immutable. Version 1.0.1 replaces fourteen
+sentences that collided with bundled word examples and adds compatible audio
+editions, keeping one sentence per distinct word across the installed vocabulary.
+The 1.1.0 release adds 20 words and their separate recordings to each pack. The
+older tags remain immutable and available to older app builds. A future content
+version ships with an updated app catalogue and a new immutable
+tag. Updates are explicit; the prior verified archive stays installed until the
+replacement transaction succeeds. `VITE_PACK_BASE_URL` can select a different
+HTTPS host at build time; it must serve these exact versioned bytes with CORS.
+
+Each archive is bounded below 16 MiB and contains `HBPK0001`, a little-endian
+32-bit JSON header length, its manifest, and concatenated AAC or WAV files. No paths are
+extracted. Downloads stream into a bounded single-pack buffer. Verification
+precedes one atomic IndexedDB transaction in the separate `hibiki-packs` database.
+Both web and Android persist the exact verified media and play local Blob URLs;
+workers analyze those same bytes. Packs are excluded from service-worker shell
+precache and APK assets. Android initially includes metadata, not optional audio.
+
+## Reproduce
+
+```powershell
+python scripts/validate-level-packs.py --require-audio
+npm run packs:build
+npm run check
+npm run test:all-browsers
+```
+
+`packs:build` verifies all source AAC hashes and the prepared WAV editions,
+produces twelve AAC and twelve compatible WAV archives plus
+catalogue/source JSON under `artifacts/optional-packs/`, and regenerates
+`src/optional-pack-catalogue.json`. It does not download audio or publish anything.
+Only the selected edition downloads. Exact sizes are recorded in the generated
+catalogue and shown before download. These files
+are excluded from the production app shell and APK. To regenerate WAV editions
+after changing AAC sources, run `python scripts/prepare-pack-compatibility.py`
+with FFmpeg (or the preparation environment's `imageio_ffmpeg`) available.
+Publish only the generated content artifacts and notices, never source caches or
+the private app repository. See each entry's separate audio, dictionary, text,
+and translation attribution; some audio permits noncommercial use only.
+
+All 960 files must pass preparation and verification before building the release.
+They remain preview content:
+native listening/editorial review and physical-phone acceptance remain pending.
+The Windows WebKit test runtime has no Web Audio decoder; its checks cover PCM
+decoding, full-sentence comparison, layouts, and storage. Actual playback is
+verified in Chromium and the production offline build, and still needs the
+physical iPhone/Safari and Android checks in `DEVICE_TESTING.md`.

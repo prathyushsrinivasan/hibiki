@@ -33,11 +33,13 @@ from pypinyin.contrib.tone_convert import to_tone
 helpers = runpy.run_path(str(ROOT / "scripts/create-content-catalogue.py"))
 audio_checks = runpy.run_path(str(ROOT / "scripts/verify-pack-audio.py"))
 OUT = ROOT / "content/level-packs"
+SOURCE_VERSION = json.loads((OUT / "release.json").read_text(encoding="utf-8")).get("sourceVersion", "0.3.0")
 CACHE = ROOT / "artifacts/content-cache"
 SELECTIONS = json.loads((OUT / "selections.json").read_text(encoding="utf-8"))
 AUTHORED = json.loads((OUT / "authored-examples.json").read_text(encoding="utf-8"))
 ALIASES = {"いい": "良い", "たぶん": "多分", "せっかく": "折角", "一緒に": "一緒", "徐々に": "徐々", "必然的に": "必然的", "把握する": "把握", "検証する": "検証"}
 READINGS = {"人": "ひと", "家": "いえ", "本": "ほん", "認める": "みとめる", "行く": "いく", "来る": "くる", "今日": "きょう", "明日": "あした", "いい": "いい", "たぶん": "たぶん", "せっかく": "せっかく", "何": "なに"}
+READINGS.update({"入る": "はいる", "避ける": "さける", "覆う": "おおう", "歪む": "ゆがむ"})
 GLOSSES = {
     "ja": {"いい": "good", "人": "person", "家": "home; house", "本": "book", "聞く": "to listen; to hear", "時間": "time", "仕事": "work; job", "大切": "important; precious", "自由": "free; unrestricted", "曖昧": "vague; ambiguous", "必ずしも": "not necessarily (with a negative)", "一概に": "uniformly; without distinction (often with a negative)", "一緒に": "together", "徐々に": "gradually", "必然的に": "inevitably", "把握する": "to grasp; to understand", "検証する": "to verify; to examine", "いかに": "how; to what extent"},
     "zh": {"老": "old (of people)", "好": "good", "还": "still; yet", "一定": "definitely; certainly", "特别": "especially", "自由": "free; unrestricted", "比较": "to compare", "立足": "to establish oneself; to base oneself on", "专门": "specially; specifically", "勉强": "barely; with difficulty", "究竟": "actually; after all (in a question)", "工作": "work; job", "生活": "life; daily living", "约定": "appointment; agreement", "必要": "necessary"},
@@ -47,6 +49,10 @@ GLOSSES["ja"].update({"たぶん": "probably; perhaps", "せっかく": "after t
 GLOSSES["zh"].update({"水": "water", "家": "home; family", "书": "book", "吃": "to eat", "来": "to come", "去": "to go", "看": "to look; to watch", "大": "big; large", "小": "small", "新": "new", "很": "very", "读": "to read", "说": "to speak; to say", "听": "to listen; to hear", "热": "hot", "调查": "to investigate; to survey", "帮助": "to help", "依据": "basis; evidence", "挑战": "challenge", "妥协": "compromise", "必然": "inevitably; certainly", "偶然": "by chance; accidentally", "一起": "together", "一概": "in all cases; without exception", "新颖": "novel; original", "不可或缺": "indispensable; essential"})
 GLOSSES["ja"].update({"いかに": "how; no matter how (いかに…ても/でも)", "一緒": "together (usually 一緒に)", "徐々": "gradually (usually 徐々に)", "もっぱら": "entirely; exclusively; mainly", "克明": "meticulous; scrupulous", "固有": "inherent; unique to"})
 GLOSSES["zh"].update({"约会": "appointment; date", "优先": "with priority; before others", "警惕": "vigilant; on guard", "自由": "free; freedom", "必然": "inevitable; inevitably", "纯粹": "pure; purely", "举足轻重": "pivotal; critically important", "却": "yet; nevertheless"})
+expansion_glosses = OUT / "expansion-glosses.json"
+if expansion_glosses.exists():
+    for language, glosses in json.loads(expansion_glosses.read_text(encoding="utf-8")).items():
+        GLOSSES[language].update(glosses)
 
 
 def word_id(lang, text):
@@ -192,6 +198,8 @@ def main():
     if args.refresh_audio and not previous:
         parser.error("--refresh-audio requires existing exported packs and their manifest")
     existing = {w["id"]: w for p in previous["packs"] for w in json.loads((OUT / p["path"]).read_text(encoding="utf-8"))["entries"]} if previous else {}
+    editorial_path = OUT / "editorial-overrides.json"
+    editorial = json.loads(editorial_path.read_text(encoding="utf-8")) if editorial_path.exists() else {}
     dictionary = None if args.refresh_audio else dictionaries()
     sourced_words = json.loads((OUT / "isolated-recording-sources.json").read_text(encoding="utf-8")) if (OUT / "isolated-recording-sources.json").exists() else {}
     sourced_sentences = json.loads((OUT / "sentence-recording-sources.json").read_text(encoding="utf-8")) if (OUT / "sentence-recording-sources.json").exists() else {}
@@ -202,7 +210,7 @@ def main():
     workbook = Workbook()
     workbook.remove(workbook.active)
     snapshots = previous["sourceSnapshots"] if args.refresh_audio else {name: hashlib.sha256((CACHE / name).read_bytes()).hexdigest() for name in ("jmdict", "cedict", "pairs-ja", "pairs-zh", "audio-index")}
-    manifest = {"schemaVersion": 1, "version": "0.2.0", "preparedOn": "2026-11-25", "status": "all recordings sourced; native editorial review pending; outside app bundle", "packs": [], "sourceSnapshots": snapshots}
+    manifest = {"schemaVersion": 1, "version": SOURCE_VERSION, "preparedOn": "2026-11-26", "status": "all recordings sourced; optional preview integration; native editorial review pending", "packs": [], "sourceSnapshots": snapshots}
     all_entries = []
     for lang, levels in SELECTIONS.items():
         sentences = [] if args.refresh_audio else sentence_candidates(lang)
@@ -212,6 +220,7 @@ def main():
             for group, text_list in groups.items():
                 for text in text_list.split():
                     word = copy.deepcopy(existing[word_id(lang, text)]) if args.refresh_audio else prepare_word(lang, text, group, dictionary)
+                    word.update(editorial.get(lang, {}).get(text, {}))
                     candidates = research.get((lang, text), [])
                     word["wordAudio"] = sourced_words.get(word["id"]) or (candidates[0] if candidates else None)
                     old = existing.get(word["id"], {})
@@ -250,10 +259,13 @@ def main():
                         word["releaseBlockers"].append("unfinished audio placeholders: prepare and verify files before enabling playback")
                     entries.append(word)
             pack_id = lang + "-" + level
-            pack = {"schemaVersion": 1, "id": pack_id, "version": "0.2.0", "language": lang, "level": level, "title": level.replace("-", " ").title(), "status": "all recordings file-verified; editorial draft outside app bundle", "levelBasis": "authored teaching progression; not a JLPT/HSK certification", "entries": entries}
+            pack = {"schemaVersion": 1, "id": pack_id, "version": SOURCE_VERSION, "language": lang, "level": level, "title": level.replace("-", " ").title(), "status": "all recordings file-verified; optional preview; native editorial review pending", "levelBasis": "authored teaching progression; not a JLPT/HSK certification", "entries": entries}
             pack["placeholderCount"] = sum(bool(a.get("placeholder")) for w in entries for a in (w["wordAudio"], w["example"]["audio"]))
             if pack["placeholderCount"]:
                 pack["status"] = "draft outside app bundle; unfinished audio is explicitly marked as placeholders"
+            if existing:
+                previous_order = {word_id: index for index, word_id in enumerate(existing)}
+                entries.sort(key=lambda word: previous_order.get(word["id"], len(previous_order)))
             filename = pack_id + ".json"
             (OUT / filename).write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             manifest["packs"].append({"id": pack_id, "path": filename, "wordCount": len(entries), "wordAudioSources": sum(bool(w["wordAudio"]) for w in entries), "exampleSentences": sum(bool(w["example"]) for w in entries), "exampleAudioSources": sum(bool(w["example"] and w["example"]["audio"]) for w in entries), "sha256": hashlib.sha256((OUT / filename).read_bytes()).hexdigest()})
@@ -286,10 +298,10 @@ def main():
                         cell.hyperlink = cell.value
                         cell.font = Font(color="2B6F52", underline="single")
             all_entries.extend(entries)
-            print(pack_id, manifest["packs"][-1]["exampleAudioSources"], "/ 20 sentence audio sources", flush=True)
+            print(pack_id, manifest["packs"][-1]["exampleAudioSources"], "/", len(entries), "sentence audio sources", flush=True)
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     pending = [{"id": w["id"], "language": w["language"], "word": w["text"], "role": role, "status": "placeholder", "source": audio["source"], "downloadUrl": audio["downloadUrl"], "note": audio["preparationNote"]} for w in all_entries for role, audio in (("word", w["wordAudio"]), ("sentence", w["example"]["audio"])) if audio.get("placeholder")]
-    manifest.update({"placeholderCount": len(pending), "preparedAudioCount": 480 - len(pending), "status": "draft outside app bundle; all sources referenced; unfinished audio explicitly marked as placeholders" if pending else "draft outside app bundle; all audio file-verified; native editorial/listening review pending"})
+    manifest.update({"placeholderCount": len(pending), "preparedAudioCount": 2 * len(all_entries) - len(pending), "status": "unfinished audio explicitly marked as placeholders" if pending else "all audio file-verified; available as optional preview packs; native editorial/listening review pending"})
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (OUT / "placeholders.json").write_text(json.dumps({"status": "Explicit unfinished audio placeholders, authorized by user on 2026-11-25" if pending else "No unfinished audio placeholders; native editorial/listening review remains pending", "count": len(pending), "items": pending}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     workbook.save(OUT / "hibiki-level-packs.xlsx")

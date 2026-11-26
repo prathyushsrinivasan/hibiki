@@ -1,0 +1,230 @@
+.word-study-card {
+  font-family: "DM Sans", "Noto Sans JP", sans-serif;
+  padding: 20px;
+  scroll-margin-top: 16px;
+}
+.word-study-card [hidden] {
+  display: none !important;
+}
+.card-stages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #667568;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+.card-stages > span:not(.card-stage-line) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.card-stages [aria-current] {
+  color: var(--card-accent);
+  font-weight: 700;
+}
+.card-stage-line {
+  width: 36px;
+  border-top: 1px solid var(--card-border);
+}
+.word-study-card .card-word-front {
+  padding: 10px 16px 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--card-tint);
+}
+.card-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.word-study-card .card-block-label {
+  font:
+    600 12px/1.5 "DM Sans",
+    sans-serif;
+  color: #526653;
+  text-align: left;
+}
+.word-study-card .card-word-front h2 {
+  font-family: inherit;
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+.word-study-card .card-word-front > span {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.word-study-card .word-part {
+  margin-top: 2px;
+}
+.card-icon-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.card-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--card-accent);
+}
+.card-icon-button:hover,
+.card-icon-button[aria-expanded="true"] {
+  background: #fffefa;
+  border-color: var(--card-border);
+}
+.word-study-card .card-prosody {
+  text-align: left;
+  padding: 12px 0 0;
+  margin-top: 12px;
+  border-color: var(--card-border);
+}
+.word-study-card .card-prosody .word-prosody {
+  margin: 0;
+  padding: 12px;
+}
+.word-study-card .card-native-example {
+  border: 0;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.card-sentence-content {
+  min-height: 76px;
+  padding: 8px 0;
+}
+.word-study-card .card-example-text,
+.word-study-card .card-recall-sentence {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.word-study-card .card-example-reading {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+.card-sentence-hidden {
+  display: block;
+  color: #667568;
+  font-size: 22px;
+  letter-spacing: 6px;
+  text-align: center;
+  padding: 8px;
+}
+.word-study-card .card-speaking {
+  padding: 0;
+  border: 0;
+}
+.word-study-card .sentence-practice {
+  padding: 0;
+}
+.word-study-card .inline-record-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px;
+  gap: 8px;
+  margin: 8px 0;
+}
+.word-study-card .inline-record-controls > .button {
+  min-height: 46px;
+  justify-content: center;
+  padding: 10px;
+}
+.word-study-card .inline-record-controls .file-button {
+  cursor: pointer;
+}
+.word-study-card .card-reveal {
+  border: 0;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.word-study-card .card-back {
+  border: 0;
+  padding: 0;
+  margin-top: 16px;
+}
+.card-meaning-pair + .card-meaning-pair {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.word-study-card .card-word-meaning,
+.word-study-card .card-sentence-meaning {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+.word-study-card .card-recall-sentence {
+  font-size: 18px;
+  margin-top: 6px;
+}
+.word-study-card .card-rating-question {
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.word-study-card .anki-ratings {
+  margin-top: 10px;
+  gap: 8px;
+}
+.word-study-card .anki-rating {
+  min-height: 68px;
+  padding: 12px 8px;
+  justify-content: center;
+}
+.word-study-card .anki-rating small {
+  font-size: 12px;
+}
+.card-back-to-practice {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.card-usage-note summary {
+  cursor: pointer;
+  font-size: 12px;
+  min-height: 44px;
+  align-content: center;
+}
+.word-study-card .session-options,
+.word-study-card .lesson-credits {
+  font-size: 12px;
+  margin-top: 12px;
+  padding-top: 4px;
+}
+.word-study-card .session-options summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.today-session .daily-completion-note {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .word-study-card {
+    padding: 16px;
+  }
+  .lesson-progress {
+    margin-bottom: 16px;
+  }
+  .word-study-card .card-word-front {
+    padding: 4px 12px 12px;
+  }
+  .word-study-card.is-revealed .card-word-front {
+    padding-bottom: 8px;
+  }
+}

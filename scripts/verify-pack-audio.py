@@ -58,7 +58,15 @@ def reusable(item, validation, exported_source=None, *, out=None):
 def checkpoint(path, results):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(path)
+    for attempt in range(5):
+        try:
+            temp.replace(path)
+            break
+        except PermissionError:
+            if attempt == 4:
+                raise
+            # Windows file watchers can briefly hold a file without delete sharing.
+            time.sleep(0.05 * (attempt + 1))
 
 
 def download(url):

@@ -1,5 +1,16 @@
 # Optional content downloads
 
+November 26 expansion: version 1.1.0 contains 40 words per set across all twelve
+sets, with 480 entries and 960 verified word/sentence recordings. Existing
+20-word installations remain playable until their explicit update succeeds.
+
+November 26 implementation: optional downloads and file installation are now
+integrated in Words. See [OPTIONAL_PACKS.md](../../OPTIONAL_PACKS.md) for the
+implemented format, storage, review preservation, and public hosting. The
+original proposal below records the design research; ZIP archives and a native
+filesystem downloader were replaced by bounded binary packs in persistent
+IndexedDB, shared across web and Android.
+
 Proposal reviewed November 25, 2026. This document does not add a downloader,
 change existing offline behavior, or publish any repository/content.
 
@@ -91,9 +102,9 @@ same GitHub release URL. If browser fetch is blocked, use a CORS-enabled object
 store/CDN for web pack bytes while retaining GitHub as the source of releases.
 Keep optional packs outside the app shell's blanket service-worker precache.
 
-All 480 recordings are now prepared and file-verified. Before publishing, complete
-the native editorial/listening review described in [README.md](README.md).
-The current draft manifest intentionally lacks archive
-URLs/sizes and release-archive checksums because no release archive exists.
-Individual prepared clips have their own hashes. The placeholder list is empty;
-future unfinished clips must remain explicitly marked and unavailable for playback.
+At the time of this proposal, the original 480 recordings were prepared and
+file-verified, and the draft manifest lacked release archive URLs and checksums.
+The implemented preview releases now include those archive details and hashes;
+see [OPTIONAL_PACKS.md](../../OPTIONAL_PACKS.md) for the current format and the
+native editorial/listening review status. Future unfinished clips must remain
+explicitly marked and unavailable for playback.

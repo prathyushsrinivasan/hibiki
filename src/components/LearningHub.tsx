@@ -12,18 +12,20 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-  expressions,
   expressionById,
   wordById,
-  wordSets,
-  words,
+  setById,
+  availableSets,
+  availableWords,
 } from "../curriculum";
+import { isWordAvailable, canonicalWordId } from "../optionalContent";
 import type { LearningLanguage, WordSet } from "../curriculum";
 import {
   dueWords,
+  dailyLearning,
   learningEvidence,
   recommendedSet,
-  startLesson,
+  startDailyLesson,
   wordMemory,
 } from "../learning";
 import type { LearningState } from "../learning";
@@ -31,9 +33,8 @@ import type { Clip } from "../storage";
 import WordProsody from "./WordProsody";
 import NativePitchContour from "./NativePitchContour";
 import type { VoiceRange } from "../analysisClient";
-import wordAudio from "../word-audio.json";
+import { wordAudioFor } from "../wordAudio";
 import { wordExampleById } from "../wordExamples";
-const isolatedById: Record<string, { url: string }> = wordAudio;
 
 type Props = {
   browse?: boolean;
@@ -46,7 +47,8 @@ type Props = {
   playing: string;
   cursor: number;
   range: VoiceRange;
-  onStart: (id: string, reviewOnly?: boolean) => void;
+  onStart: (id: string) => void;
+  onStartToday: () => void;
   onResume: () => void;
   onEnd: () => void;
   onSetup: (level: "starting" | "some", dailyWords: 3 | 5 | 8) => void;
@@ -87,9 +89,7 @@ export function LearningEvidence({
               .reverse()
               .map((session) => (
                 <li key={session.id}>
-                  <span>
-                    {wordSets.find((set) => set.id === session.setId)?.title}
-                  </span>
+                  <span>{setById.get(session.setId)?.title}</span>
                   <time dateTime={new Date(session.finishedAt).toISOString()}>
                     {new Date(session.finishedAt).toLocaleDateString()}
                   </time>
@@ -177,12 +177,23 @@ export default function LearningHub(p: Props) {
   const [sentenceGraphWord, setSentenceGraphWord] = useState("");
   const due = dueWords(p.state, p.language, p.now);
   const recommended = recommendedSet(p.state, p.language, p.now);
+  const today = dailyLearning(p.state, p.language, p.now);
   const preview =
     p.state.active ??
-    startLesson(p.state, recommended.id, p.now, "preview", due.length > 0)
-      .active!;
-  const ownSets = wordSets.filter((set) => set.language === p.language);
-  const knownWords = words.filter((word) => word.language === p.language);
+    (!today.complete || due.length > 0
+      ? startDailyLesson(p.state, p.language, p.now, "preview").active
+      : undefined);
+  const ownSets = availableSets().filter((set) => set.language === p.language);
+  const downloadedSets = ownSets.filter((set) => set.packId);
+  const knownWords = availableWords().filter(
+    (word) => word.language === p.language,
+  );
+  const canResume =
+    !p.state.active ||
+    p.state.active.steps.slice(p.state.active.index).every((step) => {
+      const word = wordById.get(step.targetId);
+      return !word || isWordAvailable(word);
+    });
   const visibleWords = knownWords.filter(
     (word) =>
       (!onlyDue || due.some((w) => w.id === word.id)) &&
@@ -346,68 +357,92 @@ export default function LearningHub(p: Props) {
         </div>
       )}
       {tab === "today" && (
-        <section className="today-session" aria-label="Today’s learning">
+        <section
+          className={`today-session${today.complete ? " daily-complete" : ""}`}
+          aria-label="Today’s learning"
+        >
           <div>
+            {today.complete && (
+              <span className="learning-kicker">
+                <Check size={18} /> TODAY’S GOAL REACHED
+              </span>
+            )}
             <h2>
               {p.state.active
                 ? "Continue your session"
-                : due.length
-                  ? "Ready to review"
-                  : recommended.title}
+                : today.complete
+                  ? "Daily goal complete."
+                  : due.length
+                    ? "Ready to review"
+                    : recommended.title}
             </h2>
             <p>
-              {
-                new Set(
-                  p.state.events
-                    .filter(
-                      (e) =>
-                        e.targetType === "word" &&
-                        e.outcome !== "skipped" &&
-                        e.setId.startsWith(p.language + "-") &&
-                        new Date(e.date).toDateString() ===
-                          new Date(p.now).toDateString(),
-                    )
-                    .map((e) => e.targetId),
-                ).size
-              }{" "}
-              of {p.state.onboarding?.dailyWords ?? 3} words today ·{" "}
-              {due.length} due for review
+              {today.practiced} of {today.goal} words practiced today
+              {!today.complete && <> · {due.length} due for review</>}
             </p>
-            <div
-              className="session-preview"
-              lang={p.language}
-              aria-label="Words in your next session"
-            >
-              {preview.steps
-                .slice(preview.index)
-                .map((step) => step.targetId)
-                .slice(0, p.state.onboarding?.dailyWords ?? 3)
-                .map((id) => (
-                  <span key={id}>{wordById.get(id)?.text}</span>
-                ))}
-            </div>
-            <p className="session-flow">
-              Listen → Reveal → Try saying it → Remember
-            </p>
+            {today.complete && (
+              <p className="daily-completion-note">
+                {due.length
+                  ? "Your goal is done. You can revisit the words that are ready when you like."
+                  : today.nextReviewAt && today.nextReviewAt - p.now < 3600000
+                    ? `You’re done for today. Your next review is in ${Math.max(1, Math.ceil((today.nextReviewAt - p.now) / 60000))} minutes.`
+                    : "You’re done for today. Come back tomorrow for a fresh start."}
+              </p>
+            )}
+            {preview && (
+              <>
+                <div
+                  className="session-preview"
+                  lang={p.language}
+                  aria-label="Words in your next session"
+                >
+                  {preview.steps
+                    .slice(preview.index)
+                    .map((step) => step.targetId)
+                    .slice(0, p.state.onboarding?.dailyWords ?? 3)
+                    .map((id) => (
+                      <span key={id}>{wordById.get(id)?.text}</span>
+                    ))}
+                </div>
+                <p className="session-flow">
+                  Listen → Try saying it → Remember
+                </p>
+              </>
+            )}
           </div>
           <div className="today-actions">
-            <button
-              className="button primary"
-              disabled={p.saving}
-              onClick={() =>
-                p.state.active
-                  ? p.onResume()
-                  : p.onStart(recommended.id, due.length > 0)
-              }
-            >
-              {p.state.active
-                ? "Continue your session"
-                : "Start today’s session"}
-              <ArrowRight size={17} />
-            </button>
+            {(p.state.active || !today.complete || due.length > 0) && (
+              <button
+                className="button primary"
+                disabled={p.saving || !canResume}
+                onClick={() =>
+                  p.state.active ? p.onResume() : p.onStartToday()
+                }
+              >
+                {p.state.active
+                  ? "Continue your session"
+                  : today.complete
+                    ? `Review ${due.length} ${due.length === 1 ? "word" : "words"}`
+                    : "Start today’s session"}
+                <ArrowRight size={17} />
+              </button>
+            )}
             <button className="button secondary" onClick={p.onBrowse}>
               Browse words
             </button>
+          </div>
+        </section>
+      )}
+      {tab === "today" && downloadedSets.length > 0 && (
+        <section aria-label="Downloaded sets">
+          <div className="learning-section-heading">
+            <h2>Downloaded sets</h2>
+            <Layers3 size={26} />
+          </div>
+          <div className="word-set-grid">
+            {downloadedSets.map((set) => (
+              <SetCard key={set.id} set={set} {...p} />
+            ))}
           </div>
         </section>
       )}
@@ -469,7 +504,7 @@ export default function LearningHub(p: Props) {
           )}
           {visibleWords.map((word) => {
             const memory = wordMemory(p.state.events, word.id);
-            const example = expressions.find(
+            const example = [...expressionById.values()].find(
               (e) =>
                 e.clipId === wordExampleById.get(word.id) &&
                 e.wordIds.includes(word.id),
@@ -508,12 +543,12 @@ export default function LearningHub(p: Props) {
                 </button>
                 {expandedWord === word.id && (
                   <div className="word-connections">
-                    {isolatedById[word.id] && (
+                    {wordAudioFor(word.id) && (
                       <button
                         className="button secondary"
                         onClick={() => {
                           setSentenceGraphWord("");
-                          p.onWordListen(isolatedById[word.id].url, word.id);
+                          p.onWordListen(wordAudioFor(word.id)!.url, word.id);
                         }}
                       >
                         <Volume2 size={17} /> Listen to word
@@ -580,7 +615,8 @@ export function LessonSummary({
 }) {
   const session = state.sessions.find((s) => s.id === sessionId);
   if (!session) return null;
-  const set = wordSets.find((s) => s.id === session.setId)!;
+  const set = setById.get(session.setId)!;
+  const today = dailyLearning(state, set.language);
   const events = state.events.filter(
     (event) => event.sessionId === sessionId && event.outcome !== "skipped",
   );
@@ -599,11 +635,16 @@ export function LessonSummary({
       <span className="onboarding-icon">
         <Check size={32} />
       </span>
-      <span className="learning-kicker">SESSION COMPLETE</span>
-      <h2>A little more familiar.</h2>
+      <span className="learning-kicker">
+        {today.complete ? "TODAY’S GOAL REACHED" : "SESSION COMPLETE"}
+      </span>
+      <h2>
+        {today.complete ? "Daily goal complete." : "A little more familiar."}
+      </h2>
       <p>
-        You practiced {set.title.toLowerCase()}. Your saved checks will help
-        choose what to revisit.
+        {today.complete
+          ? `You practiced ${today.practiced} words today. That’s enough for today — well done.`
+          : `You practiced ${set.title.toLowerCase()}. Every little bit counts.`}
       </p>
       <div className="summary-checks">
         <div>
@@ -612,11 +653,11 @@ export function LessonSummary({
               new Set(
                 events
                   .filter((e) => e.targetType === "word")
-                  .map((e) => e.targetId),
+                  .map((e) => canonicalWordId(e.targetId)),
               ).size
             }
           </strong>
-          <span>words encountered</span>
+          <span>words practiced</span>
         </div>
         <div>
           <strong>
@@ -626,12 +667,12 @@ export function LessonSummary({
         </div>
         <div>
           <strong>{needsWork.length}</strong>
-          <span>targets to revisit</span>
+          <span>words to revisit</span>
         </div>
       </div>
       {needsWork.length > 0 && (
         <p className="learning-muted">
-          We’ll bring these back:{" "}
+          Saved for review:{" "}
           {needsWork
             .map(
               (id) => wordById.get(id)?.text ?? expressionById.get(id)?.usage,
@@ -639,10 +680,6 @@ export function LessonSummary({
             .join(" · ")}
         </p>
       )}
-      <p className="learning-muted">
-        Your ratings schedule the words. Audio comparisons estimate delivery;
-        they do not grade the meaning of your speech.
-      </p>
       <button className="button primary" onClick={onDone}>
         Back to learning <ArrowRight size={18} />
       </button>

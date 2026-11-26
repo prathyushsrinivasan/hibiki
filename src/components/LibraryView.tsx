@@ -67,7 +67,9 @@ function LibraryView(p: Props) {
             <small className="library-source">
               {clip.blob || clip.local
                 ? "Your import"
-                : "Built-in native example"}
+                : clip.packId
+                  ? "Downloaded pack example"
+                  : "Built-in native example"}
             </small>
             <h2 lang={p.language}>{clip.text}</h2>
             <p className="romanization">{clip.reading}</p>

@@ -9,10 +9,12 @@ export default function NativePitchContour({
   url,
   range,
   cursor = 0,
+  label = "Native sentence",
 }: {
   url: string;
   range: VoiceRange;
   cursor?: number;
+  label?: string;
 }) {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [error, setError] = useState("");
@@ -60,7 +62,7 @@ export default function NativePitchContour({
   }, [url, range]);
   return (
     <div className="native-pitch-contour">
-      <strong>Native sentence pitch</strong>
+      <strong>{label} pitch</strong>
       {analysis ? (
         <PitchChart
           reference={analysis}
@@ -70,14 +72,15 @@ export default function NativePitchContour({
           cursor={cursor}
           showCursor
           cursorColor="#9b4b83"
-          referenceLabel="Native sentence"
+          referenceLabel={label}
         />
       ) : (
         <p role="status">{error || "Preparing the pitch contour…"}</p>
       )}
       <p>
-        Measured pitch across the sentence. This shows this speaker’s delivery;
-        it is not a dictionary accent pattern.
+        Measured pitch across the{" "}
+        {label === "Native word" ? "word" : "sentence"}. This shows this
+        speaker’s delivery; it is not a dictionary accent pattern.
       </p>
     </div>
   );

@@ -18,6 +18,17 @@ import type { Analysis, Comparison } from "./audio";
 import { compare, decodeAudio, encodeWav } from "./audio";
 import { recordingQuality } from "./recordingQuality";
 import { bundledClips, audioManifest } from "./bundledAudio";
+import {
+  installedClips,
+  isWordAvailable,
+  optionalPacks,
+} from "./optionalContent";
+import { wordById } from "./curriculum";
+import {
+  loadPacks,
+  packChangeEvent,
+  packNotificationSource,
+} from "./packStore";
 import Dialog from "./components/Dialog";
 import OfflineStatus from "./components/OfflineStatus";
 import { usePreference } from "./preferences";
@@ -47,6 +58,7 @@ import {
   activeSession,
   advanceLesson,
   endLesson,
+  startDailyLesson,
   startLesson,
 } from "./learning";
 import type { LearningEvent } from "./learning";
@@ -63,6 +75,7 @@ const Settings = lazy(() => import("./components/Settings"));
 const PracticeStudio = lazy(() => import("./components/PracticeStudio"));
 const UploadDialog = lazy(() => import("./components/UploadDialog"));
 const Guide = lazy(() => import("./components/Guide"));
+const PackManager = lazy(() => import("./components/PackManager"));
 
 const bundledAssets: Record<string, { hash: string; duration: number }> =
   audioManifest;
@@ -86,6 +99,7 @@ export default function App() {
             : "learn",
   );
   const learning = useLearning();
+  const [packsReady, setPacksReady] = useState(false);
   const [lessonOpen, setLessonOpen] = useState(true);
   const [summaryId, setSummaryId] = useState("");
   const [learningNow, setLearningNow] = useState(Date.now);
@@ -103,6 +117,12 @@ export default function App() {
   const [clips, setClips] = useState<Clip[]>(nativeClips),
     [attempts, setAttempts] = useState<Attempt[]>([]);
   const languageSession = activeSession(learning.state, language);
+  const sessionAvailable =
+    !languageSession ||
+    languageSession.steps.slice(languageSession.index).every((step) => {
+      const word = wordById.get(step.targetId);
+      return !word || isWordAvailable(word);
+    });
   const visibleLearning = { ...learning.state, active: languageSession };
   const [selected, setSelected] = useState<Clip>(
     nativeClips.find((c) => c.language === language) ?? nativeClips[0],
@@ -241,6 +261,53 @@ export default function App() {
   useEffect(() => {
     void refreshStorage();
   }, []);
+  useEffect(() => {
+    const changed = () => {
+      stopAudio();
+      setClips((current) => [
+        ...nativeClips,
+        ...installedClips,
+        ...current.filter((clip) => clip.local),
+      ]);
+      setSelected((current) =>
+        current.id.includes("-lex-")
+          ? (nativeClips.find((clip) => clip.language === language) ??
+            nativeClips[0])
+          : current,
+      );
+    };
+    window.addEventListener(packChangeEvent, changed);
+    const channel =
+      typeof BroadcastChannel !== "undefined"
+        ? new BroadcastChannel("hibiki-packs")
+        : null;
+    let disposed = false;
+    if (channel)
+      channel.onmessage = (event) => {
+        if (event.data?.source === packNotificationSource) return;
+        // Stop users of old object URLs before refreshing another tab's changes.
+        stopAudio();
+        setPacksReady(false);
+        void loadPacks()
+          .then((errors) => {
+            if (!disposed) {
+              changed();
+              if (errors.length) setError(errors.join(" "));
+            }
+          })
+          .catch((error) => {
+            if (!disposed) setError(storageMessage(error));
+          })
+          .finally(() => {
+            if (!disposed) setPacksReady(true);
+          });
+      };
+    return () => {
+      disposed = true;
+      window.removeEventListener(packChangeEvent, changed);
+      channel?.close();
+    };
+  }, [stopAudio, language]);
   useEffect(() => {
     try {
       localStorage.setItem("hibiki-language", language);
@@ -392,11 +459,14 @@ export default function App() {
   }
   async function refreshStorage() {
     try {
-      const [saved, history] = await Promise.all([
+      const [saved, history, packErrors] = await Promise.all([
         all<Clip>("clips"),
         all<Attempt>("attempts"),
+        loadPacks().catch(() => [
+          "Optional pack storage could not be opened. Bundled lessons remain available; retry pack installation when storage is available.",
+        ]),
       ]);
-      setClips([...nativeClips, ...saved]);
+      setClips([...nativeClips, ...installedClips, ...saved]);
       setAttempts((current) => {
         const merged = new Map(history.map((a) => [a.id, a]));
         // Preserve unsaved takes and saves completed while the read was in flight.
@@ -407,17 +477,23 @@ export default function App() {
         );
       });
       setStorageReady(true);
-      setError("");
+      setError(packErrors.join(" "));
     } catch (error) {
       setStorageReady(false);
       setError(storageMessage(error));
+    } finally {
+      setPacksReady(true);
     }
   }
   function openAttempt(attempt: Attempt) {
     const clip = clips.find((c) => c.id === attempt.clipId);
     if (!clip) {
       setError(
-        "This clip is no longer in your library. Restore the clip from a backup.",
+        optionalPacks.some((pack) =>
+          pack.entries.some((entry) => entry.clip.id === attempt.clipId),
+        )
+          ? "Reinstall this vocabulary pack in Words to open its past comparisons. Your recordings are still saved."
+          : "This clip is no longer in your library. Restore the clip from a backup.",
       );
       return;
     }
@@ -767,19 +843,19 @@ export default function App() {
         repeat: false,
       });
   }
-  async function beginLesson(setId: string, reviewOnly = false) {
-    const saved = await learning.commit((state) =>
-      startLesson(
-        {
-          ...state,
-          onboarding: state.onboarding ?? { level: "starting", dailyWords: 3 },
+  async function beginLesson(setId?: string) {
+    const saved = await learning.commit((state) => {
+      const current = {
+        ...state,
+        onboarding: state.onboarding ?? {
+          level: "starting" as const,
+          dailyWords: 3 as const,
         },
-        setId,
-        Date.now(),
-        crypto.randomUUID(),
-        reviewOnly,
-      ),
-    );
+      };
+      return setId
+        ? startLesson(current, setId)
+        : startDailyLesson(current, language);
+    });
     if (saved) {
       stopAudio();
       setSummaryId("");
@@ -1014,7 +1090,7 @@ export default function App() {
                 </div>
               )}
             {(view === "learn" || view === "words") &&
-              (!learning.ready ? (
+              (!learning.ready || !packsReady ? (
                 <div className="learning-empty" role="status">
                   {learning.error
                     ? "Learning progress could not be opened. Use Reload progress to retry."
@@ -1029,7 +1105,10 @@ export default function App() {
                     setLessonOpen(false);
                   }}
                 />
-              ) : view === "learn" && languageSession && lessonOpen ? (
+              ) : view === "learn" &&
+                languageSession &&
+                lessonOpen &&
+                sessionAvailable ? (
                 <Lesson
                   state={visibleLearning}
                   clips={clips}
@@ -1065,43 +1144,61 @@ export default function App() {
                   }}
                 />
               ) : (
-                <LearningHub
-                  playing={playing}
-                  cursor={cursor}
-                  range={voiceRange}
-                  browse={view === "words"}
-                  onBrowse={() => setView("words")}
-                  onAudio={() => setView("library")}
-                  state={visibleLearning}
-                  language={language}
-                  saving={learning.saving}
-                  clips={clips}
-                  now={learningNow}
-                  onStart={(id, reviewOnly) => void beginLesson(id, reviewOnly)}
-                  onResume={() => {
-                    void learning
-                      .commit((state) => activateSession(state, language))
-                      .then((saved) => {
-                        if (saved) {
-                          setLessonOpen(true);
-                          setSummaryId("");
-                        }
-                      });
-                  }}
-                  onEnd={() => {
-                    void learning.commit((state) => endLesson(state, language));
-                  }}
-                  onSetup={(level, dailyWords) => {
-                    void learning.commit((state) => ({
-                      ...state,
-                      onboarding: { level, dailyWords },
-                    }));
-                  }}
-                  onListen={listenInLesson}
-                  onWordListen={(url, id) => {
-                    if (!busy) startPlayback(url, `word:${id}`);
-                  }}
-                />
+                <>
+                  {view === "words" && (
+                    <PackManager
+                      language={language}
+                      state={learning.state}
+                      disabled={busy || learning.saving}
+                    />
+                  )}
+                  {!sessionAvailable && (
+                    <p role="status" className="resume-notice">
+                      Install or update the vocabulary pack in Words to continue
+                      this paused session.
+                    </p>
+                  )}
+                  <LearningHub
+                    playing={playing}
+                    cursor={cursor}
+                    range={voiceRange}
+                    browse={view === "words"}
+                    onBrowse={() => setView("words")}
+                    onAudio={() => setView("library")}
+                    state={visibleLearning}
+                    language={language}
+                    saving={learning.saving}
+                    clips={clips}
+                    now={learningNow}
+                    onStart={(id) => void beginLesson(id)}
+                    onStartToday={() => void beginLesson()}
+                    onResume={() => {
+                      void learning
+                        .commit((state) => activateSession(state, language))
+                        .then((saved) => {
+                          if (saved) {
+                            setLessonOpen(true);
+                            setSummaryId("");
+                          }
+                        });
+                    }}
+                    onEnd={() => {
+                      void learning.commit((state) =>
+                        endLesson(state, language),
+                      );
+                    }}
+                    onSetup={(level, dailyWords) => {
+                      void learning.commit((state) => ({
+                        ...state,
+                        onboarding: { level, dailyWords },
+                      }));
+                    }}
+                    onListen={listenInLesson}
+                    onWordListen={(url, id) => {
+                      if (!busy) startPlayback(url, `word:${id}`);
+                    }}
+                  />
+                </>
               ))}
             {view === "practice" && languageSession && (
               <div className="resume-notice">
@@ -1279,7 +1376,12 @@ export default function App() {
             {modal === "settings" ? (
               <Settings
                 attempts={attempts}
-                builtInIds={nativeClips.map((c) => c.id)}
+                builtInIds={[
+                  ...nativeClips.map((c) => c.id),
+                  ...optionalPacks.flatMap((pack) =>
+                    pack.entries.map((entry) => entry.clip.id),
+                  ),
+                ]}
                 range={voiceRange}
                 setRange={setVoiceRange}
                 deviceId={deviceId}
@@ -1321,7 +1423,7 @@ export default function App() {
               />
             ) : (
               <Guide
-                nativeClips={nativeClips}
+                nativeClips={[...nativeClips, ...installedClips]}
                 onClose={() => {
                   stopAudio();
                   setModal(null);
