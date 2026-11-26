@@ -11,6 +11,8 @@ import {
   isWordAvailable,
 } from "./optionalContent.ts";
 import type { LearningLanguage, WordSet } from "./curriculum.ts";
+import { learningStages } from "./placement.ts";
+import type { LearningPath } from "./placement.ts";
 
 export type EvidenceKind =
   | "exposure"
@@ -62,7 +64,12 @@ export type LearningState = {
   id: "profile";
   version: 1 | 2;
   revision: number;
-  onboarding?: { level: "starting" | "some"; dailyWords: 3 | 5 | 8 };
+  onboarding?: {
+    level: "starting" | "some";
+    dailyWords: 3 | 5 | 8;
+    languages?: LearningLanguage[];
+    paths?: Partial<Record<LearningLanguage, LearningPath>>;
+  };
   events: LearningEvent[];
   sessions: { id: string; setId: string; finishedAt: number }[];
   active?: LearningSession;
@@ -257,7 +264,22 @@ export function recommendedSet(
   language: LearningLanguage,
   now = Date.now(),
 ): WordSet {
-  const sets = availableSets().filter((set) => set.language === language);
+  let sets = availableSets().filter((set) => set.language === language);
+  const path = state.onboarding?.paths?.[language];
+  if (path) {
+    const start = learningStages.findIndex(
+      ([stage]) => path.packId === `${language}-${stage}`,
+    );
+    const route = learningStages
+      .slice(start)
+      .map(([stage]) => `${language}-${stage}`);
+    // Downloaded levels lead the route; the bundled cards remain an offline
+    // fallback. Canonical identities keep overlapping words' existing reviews.
+    sets = [
+      ...route.flatMap((id) => sets.filter((set) => set.id === id)),
+      ...sets.filter((set) => !set.packId),
+    ];
+  }
   const due = dueWords(state, language, now);
   return (
     sets.find((set) => due.some((word) => set.wordIds.includes(word.id))) ??
@@ -478,6 +500,36 @@ export function validateLearning(value: unknown): LearningState {
       ![3, 5, 8].includes(v.onboarding.dailyWords))
   )
     return fail();
+  if (v.onboarding?.languages !== undefined) {
+    const languages = v.onboarding.languages;
+    if (
+      !Array.isArray(languages) ||
+      !languages.length ||
+      languages.length > 2 ||
+      new Set(languages).size !== languages.length ||
+      languages.some((language) => !["ja", "zh"].includes(language))
+    )
+      return fail();
+  }
+  if (v.onboarding?.paths !== undefined) {
+    const paths = v.onboarding.paths;
+    if (!paths || typeof paths !== "object" || Array.isArray(paths))
+      return fail();
+    for (const [language, path] of Object.entries(paths)) {
+      if (
+        !["ja", "zh"].includes(language) ||
+        !path ||
+        !learningStages.some(
+          ([stage]) => path.packId === `${language}-${stage}`,
+        ) ||
+        !["self", "quiz"].includes(path.placement) ||
+        typeof path.readingSupport !== "boolean" ||
+        (v.onboarding.languages &&
+          !v.onboarding.languages.includes(language as LearningLanguage))
+      )
+        return fail();
+    }
+  }
   for (const event of v.events) {
     if (
       !event ||
@@ -666,7 +718,26 @@ export function mergeLearning(
   );
   return validateLearning({
     ...current,
-    onboarding: incoming.onboarding ?? current.onboarding,
+    onboarding:
+      incoming.onboarding && current.onboarding
+        ? {
+            ...current.onboarding,
+            ...incoming.onboarding,
+            languages:
+              current.onboarding.languages || incoming.onboarding.languages
+                ? [
+                    ...new Set([
+                      ...(current.onboarding.languages ?? ["ja", "zh"]),
+                      ...(incoming.onboarding.languages ?? ["ja", "zh"]),
+                    ]),
+                  ]
+                : undefined,
+            paths: {
+              ...current.onboarding.paths,
+              ...incoming.onboarding.paths,
+            },
+          }
+        : (incoming.onboarding ?? current.onboarding),
     events,
     sessions,
     active,

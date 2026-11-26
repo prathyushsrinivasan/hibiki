@@ -1,3 +1,4 @@
+import { setupLegacyLearning } from "./helpers";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -41,10 +42,7 @@ async function showMeaning(page: Page) {
 }
 
 async function openPacks(page: Page) {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page
-    .getByRole("button", { name: "Start learning", exact: true })
-    .click();
+  await setupLegacyLearning(page);
   await page.getByRole("button", { name: "Words", exact: true }).click();
   await expect(page.locator(".pack-card")).toHaveCount(6);
   await expect(

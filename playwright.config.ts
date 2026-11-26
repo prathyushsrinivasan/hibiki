@@ -16,7 +16,7 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testMatch: /(app|native|learning|packs)\.spec\.ts/,
+      testMatch: /(app|native|learning|packs|onboarding)\.spec\.ts/,
       use: {
         baseURL: external || "http://127.0.0.1:5191",
         browserName: "chromium",
@@ -31,7 +31,7 @@ export default defineConfig({
     },
     {
       name: "webkit-mobile",
-      testMatch: /(mobile|packs)\.spec\.ts/,
+      testMatch: /(mobile|packs|onboarding)\.spec\.ts/,
       use: {
         ...devices["iPhone 13"],
         baseURL: external || "http://127.0.0.1:5191",
@@ -40,7 +40,7 @@ export default defineConfig({
     },
     {
       name: "offline",
-      testMatch: /(offline|packs)\.spec\.ts/,
+      testMatch: /(offline|packs|onboarding)\.spec\.ts/,
       use: {
         ...devices["Pixel 7"],
         baseURL: process.env.OFFLINE_BASE_URL || "http://127.0.0.1:5192",

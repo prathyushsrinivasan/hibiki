@@ -1,0 +1,67 @@
+.path-onboarding {
+  max-width: 760px;
+  text-align: left;
+  margin: 0 auto 32px;
+}
+.path-onboarding h2 {
+  outline: none;
+}
+.setup-step {
+  color: #586b60;
+  font-size: 12px;
+  font-weight: 650;
+}
+.path-onboarding .stage-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.path-onboarding > .button,
+.path-onboarding > .learning-link {
+  margin: 12px 12px 0 0;
+}
+.path-onboarding .setup-options button {
+  min-width: 0;
+  text-align: left;
+}
+.path-onboarding .setup-toggles {
+  display: grid;
+  gap: 16px;
+}
+.setup-toggles label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.placement-word {
+  font-size: 36px;
+  text-align: center;
+  padding: 24px;
+}
+.placement-word small {
+  display: block;
+  font-size: 16px;
+  color: #586b60;
+}
+.placement-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.placement-choices .button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 56px;
+}
+.path-onboarding .pack-manager {
+  text-align: left;
+  margin: 24px 0;
+}
+.path-onboarding .pack-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 540px) {
+  .path-onboarding .stage-options,
+  .placement-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

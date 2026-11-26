@@ -1,3 +1,4 @@
+import { setupLegacyLearning } from "./helpers";
 import { test, expect } from "@playwright/test";
 import { importAttempt, uploadClip, visit } from "./helpers";
 test("WebKit phone layout keeps controls visible and supports imports, history and dialogs", async ({
@@ -48,11 +49,7 @@ test("small and large text layouts remain usable", async ({ page }) => {
 test("guided learning supports a phone session, pausing, and resuming across language browsing", async ({
   page,
 }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: /I know a little/ }).click();
-  await page
-    .getByRole("button", { name: "Start learning", exact: true })
-    .click();
+  await setupLegacyLearning(page, "some");
   await page
     .getByRole("button", { name: "Start today’s session", exact: true })
     .click();

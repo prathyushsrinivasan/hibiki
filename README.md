@@ -7,6 +7,16 @@ device. No account, server API, or generated speech is required.
 
 ## The app
 
+First setup asks for one language, then a starting level or a short vocabulary
+check. Six levels map to the actual optional packs; reading support, speaking,
+prosody, and daily goal are separate preferences. Download the selected pack and
+start its lessons, or use bundled starters offline while retaining the chosen
+route. A single language shows Add language; adding the second restores the
+switch. Routes, paused sessions, and recall schedules survive reloads/backups.
+The check suggests a vocabulary starting point, not a JLPT/HSK score. Existing
+profiles remain usable. See [the product proposals](IDEAS.md#november-26-product-requests)
+for future contexts, gamification, profiles, and artwork.
+
 - **Learn:** one recommended session, due reviews, and one daily word goal.
 - **Words:** browse word sets, search vocabulary/due words, or open Audio library.
 - **Progress:** words reviewed, due reviews, completed/recent sessions, and a local

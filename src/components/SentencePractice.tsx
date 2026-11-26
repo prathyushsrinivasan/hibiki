@@ -242,7 +242,7 @@ export default function SentencePractice(p: Props) {
         </div>
       )}
       {loading && <p role="status">Preparing the sentence for comparison…</p>}
-      {quality && (
+      {quality && quality.message !== error && (
         <p
           role="status"
           aria-label="Recording quality"

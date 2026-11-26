@@ -120,8 +120,9 @@
 .card-sentence-hidden {
   display: block;
   color: #667568;
-  font-size: 22px;
-  letter-spacing: 6px;
+  font-size: 13px;
+  letter-spacing: normal;
+  line-height: 1.7;
   text-align: center;
   padding: 8px;
 }

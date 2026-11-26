@@ -25,10 +25,14 @@ export default function PackManager({
   language,
   state,
   disabled,
+  onlyPackId,
+  onInstalled,
 }: {
   language: "ja" | "zh";
   state: LearningState;
   disabled: boolean;
+  onlyPackId?: string;
+  onInstalled?: () => void;
 }) {
   const [operation, setOperation] = useState("");
   const [received, setReceived] = useState(0);
@@ -93,9 +97,12 @@ export default function PackManager({
       clearTimeout(timeout);
       setCommitting(true);
       await installPack(pack, bytes, abort.signal);
+      if (mounted.current) onInstalled?.();
       if (mounted.current)
         setStatus(
-          `${pack.title} is available offline. Open it below in Word sets.`,
+          onlyPackId
+            ? `${pack.title} is available offline. Continue when you’re ready.`
+            : `${pack.title} is available offline. Open it below in Word sets.`,
         );
     } catch (error) {
       if (mounted.current) {
@@ -148,7 +155,9 @@ export default function PackManager({
   }
   return (
     <details className="pack-manager" open>
-      <summary>Optional vocabulary packs</summary>
+      <summary>
+        {onlyPackId ? "Your starting pack" : "Optional vocabulary packs"}
+      </summary>
       <p>
         Download the levels you want. Each pack works offline after
         installation. Intermediate and advanced packs include longer complete
@@ -173,7 +182,11 @@ export default function PackManager({
       {status && <p role="status">{status}</p>}
       <div className="pack-grid">
         {optionalPacks
-          .filter((pack) => pack.language === language)
+          .filter(
+            (pack) =>
+              pack.language === language &&
+              (!onlyPackId || pack.id === onlyPackId),
+          )
           .map((pack) => {
             const installed = installedPackIds.has(pack.id);
             const edition = packEdition(pack, aac === false);

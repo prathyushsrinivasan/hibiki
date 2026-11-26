@@ -7,6 +7,41 @@ export const frequencyPack = JSON.parse(
   ),
 ) as typeof import("../../src/frequency-pack.json");
 export const clipFile = "public/audio/ja-hello.wav";
+// Existing card/pack regressions start from the supported pre-path profile.
+// Fresh-user setup and downloads are exercised separately in onboarding.spec.ts.
+export async function setupLegacyLearning(
+  page: Page,
+  level: "starting" | "some" = "starting",
+) {
+  await page.goto("/");
+  await expect(page.locator(".path-onboarding")).toBeVisible();
+  await page.evaluate(async (level) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open("hibiki", 4);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction("learning", "readwrite");
+        tx.objectStore("learning").put({
+          id: "profile",
+          version: 2,
+          revision: 1,
+          onboarding: { level, dailyWords: 3 },
+          events: [],
+          sessions: [],
+        });
+        tx.oncomplete = () => resolve();
+        tx.onabort = () => reject(tx.error);
+      });
+    } finally {
+      db.close();
+    }
+  }, level);
+  await page.reload();
+  await expect(page.locator(".learning-hub")).toBeVisible();
+}
 export async function ready(page: Page) {
   await expect(page.locator(".record-card .record-button")).toBeEnabled();
 }

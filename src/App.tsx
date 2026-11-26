@@ -58,10 +58,14 @@ import {
   activeSession,
   advanceLesson,
   endLesson,
+  dailyLearning,
+  dueWords,
   startDailyLesson,
   startLesson,
 } from "./learning";
 import type { LearningEvent } from "./learning";
+import { languageName } from "./placement";
+import type { Setup } from "./components/Onboarding";
 import LearningHub, {
   LearningEvidence,
   LessonSummary,
@@ -76,6 +80,7 @@ const PracticeStudio = lazy(() => import("./components/PracticeStudio"));
 const UploadDialog = lazy(() => import("./components/UploadDialog"));
 const Guide = lazy(() => import("./components/Guide"));
 const PackManager = lazy(() => import("./components/PackManager"));
+const Onboarding = lazy(() => import("./components/Onboarding"));
 
 const bundledAssets: Record<string, { hash: string; duration: number }> =
   audioManifest;
@@ -102,6 +107,7 @@ export default function App() {
   const [packsReady, setPacksReady] = useState(false);
   const [lessonOpen, setLessonOpen] = useState(true);
   const [summaryId, setSummaryId] = useState("");
+  const [setupOpen, setSetupOpen] = useState(false);
   const [learningNow, setLearningNow] = useState(Date.now);
   const [lessonAudioBusy, setLessonAudioBusy] = useState(false);
   useEffect(() => {
@@ -114,6 +120,15 @@ export default function App() {
       return "ja";
     }
   });
+  useEffect(() => {
+    const languages = learning.state.onboarding?.languages;
+    if (
+      view === "learn" &&
+      languages?.length === 1 &&
+      language !== languages[0]
+    )
+      setLanguage(languages[0]);
+  }, [learning.state.onboarding?.languages, language, view]);
   const [clips, setClips] = useState<Clip[]>(nativeClips),
     [attempts, setAttempts] = useState<Attempt[]>([]);
   const languageSession = activeSession(learning.state, language);
@@ -585,6 +600,52 @@ export default function App() {
       setSelected(clip);
     }
   }
+  async function completeSetup(setup: Setup) {
+    const saved = await learning.commit((state) => {
+      const languages = state.onboarding
+        ? (state.onboarding.languages ?? (["ja", "zh"] as const))
+        : [];
+      let next = {
+        ...state,
+        onboarding: {
+          level: setup.path.readingSupport
+            ? ("starting" as const)
+            : ("some" as const),
+          dailyWords: setup.dailyWords,
+          languages: [...new Set([...languages, setup.language])],
+          paths: { ...state.onboarding?.paths, [setup.language]: setup.path },
+        },
+      };
+      // Changing a route preserves any lesson already in progress.
+      next = activateSession(next, setup.language) as typeof next;
+      if (
+        !next.active &&
+        (!dailyLearning(next, setup.language).complete ||
+          dueWords(next, setup.language).length)
+      )
+        next = startDailyLesson(next, setup.language) as typeof next;
+      return next;
+    });
+    if (saved) {
+      try {
+        localStorage.setItem(
+          "hibiki-session-speaking",
+          JSON.stringify(setup.speaking),
+        );
+        localStorage.setItem(
+          "hibiki-session-prosody",
+          JSON.stringify(setup.prosody),
+        );
+      } catch {
+        /* Learning state is already saved; optional display preferences may be unavailable. */
+      }
+      changeLanguage(setup.language);
+      setSetupOpen(false);
+      setLessonOpen(true);
+      setView("learn");
+    }
+    return saved;
+  }
   function play(url: string, name: string, then?: () => void) {
     if (!busy) startPlayback(url, name, { then });
   }
@@ -844,6 +905,11 @@ export default function App() {
       });
   }
   async function beginLesson(setId?: string) {
+    if (!learning.state.onboarding) {
+      setView("learn");
+      setSetupOpen(true);
+      return;
+    }
     const saved = await learning.commit((state) => {
       const current = {
         ...state,
@@ -982,28 +1048,44 @@ export default function App() {
               >
                 <Settings2 size={20} />
               </button>
-              <div
-                className="language-switch"
-                role="group"
-                aria-label="Practice language"
-              >
-                {(
-                  [
-                    ["ja", "Japanese"],
-                    ["zh", "Mandarin"],
-                  ] as const
-                ).map(([id, label]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={language === id}
-                    disabled={busy || learning.saving}
-                    onClick={() => changeLanguage(id)}
+              {learning.state.onboarding?.languages?.length === 1 ? (
+                <button
+                  className="button secondary"
+                  disabled={busy || learning.saving}
+                  onClick={() => {
+                    setView("learn");
+                    setSetupOpen(true);
+                  }}
+                  aria-label="Manage learning languages"
+                >
+                  {languageName(language)} · Add language
+                </button>
+              ) : (
+                (learning.state.onboarding || view !== "learn") && (
+                  <div
+                    className="language-switch"
+                    role="group"
+                    aria-label="Practice language"
                   >
-                    {label}
-                  </button>
-                ))}
-              </div>
+                    {(
+                      [
+                        ["ja", "Japanese"],
+                        ["zh", "Mandarin"],
+                      ] as const
+                    ).map(([id, label]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={language === id}
+                        disabled={busy || learning.saving}
+                        onClick={() => changeLanguage(id)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )
+              )}
             </div>
           </header>
           <OfflineStatus busy={busy} />
@@ -1096,6 +1178,19 @@ export default function App() {
                     ? "Learning progress could not be opened. Use Reload progress to retry."
                     : "Opening your learning path…"}
                 </div>
+              ) : view === "learn" &&
+                (!learning.state.onboarding || setupOpen) ? (
+                <Onboarding
+                  state={learning.state}
+                  initialLanguage={language}
+                  saving={learning.saving}
+                  onComplete={completeSetup}
+                  onCancel={
+                    learning.state.onboarding
+                      ? () => setSetupOpen(false)
+                      : undefined
+                  }
+                />
               ) : view === "learn" && summaryId ? (
                 <LessonSummary
                   state={learning.state}
@@ -1159,6 +1254,7 @@ export default function App() {
                     </p>
                   )}
                   <LearningHub
+                    key={language}
                     playing={playing}
                     cursor={cursor}
                     range={voiceRange}
@@ -1190,8 +1286,25 @@ export default function App() {
                     onSetup={(level, dailyWords) => {
                       void learning.commit((state) => ({
                         ...state,
-                        onboarding: { level, dailyWords },
+                        onboarding: {
+                          ...state.onboarding,
+                          level,
+                          dailyWords,
+                          paths: state.onboarding?.paths?.[language]
+                            ? {
+                                ...state.onboarding.paths,
+                                [language]: {
+                                  ...state.onboarding.paths[language]!,
+                                  readingSupport: level === "starting",
+                                },
+                              }
+                            : state.onboarding?.paths,
+                        },
                       }));
+                    }}
+                    onConfigure={() => {
+                      setView("learn");
+                      setSetupOpen(true);
                     }}
                     onListen={listenInLesson}
                     onWordListen={(url, id) => {

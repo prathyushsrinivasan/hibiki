@@ -1,12 +1,10 @@
+import { setupLegacyLearning } from "./helpers";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { frequencyPack } from "./helpers";
 
 async function setup(page: Page) {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "Start learning", exact: true })
-    .click();
+  await setupLegacyLearning(page);
   await expect(
     page.getByRole("button", { name: "Start today’s session", exact: true }),
   ).toBeVisible();
@@ -607,14 +605,10 @@ test("sentence pitch follows playback and resets for both languages", async ({
 test("session defaults can be disabled and preferences survive reload", async ({
   page,
 }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: /I know a little/ }).click();
-  await page
-    .getByRole("button", { name: "Start learning", exact: true })
-    .click();
+  await setupLegacyLearning(page, "some");
   await page.locator(".learning-preferences > summary").click();
   await expect(page.locator(".learning-preferences")).toContainText(
-    "Neither changes your saved progress or word order",
+    "your starting level chooses which new words come first",
   );
   await page
     .getByRole("button", { name: "Start today’s session", exact: true })
@@ -691,9 +685,10 @@ test("quiet and clipped imports give actionable recording quality feedback", asy
       mimeType: "audio/wav",
       buffer: wav(0.001),
     });
+  await expect(page.getByRole("alert")).toContainText("too quiet");
   await expect(
-    page.getByRole("status", { name: "Recording quality", exact: true }),
-  ).toContainText("too quiet");
+    page.getByText("Recording too quiet.", { exact: false }),
+  ).toHaveCount(1);
   await expect(page.locator(".card-comparison")).toHaveCount(0);
   await page
     .getByLabel("Import a sentence recording", { exact: true })

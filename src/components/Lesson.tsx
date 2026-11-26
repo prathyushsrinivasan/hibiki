@@ -4,7 +4,6 @@ import {
   AudioLines,
   Eye,
   EyeOff,
-  Headphones,
   Languages,
   Settings2,
   Volume2,
@@ -131,7 +130,8 @@ function WordCard(p: Props) {
   }, [cardPlaying, autoProsody, prosodyTarget]);
   const [recordingBusy, setRecordingBusy] = useState(false),
     [showReading, setShowReading] = useState(
-      p.state.onboarding?.level === "starting",
+      p.state.onboarding?.paths?.[word.language]?.readingSupport ??
+        p.state.onboarding?.level === "starting",
     );
   const titleRef = useRef<HTMLHeadingElement>(null);
   const meaningRef = useRef<HTMLHeadingElement>(null);
@@ -271,7 +271,7 @@ function WordCard(p: Props) {
                     {p.playing === `lesson:${clip.id}` ? (
                       <Square size={19} />
                     ) : (
-                      <Headphones size={21} />
+                      <Volume2 size={21} />
                     )}
                   </button>
                   <button
@@ -328,7 +328,7 @@ function WordCard(p: Props) {
                     className="card-sentence-hidden"
                     aria-label="Sentence hidden"
                   >
-                    •••
+                    Listen first, then reveal the sentence with the eye button.
                   </span>
                 )}
               </div>
@@ -386,7 +386,30 @@ function WordCard(p: Props) {
           </div>
           {clip && (
             <div className="card-meaning-pair">
-              <h3 className="card-block-label">Sentence meaning</h3>
+              <div className="card-block-header">
+                <h3 className="card-block-label">Sentence meaning</h3>
+                <button
+                  className="card-icon-button"
+                  aria-label={
+                    p.playing === `lesson:${clip.id}`
+                      ? "Stop sentence audio"
+                      : "Listen to native sentence"
+                  }
+                  title={
+                    p.playing === `lesson:${clip.id}`
+                      ? "Stop sentence audio"
+                      : "Listen to native sentence"
+                  }
+                  disabled={recordingBusy}
+                  onClick={() => p.onListen(clip.id)}
+                >
+                  {p.playing === `lesson:${clip.id}` ? (
+                    <Square size={19} />
+                  ) : (
+                    <Volume2 size={21} />
+                  )}
+                </button>
+              </div>
               <p className="card-recall-sentence" lang={word.language}>
                 {clip.text}
               </p>

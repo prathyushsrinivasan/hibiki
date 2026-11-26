@@ -1,5 +1,14 @@
 # Hibiki for Android
 
+November 27 learning setup: `artifacts/hibiki-debug.apk` includes language-first
+setup, vocabulary placement, selected-pack installation, and the requested card
+playback/recording-feedback fixes. It is 24,918,196 bytes (23.76 MiB). Android
+compilation/lint and signature verification passed; all 312 production assets
+match `dist/` byte-for-byte, and optional audio archives remain excluded. APK
+SHA-256: `3085e73841e927607dfda9cc06454a84dc7774ab192f02000b9cb26dcf19d647`.
+Browser/mobile/offline verification is detailed in STATUS.md. Physical-phone
+acceptance remains pending; earlier build measurements below are historical.
+
 November 26 optional-pack integration: `artifacts/hibiki-debug.apk` is version
 1.1.0 (versionCode 2), 24,767,768 bytes (23.62 MiB). It includes the optional-pack
 catalogue and installer, with separate persistent downloaded media. The twelve

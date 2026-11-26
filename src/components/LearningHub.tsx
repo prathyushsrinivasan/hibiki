@@ -3,10 +3,8 @@ import {
   BookOpen,
   Check,
   ChevronDown,
-  Headphones,
   Layers3,
   Search,
-  Sprout,
   SlidersHorizontal,
   Volume2,
 } from "lucide-react";
@@ -35,6 +33,7 @@ import NativePitchContour from "./NativePitchContour";
 import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
 import { wordExampleById } from "../wordExamples";
+import { languageName } from "../placement";
 
 type Props = {
   browse?: boolean;
@@ -52,6 +51,7 @@ type Props = {
   onResume: () => void;
   onEnd: () => void;
   onSetup: (level: "starting" | "some", dailyWords: 3 | 5 | 8) => void;
+  onConfigure: () => void;
   onListen: (clipId: string, done?: () => void) => void;
   onWordListen: (url: string, id: string) => void;
   now: number;
@@ -166,7 +166,11 @@ export default function LearningHub(p: Props) {
     setTab(p.browse ? "sets" : "today");
   }, [p.browse]);
   const [level, setLevel] = useState<"starting" | "some">(
-    p.state.onboarding?.level ?? "starting",
+    p.state.onboarding?.paths?.[p.language]
+      ? p.state.onboarding.paths[p.language]!.readingSupport
+        ? "starting"
+        : "some"
+      : (p.state.onboarding?.level ?? "starting"),
   );
   const [goal, setGoal] = useState<3 | 5 | 8>(
     p.state.onboarding?.dailyWords ?? 3,
@@ -201,72 +205,6 @@ export default function LearningHub(p: Props) {
         .toLowerCase()
         .includes(search.toLowerCase()),
   );
-  if (!p.state.onboarding && !p.browse)
-    return (
-      <section className="learning-onboarding">
-        <span className="onboarding-icon">
-          <Sprout size={32} />
-        </span>
-        <span className="learning-kicker">MAKE YOURSELF AT HOME</span>
-        <h2>Learn with real voices.</h2>
-        <p>
-          Learn common words, hear them in useful expressions, then try them in
-          everyday situations.
-        </p>
-        <fieldset>
-          <legend>How familiar does the language feel?</legend>
-          <div className="setup-options">
-            <button
-              aria-pressed={level === "starting"}
-              onClick={() => setLevel("starting")}
-            >
-              <Sprout size={21} />
-              <strong>I’m starting out</strong>
-              <span>
-                Listen first, then show the sentence with its reading.
-              </span>
-            </button>
-            <button
-              aria-pressed={level === "some"}
-              onClick={() => setLevel("some")}
-            >
-              <Headphones size={21} />
-              <strong>I know a little</strong>
-              <span>
-                Listen first, then reveal the sentence. Readings stay hidden
-                until you ask.
-              </span>
-            </button>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Your daily word goal</legend>
-          <div className="goal-options">
-            {([3, 5, 8] as const).map((n) => (
-              <button
-                key={n}
-                aria-pressed={goal === n}
-                onClick={() => setGoal(n)}
-              >
-                {n} words{n === 3 && <small>A gentle start</small>}
-              </button>
-            ))}
-          </div>
-          <small>Each session works toward this goal at your own pace.</small>
-        </fieldset>
-        <button
-          className="button primary"
-          disabled={p.saving}
-          onClick={() => p.onSetup(level, goal)}
-        >
-          {p.saving ? "Saving…" : "Start learning"}
-          <ArrowRight size={18} />
-        </button>
-        <p className="learning-muted">
-          Your progress stays on this device. Speaking practice is optional.
-        </p>
-      </section>
-    );
   return (
     <div className="learning-hub">
       {p.browse && (
@@ -298,13 +236,13 @@ export default function LearningHub(p: Props) {
         </summary>
         <div>
           <label>
-            Starting point
+            Sentence readings
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value as typeof level)}
             >
-              <option value="starting">I’m starting out</option>
-              <option value="some">I know a little</option>
+              <option value="starting">Show on reveal</option>
+              <option value="some">Show only when requested</option>
             </select>
           </label>
           <label>
@@ -329,10 +267,20 @@ export default function LearningHub(p: Props) {
           </button>
         </div>
         <p className="learning-muted">
-          Both starting points begin with listening. Starting out shows the
-          reading when you reveal a sentence; I know a little keeps it hidden
-          until you ask. Neither changes your saved progress or word order.
+          {languageName(p.language)} starting set:{" "}
+          {p.state.onboarding?.paths?.[p.language]
+            ? setById.get(p.state.onboarding.paths[p.language]!.packId)?.title
+            : "Bundled starter"}
+          . Reading support controls sentence hints; your starting level chooses
+          which new words come first. Reviews keep their saved schedule.
         </p>
+        <button
+          className="learning-link"
+          disabled={p.saving}
+          onClick={p.onConfigure}
+        >
+          Change starting level or add a language
+        </button>
       </details>
       {p.browse && p.state.active && (
         <div className="resume-notice">

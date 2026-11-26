@@ -1,5 +1,12 @@
 # App size
 
+November 27 learning setup: the production offline web payload is 22,249,947 bytes
+(21.22 MiB). Audio remains 20,057,850 bytes across 269 WAVs; fonts are 86,160 bytes.
+JavaScript/CSS total 2,086,892 bytes (466,704 bytes gzip). Optional audio remains
+outside the app shell and APK. The signed debug APK is 24,918,196 bytes (23.76 MiB),
+with all 312 production files verified against `dist/`. No recordings, raster
+artwork, or animation library were added. Earlier figures below are historical.
+
 November 26 optional-pack integration: the production web shell is approximately
 20.67 MiB, including metadata for optional packs. Optional audio stays outside
 the shell and APK: 8.25 MiB for all AAC editions, or 39.23 MiB for the WAV

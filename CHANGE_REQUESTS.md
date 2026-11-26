@@ -1,5 +1,31 @@
 # Requested changes
 
+Implemented/reviewed November 27, 2026 after pulling `e015ebb`.
+
+- [x] Remove the requested onboarding slogans and device-progress paragraph.
+- [x] Use matching speaker/stop icons for word and sentence playback. Add
+  sentence replay beside the revealed meaning.
+- [x] Replace unexplained sentence dots with a listen/reveal instruction.
+- [x] Show quiet/insufficient-recording failures once; retain distinct storage
+  failures and clipping feedback.
+- [x] Ask for a language first, then show six starting levels and their actual
+  pack. Keep reading support separate from vocabulary placement.
+- [x] Add an optional check: five randomized words per stage, four correct to
+  advance, two misses to stop, at most thirty questions.
+- [x] Save language-specific routes, offer practice preferences and the selected
+  pack's verified download/file installation, and enter the selected set.
+  Offline learners can use bundled starters while retaining the chosen route.
+- [x] Show Add language for a single language; restore the toggle when the second
+  is added. Preserve existing profiles, paused sessions, due reviews, and backups.
+- [x] Address future multi-context stages, gamification, profile tradeoffs, and
+  illustration/animation placement in [IDEAS.md](IDEAS.md#november-26-product-requests).
+  These requested proposals are documented; profiles, gamification, and extra
+  senses are not enabled features.
+
+Final verification results are recorded in STATUS.md.
+
+The original requests follow.
+
 ## November 26 
 
 - Remove the "Make yourself at home"

@@ -1,5 +1,42 @@
 # Done and remaining
 
+November 27 learning setup and card review after pulling `e015ebb`: completed
+the November 26 software requests in [CHANGE_REQUESTS.md](CHANGE_REQUESTS.md).
+Setup now asks for a language, offers six starting levels or a short randomized
+vocabulary check, separates reading hints from level selection, offers practice
+preferences and the selected pack installer, then enters a lesson. Offline
+learners can use bundled starters while retaining the selected route. Paths are
+stored per language and included in validated backups; existing profiles,
+paused lessons, due reviews, and canonical word identities are preserved.
+One language shows Add language, with the toggle returning after adding both.
+
+Removed the requested onboarding copy, unified playback icons, explained the
+hidden sentence, added sentence replay beside the revealed meaning, removed
+duplicate recording-quality errors, and corrected mobile navigation contrast.
+Future multi-context stages, gamification, local/cloud profiles, and artwork
+placement are proposals in [IDEAS.md](IDEAS.md#november-26-product-requests).
+Placement is a provisional vocabulary routing check, not a proficiency score;
+native content review and physical-phone acceptance remain pending.
+
+Validation: 49 unit/audio/content checks, 11 preparation regressions, strict
+validation of all 960 optional recordings, TypeScript, production build,
+formatting, and whitespace checks passed. All 73 distinct browser/mobile/offline
+cases passed across the full run and a focused WebKit rerun. The initial full
+run was 72/73: the new replay assertion assumed audio support in Windows WebKit,
+which has no Web Audio decoder and cannot play installed Blob audio. Its test
+now explicitly annotates that environment limit, checks the controls/storage,
+and passes on rerun. Actual replay passes in Chromium and production offline;
+physical Safari playback is not certified by the WebKit emulation. Additional
+browser probes verified atomic setup-save failure/retry and changing a route
+after completing the daily goal without losing ratings or adding a lesson.
+
+Android compilation and lint passed. The signed debug APK is
+`artifacts/hibiki-debug.apk`, 24,918,196 bytes (23.76 MiB), SHA-256
+`3085e73841e927607dfda9cc06454a84dc7774ab192f02000b9cb26dcf19d647`.
+All 312 production files match `dist/` byte-for-byte; optional archives remain
+excluded. The offline web payload is 22,249,947 bytes (21.22 MiB), including the
+same 20,057,850 audio bytes. This update adds no recordings or raster artwork.
+
 November 26 optional-pack expansion: all twelve Japanese/Mandarin sets now have
 40 entries, giving 480 entries and 960 separate human word/sentence recordings.
 The original 20 entries in each set retain their order, IDs, readings, meanings,

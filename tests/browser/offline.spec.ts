@@ -1,3 +1,4 @@
+import { setupLegacyLearning } from "./helpers";
 import { openLibrary } from "./helpers";
 import { test, expect } from "@playwright/test";
 import { frequencyPack } from "./helpers";
@@ -115,10 +116,7 @@ test("guided word learning, audio, and saved lesson position work offline", asyn
   page,
   context,
 }) => {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "Start learning", exact: true })
-    .click();
+  await setupLegacyLearning(page);
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await expect(
@@ -154,10 +152,7 @@ test("both frequency expansions play their bundled full native sentences offline
   page,
   context,
 }) => {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "Start learning", exact: true })
-    .click();
+  await setupLegacyLearning(page);
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await context.setOffline(true);
