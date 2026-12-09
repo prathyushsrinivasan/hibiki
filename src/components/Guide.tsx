@@ -52,6 +52,13 @@ export default function Guide({
           overlapping voices can distort the graph.
         </p>
         <p>
+          Scoring centers each voice on its own median pitch and allows small
+          local timing shifts. It aligns acoustic contours without identifying
+          syllables. Missing pitch is excluded from pitch accuracy; too little
+          shared pitch produces no score. The first and last part of the phrase
+          have less influence. Pace compares the trimmed recording durations.
+        </p>
+        <p>
           Japanese practice focuses on pitch accent and intonation. Mandarin
           practice focuses on lexical tones and intonation. Listen to the actual
           speaker: accents and context vary.

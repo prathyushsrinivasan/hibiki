@@ -13,6 +13,67 @@ async function startCard(page: Page, language = "Japanese") {
   await expect(page.locator(".word-study-card")).toBeVisible();
 }
 
+for (const [language, file] of [
+  ["Japanese", "public/audio/ja-context-greeting.wav"],
+  ["Mandarin", "public/audio/zh-context-well-thanks.wav"],
+]) {
+  test(`${language} comparison explains scoring and keeps chart labels inside narrow phones`, async ({
+    page,
+    context,
+  }, testInfo) => {
+    await startCard(page, language);
+    await expect(
+      page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    ).toBeEnabled();
+    if (testInfo.project.name === "offline") {
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+      await context.setOffline(true);
+    }
+    await page
+      .getByLabel("Import a sentence recording", { exact: true })
+      .setInputFiles(file);
+    const result = page.getByRole("status", {
+      name: "Delivery feedback",
+      exact: true,
+    });
+    await expect(result.locator(".comparison-score strong")).toHaveText("100%");
+    await result.getByText("See the pitch comparison", { exact: true }).click();
+    await result.getByText("How scoring works", { exact: true }).click();
+    await expect(result).toContainText(
+      "too little shared pitch produces no score",
+    );
+    await expect(result.locator(".pitch-gap-note")).toContainText(
+      "Each voice is centered on its own median",
+    );
+    await expect(result.locator(".pitch-gap-note")).toContainText(
+      "before the small timing shifts used for scoring",
+    );
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      const labels = await result
+        .locator(".pitch-chart svg")
+        .evaluate((svg) => {
+          const view = (svg as SVGSVGElement).viewBox.baseVal;
+          return [...svg.querySelectorAll("text")].every((text) => {
+            const box = text.getBBox();
+            return box.x >= view.x && box.x + box.width <= view.x + view.width;
+          });
+        });
+      expect(labels).toBe(true);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await result.screenshot({
+      path: `artifacts/${testInfo.project.name}-${language}-comparison.png`,
+    });
+  });
+}
+
 test("report and Help stay together when phone headers wrap", async ({
   page,
 }) => {
@@ -179,6 +240,8 @@ test("card speed persists and selected sections stop, repeat, and reset safely",
     }),
   ).toHaveValue("0.8");
   await page.getByRole("button", { name: /^Good/ }).click();
+  // Wait for the next card's reveal state to reset before finding its controls.
+  await expect(page.locator(".card-back")).toHaveCount(0);
   await page.locator(".sentence-section > summary").click();
   await expect(
     page.getByLabel("Sentence section start", { exact: true }),

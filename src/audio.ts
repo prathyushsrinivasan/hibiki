@@ -28,6 +28,51 @@ export function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
 }
+// Treat isolated outliers and brief, large jumps as uncertain. Work from the
+// original points so filtering does not propagate, and never fill an unvoiced gap.
+export function cleanPitchPoints(points: PitchPoint[]): PitchPoint[] {
+  const cleaned = points.map((point) => ({ ...point }));
+  const phraseCenter = median(
+    points.flatMap((point) => (point.hz ? [point.hz] : [])),
+  );
+  let start = 0;
+  while (start < points.length) {
+    if (points[start].hz === null) {
+      start++;
+      continue;
+    }
+    let end = start + 1;
+    while (
+      end < points.length &&
+      points[end].hz !== null &&
+      points[end].t - points[end - 1].t <= 0.03
+    )
+      end++;
+    for (let i = start; i < end; i++) {
+      if (end - start < 3) {
+        if (Math.abs(12 * Math.log2(points[i].hz! / phraseCenter)) > 7)
+          cleaned[i].hz = null;
+        continue;
+      }
+      const neighbors = points
+        .slice(Math.max(start, i - 3), Math.min(end, i + 4))
+        .filter((point) => Math.abs(point.t - points[i].t) <= 0.065)
+        .map((point) => point.hz!);
+      const center = median(neighbors);
+      const stable = neighbors.filter(
+        (hz) => Math.abs(12 * Math.log2(hz / center)) < 3,
+      );
+      if (
+        neighbors.length >= 4 &&
+        stable.length >= Math.ceil(neighbors.length * 0.7) &&
+        Math.abs(12 * Math.log2(points[i].hz! / center)) > 7
+      )
+        cleaned[i].hz = null;
+    }
+    start = end;
+  }
+  return cleaned;
+}
 // YIN: cumulative mean normalized difference, followed by parabolic interpolation.
 export function detectPitch(
   frame: Float32Array,
@@ -170,24 +215,11 @@ export async function analyzeAudio(
   let last = raw.length - 1;
   while (last >= 0 && raw[last].rms <= threshold) last--;
   const origin = first >= 0 ? raw[first].t : 0;
-  const points =
+  const points = cleanPitchPoints(
     first >= 0
       ? raw.slice(first, last + 1).map((p) => ({ ...p, t: p.t - origin }))
-      : raw;
-  // Suppress isolated octave jumps without bridging unvoiced regions.
-  for (let i = 1; i < points.length - 1; i++) {
-    const a = points[i - 1].hz,
-      b = points[i].hz,
-      c = points[i + 1].hz;
-    if (
-      a &&
-      b &&
-      c &&
-      Math.abs(12 * Math.log2(a / c)) < 3 &&
-      Math.abs(12 * Math.log2(b / a)) > 7
-    )
-      points[i].hz = (a + c) / 2;
-  }
+      : raw,
+  );
   const pitches = points.flatMap((p) => (p.hz ? [p.hz] : []));
   const waveform = Array.from({ length: 150 }, (_, i) => {
     const activeStart = Math.floor(origin * rate),
@@ -229,6 +261,9 @@ export function compare(
   const a = semitones(reference),
     b = semitones(attempt);
   const n = 100;
+  // The outer 10% receives less weight, without ignoring genuine edge tones.
+  const weight = (i: number) =>
+    0.35 + 0.65 * Math.min(1, (i + 0.5) / 10, (n - i - 0.5) / 10);
   const sample = (values: (number | null)[], i: number) =>
     values[Math.min(values.length - 1, Math.floor((i * values.length) / n))] ??
     null;
@@ -245,8 +280,9 @@ export function compare(
         x === null || y === null
           ? x === y
             ? 0
-            : 5
-          : Math.min(12, Math.abs(x - y));
+            : 1
+          : Math.min(12, Math.abs(x - y)) *
+            Math.min(weight(i - 1), weight(j - 1));
       const choices = [
         grid[i - 1][j - 1],
         grid[i - 1][j] + 0.6,
@@ -267,17 +303,42 @@ export function compare(
   }
   alignment.reverse();
   let error = 0,
-    count = 0,
-    missing = 0;
+    totalWeight = 0;
+  const matchedReference = new Set<number>(),
+    matchedAttempt = new Set<number>();
+  const referenceUses = new Uint8Array(n),
+    attemptUses = new Uint8Array(n);
+  for (const [i, j] of alignment) {
+    if (sample(a, i) !== null && sample(b, j) !== null) {
+      referenceUses[i]++;
+      attemptUses[j]++;
+    }
+  }
   for (const [i, j] of alignment) {
     const x = sample(a, i),
       y = sample(b, j);
     if (x !== null && y !== null) {
-      error += Math.min(12, Math.abs(x - y));
-      count++;
-    } else if (x !== y) missing++;
+      // A stretched frame must not count as several independent observations.
+      const pairWeight =
+        Math.min(weight(i), weight(j)) /
+        Math.max(referenceUses[i], attemptUses[j]);
+      error += Math.min(12, Math.abs(x - y)) * pairWeight;
+      totalWeight += pairWeight;
+      matchedReference.add(i);
+      matchedAttempt.add(j);
+    }
   }
-  if (count < 15) return null;
+  const voicedSamples = (values: (number | null)[]) =>
+    Array.from({ length: n }, (_, i) => sample(values, i)).filter(
+      (v) => v !== null,
+    ).length;
+  // Gaps lower the available evidence, not pitch accuracy. Withhold a score
+  // when overlap covers too little of either phrase or its detected contour.
+  if (
+    matchedReference.size < Math.max(25, voicedSamples(a) * 0.5) ||
+    matchedAttempt.size < Math.max(25, voicedSamples(b) * 0.5)
+  )
+    return null;
   const feedback: NonNullable<Comparison["sections"]> = [];
   const buckets = Math.min(6, Math.max(1, Math.ceil(reference.duration / 0.5)));
   for (let bucket = 0; bucket < buckets; bucket++) {
@@ -339,11 +400,8 @@ export function compare(
               : "Your relative pitch is lower here."),
     });
   }
-  const avg = error / count,
-    pitch = Math.max(
-      0,
-      Math.round(100 * Math.exp(-avg / 5) * (1 - missing / 180)),
-    );
+  const avg = error / totalWeight,
+    pitch = Math.round(100 * Math.exp(-avg / 5));
   const pace = attempt.duration / reference.duration,
     timing = Math.round(100 * Math.exp(-Math.abs(Math.log(pace)) * 1.8));
   return {

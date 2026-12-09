@@ -1,5 +1,41 @@
 # Done and remaining
 
+December 10 tone comparison review of learner report
+[#9](https://github.com/prathyushsrinivasan/hibiki/issues/9) and nine phone
+screenshots: the previous algorithm already centered speakers independently and
+used constrained dynamic time warping, rather than comparing identical times.
+It did penalize missing pitch directly and gave recording edges full weight.
+Missing detections now reduce evidence instead of directly deducting accuracy.
+Scoring requires shared pitch over at least 25% of both phrase timelines and
+half of each detected contour; repeated alignment of one frame does not count
+as independent evidence. The outer 10% has tapered influence without ignoring
+initial/final pitch differences. Pace and the 75/25 pitch/pace mix are unchanged.
+
+Brief, large detection outliers become gaps, retaining short plausible Mandarin
+detections, sustained changes, and unvoiced regions. New reference analyses use
+analysis version 4. Cards explain median-relative pitch, semitones, and scoring;
+the graph remains a phrase-progress view before local timing alignment. The
+rightmost chart label now fits narrow phones. Input quality describes suitability
+for analysis rather than promising a successful comparison. Android is 1.2.3
+(versionCode 7), retaining package/signing identity and existing local data.
+
+`npm run check` passed all 64 unit/audio/content/relay tests, app/relay TypeScript,
+production build, and formatting. Regressions cover gaps, insufficient overlap,
+edge weighting, outliers, vocal registers, local pacing, and reversed contours.
+All 118 distinct browser/mobile/offline cases passed across the initial run and
+focused reruns. The initial run was interrupted after a concurrent verification
+build replaced files served by the offline test server; all 29 offline cases
+passed on a consistent rebuild. An existing WebKit playback test also queried
+both old-card section controls before an asynchronous rating advanced the card.
+It now waits for the revealed card to close; that regression passed in all three
+browser projects. All six new Japanese/Mandarin comparison checks passed,
+including 320/390/1440-pixel chart labels and production offline imports.
+The reported 水 sentence's WAV compatibility recording retains 36 voiced frames
+and scores 100% against itself. Screenshots cannot establish whether a learner
+said the correct tones; original learner audio and physical-phone microphone
+acceptance remain unverified. Reports #7 (setup copy), #8 (pitch scrubbing), and
+#10 (Add language on cards) remain open as separate interface work.
+
 December 9 learner reports [#2](https://github.com/prathyushsrinivasan/hibiki/issues/2),
 [#3](https://github.com/prathyushsrinivasan/hibiki/issues/3),
 [#4](https://github.com/prathyushsrinivasan/hibiki/issues/4),

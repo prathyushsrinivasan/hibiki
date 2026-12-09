@@ -45,7 +45,6 @@ export function recordingQuality(
     };
   return {
     kind: "suitable",
-    message:
-      "Recording level and detected speech are sufficient for pitch comparison.",
+    message: "Recording level and detected speech are sufficient for analysis.",
   };
 }

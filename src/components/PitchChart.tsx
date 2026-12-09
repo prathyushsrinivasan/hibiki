@@ -66,7 +66,7 @@ function PitchChart({
   );
   const width = 650,
     left = 100,
-    right = 625,
+    right = 610,
     plot = right - left;
   function path(
     points: PitchPoint[],
@@ -237,10 +237,11 @@ function PitchChart({
       </svg>
       {(attempt || live.length > 0) && (
         <p className="pitch-gap-note">
-          Both voices use solid lines. Gaps mark pauses, unvoiced sounds, or
-          pitch that could not be detected. For clearer detection, try a quiet
-          room, move closer to the microphone, and check your voice range in
-          Practice settings.
+          Gaps mark pauses, unvoiced sounds, or uncertain pitch.
+          {!absolute &&
+            " Each voice is centered on its own median pitch; st means semitones."}
+          {normalized &&
+            " Positions show progress through each phrase, before the small timing shifts used for scoring."}
         </p>
       )}
       {!reference && (

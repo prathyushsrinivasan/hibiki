@@ -1,5 +1,14 @@
 # Hibiki for Android
 
+December 10 tone comparison follow-up: version 1.2.3 (versionCode 7) addresses
+learner report #9. Missing pitch reduces available evidence rather than directly
+deducting accuracy; insufficient shared pitch produces no score. Recording edges
+have less influence and brief detection outliers become gaps. The existing
+speaker-relative pitch and constrained timing alignment remain. Cards explain
+scoring and phrase-progress charts, with room for the rightmost phone label.
+Package ID, signing identity, recordings, progress, and installed packs remain
+compatible. Physical-phone acceptance is pending; see DEVICE_TESTING.md.
+
 December 9 learner follow-up: version 1.2.2 (versionCode 6) addresses reports
 #2–#6: keeps Report beside Help, adds card sentence speed/section controls,
 boosts quiet sentence playback, places pitch below the sentence, and collapses

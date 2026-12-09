@@ -34,6 +34,14 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
+- Repeat Japanese 水をください。 and several Mandarin sentences in version 1.2.3.
+  Compare a normal take, a different vocal register, small local pacing changes,
+  and deliberately reversed rises/falls. Check gaps remain gaps, sparse traces
+  ask for another take, the 100% chart label fits, and How scoring works opens.
+  Replay the actual recordings when assessing feedback: screenshots alone do
+  not establish score accuracy. Update without uninstalling and confirm saved
+  recordings, progress, and optional packs survive.
+
 - On a narrow phone, confirm the report flag stays beside Help. Reveal a
   Japanese/Mandarin sentence and play it: the text must stay still as pitch
   opens below it, with About this pitch initially collapsed. Change speed

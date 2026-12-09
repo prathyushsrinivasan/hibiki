@@ -1,6 +1,6 @@
 import type { Analysis } from "./audio";
 import { analyzeAudio } from "./audio";
-export const ANALYSIS_VERSION = 3;
+export const ANALYSIS_VERSION = 4;
 export type VoiceRange = "wide" | "low" | "high";
 export const voiceRanges: Record<VoiceRange, [number, number]> = {
   wide: [55, 800],

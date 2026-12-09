@@ -704,7 +704,11 @@ export default function App() {
         quality.kind === "insufficient"
       ) {
         setResult(null);
-        setStatus(quality.message);
+        setStatus(
+          !score && quality.kind !== "quiet" && quality.kind !== "insufficient"
+            ? "Not enough shared pitch to compare reliably. Listen back, then repeat the full sentence in a quieter place."
+            : quality.message,
+        );
         return;
       }
       const attempt: Attempt = {

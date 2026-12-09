@@ -136,7 +136,7 @@ export default function SentencePractice(p: Props) {
     const result = compare(reference, analysis);
     if (!result)
       throw new Error(
-        "There wasn’t enough clear speech to compare. Try repeating the sentence in a quieter place.",
+        "Not enough shared pitch to compare reliably. Repeat the full sentence in a quieter place.",
       );
     await save({
       id: crypto.randomUUID(),
@@ -323,6 +323,16 @@ export default function SentencePractice(p: Props) {
               cursor={0}
               normalized
             />
+          </details>
+          <details>
+            <summary>How scoring works</summary>
+            <p>
+              Pitch shape compares rises and falls around each voice’s median,
+              allowing small timing shifts. Gaps are excluded; too little shared
+              pitch produces no score. Recording edges have less influence. Pace
+              compares phrase durations. This does not identify syllables or
+              grade Japanese accent or Mandarin tones.
+            </p>
           </details>
         </div>
       )}

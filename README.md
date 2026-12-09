@@ -205,6 +205,19 @@ Local YIN pitch detection, relative contours, and constrained time alignment
 estimate pitch/pace similarity. These heuristics do not recognize words, grade
 lexical accuracy, or establish proficiency. Noise/music/overlap affect results.
 
+Pitch shape centers each voice on its own median and allows local timing shifts
+within 8% of phrase progress; it does not identify or align syllables. Missing
+pitch is excluded from accuracy rather than deducted as a wrong note. A score
+requires shared pitch across at least 25% of each phrase and half of each
+detected contour. The outer 10% of the phrase has tapered influence, and repeated
+alignment of one frame does not count as independent evidence. Pace still uses
+trimmed recording durations; the overall estimate is 75% pitch and 25% pace.
+Brief pitch spikes become gaps without filling pauses or flattening sustained
+changes. The graph shows phrase progress before the timing shifts used by the
+score, with semitones relative to each speaker. How scoring works explains this
+on the card. Existing recordings, saved progress, and installed packs remain
+compatible; new reference analyses use analysis version 4.
+
 Android: [build and install](ANDROID.md). `npm run android:apk` bundles the same
 interface, curriculum, audio, fonts, and workers. Physical microphones, Bluetooth,
 interruptions, and installation still need hands-on [device checks](DEVICE_TESTING.md).
