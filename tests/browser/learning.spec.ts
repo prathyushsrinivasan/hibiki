@@ -364,7 +364,9 @@ test("a compact card can be reviewed without requesting the microphone", async (
     exact: true,
   });
   await expect(wordAudio).toHaveText("");
-  await expect(page.locator(".card-word-front .card-prosody")).toHaveCount(1);
+  await expect(page.locator(".card-practice-step .card-prosody")).toHaveCount(
+    1,
+  );
   await page.getByRole("button", { name: "Show meaning", exact: true }).click();
   await expect(page.locator(".card-practice-step")).toBeHidden();
   await expect(page.locator(".card-word-meaning")).toHaveText("hello");

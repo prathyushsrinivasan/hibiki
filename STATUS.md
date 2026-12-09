@@ -1,5 +1,38 @@
 # Done and remaining
 
+December 9 learner reports [#2](https://github.com/prathyushsrinivasan/hibiki/issues/2),
+[#3](https://github.com/prathyushsrinivasan/hibiki/issues/3),
+[#4](https://github.com/prathyushsrinivasan/hibiki/issues/4),
+[#5](https://github.com/prathyushsrinivasan/hibiki/issues/5), and
+[#6](https://github.com/prathyushsrinivasan/hibiki/issues/6): Report and Help now
+wrap together on phones. Cards offer persistent 0.6×/0.8×/normal speed and
+start/end selection with optional section repetition before and after revealing
+meaning. Selections reset for each card; stopping/backgrounding cancels playback.
+Pitch opens below the sentence so revealed text stays in place. The explanation
+is available under the initially collapsed About this pitch control.
+
+Quiet reference sentences receive a bounded in-memory playback boost; installed
+pack bytes, source attribution, personal recordings, and review data are unchanged.
+The reported Advanced 1 傾向 AAC sentence rises from −26.0 dB peak/−45.7 dB RMS
+to −1.9 dB peak/−21.6 dB RMS with the same 13.32-second duration. A failed prepared
+audio playback retries once from the original source, retaining speed, bounds,
+repeat behavior, cancellation, and URL cleanup. Windows WebKit can play bundled
+WAV URLs but rejects Blob playback; the fallback retains bundled listening there.
+Its existing installed-pack playback limitation remains; emulation does not
+certify physical Safari or Android playback. Android is 1.2.2 (versionCode 5),
+with the original package and signing configuration preserved.
+
+Validation: `npm run check` passed with 59 unit/audio/content/relay tests,
+app/relay TypeScript, production build, and formatting. Eleven preparation
+regressions and strict verification of all 960 optional recordings passed.
+All 112 distinct browser/mobile/offline cases passed across the full run and
+focused reruns. The initial full run passed 106/109; the three new Windows WebKit
+playback cases exposed its Blob limitation. After adding the original-source
+fallback and a forced-failure regression, all 15 playback cases passed across
+Chromium, mobile WebKit, and production offline mode. An additional real Chromium
+probe confirmed a 0.3–1.8-second selection at 0.6× preserves pitch and stops at
+the boundary. Physical-phone acceptance remains pending.
+
 December 9 Android update signing: diagnosed package conflicts by comparing
 the original local APK with GitHub Releases `build-17.1` and `build-18.1`.
 All three had different signing certificates because CI generated new debug

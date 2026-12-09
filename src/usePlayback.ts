@@ -6,6 +6,7 @@ export type PlaybackOptions = {
   repeat?: boolean;
   then?: () => void;
   owned?: boolean;
+  fallbackUrl?: string;
 };
 export function usePlayback(
   speed: number,
@@ -38,7 +39,7 @@ export function usePlayback(
     setCursor(0);
   }, []);
   const play = useCallback(
-    (url: string, name: string, options: PlaybackOptions = {}) => {
+    (url: string, name: string, options: PlaybackOptions = {}): void => {
       if (!url) return;
       if (audioRef.current?.dataset.name === name) {
         if (options.owned) URL.revokeObjectURL(url);
@@ -69,6 +70,14 @@ export function usePlayback(
       const failed = () => {
         if (token !== generation.current) return;
         stopAudio();
+        if (options.fallbackUrl) {
+          play(options.fallbackUrl, name, {
+            ...options,
+            fallbackUrl: undefined,
+            owned: false,
+          });
+          return;
+        }
         settings.current.onError(
           "Playback failed. Tap Listen to retry or choose another clip.",
         );

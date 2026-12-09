@@ -34,6 +34,14 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
+- On a narrow phone, confirm the report flag stays beside Help. Reveal a
+  Japanese/Mandarin sentence and play it: the text must stay still as pitch
+  opens below it, with About this pitch initially collapsed. Change speed
+  during playback, choose/repeat a short passage, background the app, and
+  check that sound stops. Rate the card and confirm section boundaries reset.
+  Check Advanced 1 傾向 at ordinary device volume; its quiet sentence should
+  be clearer without crackling. Compare ordinary-volume examples as well.
+
 - Open the report flag during setup, on both language cards, and on other pages.
   Check the included word/sentence/audio details, keyboard layout, and Back.
   Save a draft in airplane mode, reload, reconnect, and explicitly submit it.

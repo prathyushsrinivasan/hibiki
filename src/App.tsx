@@ -56,6 +56,8 @@ import {
   storageMessage,
 } from "./storage";
 import { usePlayback } from "./usePlayback";
+import type { PlaybackOptions } from "./usePlayback";
+import { sentencePlaybackBlob } from "./sentencePlayback";
 import { useRecorder } from "./useRecorder";
 import { useLearning } from "./useLearning";
 import {
@@ -904,12 +906,17 @@ export default function App() {
       )
       .catch((error) => setError(error.message));
   }
-  function listenInLesson(clipId: string, done?: () => void) {
+  function listenInLesson(
+    clipId: string,
+    done?: () => void,
+    options: PlaybackOptions = {},
+  ) {
     const clip = clips.find((c) => c.id === clipId);
     if (clip?.url && !busy)
-      startPlayback(clip.url, `lesson:${clipId}`, {
+      void playBlob(sentencePlaybackBlob(clip.url), `lesson:${clipId}`, {
+        ...options,
         then: done,
-        repeat: false,
+        fallbackUrl: clip.url,
       });
   }
   async function beginLesson(setId?: string) {
@@ -1105,24 +1112,26 @@ export default function App() {
               hibiki.
             </a>
             <div className="topbar-right">
-              <button
-                className="icon-button"
-                aria-label="Report an issue"
-                title="Report an issue"
-                disabled={busy || learning.saving}
-                onClick={() => openIssue()}
-              >
-                <Flag size={20} />
-              </button>
-              <button
-                className="help-button topbar-help"
-                aria-label="Help and sources"
-                disabled={busy || learning.saving}
-                onClick={() => setModal("help")}
-              >
-                <CircleHelp size={18} />
-                <span>Help and sources</span>
-              </button>
+              <div className="topbar-support">
+                <button
+                  className="icon-button"
+                  aria-label="Report an issue"
+                  title="Report an issue"
+                  disabled={busy || learning.saving}
+                  onClick={() => openIssue()}
+                >
+                  <Flag size={20} />
+                </button>
+                <button
+                  className="help-button topbar-help"
+                  aria-label="Help and sources"
+                  disabled={busy || learning.saving}
+                  onClick={() => setModal("help")}
+                >
+                  <CircleHelp size={18} />
+                  <span>Help and sources</span>
+                </button>
+              </div>
               <button
                 className="icon-button"
                 aria-label="Practice settings"
@@ -1307,6 +1316,7 @@ export default function App() {
                   range={voiceRange}
                   deviceId={deviceId}
                   speed={speed}
+                  onSpeed={setSpeed}
                   onListen={listenInLesson}
                   onWordListen={(url, id) => {
                     if (!busy) startPlayback(url, `word:${id}`);

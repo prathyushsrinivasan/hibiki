@@ -75,6 +75,13 @@
   float: right;
   margin: 0 8px 8px;
 }
+.topbar-support {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 4px;
+}
 @media (max-width: 760px) {
   .topbar {
     height: auto;

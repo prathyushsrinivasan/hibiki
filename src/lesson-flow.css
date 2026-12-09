@@ -126,6 +126,71 @@
   text-align: center;
   padding: 8px;
 }
+.sentence-playback-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 16px;
+  font-size: 13px;
+  text-align: left;
+}
+.sentence-speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.sentence-speed select {
+  min-height: 44px;
+  padding: 6px;
+  font: inherit;
+  color: inherit;
+  background: #fffefa;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+.sentence-section {
+  flex: 1;
+  min-width: 140px;
+}
+.sentence-section summary,
+.pitch-explanation summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+.sentence-section[open] {
+  flex-basis: 100%;
+}
+.sentence-section-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+  padding-bottom: 8px;
+}
+.sentence-section-options label {
+  min-width: 0;
+}
+.sentence-section-options input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--card-accent);
+}
+.sentence-section-repeat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.sentence-section-options .button {
+  justify-content: center;
+  padding-inline: 8px;
+  min-height: 44px;
+  font-size: 13px;
+}
 .word-study-card .card-speaking {
   padding: 0;
   border: 0;

@@ -21,6 +21,8 @@ import SentencePractice from "./SentencePractice";
 import WordProsody from "./WordProsody";
 import NativePitchContour from "./NativePitchContour";
 import { usePreference } from "../preferences";
+import type { PlaybackOptions } from "../usePlayback";
+import SentencePlayback from "./SentencePlayback";
 
 export type CardAudio = {
   url: string;
@@ -40,7 +42,12 @@ type Props = {
   range: VoiceRange;
   deviceId: string;
   speed: number;
-  onListen: (clipId: string, done?: () => void) => void;
+  onSpeed: (speed: number) => void;
+  onListen: (
+    clipId: string,
+    done?: () => void,
+    options?: PlaybackOptions,
+  ) => void;
   onWordListen: (url: string, wordId: string) => void;
   onStop: () => void;
   onRate: (
@@ -215,30 +222,6 @@ function WordCard(p: Props) {
         {word.partOfSpeech && (
           <small className="word-part">{word.partOfSpeech}</small>
         )}
-        <section
-          className="card-prosody"
-          id={`${contentId}-prosody`}
-          hidden={revealed || !prosodyOpen}
-        >
-          {clip?.url && (
-            <div hidden={!prosodyOpen || prosodyTarget !== "sentence"}>
-              <NativePitchContour
-                url={clip.url}
-                range={p.range}
-                cursor={p.playing === `lesson:${clip.id}` ? p.cursor : 0}
-              />
-            </div>
-          )}
-          {prosodyOpen && prosodyTarget === "word" && (
-            <WordProsody
-              word={word}
-              sentenceUrl={clip?.url}
-              wordUrl={word.packId ? audio?.url : undefined}
-              cursor={p.playing === `word:${word.id}` ? p.cursor : 0}
-              range={p.range}
-            />
-          )}
-        </section>
       </div>
       <div className="card-practice-step" hidden={revealed}>
         {clip ? (
@@ -333,6 +316,42 @@ function WordCard(p: Props) {
                 )}
               </div>
             </section>
+            <SentencePlayback
+              clip={clip}
+              speed={p.speed}
+              onSpeed={p.onSpeed}
+              playing={p.playing === `lesson:${clip.id}`}
+              disabled={recordingBusy}
+              onStop={p.onStop}
+              onPlay={(options) => {
+                setProsodyTarget("sentence");
+                p.onListen(clip.id, undefined, options);
+              }}
+            />
+            <section
+              className="card-prosody"
+              id={`${contentId}-prosody`}
+              hidden={revealed || !prosodyOpen}
+            >
+              {clip?.url && (
+                <div hidden={!prosodyOpen || prosodyTarget !== "sentence"}>
+                  <NativePitchContour
+                    url={clip.url}
+                    range={p.range}
+                    cursor={p.playing === `lesson:${clip.id}` ? p.cursor : 0}
+                  />
+                </div>
+              )}
+              {prosodyOpen && prosodyTarget === "word" && (
+                <WordProsody
+                  word={word}
+                  sentenceUrl={clip?.url}
+                  wordUrl={word.packId ? audio?.url : undefined}
+                  cursor={p.playing === `word:${word.id}` ? p.cursor : 0}
+                  range={p.range}
+                />
+              )}
+            </section>
             <section
               className="card-speaking"
               aria-label="Speaking practice (optional)"
@@ -414,6 +433,18 @@ function WordCard(p: Props) {
                 {clip.text}
               </p>
               <p className="card-sentence-meaning">{clip.meaning}</p>
+              <SentencePlayback
+                clip={clip}
+                speed={p.speed}
+                onSpeed={p.onSpeed}
+                playing={p.playing === `lesson:${clip.id}`}
+                disabled={recordingBusy}
+                onStop={p.onStop}
+                onPlay={(options) => {
+                  setProsodyTarget("sentence");
+                  p.onListen(clip.id, undefined, options);
+                }}
+              />
             </div>
           )}
           {clip && word.note && (

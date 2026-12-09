@@ -77,11 +77,14 @@ export default function NativePitchContour({
       ) : (
         <p role="status">{error || "Preparing the pitch contour…"}</p>
       )}
-      <p>
-        Measured pitch across the{" "}
-        {label === "Native word" ? "word" : "sentence"}. This shows this
-        speaker’s delivery; it is not a dictionary accent pattern.
-      </p>
+      <details className="pitch-explanation">
+        <summary>About this pitch</summary>
+        <p>
+          Measured pitch across the{" "}
+          {label === "Native word" ? "word" : "sentence"}. This shows this
+          speaker’s delivery; it is not a dictionary accent pattern.
+        </p>
+      </details>
     </div>
   );
 }

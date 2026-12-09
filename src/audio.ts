@@ -360,6 +360,7 @@ export function encodeWav(
   buffer: AudioBuffer,
   from = 0,
   to = buffer.duration,
+  gain = 1,
 ): Blob {
   if (
     !Number.isFinite(from) ||
@@ -395,7 +396,11 @@ export function encodeWav(
     let sample = 0;
     for (let ch = 0; ch < buffer.numberOfChannels; ch++)
       sample += buffer.getChannelData(ch)[start + i] / buffer.numberOfChannels;
-    view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
+    view.setInt16(
+      44 + i * 2,
+      Math.max(-1, Math.min(1, sample * gain)) * 32767,
+      true,
+    );
   }
   return new Blob([out], { type: "audio/wav" });
 }

@@ -41,6 +41,13 @@ closes when playback stops, and can be reopened. Sentence playback shows the
 measured complete sentence contour in both languages, with a purple playhead
 following the audio time and resetting on stop/end. Isolated word playback uses
 Japanese accent references or Mandarin dictionary tones and contextual guidance.
+Cards offer 0.6×, 0.8×, and normal playback speed before and after revealing
+meaning. Choose a section sets start/end times and optionally repeats that
+passage; changing cards resets the selection. Quiet reference sentences receive
+a bounded playback boost without changing installed files or personal recordings.
+Browsers that cannot play the prepared audio fall back to the original recording.
+The pitch panel appears below the sentence, so listening keeps revealed text in
+place. Its explanatory note is available under About this pitch.
 Session options persist switches for speaking controls and automatic prosody.
 No microphone is requested until the user chooses to record.
 

@@ -1,5 +1,14 @@
 # Hibiki for Android
 
+December 9 learner follow-up: version 1.2.2 (versionCode 5) addresses reports
+#2–#6: keeps Report beside Help, adds card sentence speed/section controls,
+boosts quiet sentence playback, places pitch below the sentence, and collapses
+the pitch explanation. Existing installed packs work without downloading them
+again. Browsers unable to play prepared audio fall back to the original source.
+The package and original signing identity are unchanged. The Android workflow
+publishes the matching debug APK and checksum in GitHub Releases; physical-phone
+acceptance of these changes remains pending.
+
 December 9 update signing fix: version 1.2.1 (versionCode 4) keeps the original
 `app.hibiki.studio` package and development signing certificate. GitHub Release
 builds restore the original private key from an Actions secret and verify the
