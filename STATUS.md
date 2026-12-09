@@ -17,7 +17,11 @@ check, matches the original local certificate, and contains all 313 production
 files byte-for-byte with no optional archives or private keys. Workflow YAML
 and shell syntax checks passed; a missing secret blocks publication, the
 original APK passes the certificate check, and both incompatible Release APKs
-are rejected. Physical installation/update testing remains pending. ANDROID.md
+are rejected. The first CI run caught a certificate mismatch despite restoring
+the default keystore, so publication was blocked. Gradle now explicitly selects
+the restored keystore through `HIBIKI_ANDROID_DEBUG_KEYSTORE_PATH`, and CI also
+checks its public certificate before compilation. Physical installation/update
+testing remains pending. ANDROID.md
 documents backup-first recovery for copies installed from the affected Releases.
 
 December 9 learner feedback: added a report flag beside Help for the current

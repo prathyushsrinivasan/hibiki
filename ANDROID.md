@@ -160,8 +160,12 @@ Main-branch release builds restore the key using the repository Actions secret
 `HIBIKI_ANDROID_DEBUG_KEYSTORE_BASE64`, containing the base64-encoded original
 keystore. Configure it through GitHub Settings > Secrets and variables > Actions,
 or pipe the encoded bytes to `gh secret set` without printing them. The workflow
-fails if the secret is missing or the built APK does not match the pinned public
-certificate. Pull-request/other-branch builds use disposable keys and their
+restores it under the runner's private temporary directory and sets
+`HIBIKI_ANDROID_DEBUG_KEYSTORE_PATH` so Gradle explicitly uses that file. Local
+builds can also use this variable to select the original key outside the default
+location. The workflow fails if the secret is missing, the restored certificate
+differs, or the built APK does not match the pinned public certificate.
+Pull-request/other-branch builds use disposable keys and their
 Actions artifacts are for testing; they cannot update the distributed app.
 Private signing material is not included in source, logs, APKs, or release assets.
 

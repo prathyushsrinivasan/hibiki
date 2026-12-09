@@ -35,9 +35,18 @@ jobs:
             echo "::error::Missing HIBIKI_ANDROID_DEBUG_KEYSTORE_BASE64. Refusing to publish an APK with a new signing identity."
             exit 1
           fi
-          mkdir -p "$HOME/.android"
-          printf '%s' "$HIBIKI_ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
-          chmod 600 "$HOME/.android/debug.keystore"
+          signing_dir="$RUNNER_TEMP/hibiki-signing"
+          mkdir -p "$signing_dir"
+          printf '%s' "$HIBIKI_ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$signing_dir/debug.keystore"
+          chmod 600 "$signing_dir/debug.keystore"
+          keytool -exportcert -keystore "$signing_dir/debug.keystore" \
+            -alias androiddebugkey -storepass android -file "$signing_dir/certificate.der"
+          actual_signer=$(sha256sum "$signing_dir/certificate.der" | cut -d' ' -f1)
+          if [[ "$actual_signer" != "$HIBIKI_ANDROID_SIGNER_SHA256" ]]; then
+            echo "::error::The signing secret does not contain the original Hibiki key."
+            exit 1
+          fi
+          echo "HIBIKI_ANDROID_DEBUG_KEYSTORE_PATH=$signing_dir/debug.keystore" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm run android:apk
       - name: Verify the update signing certificate
