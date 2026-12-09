@@ -47,22 +47,29 @@ instructions when they override this workflow.
   affected checks. Respect branch protection and use a branch/PR when required;
   do not merge a PR without authorization.
 
-## Publish the installable app with every change
+## Publish the installable app to GitHub Releases with every change
 
 - Every completed change set pushed to GitHub must have a freshly built,
   installable Android APK from that exact pushed commit, including documentation
-  changes. A previous APK or a local file alone does not satisfy this requirement.
+  changes. Publish it as a downloadable asset in this repository's GitHub Releases
+  section. A previous APK, local file, or Actions artifact alone does not satisfy
+  this requirement.
 - Use the existing `.github/workflows/android.yml` workflow, which runs on every
   push and builds with `npm run android:apk`. It runs Android compilation and lint
   and uploads `artifacts/hibiki-debug.apk` as the `hibiki-debug-apk` Actions artifact.
-  For local builds, follow `ANDROID.md` and use the same command.
+  Pushes to `main` then publish that APK and its SHA-256 checksum as GitHub Release
+  assets under a unique build tag pointing to the exact source commit. Pull-request
+  builds retain CI artifacts without publishing a release. For local builds,
+  follow `ANDROID.md` and use the same command, then upload the APK to a Release.
 - After pushing, wait for the Android APK and App checks workflows for that commit.
-  Verify successful completion and that the APK artifact exists, is nonempty,
-  and contains the expected APK. Fix failures within scope and push the fix.
-- Keep APKs in GitHub Actions artifacts or an established GitHub Release, outside
-  Git source history. Preserve the application ID and established signing identity;
+  Verify successful completion, the published Release's source commit, and that
+  its APK asset downloads successfully, is nonempty, and matches its published
+  checksum. Fix failures within scope and push the fix.
+- Keep APKs in GitHub Releases, outside Git source history; Actions artifacts are
+  additional CI outputs. Never replace an older release's APK with a different
+  build. Preserve the application ID and established signing identity;
   keep signing keys private. For app releases, increment Android `versionCode` and
   set `versionName` appropriately. Identify development APKs as debug builds.
-- Finish with the commit/branch, checks performed, and a direct artifact or
-  release download link. If building, pushing, CI, or uploading is blocked,
+- Finish with the commit/branch, checks performed, the GitHub Release page, and a
+  direct APK download link. If building, pushing, CI, or releasing is blocked,
   clearly report the blocker and what remains; do not claim delivery succeeded.

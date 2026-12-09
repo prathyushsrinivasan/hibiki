@@ -115,7 +115,13 @@ formatting. `npm run test:all-browsers` covers the existing browser/mobile/offli
 flows and simulated native bridge regressions for Back, background capture, and
 chunked export. Bridge simulation does not test Android permissions or plugins
 on a real phone. The Android CI job builds and lints the native project and
-uploads a debug APK artifact. See `DEVICE_TESTING.md` for device acceptance.
+uploads a debug APK artifact. Each push to `main` also publishes a new
+[GitHub Release](https://github.com/prathyushsrinivasan/hibiki/releases) with
+`hibiki-debug.apk` and its SHA-256 checksum attached. Open the latest release and
+download the APK directly from its assets to install it; the source-code ZIP is
+not the installer. Each unique `build-<run>.<attempt>` tag identifies the exact
+source commit and retains its APK. Pull-request builds retain Actions artifacts
+without creating a Release. See `DEVICE_TESTING.md` for device acceptance.
 
 The current APK is rebuilt with the simplified three-tab interface, 25 word
 sets, and the frequency expansion. Physical Android device testing remains pending.

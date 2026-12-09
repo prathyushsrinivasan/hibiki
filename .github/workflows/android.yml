@@ -1,6 +1,9 @@
 name: Android APK
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -24,8 +27,50 @@ jobs:
         with:
           name: hibiki-debug-apk
           path: artifacts/hibiki-debug.apk
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: android-reports
           path: android/app/build/reports/
+
+  publish:
+    name: Publish APK to GitHub Releases
+    needs: android
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: hibiki-apk-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hibiki-debug-apk
+          path: artifacts
+      - name: Publish installable APK and checksum
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -s artifacts/hibiki-debug.apk
+          (cd artifacts && sha256sum hibiki-debug.apk > hibiki-debug.apk.sha256)
+          tag="build-${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          cat > artifacts/release-notes.md <<EOF
+          Download **hibiki-debug.apk** below and open it on your Android device to install Hibiki.
+
+          Source commit: https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}
+          Android build and lint: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          This is a development debug APK. Physical-device acceptance remains pending.
+          The accompanying SHA-256 file verifies the APK download.
+          EOF
+          gh release create "$tag" \
+            artifacts/hibiki-debug.apk artifacts/hibiki-debug.apk.sha256 \
+            --repo "$GH_REPO" --target "$GITHUB_SHA" \
+            --title "Hibiki build ${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT} (debug APK)" \
+            --notes-file artifacts/release-notes.md --latest
+          gh release view "$tag" --repo "$GH_REPO" --json url --jq '.url' >> "$GITHUB_STEP_SUMMARY"
