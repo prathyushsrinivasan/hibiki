@@ -396,7 +396,8 @@ test("a failed version update keeps the previous offline pack and a successful r
   await page.getByRole("button", { name: "Words", exact: true }).click();
   let fail = true;
   await page.route("**/hibiki-content/**", async (route) => {
-    const bytes = Buffer.from(file);
+    const filename = new URL(route.request().url()).pathname.split("/").pop()!;
+    const bytes = readFileSync(packFile(filename));
     if (fail) bytes[bytes.length - 1] ^= 1;
     await route.fulfill({ body: bytes });
   });
@@ -453,8 +454,9 @@ test("download verification, cancellation, removal, reinstall, and review backup
   let requests = 0;
   await page.route("**/hibiki-content/**", async (route) => {
     requests++;
+    const filename = new URL(route.request().url()).pathname.split("/").pop()!;
     await route.fulfill({
-      body: file,
+      body: readFileSync(packFile(filename)),
       contentType: "application/octet-stream",
     });
   });
