@@ -53,15 +53,21 @@ for (const language of ["Japanese", "Mandarin"]) {
       .getByRole("button", { name: "Reveal sentence", exact: true })
       .click();
     const sentence = page.locator(".card-example-text");
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     await sentence.scrollIntoViewIfNeeded();
-    const before = await sentence.boundingBox();
+    // WebKit can scroll slightly when the listening button takes focus. Measure
+    // the sentence in the document to detect card reflow independently of that.
+    const top = () =>
+      sentence.evaluate(
+        (element) => element.getBoundingClientRect().top + window.scrollY,
+      );
+    const before = await top();
     await page
       .getByRole("button", { name: "Listen to native sentence", exact: true })
       .click();
     await expect(page.locator(".card-prosody")).toBeVisible();
-    const after = await sentence.boundingBox();
-    expect(Math.abs(after!.y - before!.y)).toBeLessThan(2);
-    await expect(sentence).toBeInViewport();
+    expect(Math.abs((await top()) - before)).toBeLessThan(2);
+    await expect(sentence).toBeInViewport({ ratio: 1 });
     const explanation = page.locator(".pitch-explanation");
     await expect(explanation).not.toHaveAttribute("open", "");
     await expect(explanation.locator("p")).toBeHidden();

@@ -1,6 +1,6 @@
 # Hibiki for Android
 
-December 9 learner follow-up: version 1.2.2 (versionCode 5) addresses reports
+December 9 learner follow-up: version 1.2.2 (versionCode 6) addresses reports
 #2–#6: keeps Report beside Help, adds card sentence speed/section controls,
 boosts quiet sentence playback, places pitch below the sentence, and collapses
 the pitch explanation. Existing installed packs work without downloading them

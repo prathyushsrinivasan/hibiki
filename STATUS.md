@@ -19,7 +19,7 @@ audio playback retries once from the original source, retaining speed, bounds,
 repeat behavior, cancellation, and URL cleanup. Windows WebKit can play bundled
 WAV URLs but rejects Blob playback; the fallback retains bundled listening there.
 Its existing installed-pack playback limitation remains; emulation does not
-certify physical Safari or Android playback. Android is 1.2.2 (versionCode 5),
+certify physical Safari or Android playback. Android is 1.2.2 (versionCode 6),
 with the original package and signing configuration preserved.
 
 Validation: `npm run check` passed with 59 unit/audio/content/relay tests,
@@ -32,6 +32,12 @@ fallback and a forced-failure regression, all 15 playback cases passed across
 Chromium, mobile WebKit, and production offline mode. An additional real Chromium
 probe confirmed a 0.3–1.8-second selection at 0.6× preserves pitch and stops at
 the boundary. Physical-phone acceptance remains pending.
+
+The first CI run passed 110/112 cases. Linux WebKit scrolled by 13 pixels when
+the listening button took focus, causing both sentence-position assertions to
+fail despite the text staying above the graph and in view. The regression now
+compares document position, waits for fonts, and requires the entire sentence
+to remain visible, so browser scrolling cannot masquerade as card reflow.
 
 December 9 Android update signing: diagnosed package conflicts by comparing
 the original local APK with GitHub Releases `build-17.1` and `build-18.1`.
