@@ -1,6 +1,6 @@
 {
   "name": "hibiki",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,7 +20,8 @@
     "test:all-browsers": "npm run packs:build && playwright test",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"tests/**/*.{ts,tsx}\" playwright.config.ts capacitor.config.ts scripts/build-android.mjs",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\" \"tests/**/*.{ts,tsx}\" playwright.config.ts capacitor.config.ts scripts/build-android.mjs",
-    "check": "npm test && npm run build && npm run format:check",
+    "feedback:check": "tsc --project services/feedback/tsconfig.json && prettier --check \"services/feedback/*.{ts,json,jsonc}\"",
+    "check": "npm test && npm run feedback:check && npm run build && npm run format:check",
     "assets:prepare": "node scripts/validate-assets.mjs"
   },
   "dependencies": {

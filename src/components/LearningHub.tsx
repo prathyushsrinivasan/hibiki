@@ -3,6 +3,7 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  Flag,
   Layers3,
   Search,
   SlidersHorizontal,
@@ -54,6 +55,7 @@ type Props = {
   onConfigure: () => void;
   onListen: (clipId: string, done?: () => void) => void;
   onWordListen: (url: string, id: string) => void;
+  onReportWord: (wordId: string) => void;
   now: number;
 };
 
@@ -491,6 +493,14 @@ export default function LearningHub(p: Props) {
                 </button>
                 {expandedWord === word.id && (
                   <div className="word-connections">
+                    <button
+                      className="icon-button collection-report"
+                      aria-label={`Report an issue with ${word.text}`}
+                      title="Report an issue with this word"
+                      onClick={() => p.onReportWord(word.id)}
+                    >
+                      <Flag size={18} />
+                    </button>
                     {wordAudioFor(word.id) && (
                       <button
                         className="button secondary"

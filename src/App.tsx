@@ -3,6 +3,7 @@ import {
   AudioLines,
   ChartNoAxesCombined,
   CircleHelp,
+  Flag,
   Library,
   Sprout,
   Mic,
@@ -24,6 +25,10 @@ import {
   optionalPacks,
 } from "./optionalContent";
 import { wordById } from "./curriculum";
+import { wordExampleById } from "./wordExamples";
+import { wordAudioFor } from "./wordAudio";
+import { issueContext } from "./feedback";
+import type { IssueContext } from "./feedback";
 import {
   loadPacks,
   packChangeEvent,
@@ -39,7 +44,7 @@ import type { VoiceRange } from "./analysisClient";
 import { ANALYSIS_VERSION, analyzeInWorker } from "./analysisClient";
 import { downloadBlob } from "./backup";
 import { probeDuration } from "./media";
-import { useNativeApp } from "./native";
+import { isNative, useNativeApp } from "./native";
 import {
   attemptSummary,
   cacheAnalysis,
@@ -81,6 +86,7 @@ const UploadDialog = lazy(() => import("./components/UploadDialog"));
 const Guide = lazy(() => import("./components/Guide"));
 const PackManager = lazy(() => import("./components/PackManager"));
 const Onboarding = lazy(() => import("./components/Onboarding"));
+const ReportIssue = lazy(() => import("./components/ReportIssue"));
 
 const bundledAssets: Record<string, { hash: string; duration: number }> =
   audioManifest;
@@ -204,9 +210,11 @@ export default function App() {
   useEffect(() => {
     stopAudio();
   }, [view, stopAudio]);
-  const [modal, setModal] = useState<"upload" | "help" | "settings" | null>(
-    null,
-  );
+  const [issueBusy, setIssueBusy] = useState(false);
+  const [reportContext, setReportContext] = useState<IssueContext | null>(null);
+  const [modal, setModal] = useState<
+    "upload" | "help" | "settings" | "issue" | null
+  >(null);
   const [file, setFile] = useState<File | null>(null),
     [uploadBuffer, setUploadBuffer] = useState<AudioBuffer | null>(null),
     [uploadBusy, setUploadBusy] = useState(false),
@@ -964,6 +972,59 @@ export default function App() {
     view === "library" ? "words" : view === "practice" ? "learn" : view;
   const onboardingActive =
     view === "learn" && (!learning.state.onboarding || setupOpen);
+  function openIssue(
+    options: { wordId?: string; page?: string; clip?: Clip } = {},
+  ) {
+    const cardVisible =
+      !options.page &&
+      view === "learn" &&
+      !onboardingActive &&
+      !summaryId &&
+      lessonOpen &&
+      sessionAvailable;
+    const wordId =
+      options.wordId ??
+      (cardVisible
+        ? languageSession?.steps[languageSession.index]?.targetId
+        : undefined);
+    const word = wordId ? wordById.get(wordId) : undefined;
+    const clip =
+      options.clip ??
+      (word
+        ? clips.find((c) => c.id === wordExampleById.get(word.id))
+        : !options.page && view === "practice"
+          ? selected
+          : undefined);
+    setReportContext(
+      issueContext(
+        {
+          page:
+            options.page ??
+            (onboardingActive
+              ? "Learning setup"
+              : word && view === "learn"
+                ? "Word card"
+                : {
+                    learn: "Learn",
+                    words: "Words",
+                    practice: "Speaking practice",
+                    library: "Audio library",
+                    progress: "Progress",
+                  }[view]),
+          language: word?.language ?? clip?.language ?? language,
+          appVersion: __APP_VERSION__,
+          build: __BUILD_COMMIT__,
+          platform: isNative ? "android" : "web",
+          setId: cardVisible ? languageSession?.setId : undefined,
+          wordAudio: word ? wordAudioFor(word.id)?.url : undefined,
+        },
+        word,
+        clip,
+      ),
+    );
+    stopAudio();
+    setModal("issue");
+  }
   return (
     <Suspense
       fallback={
@@ -1018,6 +1079,17 @@ export default function App() {
           </nav>
         </aside>
         <div className="main-shell">
+          {onboardingActive && (
+            <button
+              className="icon-button onboarding-report"
+              aria-label="Report an issue"
+              title="Report an issue"
+              disabled={busy || learning.saving}
+              onClick={() => openIssue()}
+            >
+              <Flag size={20} />
+            </button>
+          )}
           <header className="topbar">
             <a
               className="mobile-brand"
@@ -1033,6 +1105,15 @@ export default function App() {
               hibiki.
             </a>
             <div className="topbar-right">
+              <button
+                className="icon-button"
+                aria-label="Report an issue"
+                title="Report an issue"
+                disabled={busy || learning.saving}
+                onClick={() => openIssue()}
+              >
+                <Flag size={20} />
+              </button>
               <button
                 className="help-button topbar-help"
                 aria-label="Help and sources"
@@ -1277,6 +1358,7 @@ export default function App() {
                     language={language}
                     saving={learning.saving}
                     clips={clips}
+                    onReportWord={(wordId) => openIssue({ wordId })}
                     now={learningNow}
                     onStart={(id) => void beginLesson(id)}
                     onStartToday={() => void beginLesson()}
@@ -1406,6 +1488,7 @@ export default function App() {
                 onDelete={(clip) => void deleteClip(clip)}
                 onImport={newImport}
                 onGuide={() => setModal("help")}
+                onReport={(clip) => openIssue({ clip })}
               />
             )}
             {view === "progress" && (
@@ -1492,13 +1575,31 @@ export default function App() {
         {modal && (
           <Dialog
             returnFocus={modalOpener.current}
-            busy={uploadBusy}
+            busy={uploadBusy || issueBusy}
+            onReport={
+              modal === "issue"
+                ? undefined
+                : () =>
+                    openIssue({
+                      page:
+                        modal === "help"
+                          ? "Help and sources"
+                          : modal === "settings"
+                            ? "Practice settings"
+                            : "Audio import",
+                    })
+            }
             onClose={() => {
               stopAudio();
               setModal(null);
             }}
           >
-            {modal === "settings" ? (
+            {modal === "issue" && reportContext ? (
+              <ReportIssue
+                context={reportContext}
+                onBusyChange={setIssueBusy}
+              />
+            ) : modal === "settings" ? (
               <Settings
                 attempts={attempts}
                 builtInIds={[

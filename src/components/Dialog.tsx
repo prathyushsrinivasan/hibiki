@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { Flag, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 export default function Dialog({
@@ -6,11 +6,13 @@ export default function Dialog({
   busy,
   onClose,
   returnFocus,
+  onReport,
 }: {
   children: ReactNode;
   busy: boolean;
   onClose: () => void;
   returnFocus?: HTMLElement | null;
+  onReport?: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -56,6 +58,15 @@ export default function Dialog({
         <X size={21} />
       </button>
       {children}
+      {onReport && (
+        <button
+          className="learning-link dialog-report"
+          disabled={busy}
+          onClick={onReport}
+        >
+          <Flag size={17} /> Report an issue on this page
+        </button>
+      )}
     </dialog>
   );
 }

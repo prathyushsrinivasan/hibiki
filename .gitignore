@@ -5,6 +5,8 @@ playwright-report/
 *.tar.gz
 *.log
 .env*
+.dev.vars*
+.wrangler/
 *.tsbuildinfo
 artifacts/
 __pycache__/

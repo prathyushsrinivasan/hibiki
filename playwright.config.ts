@@ -16,7 +16,7 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testMatch: /(app|native|learning|packs|onboarding)\.spec\.ts/,
+      testMatch: /(app|native|learning|packs|onboarding|feedback)\.spec\.ts/,
       use: {
         baseURL: external || "http://127.0.0.1:5191",
         browserName: "chromium",
@@ -31,7 +31,7 @@ export default defineConfig({
     },
     {
       name: "webkit-mobile",
-      testMatch: /(mobile|packs|onboarding)\.spec\.ts/,
+      testMatch: /(mobile|packs|onboarding|feedback)\.spec\.ts/,
       use: {
         ...devices["iPhone 13"],
         baseURL: external || "http://127.0.0.1:5191",
@@ -40,7 +40,7 @@ export default defineConfig({
     },
     {
       name: "offline",
-      testMatch: /(offline|packs|onboarding)\.spec\.ts/,
+      testMatch: /(offline|packs|onboarding|feedback)\.spec\.ts/,
       use: {
         ...devices["Pixel 7"],
         baseURL: process.env.OFFLINE_BASE_URL || "http://127.0.0.1:5192",
@@ -57,6 +57,7 @@ export default defineConfig({
               "node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5191 --strictPort",
             url: "http://127.0.0.1:5191",
             reuseExistingServer: false,
+            env: { VITE_FEEDBACK_URL: "https://feedback.test/issues" },
             timeout: 60000,
           },
         ]
@@ -68,6 +69,7 @@ export default defineConfig({
               "npm run build && node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 5192 --strictPort",
             url: "http://127.0.0.1:5192",
             reuseExistingServer: false,
+            env: { VITE_FEEDBACK_URL: "https://feedback.test/issues" },
             timeout: 120000,
           },
         ]

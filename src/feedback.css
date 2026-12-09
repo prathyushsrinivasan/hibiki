@@ -1,0 +1,89 @@
+.issue-report {
+  color: #3c5145;
+}
+.issue-report h2 {
+  padding-right: 24px;
+}
+.issue-report .issue-target {
+  overflow-wrap: anywhere;
+}
+.issue-report textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid #a9b9ab;
+  border-radius: 8px;
+  background: #fffefa;
+  color: #263f30;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.issue-report textarea:focus-visible {
+  outline: 2px solid #486e4e;
+  outline-offset: 3px;
+}
+.issue-privacy,
+.issue-note {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.issue-details {
+  margin: 16px 0;
+  font-size: 13px;
+}
+.issue-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+}
+.issue-details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.issue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.issue-error {
+  color: #953c2b;
+  line-height: 1.7;
+}
+.issue-success {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  line-height: 1.7;
+}
+.issue-success svg {
+  flex-shrink: 0;
+}
+.onboarding-report {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  z-index: 2;
+}
+.dialog-report {
+  margin-top: 24px;
+}
+.collection-report {
+  float: right;
+  margin: 0 8px 8px;
+}
+@media (max-width: 760px) {
+  .topbar {
+    height: auto;
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .topbar-right {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

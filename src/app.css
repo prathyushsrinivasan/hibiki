@@ -6,6 +6,7 @@
 @import "./cards.css";
 @import "./compact.css";
 @import "./lesson-flow.css";
+@import "./feedback.css";
 
 .onboarding-shell > .sidebar,
 .onboarding-shell > .mobile-nav,

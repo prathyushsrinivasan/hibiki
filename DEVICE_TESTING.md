@@ -34,6 +34,12 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
+- Open the report flag during setup, on both language cards, and on other pages.
+  Check the included word/sentence/audio details, keyboard layout, and Back.
+  Save a draft in airplane mode, reload, reconnect, and explicitly submit it.
+  Confirm exactly one GitHub issue and its number in the app, with no recording
+  or learning history attached. Test a failed submission and draft recovery.
+
 1. Build/install using `ANDROID.md`. Launch for the first time in airplane mode;
    both language libraries and bundled playback must work without visiting a site.
 2. Allow, deny, and permanently deny microphone permission. Verify the Settings

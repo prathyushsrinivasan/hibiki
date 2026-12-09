@@ -1,5 +1,7 @@
 name: App checks
 on: [push, pull_request]
+env:
+  VITE_FEEDBACK_URL: ${{ vars.HIBIKI_FEEDBACK_URL }}
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -18,6 +20,7 @@ jobs:
       - run: python scripts/validate-level-packs.py
       - run: npx playwright install --with-deps chromium webkit
       - run: npm test
+      - run: npm run feedback:check
       - run: npm run format:check
       - run: npm run test:all-browsers
       - run: npm run size >> "$GITHUB_STEP_SUMMARY"

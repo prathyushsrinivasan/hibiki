@@ -1,4 +1,4 @@
-import { ArrowRight, Pencil, Play, Search, Trash2 } from "lucide-react";
+import { ArrowRight, Flag, Pencil, Play, Search, Trash2 } from "lucide-react";
 import { memo, useEffect, useMemo, useState } from "react";
 import type { Clip } from "../storage";
 type Props = {
@@ -10,6 +10,7 @@ type Props = {
   onDelete: (clip: Clip) => void;
   onImport: () => void;
   onGuide: () => void;
+  onReport: (clip: Clip) => void;
 };
 function LibraryView(p: Props) {
   const [search, setSearch] = useState("");
@@ -64,6 +65,14 @@ function LibraryView(p: Props) {
       <div className="library-grid">
         {clips.slice(0, limit).map((clip) => (
           <article className="library-card" key={clip.id}>
+            <button
+              className="icon-button collection-report"
+              aria-label={`Report an issue with ${clip.local ? "this audio" : clip.text}`}
+              title="Report an issue with this audio"
+              onClick={() => p.onReport(clip)}
+            >
+              <Flag size={18} />
+            </button>
             <small className="library-source">
               {clip.blob || clip.local
                 ? "Your import"

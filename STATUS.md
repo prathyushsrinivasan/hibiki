@@ -1,5 +1,32 @@
 # Done and remaining
 
+December 9 learner feedback: added a report flag beside Help for the current
+card/page, plus setup, expanded-word, audio-card, and dialog actions. Reports
+cover text/readings, meanings/translations, audio, controls, and other problems.
+Learners type their message and select Submit issue without an account or email.
+The free Cloudflare relay creates private GitHub issues with the `user-feedback`
+label and exact word/sentence/pack/audio and app-build details. Recordings and
+learning history are excluded; local drafts survive closing, reloads, offline
+use, and delivery failures. Short Japanese/Mandarin messages are accepted.
+
+The relay is deployed and its repository-scoped GitHub credential is stored as a
+Cloudflare secret. A fresh browser without GitHub authentication submitted live
+[verification issue #1](https://github.com/prathyushsrinivasan/hibiki/issues/1);
+its matching receipt and card context were verified, then the synthetic issue
+was closed. No learner reports were open at completion. Future issue review and
+completion reporting are recorded in AGENTS.md; setup/rotation is in FEEDBACK.md.
+Android is version 1.2.0, versionCode 3; application ID and signing configuration
+are unchanged.
+
+Validation: `npm run check` passed with 56 unit/audio/content/relay tests,
+TypeScript for the app and relay, production/offline build, and formatting.
+All 97 distinct browser/mobile/offline cases passed across the full run and a
+focused 30-case rerun. The initial run was 93/97: four phone layout checks caught
+header overflow after adding the flag. The header now wraps controls, and all
+four checks passed on rerun. Draft recovery, unavailable storage, duplicate
+clicks, receipt validation, and both languages passed. Worker bundle/deployment
+and Git whitespace checks passed. Physical Android validation remains pending.
+
 December 9 onboarding cleanup: language, starting level, preferences, and pack
 setup now share a fullscreen layout without the Learn heading, main navigation,
 or enclosing card. Removed numbered step labels and the introductory language

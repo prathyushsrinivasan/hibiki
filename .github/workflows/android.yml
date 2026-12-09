@@ -1,5 +1,7 @@
 name: Android APK
 on: [push, pull_request, workflow_dispatch]
+env:
+  VITE_FEEDBACK_URL: ${{ vars.HIBIKI_FEEDBACK_URL }}
 
 permissions:
   contents: read

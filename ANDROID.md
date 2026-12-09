@@ -83,6 +83,11 @@ it, allowing installation from that source when Android asks.
 
 ## App behavior
 
+- The report flag sends card/page feedback through the free Cloudflare relay
+  without a learner account or email. Drafts stay local until **Submit issue**;
+  offline and failed reports remain editable. Setup and token rotation are
+  documented in [FEEDBACK.md](FEEDBACK.md). No GitHub credential ships in the APK.
+
 - App name: **Hibiki**. Package ID: `app.hibiki.studio`.
 - Minimum Android version: 7 (API 24). Keep Android System WebView up to date.
 - Android requests microphone permission when a recording or microphone check

@@ -180,6 +180,14 @@ CI installs Chromium and WebKit. Reports/traces/screenshots are ignored under
 
 ## Storage, feedback, and Android
 
+Use the flag beside Help to report a problem with the current card or page.
+Choose text/reading, meaning/translation, audio, page/controls, or another issue,
+describe it, and select **Submit issue**. No learner account or email is needed.
+Reports include relevant card/page details and reach the maintainer's private
+GitHub tracker through a free Cloudflare relay. Drafts survive reloads and failed
+delivery; offline drafts can be submitted after reconnecting. Recordings and
+learning history are not attached. See [feedback setup and triage](FEEDBACK.md).
+
 Database version 4 keeps audio, analyses, and learning state. Old data and paused
 sessions migrate without deletion. Revision checks prevent stale-tab overwrites.
 JSON backups validate before an atomic merge and support older backups. Unsaved
