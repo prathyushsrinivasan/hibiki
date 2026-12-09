@@ -1,0 +1,68 @@
+# Working on Hibiki
+
+These instructions apply throughout this repository. Follow explicit user
+instructions when they override this workflow.
+
+## Before making changes
+
+- Check GitHub before starting: inspect the current branch, `git status`, and
+  remotes, then run `git fetch origin`. Compare HEAD with its upstream and review
+  incoming commits, relevant open issues/pull requests, and recent CI results.
+- Start from the latest upstream revision when possible. Use a fast-forward
+  update when safe; preserve existing local edits and commits. If unrelated edits
+  prevent a safe update, use an isolated worktree or report the conflict.
+- Never discard, overwrite, stage, or publish unrelated user changes. Do not
+  force-push or reset shared history to resolve a synchronization problem.
+- Read `README.md`, `STATUS.md`, and the documentation relevant to the task.
+  For Android work, read `ANDROID.md` and `DEVICE_TESTING.md`; for content or
+  downloads, read `OPTIONAL_PACKS.md` and `content/level-packs/README.md`.
+
+## Implement and verify
+
+- Keep changes focused on the request and follow the existing code patterns.
+- Preserve saved progress, recordings, backups, word IDs, and installed packs.
+  Storage/schema changes must retain compatibility or include a safe migration.
+- Preserve offline operation, optional microphone access, and Japanese/Mandarin
+  behavior. Keep optional audio packs out of the bundled app shell and APK.
+- Retain audio/data attribution and license notices when changing content.
+- For app changes, run `npm run check`. Run the relevant browser/mobile/offline
+  tests for affected behavior; use `npm run test:all-browsers` for changes spanning
+  those environments. Run the existing Python/content validators for changes to
+  pack preparation or content. Documentation-only changes need a content review
+  and `git diff --check`, without adding tests for the prose.
+- Fix failures caused by the change. Distinguish existing failures and environment
+  limits from regressions; never report unrun or failing checks as passing.
+- Update the relevant documentation when behavior or build instructions change.
+  Claim physical-device validation only when it was actually performed.
+
+## Commit and push when done
+
+- By default, complete the requested work, validate it, commit the intended files
+  with a clear message, and push to GitHub without asking for confirmation again.
+  A user request to keep changes local or avoid publishing takes precedence.
+- Review the staged diff and run `git diff --cached --check` before committing.
+  Stage explicit paths; exclude unrelated edits, secrets, signing keys, generated
+  build directories, and APK binaries from source commits.
+- Fetch again before pushing. If upstream changed, integrate it safely and rerun
+  affected checks. Respect branch protection and use a branch/PR when required;
+  do not merge a PR without authorization.
+
+## Publish the installable app with every change
+
+- Every completed change set pushed to GitHub must have a freshly built,
+  installable Android APK from that exact pushed commit, including documentation
+  changes. A previous APK or a local file alone does not satisfy this requirement.
+- Use the existing `.github/workflows/android.yml` workflow, which runs on every
+  push and builds with `npm run android:apk`. It runs Android compilation and lint
+  and uploads `artifacts/hibiki-debug.apk` as the `hibiki-debug-apk` Actions artifact.
+  For local builds, follow `ANDROID.md` and use the same command.
+- After pushing, wait for the Android APK and App checks workflows for that commit.
+  Verify successful completion and that the APK artifact exists, is nonempty,
+  and contains the expected APK. Fix failures within scope and push the fix.
+- Keep APKs in GitHub Actions artifacts or an established GitHub Release, outside
+  Git source history. Preserve the application ID and established signing identity;
+  keep signing keys private. For app releases, increment Android `versionCode` and
+  set `versionName` appropriately. Identify development APKs as debug builds.
+- Finish with the commit/branch, checks performed, and a direct artifact or
+  release download link. If building, pushing, CI, or uploading is blocked,
+  clearly report the blocker and what remains; do not claim delivery succeeded.
