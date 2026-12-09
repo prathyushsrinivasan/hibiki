@@ -56,5 +56,9 @@ For the Android APK, also check:
    system picker. Confirm recordings can be imported from device storage.
 6. Check status/navigation bars, display cutouts, keyboard, rotation, and system
    light/dark mode. Practice controls must remain visible and reachable.
-7. Update with an APK signed by the same key. Verify saved practice survives and
-   the new UI is shown. Check that uninstall/clear-data removes app-local data.
+7. Update an original local APK with the current GitHub Release APK without
+   uninstalling. Verify saved progress, recordings, paused lessons, and installed
+   packs survive, and the new version is shown. Confirm a subsequent Release APK
+   updates the same installation. For installations from `build-17.1` or
+   `build-18.1`, verify the documented export/save/reinstall/restore flow using a
+   disposable test profile. Check that uninstall/clear-data removes app-local data.

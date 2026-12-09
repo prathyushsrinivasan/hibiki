@@ -1,5 +1,25 @@
 # Done and remaining
 
+December 9 Android update signing: diagnosed package conflicts by comparing
+the original local APK with GitHub Releases `build-17.1` and `build-18.1`.
+All three had different signing certificates because CI generated new debug
+keys on its disposable runners. Release builds now restore the original key
+from a private Actions secret, fail if it is absent, and verify the finished
+APK against the pinned original certificate before publication. PR and other
+branch artifacts remain disposable test builds. Android is version 1.2.1,
+versionCode 4; package `app.hibiki.studio` and the original signing identity are
+preserved. No private key is committed or included in release assets.
+
+Local validation: `npm run check` passed (56 unit/audio/content/relay tests,
+TypeScript, production build, and formatting). `npm run android:apk` passed
+Android compilation and lint. The new APK passes the exact workflow signing
+check, matches the original local certificate, and contains all 313 production
+files byte-for-byte with no optional archives or private keys. Workflow YAML
+and shell syntax checks passed; a missing secret blocks publication, the
+original APK passes the certificate check, and both incompatible Release APKs
+are rejected. Physical installation/update testing remains pending. ANDROID.md
+documents backup-first recovery for copies installed from the affected Releases.
+
 December 9 learner feedback: added a report flag beside Help for the current
 card/page, plus setup, expanded-word, audio-card, and dialog actions. Reports
 cover text/readings, meanings/translations, audio, controls, and other problems.

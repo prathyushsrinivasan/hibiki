@@ -1,5 +1,10 @@
 # Hibiki for Android
 
+December 9 update signing fix: version 1.2.1 (versionCode 4) keeps the original
+`app.hibiki.studio` package and development signing certificate. GitHub Release
+builds restore the original private key from an Actions secret and verify the
+APK certificate before publication. See the update troubleshooting below.
+
 November 27 learning setup: `artifacts/hibiki-debug.apk` includes language-first
 setup, vocabulary placement, selected-pack installation, and the requested card
 playback/recording-feedback fixes. It is 24,918,196 bytes (23.76 MiB). Android
@@ -136,11 +141,57 @@ November 24, 2026 validation: debug compilation, Android lint, and APK signature
 verification passed. The APK includes all 192 WAVs (176 library/context clips and
 16 isolated starter words), and every packaged web file matches `dist/` exactly.
 
-The generated APK uses Android's development signing key. For Google Play,
-configure your own release signing key in Android Studio and use Build > Generate
-Signed App Bundle / APK. Keep that key private and backed up. Increment
-`versionCode` and `versionName` in `android/app/build.gradle` for updates. Install
-updates using the same application ID and signing key to retain local data.
+### Signing and updates
+
+Published debug APKs must reuse the original Hibiki development key, not a newly
+generated debug key. Its public certificate SHA-256 fingerprint is:
+
+```text
+803c0cca0f8ba24a68f3c635313a2ee4d25e0975c62f12556d3682dabfda97f2
+```
+
+The original key is stored privately in the maintainer's
+`~/.android/debug.keystore`. Back it up securely and never replace it or commit
+it. For an update-compatible local build, restore that same key at this path.
+Verify the APK with the SDK's `apksigner verify --print-certs` before distribution.
+An ordinary fresh developer machine generates a different key automatically.
+
+Main-branch release builds restore the key using the repository Actions secret
+`HIBIKI_ANDROID_DEBUG_KEYSTORE_BASE64`, containing the base64-encoded original
+keystore. Configure it through GitHub Settings > Secrets and variables > Actions,
+or pipe the encoded bytes to `gh secret set` without printing them. The workflow
+fails if the secret is missing or the built APK does not match the pinned public
+certificate. Pull-request/other-branch builds use disposable keys and their
+Actions artifacts are for testing; they cannot update the distributed app.
+Private signing material is not included in source, logs, APKs, or release assets.
+
+Increment `versionCode` and `versionName` in `android/app/build.gradle` for app
+updates. Keep the application ID and signing key unchanged to retain local data.
+For Google Play distribution, plan signing separately before publishing there;
+the current downloads remain development debug builds.
+
+### Android reports a package conflict
+
+Android requires the installed APK and its update to have matching signing
+certificates. GitHub Releases `build-17.1` and `build-18.1` were accidentally
+signed with different keys generated on their disposable CI runners. Neither
+matches the original locally built APKs. Version 1.2.1 and later release builds
+reuse the original key, so the original local installations can update normally.
+Raising the version number alone cannot fix a certificate mismatch.
+
+If an installed copy came from either affected Release or another signing key:
+
+1. Keep the installed app. Open Progress > Backup and settings > Export backup.
+2. Finish saving the JSON file to Downloads, Drive, or another location outside
+   Hibiki, and check that the file exists and is nonempty. Sharing alone is not
+   confirmation that it was saved.
+3. Only after preserving the backup, uninstall the incompatible copy, install
+   the latest APK, and use Restore backup. Reinstall optional audio packs; their
+   downloaded recordings are not embedded in the JSON backup.
+
+Uninstalling or clearing app data without a backup removes saved progress,
+recordings, and installed packs. If a backup cannot be exported, keep the old app
+and investigate its installed signing certificate before attempting removal.
 
 The bundled Tatoeba sentence audio is licensed CC BY-NC 4.0. Its noncommercial
 restriction still applies to Android distribution. Audio credits are preserved

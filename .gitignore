@@ -5,6 +5,8 @@ playwright-report/
 *.tar.gz
 *.log
 .env*
+*.jks
+*.keystore
 .dev.vars*
 .wrangler/
 *.tsbuildinfo
