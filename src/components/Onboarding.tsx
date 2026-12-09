@@ -96,35 +96,31 @@ export default function Onboarding({
     step === "language"
       ? "Which language do you want to learn?"
       : step === "level"
-        ? `Your starting point in ${languageName(language)}`
+        ? `${languageName(language)} starting level`
         : step === "quiz"
           ? `${languageName(language)} vocabulary check`
           : step === "preferences"
-            ? `Your ${languageName(language)} learning preferences`
+            ? `${languageName(language)} preferences`
             : `Start with ${learningStages[stage][1]}`;
   return (
     <section
       className="learning-onboarding path-onboarding"
       aria-label="Set up your learning path"
     >
-      <span className="onboarding-icon">
+      <span className="onboarding-icon" aria-hidden="true">
         <Sprout size={30} />
       </span>
-      <p className="setup-step">
-        {step === "language"
-          ? "1 · Language"
-          : step === "level" || step === "quiz"
-            ? "2 · Starting point"
-            : step === "preferences"
-              ? "3 · Preferences"
-              : "4 · Ready to learn"}
-      </p>
-      <h2 ref={heading} tabIndex={-1}>
+      <h1
+        ref={heading}
+        tabIndex={-1}
+        className={
+          step === "level" || step === "preferences" ? "sr-only" : undefined
+        }
+      >
         {title}
-      </h2>
+      </h1>
       {step === "language" && (
         <>
-          <p>Choose one to begin. You can add the other language later.</p>
           <div className="setup-options">
             {(["ja", "zh"] as const).map((id) => (
               <button
@@ -155,10 +151,6 @@ export default function Onboarding({
       )}
       {step === "level" && (
         <>
-          <p>
-            Your choice changes the first word set. Earlier sets stay available
-            in Words.
-          </p>
           <div className="setup-options stage-options">
             {learningStages.map(([id, label], index) => (
               <button

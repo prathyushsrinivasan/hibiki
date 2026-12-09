@@ -1,0 +1,2 @@
+# Preserve the JSON byte representation used by the pack inventory hashes.
+content/level-packs/*.json text eol=crlf

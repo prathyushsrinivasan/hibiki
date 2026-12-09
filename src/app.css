@@ -7,6 +7,29 @@
 @import "./compact.css";
 @import "./lesson-flow.css";
 
+.onboarding-shell > .sidebar,
+.onboarding-shell > .mobile-nav,
+.onboarding-shell .topbar {
+  display: none;
+}
+
+.onboarding-shell .main-shell {
+  margin-left: 0;
+}
+
+main.onboarding-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - env(safe-area-inset-top));
+  max-width: none;
+  padding: clamp(24px, 6vh, 64px) clamp(20px, 5vw, 64px);
+}
+
+.onboarding-page .learn-ambience {
+  border-radius: 0;
+}
+
 html[data-native] body {
   padding-top: env(safe-area-inset-top);
   padding-left: env(safe-area-inset-left);

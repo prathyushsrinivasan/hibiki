@@ -9,7 +9,9 @@ device. No account, server API, or generated speech is required.
 
 First setup asks for one language, then a starting level or a short vocabulary
 check. Six levels map to the actual optional packs; reading support, speaking,
-prosody, and daily goal are separate preferences. Download the selected pack and
+prosody, and daily goal are separate preferences. Setup fills the screen with a
+centered leaf icon, without the main navigation, enclosing card, numbered step
+labels, or extra introductory copy. Download the selected pack and
 start its lessons, or use bundled starters offline while retaining the chosen
 route. A single language shows Add language; adding the second restores the
 switch. Routes, paused sessions, and recall schedules survive reloads/backups.

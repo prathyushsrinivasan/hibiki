@@ -1,5 +1,16 @@
 # Done and remaining
 
+December 9 onboarding cleanup: language, starting level, preferences, and pack
+setup now share a fullscreen layout without the Learn heading, main navigation,
+or enclosing card. Removed numbered step labels and the introductory language
+and level paragraphs. Level/preferences headings remain available to screen
+readers and keyboard focus without appearing on screen. The leaf and its icon
+container are centered. Layout checks passed at 320, 390, and 1440 pixels; the
+eight focused Chromium/mobile WebKit onboarding checks passed.
+
+Pack JSON checkout line endings are pinned to CRLF to preserve the existing
+inventory hashes on Linux and Windows; recording bytes and hashes are unchanged.
+
 November 27 learning setup and card review after pulling `e015ebb`: completed
 the November 26 software requests in [CHANGE_REQUESTS.md](CHANGE_REQUESTS.md).
 Setup now asks for a language, offers six starting levels or a short randomized

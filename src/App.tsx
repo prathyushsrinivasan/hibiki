@@ -962,6 +962,8 @@ export default function App() {
   ];
   const activeView =
     view === "library" ? "words" : view === "practice" ? "learn" : view;
+  const onboardingActive =
+    view === "learn" && (!learning.state.onboarding || setupOpen);
   return (
     <Suspense
       fallback={
@@ -971,7 +973,7 @@ export default function App() {
       }
     >
       <div
-        className="app-shell"
+        className={`app-shell${onboardingActive ? " onboarding-shell" : ""}`}
         data-language={language}
         onClickCapture={(event) => {
           if (!modal) {
@@ -1089,7 +1091,15 @@ export default function App() {
             </div>
           </header>
           <OfflineStatus busy={busy} />
-          <main className={view === "learn" ? "learn-page" : undefined}>
+          <main
+            className={
+              onboardingActive
+                ? "learn-page onboarding-page"
+                : view === "learn"
+                  ? "learn-page"
+                  : undefined
+            }
+          >
             {view === "learn" && (
               <div className="learn-ambience" aria-hidden="true">
                 <i />
@@ -1097,41 +1107,43 @@ export default function App() {
                 <i />
               </div>
             )}
-            <div
-              className={`page-heading ${view === "learn" && languageSession && lessonOpen ? "lesson-page-heading" : ""}`}
-            >
-              <div>
-                <h1>
-                  {view === "learn"
-                    ? "Learn"
-                    : view === "words"
-                      ? "Words"
-                      : view === "practice"
-                        ? "Speaking practice"
-                        : view === "library"
-                          ? "Audio library"
-                          : "Progress"}
-                </h1>
+            {!onboardingActive && (
+              <div
+                className={`page-heading ${view === "learn" && languageSession && lessonOpen ? "lesson-page-heading" : ""}`}
+              >
+                <div>
+                  <h1>
+                    {view === "learn"
+                      ? "Learn"
+                      : view === "words"
+                        ? "Words"
+                        : view === "practice"
+                          ? "Speaking practice"
+                          : view === "library"
+                            ? "Audio library"
+                            : "Progress"}
+                  </h1>
+                </div>
+                {view === "practice" && (
+                  <button
+                    className="button secondary"
+                    disabled={busy}
+                    onClick={() => setView("learn")}
+                  >
+                    Back to learning
+                  </button>
+                )}
+                {view === "library" && (
+                  <button
+                    className="button secondary upload-top"
+                    disabled={busy}
+                    onClick={newImport}
+                  >
+                    <Plus size={17} /> Add your audio
+                  </button>
+                )}
               </div>
-              {view === "practice" && (
-                <button
-                  className="button secondary"
-                  disabled={busy}
-                  onClick={() => setView("learn")}
-                >
-                  Back to learning
-                </button>
-              )}
-              {view === "library" && (
-                <button
-                  className="button secondary upload-top"
-                  disabled={busy}
-                  onClick={newImport}
-                >
-                  <Plus size={17} /> Add your audio
-                </button>
-              )}
-            </div>
+            )}
             {error && (
               <div role="alert" className="error-banner">
                 <CircleHelp size={18} />

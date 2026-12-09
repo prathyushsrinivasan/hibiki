@@ -1,15 +1,28 @@
-.path-onboarding {
+.learning-onboarding.path-onboarding {
+  width: 100%;
   max-width: 760px;
   text-align: left;
-  margin: 0 auto 32px;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
-.path-onboarding h2 {
+.path-onboarding h1 {
+  font:
+    650 clamp(26px, 3vw, 35px)/1.35 "Manrope",
+    sans-serif;
+  letter-spacing: -1px;
+  margin: 0 0 28px;
   outline: none;
 }
-.setup-step {
-  color: #586b60;
-  font-size: 12px;
-  font-weight: 650;
+.path-onboarding h1.sr-only {
+  margin: 0;
+}
+.learning-onboarding.path-onboarding .onboarding-icon {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 28px;
 }
 .path-onboarding .stage-options {
   grid-template-columns: repeat(2, minmax(0, 1fr));
