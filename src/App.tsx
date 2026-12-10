@@ -1144,44 +1144,50 @@ export default function App() {
               >
                 <Settings2 size={20} />
               </button>
-              {learning.state.onboarding?.languages?.length === 1 ? (
-                <button
-                  className="button secondary"
-                  disabled={busy || learning.saving}
-                  onClick={() => {
-                    setView("learn");
-                    setSetupOpen(true);
-                  }}
-                  aria-label="Manage learning languages"
-                >
-                  {languageName(language)} · Add language
-                </button>
-              ) : (
-                (learning.state.onboarding || view !== "learn") && (
-                  <div
-                    className="language-switch"
-                    role="group"
-                    aria-label="Practice language"
-                  >
-                    {(
-                      [
-                        ["ja", "Japanese"],
-                        ["zh", "Mandarin"],
-                      ] as const
-                    ).map(([id, label]) => (
-                      <button
-                        key={id}
-                        type="button"
-                        aria-pressed={language === id}
-                        disabled={busy || learning.saving}
-                        onClick={() => changeLanguage(id)}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                )
-              )}
+              {learning.state.onboarding?.languages?.length === 1
+                ? !(
+                    view === "learn" &&
+                    languageSession &&
+                    lessonOpen &&
+                    sessionAvailable &&
+                    !summaryId
+                  ) && (
+                    <button
+                      className="button secondary"
+                      disabled={busy || learning.saving}
+                      onClick={() => {
+                        setView("learn");
+                        setSetupOpen(true);
+                      }}
+                      aria-label="Manage learning languages"
+                    >
+                      {languageName(language)} · Add language
+                    </button>
+                  )
+                : (learning.state.onboarding || view !== "learn") && (
+                    <div
+                      className="language-switch"
+                      role="group"
+                      aria-label="Practice language"
+                    >
+                      {(
+                        [
+                          ["ja", "Japanese"],
+                          ["zh", "Mandarin"],
+                        ] as const
+                      ).map(([id, label]) => (
+                        <button
+                          key={id}
+                          type="button"
+                          aria-pressed={language === id}
+                          disabled={busy || learning.saving}
+                          onClick={() => changeLanguage(id)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
             </div>
           </header>
           <OfflineStatus busy={busy} />
@@ -1321,6 +1327,7 @@ export default function App() {
                   deviceId={deviceId}
                   speed={speed}
                   onSpeed={setSpeed}
+                  onSeek={seek}
                   onListen={listenInLesson}
                   onWordListen={(url, id) => {
                     if (!busy) startPlayback(url, `word:${id}`);
@@ -1365,6 +1372,9 @@ export default function App() {
                     playing={playing}
                     cursor={cursor}
                     range={voiceRange}
+                    speed={speed}
+                    onSpeed={setSpeed}
+                    onStop={stopAudio}
                     browse={view === "words"}
                     onBrowse={() => setView("words")}
                     onAudio={() => setView("library")}
@@ -1414,6 +1424,7 @@ export default function App() {
                       setView("learn");
                       setSetupOpen(true);
                     }}
+                    onSeek={seek}
                     onListen={listenInLesson}
                     onWordListen={(url, id) => {
                       if (!busy) startPlayback(url, `word:${id}`);
@@ -1463,6 +1474,7 @@ export default function App() {
                   setSectionEnd,
                   startPlayback,
                   seek,
+                  stopAudio,
                   absolute,
                   setAbsolute,
                   normalized,

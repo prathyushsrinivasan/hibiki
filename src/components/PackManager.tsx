@@ -153,22 +153,30 @@ export default function PackManager({
       }
     }
   }
+  const Container = onlyPackId ? "section" : "details";
   return (
-    <details className="pack-manager" open>
-      <summary>
-        {onlyPackId ? "Your starting pack" : "Optional vocabulary packs"}
-      </summary>
-      <p>
-        Download the levels you want. Each pack works offline after
-        installation. Intermediate and advanced packs include longer complete
-        examples.
-      </p>
-      <p className="learning-muted">
-        Preview content: human recordings and sources are verified; native
-        listening and editorial review is still pending.
-      </p>
+    <Container
+      className="pack-manager"
+      {...(onlyPackId
+        ? { "aria-label": "Your starting pack" }
+        : { open: true })}
+    >
+      {!onlyPackId && <summary>Optional vocabulary packs</summary>}
+      {!onlyPackId && (
+        <>
+          <p>
+            Download the levels you want. Each pack works offline after
+            installation. Intermediate and advanced packs include longer
+            complete examples.
+          </p>
+          <p className="learning-muted">
+            Preview content: human recordings and sources are verified; native
+            listening and editorial review is still pending.
+          </p>
+        </>
+      )}
       {aac === null && <p role="status">Checking audio compatibility…</p>}
-      {aac === false && (
+      {!onlyPackId && aac === false && (
         <p className="learning-muted">
           This browser uses the larger WAV edition for compatible playback. For
           file installation, choose a file ending in -wav.hibikipack.
@@ -204,12 +212,15 @@ export default function PackManager({
               >
                 <h3>{pack.title}</h3>
                 <p>
-                  {pack.wordCount} words · {size(edition.bytes)} download
+                  {onlyPackId ? "Optional download" : `${pack.wordCount} words`}{" "}
+                  · {size(edition.bytes)}
                 </p>
-                <p className="learning-muted">
-                  Separate word audio and complete sentences, up to{" "}
-                  {Math.ceil(pack.longestSentence)} seconds.
-                </p>
+                {!onlyPackId && (
+                  <p className="learning-muted">
+                    Separate word audio and complete sentences, up to{" "}
+                    {Math.ceil(pack.longestSentence)} seconds.
+                  </p>
+                )}
                 {installed && (
                   <strong className="pack-installed">
                     Available offline{updating ? " · Update available" : ""}
@@ -217,7 +228,7 @@ export default function PackManager({
                 )}
                 {(!installed || updating) && (
                   <button
-                    className="button secondary"
+                    className={`button ${onlyPackId ? "primary" : "secondary"}`}
                     disabled={locked}
                     onClick={() => void install(pack)}
                   >
@@ -247,25 +258,52 @@ export default function PackManager({
                     )}
                   </div>
                 )}
-                <details>
-                  <summary>
-                    <Upload size={14} /> Install from file
-                  </summary>
-                  <label className="pack-file">
-                    Choose {pack.title} pack
-                    <input
-                      aria-label={`Install ${pack.title} from file`}
-                      type="file"
-                      accept=".hibikipack,application/octet-stream"
-                      disabled={locked}
-                      onChange={(event) => {
-                        const file = event.target.files?.[0];
-                        event.target.value = "";
-                        if (file) void install(pack, file);
-                      }}
-                    />
-                  </label>
-                </details>
+                {(!installed || updating) && (
+                  <details>
+                    <summary>
+                      <Upload size={14} />{" "}
+                      {onlyPackId
+                        ? "Pack details"
+                        : installed
+                          ? "Update from file"
+                          : "Install from file"}
+                    </summary>
+                    {onlyPackId && (
+                      <>
+                        <p>
+                          {pack.wordCount} words with word and sentence audio.
+                          Works offline after download. Skip now and download
+                          later in Words; your starting point is kept.
+                        </p>
+                        <p className="learning-muted">
+                          Preview content; native listening and editorial review
+                          is pending. Some recordings are for noncommercial use.
+                          Credits are on each card.
+                        </p>
+                        {aac === false && (
+                          <p>
+                            This browser uses the larger WAV edition. For file
+                            installation, choose -wav.hibikipack.
+                          </p>
+                        )}
+                      </>
+                    )}
+                    <label className="pack-file">
+                      Choose {pack.title} pack
+                      <input
+                        aria-label={`${installed ? "Update" : "Install"} ${pack.title} from file`}
+                        type="file"
+                        accept=".hibikipack,application/octet-stream"
+                        disabled={locked}
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          event.target.value = "";
+                          if (file) void install(pack, file);
+                        }}
+                      />
+                    </label>
+                  </details>
+                )}
                 {installed &&
                   (removing === pack.id ? (
                     <div className="pack-remove">
@@ -306,11 +344,13 @@ export default function PackManager({
             );
           })}
       </div>
-      <p className="learning-muted">
-        Removing a pack keeps recall history and personal recordings. Reinstall
-        it to continue. Some recordings are for noncommercial use; recording
-        credits are on each card.
-      </p>
-    </details>
+      {!onlyPackId && (
+        <p className="learning-muted">
+          Removing a pack keeps recall history and personal recordings.
+          Reinstall it to continue. Some recordings are for noncommercial use;
+          recording credits are on each card.
+        </p>
+      )}
+    </Container>
   );
 }

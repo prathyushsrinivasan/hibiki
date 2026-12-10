@@ -19,10 +19,9 @@ import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
 import SentencePractice from "./SentencePractice";
 import WordProsody from "./WordProsody";
-import NativePitchContour from "./NativePitchContour";
 import { usePreference } from "../preferences";
 import type { PlaybackOptions } from "../usePlayback";
-import SentencePlayback from "./SentencePlayback";
+import SentencePlayback, { useSentenceSection } from "./SentencePlayback";
 
 export type CardAudio = {
   url: string;
@@ -39,6 +38,7 @@ type Props = {
   busy: boolean;
   playing: string;
   cursor: number;
+  onSeek: (time: number) => void;
   range: VoiceRange;
   deviceId: string;
   speed: number;
@@ -105,6 +105,7 @@ function WordCard(p: Props) {
     (e) => e.clipId === clip?.id && e.wordIds.includes(word.id),
   );
   const audio = wordAudioFor(word.id);
+  const sentenceSection = useSentenceSection(clip?.duration);
   const [revealed, setRevealed] = useState(false),
     [attempt, setAttempt] = useState<Attempt | null>(null);
   const [practiceOpen, setPracticeOpen] = usePreference(
@@ -204,7 +205,7 @@ function WordCard(p: Props) {
                 aria-label="Pitch / tone pattern"
                 title="Pitch / tone pattern"
                 aria-expanded={prosodyOpen}
-                aria-controls={`${contentId}-prosody`}
+                aria-controls={`${contentId}-${prosodyTarget}-prosody`}
                 onClick={() => {
                   autoOpened.current = false;
                   setProsodyOpen(!prosodyOpen);
@@ -318,6 +319,13 @@ function WordCard(p: Props) {
             </section>
             <SentencePlayback
               clip={clip}
+              sectionState={sentenceSection}
+              graphId={`${contentId}-sentence-prosody`}
+              range={p.range}
+              cursor={p.cursor}
+              onSeek={p.onSeek}
+              graphOpen={prosodyOpen && prosodyTarget === "sentence"}
+              onShowGraph={() => setProsodyTarget("sentence")}
               speed={p.speed}
               onSpeed={p.onSpeed}
               playing={p.playing === `lesson:${clip.id}`}
@@ -329,19 +337,10 @@ function WordCard(p: Props) {
               }}
             />
             <section
-              className="card-prosody"
-              id={`${contentId}-prosody`}
-              hidden={revealed || !prosodyOpen}
+              className="card-word-prosody"
+              id={`${contentId}-word-prosody`}
+              hidden={revealed || !prosodyOpen || prosodyTarget !== "word"}
             >
-              {clip?.url && (
-                <div hidden={!prosodyOpen || prosodyTarget !== "sentence"}>
-                  <NativePitchContour
-                    url={clip.url}
-                    range={p.range}
-                    cursor={p.playing === `lesson:${clip.id}` ? p.cursor : 0}
-                  />
-                </div>
-              )}
               {prosodyOpen && prosodyTarget === "word" && (
                 <WordProsody
                   word={word}
@@ -435,6 +434,12 @@ function WordCard(p: Props) {
               <p className="card-sentence-meaning">{clip.meaning}</p>
               <SentencePlayback
                 clip={clip}
+                sectionState={sentenceSection}
+                range={p.range}
+                cursor={p.cursor}
+                onSeek={p.onSeek}
+                graphOpen={prosodyOpen && prosodyTarget === "sentence"}
+                onShowGraph={() => setProsodyTarget("sentence")}
                 speed={p.speed}
                 onSpeed={p.onSpeed}
                 playing={p.playing === `lesson:${clip.id}`}

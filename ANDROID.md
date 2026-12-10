@@ -1,5 +1,14 @@
 # Hibiki for Android
 
+December 10 learner interface follow-up: version 1.2.4 (versionCode 8) simplifies
+starting-pack setup and automatically enters learning after installation. Add
+language is hidden during cards; profiles with both languages retain the switch.
+Sentence graphs support scrubbing and draggable section boundaries on cards,
+in Words, and in detailed practice. Selections survive meaning reveal and reset
+on card changes. Successful comparisons show varied playful score comments.
+The package, signing identity, stored progress, recordings, and installed packs
+remain compatible. Physical-phone acceptance remains pending.
+
 December 10 tone comparison follow-up: version 1.2.3 (versionCode 7) addresses
 learner report #9. Missing pitch reduces available evidence rather than directly
 deducting accuracy; insufficient shared pitch produces no score. Recording edges

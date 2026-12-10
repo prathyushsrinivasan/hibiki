@@ -2,7 +2,19 @@ import { useEffect, useState } from "react";
 import { Play, Square } from "lucide-react";
 import type { Clip } from "../storage";
 import type { PlaybackOptions } from "../usePlayback";
+import type { VoiceRange } from "../analysisClient";
 import { sentencePlaybackBlob } from "../sentencePlayback";
+import NativePitchContour from "./NativePitchContour";
+
+export function useSentenceSection(duration = 0) {
+  return useState({
+    open: false,
+    duration,
+    start: 0,
+    end: duration,
+    repeat: false,
+  });
+}
 
 export default function SentencePlayback({
   clip,
@@ -12,6 +24,13 @@ export default function SentencePlayback({
   disabled,
   onPlay,
   onStop,
+  cursor,
+  onSeek,
+  range,
+  graphOpen = false,
+  onShowGraph,
+  sectionState,
+  graphId,
 }: {
   clip: Clip;
   speed: number;
@@ -20,44 +39,31 @@ export default function SentencePlayback({
   disabled: boolean;
   onPlay: (options: PlaybackOptions) => void;
   onStop: () => void;
+  cursor: number;
+  onSeek: (time: number) => void;
+  range: VoiceRange;
+  graphOpen?: boolean;
+  onShowGraph?: () => void;
+  sectionState?: ReturnType<typeof useSentenceSection>;
+  graphId?: string;
 }) {
-  const [open, setOpen] = useState(false);
-  const [duration, setDuration] = useState(clip.duration ?? 0);
-  const [start, setStart] = useState(0);
-  const [end, setEnd] = useState(clip.duration ?? 0);
-  const [repeat, setRepeat] = useState(false);
-  const [error, setError] = useState("");
-  const [retry, setRetry] = useState(0);
+  const localSection = useSentenceSection(clip.duration);
+  const [section, setSection] = sectionState ?? localSection;
+  const { open, duration, start, end, repeat } = section;
   useEffect(() => {
     if (clip.url) void sentencePlaybackBlob(clip.url).catch(() => {});
   }, [clip.url]);
-  useEffect(() => {
-    if (!open || duration || !clip.url) return;
-    const controller = new AbortController();
-    setError("");
-    // Use the original URL for metadata, including installed pack Blob URLs.
-    const audio = new Audio();
-    const finish = () => {
-      if (controller.signal.aborted) return;
-      if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        setDuration(audio.duration);
-        setEnd(audio.duration);
-      } else setError("Section controls could not load. Try again.");
-    };
-    audio.preload = "metadata";
-    audio.onloadedmetadata = finish;
-    audio.onerror = finish;
-    audio.src = clip.url;
-    const timeout = setTimeout(finish, 10000);
-    return () => {
-      controller.abort();
-      clearTimeout(timeout);
-      audio.onloadedmetadata = null;
-      audio.onerror = null;
-      audio.removeAttribute("src");
-      audio.load();
-    };
-  }, [open, duration, clip.url, retry]);
+  function seek(time: number) {
+    const bounded = open ? Math.max(start, Math.min(end - 0.01, time)) : time;
+    if (playing) onSeek(bounded);
+    else
+      onPlay({
+        start: bounded,
+        end: open ? end : undefined,
+        repeat: open && repeat,
+        repeatStart: open ? start : undefined,
+      });
+  }
   return (
     <div className="sentence-playback-controls">
       <label className="sentence-speed">
@@ -75,43 +81,28 @@ export default function SentencePlayback({
       </label>
       <details
         className="sentence-section"
-        onToggle={(event) => setOpen(event.currentTarget.open)}
+        open={open}
+        onToggle={(event) => {
+          if (event.currentTarget.open === open) return;
+          onStop();
+          const nextOpen = event.currentTarget.open;
+          setSection((previous) => ({ ...previous, open: nextOpen }));
+          if (event.currentTarget.open) onShowGraph?.();
+        }}
       >
-        <summary>Choose a section</summary>
-        {duration > 0 ? (
+        <summary
+          aria-disabled={disabled}
+          onClick={(event) => {
+            if (disabled) event.preventDefault();
+          }}
+        >
+          Choose a section
+        </summary>
+        {duration > 0 && (
           <div className="sentence-section-options">
-            <label>
-              Start · {start.toFixed(1)}s
-              <input
-                aria-label="Sentence section start"
-                type="range"
-                min={0}
-                max={Math.max(0, end - 0.1)}
-                step="0.1"
-                value={start}
-                disabled={disabled}
-                onChange={(event) => {
-                  onStop();
-                  setStart(Number(event.target.value));
-                }}
-              />
-            </label>
-            <label>
-              End · {end.toFixed(1)}s
-              <input
-                aria-label="Sentence section end"
-                type="range"
-                min={start + 0.1}
-                max={duration}
-                step="0.1"
-                value={end}
-                disabled={disabled}
-                onChange={(event) => {
-                  onStop();
-                  setEnd(Number(event.target.value));
-                }}
-              />
-            </label>
+            <output aria-live="polite">
+              {start.toFixed(1)}–{end.toFixed(1)}s
+            </output>
             <label className="sentence-section-repeat">
               <input
                 type="checkbox"
@@ -119,7 +110,8 @@ export default function SentencePlayback({
                 disabled={disabled}
                 onChange={(event) => {
                   onStop();
-                  setRepeat(event.target.checked);
+                  const checked = event.target.checked;
+                  setSection((previous) => ({ ...previous, repeat: checked }));
                 }}
               />{" "}
               Repeat section
@@ -136,20 +128,45 @@ export default function SentencePlayback({
               {playing ? "Stop playback" : "Play section"}
             </button>
           </div>
-        ) : (
-          <p role="status">
-            {error || "Loading section controls…"}
-            {error && (
-              <button
-                className="learning-link"
-                onClick={() => setRetry((value) => value + 1)}
-              >
-                Retry section controls
-              </button>
-            )}
-          </p>
         )}
       </details>
+      <section
+        id={graphId}
+        className="card-prosody"
+        hidden={!graphOpen && !open}
+      >
+        {clip.url && (
+          <NativePitchContour
+            url={clip.url}
+            range={range}
+            cursor={playing ? cursor : 0}
+            onDuration={(value) => {
+              setSection((previous) => ({
+                ...previous,
+                duration: value,
+                end: previous.end || value,
+              }));
+            }}
+            onSeek={disabled ? undefined : seek}
+            selection={
+              open && !disabled && duration > 0
+                ? {
+                    start,
+                    end,
+                    onChange: (nextStart, nextEnd) => {
+                      onStop();
+                      setSection((previous) => ({
+                        ...previous,
+                        start: nextStart,
+                        end: nextEnd,
+                      }));
+                    },
+                  }
+                : undefined
+            }
+          />
+        )}
+      </section>
     </div>
   );
 }

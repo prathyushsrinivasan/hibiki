@@ -10,14 +10,25 @@ export default function NativePitchContour({
   range,
   cursor = 0,
   label = "Native sentence",
+  onSeek,
+  selection,
+  onDuration,
 }: {
   url: string;
   range: VoiceRange;
   cursor?: number;
   label?: string;
+  onSeek?: (time: number) => void;
+  selection?: {
+    start: number;
+    end: number;
+    onChange: (start: number, end: number) => void;
+  };
+  onDuration?: (duration: number) => void;
 }) {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
     setAnalysis(null);
@@ -37,7 +48,8 @@ export default function NativePitchContour({
           range,
           controller.signal,
         );
-        if (!controller.signal.aborted)
+        if (!controller.signal.aborted) {
+          onDuration?.(buffer.duration);
           setAnalysis({
             ...result,
             // Comparison analysis trims quiet edges. Restore the recording's
@@ -49,6 +61,7 @@ export default function NativePitchContour({
             duration: buffer.duration,
             offset: 0,
           });
+        }
       } catch (error) {
         if (!controller.signal.aborted)
           setError(
@@ -59,7 +72,7 @@ export default function NativePitchContour({
       }
     })();
     return () => controller.abort();
-  }, [url, range]);
+  }, [url, range, retry]);
   return (
     <div className="native-pitch-contour">
       <strong>{label} pitch</strong>
@@ -73,9 +86,21 @@ export default function NativePitchContour({
           showCursor
           cursorColor="#9b4b83"
           referenceLabel={label}
+          onSeek={onSeek}
+          selection={selection}
         />
       ) : (
-        <p role="status">{error || "Preparing the pitch contour…"}</p>
+        <div role="status">
+          <p>{error || "Preparing the pitch contour…"}</p>
+          {error && (
+            <button
+              className="learning-link"
+              onClick={() => setRetry((value) => value + 1)}
+            >
+              Retry pitch
+            </button>
+          )}
+        </div>
       )}
       <details className="pitch-explanation">
         <summary>About this pitch</summary>

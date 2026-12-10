@@ -12,6 +12,16 @@ every pack installed, without growing the bundled audio library.
 Overlaps share recall scheduling through an explicit alias map; existing events
 and word IDs are preserved. Optional sets retain their own words and examples.
 
+## Starting-pack setup
+
+Setup presents the selected pack's name, size, and **Optional download** label.
+Download installs the pack and automatically opens learning; **Use bundled
+starter for now** skips it while keeping the selected route. Explanations and
+manual installation are under **Pack details**. In Words, installed packs hide
+**Install from file**; **Update from file** is available when an update is needed.
+Download failures and cancellation leave existing installed audio and reviews
+available.
+
 ## Install and use
 
 Select Download beside a level. The app shows exact size, progress, cancellation,

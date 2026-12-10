@@ -30,7 +30,8 @@ import {
 import type { LearningState } from "../learning";
 import type { Clip } from "../storage";
 import WordProsody from "./WordProsody";
-import NativePitchContour from "./NativePitchContour";
+import SentencePlayback from "./SentencePlayback";
+import type { PlaybackOptions } from "../usePlayback";
 import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
 import { wordExampleById } from "../wordExamples";
@@ -47,13 +48,21 @@ type Props = {
   playing: string;
   cursor: number;
   range: VoiceRange;
+  speed: number;
+  onSpeed: (speed: number) => void;
+  onStop: () => void;
+  onSeek: (time: number) => void;
   onStart: (id: string) => void;
   onStartToday: () => void;
   onResume: () => void;
   onEnd: () => void;
   onSetup: (level: "starting" | "some", dailyWords: 3 | 5 | 8) => void;
   onConfigure: () => void;
-  onListen: (clipId: string, done?: () => void) => void;
+  onListen: (
+    clipId: string,
+    done?: () => void,
+    options?: PlaybackOptions,
+  ) => void;
   onWordListen: (url: string, id: string) => void;
   onReportWord: (wordId: string) => void;
   now: number;
@@ -539,13 +548,24 @@ export default function LearningHub(p: Props) {
                           >
                             <Volume2 size={18} />
                           </button>
-                          {sentenceGraphWord === word.id && clip.url && (
-                            <NativePitchContour
-                              url={clip.url}
+                          {clip.url && (
+                            <SentencePlayback
+                              key={clip.id}
+                              clip={clip}
                               range={p.range}
-                              cursor={
-                                p.playing === `lesson:${clip.id}` ? p.cursor : 0
-                              }
+                              speed={p.speed}
+                              onSpeed={p.onSpeed}
+                              playing={p.playing === `lesson:${clip.id}`}
+                              cursor={p.cursor}
+                              disabled={p.saving}
+                              onStop={p.onStop}
+                              onSeek={p.onSeek}
+                              graphOpen={sentenceGraphWord === word.id}
+                              onShowGraph={() => setSentenceGraphWord(word.id)}
+                              onPlay={(options) => {
+                                setSentenceGraphWord(word.id);
+                                p.onListen(clip.id, undefined, options);
+                              }}
                             />
                           )}
                         </div>

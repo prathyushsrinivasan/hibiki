@@ -9,7 +9,7 @@ import {
   placementProgress,
   placementQuestion,
 } from "../placement";
-import { installedPackIds, optionalPacks } from "../optionalContent";
+import { installedPackIds } from "../optionalContent";
 import PackManager from "./PackManager";
 import "../onboarding.css";
 
@@ -56,12 +56,14 @@ export default function Onboarding({
   const progress = placementProgress(answers);
   const question = placementQuestion(language, answers, quizSeed);
   const packId = `${language}-${learningStages[stage][0]}`;
-  const pack = optionalPacks.find((p) => p.id === packId)!;
   const installed = installedPackIds.has(packId);
   const locked = saving || submitting;
   useEffect(() => {
     heading.current?.focus();
   }, [step, answers.length]);
+  useEffect(() => {
+    if (step === "download" && installed) void finish();
+  }, [step, installed]);
   function chooseStage(index: number) {
     setStage(index);
     setReadingSupport(index === 0);
@@ -114,7 +116,9 @@ export default function Onboarding({
         ref={heading}
         tabIndex={-1}
         className={
-          step === "level" || step === "preferences" ? "sr-only" : undefined
+          step === "level" || step === "preferences" || step === "download"
+            ? "sr-only"
+            : undefined
         }
       >
         {title}
@@ -294,11 +298,6 @@ export default function Onboarding({
       )}
       {step === "download" && (
         <>
-          <p>
-            {languageName(language)} · {pack.wordCount} words, with separate
-            word and sentence audio. Bundled words and downloads share review
-            history when they overlap.
-          </p>
           <PackManager
             key={packId}
             language={language}
@@ -329,13 +328,6 @@ export default function Onboarding({
             >
               Use bundled starter for now
             </button>
-          )}
-          {!installed && (
-            <p className="learning-muted">
-              You can begin offline with the bundled starter and download your
-              selected level later in Words. Your selected starting point will
-              be kept.
-            </p>
           )}
         </>
       )}

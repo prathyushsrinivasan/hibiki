@@ -134,6 +134,78 @@
   font-size: 13px;
   text-align: left;
 }
+.sentence-playback-controls > .card-prosody {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.pitch-plot {
+  position: relative;
+}
+.pitch-section-handles {
+  position: absolute;
+  left: 15.3846%;
+  right: 6.1538%;
+  top: 11%;
+  height: 70%;
+  pointer-events: none;
+}
+.pitch-section-handles input[type="range"] {
+  position: absolute;
+  top: 0;
+  left: -22px;
+  width: calc(100% + 44px);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+  overflow: visible;
+}
+.pitch-section-handles input::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: clamp(62px, 19vw, 150px);
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    transparent 18px,
+    #386b56 18px,
+    #386b56 26px,
+    transparent 26px
+  );
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.pitch-section-handles input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid #9b4b83;
+}
+.pitch-section-handles input::-moz-range-thumb {
+  width: 44px;
+  height: clamp(62px, 19vw, 150px);
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    transparent 18px,
+    #386b56 18px,
+    #386b56 26px,
+    transparent 26px
+  );
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.pitch-chart .pitch-seek {
+  display: block;
+  width: 78.46%;
+  margin: 0 6.15% 8px 15.38%;
+  min-height: 44px;
+  accent-color: #9b4b83;
+}
+.score-comment {
+  font-weight: 600;
+}
 .sentence-speed {
   display: flex;
   align-items: center;

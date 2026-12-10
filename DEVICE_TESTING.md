@@ -34,6 +34,21 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
+- In version 1.2.4, choose several starting levels in both languages. Confirm the
+  pack download is clearly optional, details begin closed, a failed/cancelled
+  download leaves skipping available, and successful installation enters the
+  lesson automatically. Installed packs must hide Install from file. Add language
+  belongs outside the card; the two-language switch remains usable on cards.
+- Open Choose a section before/after revealing a sentence. Drag both bars on the
+  graph with a finger, scrub within the selection, change speed, repeat the
+  section, and background the app. Check the loop returns to its original start,
+  reveal retains the selection, a new card resets it, and Words/detailed practice
+  offer the same controls. Verify the ends remain reachable on narrow phones.
+- Compare several Japanese/Mandarin takes with high, low, and mixed pitch/pace
+  results. Comments should fit the score and remain stable during replay and
+  save retries. Quiet input, insufficient pitch, and storage errors should retain
+  useful guidance. Jokes are not evidence of word or pronunciation recognition.
+
 - Repeat Japanese 水をください。 and several Mandarin sentences in version 1.2.3.
   Compare a normal take, a different vocal register, small local pacing changes,
   and deliberately reversed rises/falls. Check gaps remain gaps, sparse traces

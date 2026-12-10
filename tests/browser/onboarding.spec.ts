@@ -105,9 +105,6 @@ test("language-first setup downloads the chosen level and starts it with consist
   await page
     .getByRole("button", { name: `Download ${pack.title}`, exact: true })
     .click();
-  await page
-    .getByRole("button", { name: "Start learning", exact: true })
-    .click();
   await expect(page.locator(".card-word-front h2")).toHaveText(
     pack.entries[0].word.text,
   );
@@ -161,7 +158,25 @@ test("language-first setup downloads the chosen level and starts it with consist
       name: "Manage learning languages",
       exact: true,
     }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Save and exit", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", {
+      name: "Manage learning languages",
+      exact: true,
+    }),
   ).toContainText("Mandarin");
+  await page.getByRole("button", { name: "Words", exact: true }).click();
+  const installedPack = page.getByRole("article", {
+    name: `${pack.title} pack`,
+    exact: true,
+  });
+  await expect(installedPack).toContainText("Available offline");
+  await expect(
+    installedPack.getByText("Install from file", { exact: true }),
+  ).toHaveCount(0);
 });
 
 test("quiz advances after four of five, stops at a block, and offers an offline starter", async ({
@@ -239,6 +254,9 @@ test("adding a second language retains the first path and paused lesson", async 
     .click();
   await expect(page.locator(".lesson")).toBeVisible();
   await page
+    .getByRole("button", { name: "Save and exit", exact: true })
+    .click();
+  await page
     .getByRole("button", { name: "Manage learning languages", exact: true })
     .click();
   await page
@@ -295,4 +313,41 @@ test("setup supports narrow screens, keyboard focus, and accessible controls", a
     }),
   ).toBeFocused();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test("every starting level keeps downloads optional and explanations tucked away", async ({
+  page,
+}) => {
+  await chooseLanguage(page);
+  for (let stage = 0; stage < 6; stage++) {
+    await page.locator(".stage-options > button").nth(stage).click();
+    await readyForPack(page);
+    await expect(page.getByRole("button", { name: /^Download/ })).toBeEnabled();
+    await expect(page.locator(".pack-card")).toContainText("Optional download");
+    await expect(
+      page.getByRole("button", {
+        name: "Use bundled starter for now",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(page.locator(".pack-card details")).not.toHaveAttribute(
+      "open",
+      "",
+    );
+    expect(
+      (await page.locator(".path-onboarding").innerText()).split(/\s+/).length,
+    ).toBeLessThan(45);
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    }
+    await page.getByText("Pack details", { exact: true }).click();
+    await expect(page.getByLabel(/Install .* from file/)).toBeVisible();
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+  }
 });

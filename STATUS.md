@@ -1,5 +1,47 @@
 # Done and remaining
 
+December 10 learner interface follow-up addresses reports
+[#7](https://github.com/prathyushsrinivasan/hibiki/issues/7),
+[#8](https://github.com/prathyushsrinivasan/hibiki/issues/8),
+[#10](https://github.com/prathyushsrinivasan/hibiki/issues/10),
+[#11](https://github.com/prathyushsrinivasan/hibiki/issues/11),
+[#12](https://github.com/prathyushsrinivasan/hibiki/issues/12), and
+[#13](https://github.com/prathyushsrinivasan/hibiki/issues/13), with the user's
+clarifications. Starting-pack setup shows the name, size, Optional download,
+download/skip actions, and collapsed Pack details. Successful installation
+automatically opens learning; failures leave skipping available. Installed packs
+hide Install from file, with Update from file retained for outdated editions.
+Active cards hide Add language while keeping the existing two-language switch.
+
+Sentence pitch graphs support pointer scrubbing and draggable start/end bars,
+plus keyboard control and optional repetition, on cards, in Words, and in detailed
+practice. Selection survives meaning reveal and resets with the next card.
+Scrubbing into a repeated passage keeps its original loop start. Existing
+playback boosting, source fallback, cancellation, and offline audio remain.
+Successful comparisons use 72 playful comments covering low, medium, high,
+mixed pitch/pace, speed direction, and uneven sections. Comments stay stable
+through replay/save retries; recording and storage errors retain useful advice.
+How scoring works retains the delivery-estimate limitations. No scoring,
+storage schema, vocabulary IDs, recording bytes, or attribution changed.
+Android is 1.2.4 (versionCode 8), retaining package and signing identity.
+Physical-device acceptance remains pending; see DEVICE_TESTING.md.
+
+Validation: `npm run check` passed all 66 unit/audio/content/relay tests,
+TypeScript, production build, and formatting. All 127 distinct browser/mobile/
+offline cases passed across the full run and focused reruns. The first full run
+passed 121/127: it exposed missing graph preloading, an inherited range-input
+width overriding the scrubber, and narrow-phone interaction issues. Preloading
+and explicit scrubber sizing restore immediate contours and prevent page overflow.
+The new graph regression uses its keyboard scrubber between closely spaced
+handles; separate pointer checks cover both boundaries and ordinary graph seeking.
+The 31-case rerun passed 30/31; its simulated WebKit player was then isolated from
+background codec failures, and that regression passed in all three projects.
+Original-source fallback is covered separately and passed in all three projects.
+The checks include six starting levels, automatic entry after download, installed
+file-control removal, both language paths, safe pack updates, backups, section
+repetition/reveal/reset/backgrounding, and narrow-screen layout. Physical phones
+and microphones remain unverified.
+
 December 10 tone comparison review of learner report
 [#9](https://github.com/prathyushsrinivasan/hibiki/issues/9) and nine phone
 screenshots: the previous algorithm already centered speakers independently and

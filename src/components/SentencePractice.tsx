@@ -8,6 +8,7 @@ import { attemptSummary, put } from "../storage";
 import type { Attempt, Clip } from "../storage";
 import { useRecorder } from "../useRecorder";
 import PitchChart from "./PitchChart";
+import { scoreComment } from "../scoreComments";
 import { recordingQuality } from "../recordingQuality";
 import type { RecordingQuality } from "../recordingQuality";
 
@@ -297,9 +298,8 @@ export default function SentencePractice(p: Props) {
               Pace <strong>{Math.round(attempt.result.timing)}%</strong>
             </span>
           </div>
-          <p>
-            This estimates delivery similarity. It does not check which words
-            you said.
+          <p className="score-comment">
+            {scoreComment(attempt.result, p.clip.language, attempt.id)}
           </p>
           <button
             className="learning-link"
@@ -327,11 +327,12 @@ export default function SentencePractice(p: Props) {
           <details>
             <summary>How scoring works</summary>
             <p>
-              Pitch shape compares rises and falls around each voice’s median,
-              allowing small timing shifts. Gaps are excluded; too little shared
-              pitch produces no score. Recording edges have less influence. Pace
-              compares phrase durations. This does not identify syllables or
-              grade Japanese accent or Mandarin tones.
+              This estimates delivery similarity. It does not check which words
+              you said. Pitch shape compares rises and falls around each voice’s
+              median, allowing small timing shifts. Gaps are excluded; too
+              little shared pitch produces no score. Recording edges have less
+              influence. Pace compares phrase durations. This does not identify
+              syllables or grade Japanese accent or Mandarin tones.
             </p>
           </details>
         </div>

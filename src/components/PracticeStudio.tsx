@@ -13,7 +13,8 @@ import {
   Square,
   Volume2,
 } from "lucide-react";
-import type { RefObject } from "react";
+import { useEffect, useState, type RefObject } from "react";
+import { scoreComment } from "../scoreComments";
 import type { Analysis, Comparison, PitchPoint } from "../audio";
 import type { Attempt, Clip } from "../storage";
 import type { PlaybackOptions } from "../usePlayback";
@@ -46,6 +47,7 @@ type Props = {
   setSectionEnd: (v: number) => void;
   startPlayback: (url: string, name: string, options?: PlaybackOptions) => void;
   seek: (v: number) => void;
+  stopAudio: () => void;
   absolute: boolean;
   setAbsolute: (v: boolean) => void;
   normalized: boolean;
@@ -91,6 +93,7 @@ export default function PracticeStudio({
   setSectionEnd,
   startPlayback,
   seek,
+  stopAudio,
   absolute,
   setAbsolute,
   normalized,
@@ -114,6 +117,8 @@ export default function PracticeStudio({
   importTake,
   status,
 }: Props) {
+  const [selectingSection, setSelectingSection] = useState(false);
+  useEffect(() => setSelectingSection(false), [selected.id]);
   return (
     <>
       <div className="studio-grid">
@@ -249,58 +254,49 @@ export default function PracticeStudio({
               </div>
             </div>
             {reference && (
-              <details className="section-loop">
-                <summary>Advanced section loop</summary>
-                <div className="trim-fields">
-                  <label>
-                    From (seconds)
-                    <input
-                      type="number"
-                      min="0"
-                      max={reference.duration}
-                      step="0.1"
-                      value={sectionStart}
-                      onChange={(e) => setSectionStart(Number(e.target.value))}
-                    />
-                  </label>
-                  <label>
-                    To (seconds)
-                    <input
-                      type="number"
-                      min="0"
-                      max={reference.duration}
-                      step="0.1"
-                      value={sectionEnd}
-                      onChange={(e) => setSectionEnd(Number(e.target.value))}
-                    />
-                  </label>
-                </div>
+              <div className="section-loop">
                 <button
-                  className="button secondary"
-                  disabled={
-                    busy ||
-                    !Number.isFinite(sectionStart) ||
-                    !Number.isFinite(sectionEnd) ||
-                    sectionStart < 0 ||
-                    sectionEnd > reference.duration ||
-                    sectionEnd - sectionStart < 0.1
-                  }
-                  onClick={() =>
-                    startPlayback(refUrl, "section loop", {
-                      start: sectionStart,
-                      end: sectionEnd,
-                      repeat: true,
-                    })
-                  }
+                  className="learning-link"
+                  aria-expanded={selectingSection}
+                  disabled={busy}
+                  onClick={() => {
+                    stopAudio();
+                    setSelectingSection(!selectingSection);
+                    if (!selectingSection)
+                      document.getElementById("studio-pitch")?.scrollIntoView({
+                        block: "center",
+                        behavior: "smooth",
+                      });
+                  }}
                 >
-                  {playing === "section loop"
-                    ? "Stop section loop"
-                    : "Loop selection"}
+                  Choose a section
                 </button>
-              </details>
+                {selectingSection && (
+                  <>
+                    <output>
+                      {sectionStart.toFixed(1)}–{sectionEnd.toFixed(1)}s
+                    </output>
+                    <button
+                      className="button secondary"
+                      disabled={busy || sectionEnd - sectionStart < 0.1}
+                      onClick={() =>
+                        startPlayback(refUrl, "section loop", {
+                          start: sectionStart,
+                          end: sectionEnd,
+                          repeat: true,
+                        })
+                      }
+                    >
+                      {playing === "section loop"
+                        ? "Stop section loop"
+                        : "Loop selection"}
+                    </button>
+                  </>
+                )}
+              </div>
             )}
           </div>
-          <div className="comparison-card">
+          <div className="comparison-card" id="studio-pitch">
             <div className="section-label">
               <span className="step-number">02</span>
               <h3>See the melody</h3>
@@ -373,13 +369,38 @@ export default function PracticeStudio({
                   ? recorded?.duration
                   : reference?.duration
               }
+              selection={
+                selectingSection && reference && !busy
+                  ? {
+                      start: sectionStart,
+                      end: sectionEnd,
+                      onChange: (start, end) => {
+                        stopAudio();
+                        setSectionStart(start);
+                        setSectionEnd(end);
+                      },
+                    }
+                  : undefined
+              }
               onSeek={(time) => {
                 if (!busy) {
+                  const bounded = selectingSection
+                    ? Math.max(sectionStart, Math.min(sectionEnd - 0.01, time))
+                    : time;
                   if (!playing)
-                    startPlayback(refUrl, "reference", {
-                      start: time,
-                    });
-                  else seek(time);
+                    startPlayback(
+                      refUrl,
+                      selectingSection ? "section loop" : "reference",
+                      {
+                        start: bounded,
+                        end: selectingSection ? sectionEnd : undefined,
+                        repeat: selectingSection,
+                        repeatStart: selectingSection
+                          ? sectionStart
+                          : undefined,
+                      },
+                    );
+                  else seek(bounded);
                 }
               }}
             />
@@ -535,13 +556,7 @@ export default function PracticeStudio({
                 </span>
                 <div>
                   <span className="eyebrow">YOUR LATEST COMPARISON</span>
-                  <h3>
-                    {result.overall >= 85
-                      ? "The melody is coming together."
-                      : result.overall >= 60
-                        ? "You’re finding the shape."
-                        : "A little closer with every listen."}
-                  </h3>
+                  <h3>{scoreComment(result, language, takeUrl)}</h3>
                   <p>
                     {result.pace > 1.15
                       ? "Try speaking a little faster to match the original."

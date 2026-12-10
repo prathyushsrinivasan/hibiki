@@ -14,6 +14,11 @@ type Props = {
   normalized?: boolean;
   cursorDuration?: number;
   onSeek?: (time: number) => void;
+  selection?: {
+    start: number;
+    end: number;
+    onChange: (start: number, end: number) => void;
+  };
 };
 function PitchChart({
   reference,
@@ -28,6 +33,7 @@ function PitchChart({
   normalized = false,
   cursorDuration,
   onSeek,
+  selection,
 }: Props) {
   const contours = useMemo(() => {
     const values = (analysis: Analysis | null | undefined) =>
@@ -68,6 +74,9 @@ function PitchChart({
     left = 100,
     right = 610,
     plot = right - left;
+  const selectionDuration = normalized
+    ? (reference?.duration ?? maxTime)
+    : maxTime;
   function path(
     points: PitchPoint[],
     values: (number | null)[],
@@ -120,121 +129,206 @@ function PitchChart({
           </span>
         )}
       </div>
-      <svg
-        viewBox={`0 0 ${width} 225`}
-        role="img"
-        aria-label={`Pitch ${normalized ? "at normalized phrase positions" : "over elapsed time"}. Green: ${referenceLabel}. Orange: your voice. Dotted blue: past attempt. Gaps indicate unvoiced or undetected pitch.`}
-        onClick={
-          onSeek
-            ? (e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                const fraction = Math.max(
+      <div className="pitch-plot">
+        <svg
+          viewBox={`0 0 ${width} 225`}
+          role="img"
+          aria-label={`Pitch ${normalized ? "at normalized phrase positions" : "over elapsed time"}. Green: ${referenceLabel}. Orange: your voice. Dotted blue: past attempt. Gaps indicate unvoiced or undetected pitch.`}
+          style={
+            onSeek ? { touchAction: "pan-y", cursor: "pointer" } : undefined
+          }
+          onPointerMove={(e) => {
+            if (onSeek && e.currentTarget.hasPointerCapture(e.pointerId)) {
+              const rect = e.currentTarget.getBoundingClientRect();
+              onSeek(
+                Math.max(
                   0,
                   Math.min(
                     1,
                     (((e.clientX - rect.left) / rect.width) * width - left) /
                       plot,
                   ),
-                );
-                onSeek(
-                  fraction *
+                ) *
+                  (normalized
+                    ? (cursorDuration ?? reference?.duration ?? 2)
+                    : maxTime),
+              );
+            }
+          }}
+          onPointerDown={
+            onSeek
+              ? (e) => {
+                  if (e.button !== 0) return;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const fraction = Math.max(
+                    0,
+                    Math.min(
+                      1,
+                      (((e.clientX - rect.left) / rect.width) * width - left) /
+                        plot,
+                    ),
+                  );
+                  onSeek(
+                    fraction *
+                      (normalized
+                        ? (cursorDuration ?? reference?.duration ?? 2)
+                        : maxTime),
+                  );
+                }
+              : undefined
+          }
+        >
+          {selection && (
+            <rect
+              x={left + (selection.start / selectionDuration) * plot}
+              y="25"
+              width={
+                ((selection.end - selection.start) / selectionDuration) * plot
+              }
+              height="158"
+              fill="#35704e"
+              opacity="0.12"
+            />
+          )}
+          {[0, 1, 2, 3, 4].map((i) => (
+            <g key={i}>
+              <line
+                x1={left}
+                x2={right}
+                y1={35 + i * 35}
+                y2={35 + i * 35}
+                stroke="#d5ddcf"
+                strokeDasharray="3 5"
+              />
+              <text x={left - 12} y={39 + i * 35} textAnchor="end">
+                {Math.round(hi - ((hi - lo) * i) / 4)}
+                {absolute ? "" : " st"}
+              </text>
+            </g>
+          ))}
+          {[0, 1, 2, 3, 4].map((i) => (
+            <text key={i} x={left + (i * plot) / 4} y="213" textAnchor="middle">
+              {normalized ? `${i * 25}%` : `${((maxTime * i) / 4).toFixed(1)}s`}
+            </text>
+          ))}
+          {reference && (
+            <path
+              d={path(reference.points, r, reference.duration)}
+              fill="none"
+              stroke="#35704e"
+              strokeWidth="3"
+            />
+          )}
+          {baseline && (
+            <path
+              d={path(baseline.points, b, baseline.duration)}
+              fill="none"
+              stroke="#416ba2"
+              strokeWidth="2.5"
+              strokeDasharray="2 5"
+            />
+          )}
+          {attempt && (
+            <path
+              d={path(attempt.points, a, attempt.duration)}
+              fill="none"
+              stroke="#b85d37"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+          {!!live.length && (
+            <path
+              d={path(live, l, live.at(-1)?.t || 1)}
+              fill="none"
+              stroke="#b85d37"
+              strokeWidth="3"
+            />
+          )}
+          {(showCursor || cursor > 0) && (
+            <line
+              className="pitch-playhead"
+              aria-label="Playback position"
+              x1={
+                left +
+                Math.min(
+                  1,
+                  cursor /
                     (normalized
                       ? (cursorDuration ?? reference?.duration ?? 2)
                       : maxTime),
-                );
+                ) *
+                  plot
               }
-            : undefined
-        }
-      >
-        {[0, 1, 2, 3, 4].map((i) => (
-          <g key={i}>
-            <line
-              x1={left}
-              x2={right}
-              y1={35 + i * 35}
-              y2={35 + i * 35}
-              stroke="#d5ddcf"
-              strokeDasharray="3 5"
+              x2={
+                left +
+                Math.min(
+                  1,
+                  cursor /
+                    (normalized
+                      ? (cursorDuration ?? reference?.duration ?? 2)
+                      : maxTime),
+                ) *
+                  plot
+              }
+              y1="25"
+              y2="183"
+              stroke={cursorColor}
+              strokeWidth="2.5"
             />
-            <text x={left - 12} y={39 + i * 35} textAnchor="end">
-              {Math.round(hi - ((hi - lo) * i) / 4)}
-              {absolute ? "" : " st"}
-            </text>
-          </g>
-        ))}
-        {[0, 1, 2, 3, 4].map((i) => (
-          <text key={i} x={left + (i * plot) / 4} y="213" textAnchor="middle">
-            {normalized ? `${i * 25}%` : `${((maxTime * i) / 4).toFixed(1)}s`}
-          </text>
-        ))}
-        {reference && (
-          <path
-            d={path(reference.points, r, reference.duration)}
-            fill="none"
-            stroke="#35704e"
-            strokeWidth="3"
-          />
+          )}
+        </svg>
+        {selection && reference && (
+          <div
+            className="pitch-section-handles"
+            style={{
+              width: `${(plot / width) * (reference.duration / selectionDuration) * 100}%`,
+              right: "auto",
+            }}
+          >
+            {(["start", "end"] as const).map((edge) => (
+              <input
+                key={edge}
+                type="range"
+                aria-label={`Sentence section ${edge}`}
+                aria-valuetext={`${selection[edge].toFixed(2)} seconds`}
+                min={0}
+                max={reference.duration}
+                step="0.01"
+                value={selection[edge]}
+                onChange={(event) => {
+                  const value = Number(event.target.value);
+                  const gap = Math.min(0.1, reference.duration);
+                  selection.onChange(
+                    edge === "start"
+                      ? Math.min(value, selection.end - gap)
+                      : selection.start,
+                    edge === "end"
+                      ? Math.max(value, selection.start + gap)
+                      : selection.end,
+                  );
+                }}
+              />
+            ))}
+          </div>
         )}
-        {baseline && (
-          <path
-            d={path(baseline.points, b, baseline.duration)}
-            fill="none"
-            stroke="#416ba2"
-            strokeWidth="2.5"
-            strokeDasharray="2 5"
-          />
-        )}
-        {attempt && (
-          <path
-            d={path(attempt.points, a, attempt.duration)}
-            fill="none"
-            stroke="#b85d37"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        )}
-        {!!live.length && (
-          <path
-            d={path(live, l, live.at(-1)?.t || 1)}
-            fill="none"
-            stroke="#b85d37"
-            strokeWidth="3"
-          />
-        )}
-        {(showCursor || cursor > 0) && (
-          <line
-            className="pitch-playhead"
-            aria-label="Playback position"
-            x1={
-              left +
-              Math.min(
-                1,
-                cursor /
-                  (normalized
-                    ? (cursorDuration ?? reference?.duration ?? 2)
-                    : maxTime),
-              ) *
-                plot
-            }
-            x2={
-              left +
-              Math.min(
-                1,
-                cursor /
-                  (normalized
-                    ? (cursorDuration ?? reference?.duration ?? 2)
-                    : maxTime),
-              ) *
-                plot
-            }
-            y1="25"
-            y2="183"
-            stroke={cursorColor}
-            strokeWidth="2.5"
-          />
-        )}
-      </svg>
+      </div>
+      {onSeek && (
+        <input
+          className="pitch-seek"
+          type="range"
+          aria-label="Sentence playback position"
+          min={0}
+          max={
+            normalized ? (cursorDuration ?? reference?.duration ?? 2) : maxTime
+          }
+          step="0.01"
+          value={cursor}
+          onChange={(event) => onSeek(Number(event.target.value))}
+        />
+      )}
       {(attempt || live.length > 0) && (
         <p className="pitch-gap-note">
           Gaps mark pauses, unvoiced sounds, or uncertain pitch.

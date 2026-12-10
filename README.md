@@ -11,10 +11,14 @@ First setup asks for one language, then a starting level or a short vocabulary
 check. Six levels map to the actual optional packs; reading support, speaking,
 prosody, and daily goal are separate preferences. Setup fills the screen with a
 centered leaf icon, without the main navigation, enclosing card, numbered step
-labels, or extra introductory copy. Download the selected pack and
+labels, or extra introductory copy. Download the selected pack and automatically
 start its lessons, or use bundled starters offline while retaining the chosen
-route. A single language shows Add language; adding the second restores the
-switch. Routes, paused sessions, and recall schedules survive reloads/backups.
+route. The download page shows the pack, size, optional label, and download/skip
+actions; explanations and file installation are under Pack details. Installed
+packs hide file installation unless an update is available. A single language
+shows Add language outside active cards; adding the second restores the switch,
+including on cards. Routes, paused sessions, and recall schedules survive
+reloads/backups.
 The check suggests a vocabulary starting point, not a JLPT/HSK score. Existing
 profiles remain usable. See [the product proposals](IDEAS.md#november-26-product-requests)
 for future contexts, gamification, profiles, and artwork.
@@ -37,23 +41,31 @@ Sentence text, reading, and meaning start hidden until explicitly revealed.
 Starting out shows the reading with the revealed sentence; I know a little keeps
 the reading hidden until requested. Both preserve the word and its reading on
 the card front. The pitch/tone panel opens during audio playback,
-closes when playback stops, and can be reopened. Sentence playback shows the
+closes when playback stops unless selecting a section, and can be reopened.
+Sentence playback shows the
 measured complete sentence contour in both languages, with a purple playhead
 following the audio time and resetting on stop/end. Isolated word playback uses
 Japanese accent references or Mandarin dictionary tones and contextual guidance.
 Cards offer 0.6×, 0.8×, and normal playback speed before and after revealing
-meaning. Choose a section sets start/end times and optionally repeats that
-passage; changing cards resets the selection. Quiet reference sentences receive
-a bounded playback boost without changing installed files or personal recordings.
+meaning. Tap or drag the sentence pitch graph to scrub playback. Choose a section
+opens draggable start/end bars on that graph, with keyboard controls and optional
+repetition. Sections stay selected when revealing meaning and reset on changing
+cards. Words and detailed practice use the same graph controls. Quiet reference
+sentences receive a bounded playback boost without changing installed files or
+personal recordings.
 Browsers that cannot play the prepared audio fall back to the original recording.
 The pitch panel appears below the sentence, so listening keeps revealed text in
 place. Its explanatory note is available under About this pitch.
 Session options persist switches for speaking controls and automatic prosody.
-No microphone is requested until the user chooses to record.
+No microphone is requested until the user chooses to record. Successful comparisons
+show playful roast comments chosen from 72 lines for low, medium, high, mixed
+pitch/pace, and uneven results. Each take keeps its comment during playback and
+save retries. Recording errors retain practical guidance; How scoring works
+explains that these are delivery estimates, without word recognition.
 
 More practice options opens the detailed audio tools. Playback speed, looping,
 recording/importing, and pitch feedback remain. Absolute Hz, time normalization,
-past-attempt overlays, and section loops are advanced options. There is no separate
+past-attempt overlays remain advanced options. There is no separate
 studio review queue, attempt/minute goal, library favorite, or filter toolbar.
 
 Audio library is a searchable, paginated list of bundled reference audio and

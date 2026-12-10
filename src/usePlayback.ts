@@ -4,6 +4,7 @@ export type PlaybackOptions = {
   start?: number;
   end?: number;
   repeat?: boolean;
+  repeatStart?: number;
   then?: () => void;
   owned?: boolean;
   fallbackUrl?: string;
@@ -59,7 +60,7 @@ export function usePlayback(
       const ended = () => {
         if (token !== generation.current) return;
         if (options.repeat || (name === "reference" && settings.current.loop)) {
-          audio.currentTime = start;
+          audio.currentTime = options.repeatStart ?? start;
           void audio.play().catch(failed);
           return;
         }

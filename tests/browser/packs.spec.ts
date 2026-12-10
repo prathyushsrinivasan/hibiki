@@ -472,16 +472,9 @@ test("download verification, cancellation, removal, reinstall, and review backup
     card.getByText("Available offline", { exact: true }),
   ).toBeVisible();
   expect(requests).toBe(1);
-  const bad = Buffer.from(file);
-  bad[bad.length - 1] ^= 1;
-  await page
-    .getByLabel("Install Advanced 1 from file", { exact: true })
-    .setInputFiles({
-      name: "bad.hibikipack",
-      mimeType: "application/octet-stream",
-      buffer: bad,
-    });
-  await expect(page.getByRole("alert")).toContainText("verification failed");
+  await expect(
+    page.getByLabel("Install Advanced 1 from file", { exact: true }),
+  ).toHaveCount(0);
   await expect(
     card.getByText("Available offline", { exact: true }),
   ).toBeVisible();
