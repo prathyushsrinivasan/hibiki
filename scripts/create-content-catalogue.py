@@ -76,6 +76,17 @@ def romaji(kana):
 def sentence_reading(text, language):
     if language == "zh":
         return " ".join(lazy_pinyin(text, style=Style.TONE, neutral_tone_with_five=False))
+    # Janome splits 8月 into an unread numeral and 月/ツキ. Keep calendar
+    # readings atomic; even hiragana month names can be split as particles.
+    matches = list(re.finditer(r"(?<!\d)(1[0-2]|[1-9])月(?!間)", text))
+    if matches:
+        months = json.loads((ROOT / "src/japanese-months.json").read_text(encoding="utf-8"))["months"]
+        parts, position = [], 0
+        for match in matches:
+            parts.extend((sentence_reading(text[position:match.start()], language), months[int(match[1]) - 1][1]))
+            position = match.end()
+        parts.append(sentence_reading(text[position:], language))
+        return " ".join(part for part in parts if part)
     result = []
     geminate = False
     for token in TOKENIZER.tokenize(text):

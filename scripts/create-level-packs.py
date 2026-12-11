@@ -267,7 +267,7 @@ def main():
                 previous_order = {word_id: index for index, word_id in enumerate(existing)}
                 entries.sort(key=lambda word: previous_order.get(word["id"], len(previous_order)))
             filename = pack_id + ".json"
-            (OUT / filename).write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            (OUT / filename).write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
             manifest["packs"].append({"id": pack_id, "path": filename, "wordCount": len(entries), "wordAudioSources": sum(bool(w["wordAudio"]) for w in entries), "exampleSentences": sum(bool(w["example"]) for w in entries), "exampleAudioSources": sum(bool(w["example"] and w["example"]["audio"]) for w in entries), "sha256": hashlib.sha256((OUT / filename).read_bytes()).hexdigest()})
             manifest["packs"][-1].update({"preparedWordAudio": sum(bool(w["wordAudio"].get("localPath")) for w in entries), "preparedSentenceAudio": sum(bool(w["example"]["audio"].get("localPath")) for w in entries), "audioBytes": sum(a.get("preparedBytes", 0) for w in entries for a in (w["wordAudio"], w["example"]["audio"])), "noncommercialSentenceRecordings": sum("NC" in w["example"]["audio"]["license"] for w in entries)})
             rows = []
@@ -299,11 +299,11 @@ def main():
                         cell.font = Font(color="2B6F52", underline="single")
             all_entries.extend(entries)
             print(pack_id, manifest["packs"][-1]["exampleAudioSources"], "/", len(entries), "sentence audio sources", flush=True)
-    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     pending = [{"id": w["id"], "language": w["language"], "word": w["text"], "role": role, "status": "placeholder", "source": audio["source"], "downloadUrl": audio["downloadUrl"], "note": audio["preparationNote"]} for w in all_entries for role, audio in (("word", w["wordAudio"]), ("sentence", w["example"]["audio"])) if audio.get("placeholder")]
     manifest.update({"placeholderCount": len(pending), "preparedAudioCount": 2 * len(all_entries) - len(pending), "status": "unfinished audio explicitly marked as placeholders" if pending else "all audio file-verified; available as optional preview packs; native editorial/listening review pending"})
-    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (OUT / "placeholders.json").write_text(json.dumps({"status": "Explicit unfinished audio placeholders, authorized by user on 2026-11-25" if pending else "No unfinished audio placeholders; native editorial/listening review remains pending", "count": len(pending), "items": pending}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
+    (OUT / "placeholders.json").write_text(json.dumps({"status": "Explicit unfinished audio placeholders, authorized by user on 2026-11-25" if pending else "No unfinished audio placeholders; native editorial/listening review remains pending", "count": len(pending), "items": pending}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     workbook.save(OUT / "hibiki-level-packs.xlsx")
     print("Prepared", len(all_entries), "words;", sum(bool(w["wordAudio"]) for w in all_entries), "isolated audio sources")
 

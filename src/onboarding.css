@@ -44,6 +44,15 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.setup-toggles input[type="checkbox"] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
 }
 .placement-word {
   font-size: 36px;

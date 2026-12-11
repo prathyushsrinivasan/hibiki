@@ -624,18 +624,18 @@
   },
   "ja-lex-15d208d1b4c9": {
     "kind": "sentence",
-    "originalSha256": "1b4637ac4082d8980298725fad6f9cbfecd361d4660744a5cd95e00cd12cb96b",
-    "preparedSha256": "66392bcffae12c5a4a749bb58cdd1d29e830d9c2447e64d2aa767e91f56daecf",
-    "pcmSha256": "59a44396a12f25dd5f8f20311f395752a8e08a066e3bad777d5e86474f85939d",
-    "originalBytes": 533818,
-    "preparedBytes": 52211,
-    "duration": 8.34,
-    "peak": 0.40982,
-    "rms": 0.05413,
+    "originalSha256": "b1c82328bf6b2468a9cc78e846e7f4aad9d0c18416b3b14a9ef246af3d097905",
+    "preparedSha256": "a9cc851ddca88a5fbb458cc33f1226a5447c4f828cd61a8427ce2971ff236ddf",
+    "pcmSha256": "297c80064269de07e5243bf44f45c2d4a168ca84874b6d46e632f272535515ea",
+    "originalBytes": 25877,
+    "preparedBytes": 16589,
+    "duration": 2.45,
+    "peak": 0.85928,
+    "rms": 0.12176,
     "localPath": "audio/ja/sentences/ja-lex-15d208d1b4c9.m4a",
     "status": "source downloaded; complete selected region decoded; signal and duration checks passed",
     "processing": "Complete word/utterance; mono 24 kHz AAC-LC at 48 kbps. No generated speech or word extraction from sentences.",
-    "sourceFingerprint": "8df6033323e0733e59d4a83f82acb35256e26265d42fddf2eff676ffd25e5539"
+    "sourceFingerprint": "c73ba62b3578e0ffb4530c0046a09e90543d7617736cd33a4c13fa946996072c"
   },
   "ja-lex-ab2b1fa8a68b": {
     "kind": "sentence",

@@ -1,0 +1,87 @@
+{
+  "issue": "https://github.com/prathyushsrinivasan/hibiki/issues/21",
+  "checkedOn": "2026-12-10",
+  "language": "ja",
+  "status": "Research and original recording brief; not released or imported into the app",
+  "requestedPriority": "Current Japanese slang / Gen Z phrases with newly sourced audio",
+  "usageSources": [
+    {
+      "url": "https://simeji.me/blog/news/trend-awards-2026",
+      "publisher": "Simeji",
+      "scope": "2026 trend survey: ドパガキ, メロい, and フレネミー appear in its youth slang selection. A survey of its audience, not a universal usage ranking."
+    },
+    {
+      "url": "https://cm-marketinglab.mynavi.jp/column/trendranking2026/",
+      "publisher": "Mynavi",
+      "scope": "2026 teenage-girl survey; fandom context includes ビジュ. Audience and year must accompany trend claims."
+    },
+    {
+      "url": "https://www.ytv.co.jp/michiura_time/contents/202511/l43ksmcwe7dem8o5.html",
+      "publisher": "Yomiuri TV / Toshihiko Michiura",
+      "scope": "Meaning and usage discussion of メロい."
+    }
+  ],
+  "audioResearch": {
+    "tatoeba": "Queried /v1/sentences with lang=jpn, has_audio=yes, include=audios, sort=relevance. Exact relevant native recordings with explicit reuse terms were not located for the selected four terms. Fuzzy matches such as メロン and ガチョウ were rejected. Blank audio licence fields were rejected.",
+    "commons": "Audio searches did not yield suitable Japanese recordings for the selected senses; unrelated languages and fuzzy title matches were rejected.",
+    "alternativeLocated": "A retained Tatoeba index has それ、マジで言ってる？ (sentence 886088; yomi audio 46573; CC BY-NC 4.0). This older expression alone does not fulfil the selected current-2026 bundle. It has not been substituted for the requested collection or downloaded into the app.",
+    "requiredBeforeRelease": [
+      "Obtain eight new human recordings: each full isolated expression and its separate complete original example.",
+      "Retain source URL, speaker identity and native-language evidence, explicit redistribution licence, original and prepared hashes, and processing details.",
+      "Have a native reviewer check readings, register, meanings, and the actual recordings together.",
+      "Prepare an optional downloadable pack and compatible audio edition, excluded from APK and service-worker shell assets. Preserve existing word IDs and reviews."
+    ]
+  },
+  "recordingBrief": {
+    "author": "Hibiki",
+    "textStatus": "Original draft examples, readings, and translations; native editorial review required",
+    "speaker": "Native Japanese human speaker; natural conversational delivery; no generated speech",
+    "format": "Record each expression and each full example separately, in a quiet room. Keep original lossless files and do not cut isolated words from example recordings.",
+    "entries": [
+      {
+        "proposedId": "ja-slang-meroi",
+        "text": "メロい",
+        "reading": "meroi",
+        "meaning": "so charming that you feel smitten",
+        "register": "Casual admiration, often about a favourite performer or someone's expression or gesture.",
+        "example": "あの笑顔、メロい。",
+        "exampleReading": "ano egao, meroi.",
+        "exampleMeaning": "That smile has me smitten.",
+        "audioStatus": "Needs separately licensed native expression and example recordings"
+      },
+      {
+        "proposedId": "ja-slang-dopagaki",
+        "text": "ドパガキ",
+        "reading": "dopagaki",
+        "meaning": "slang label for someone hooked on rapid, stimulating content",
+        "register": "Can sound mocking or insulting. Often self-deprecating among friends; avoid labelling strangers. Not a medical diagnosis.",
+        "example": "また動画を見ちゃった。私、ドパガキかも。",
+        "exampleReading": "mata douga o michatta. watashi, dopagaki kamo.",
+        "exampleMeaning": "I watched another video again. Maybe I'm hooked on those quick hits of entertainment.",
+        "audioStatus": "Needs separately licensed native expression and example recordings"
+      },
+      {
+        "proposedId": "ja-slang-furenemii",
+        "text": "フレネミー",
+        "reading": "furenemii",
+        "meaning": "a friend who acts friendly while undermining you; a frenemy",
+        "register": "Casual criticism; tone and relationship matter, even when used jokingly.",
+        "example": "友達のふりして悪口を言うなんて、フレネミーじゃん。",
+        "exampleReading": "tomodachi no furi shite waruguchi o iu nante, furenemii jan.",
+        "exampleMeaning": "Pretending to be a friend while bad-mouthing someone—that's a frenemy.",
+        "audioStatus": "Needs separately licensed native expression and example recordings"
+      },
+      {
+        "proposedId": "ja-slang-biju",
+        "text": "ビジュ",
+        "reading": "biju",
+        "meaning": "someone's looks or visual styling",
+        "register": "Casual shortening of ビジュアル, especially in fandom and appearance-related conversation.",
+        "example": "今日のビジュ、最高じゃん。",
+        "exampleReading": "kyou no biju, saikou jan.",
+        "exampleMeaning": "Your look today is amazing.",
+        "audioStatus": "Needs separately licensed native expression and example recordings"
+      }
+    ]
+  }
+}

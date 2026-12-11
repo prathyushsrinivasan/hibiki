@@ -37,11 +37,11 @@
       "wordAudioSources": 40,
       "exampleSentences": 40,
       "exampleAudioSources": 40,
-      "sha256": "5d4decc21e91dc493d1161bfbe1b85997745eca2f4edfa87c0697b6e28fea1b6",
+      "sha256": "cf361e102063504106aa40970d872c09a0bae4ed450130a079fbf6db0f8ef54c",
       "preparedWordAudio": 40,
       "preparedSentenceAudio": 40,
-      "audioBytes": 1311588,
-      "noncommercialSentenceRecordings": 14
+      "audioBytes": 1275966,
+      "noncommercialSentenceRecordings": 15
     },
     {
       "id": "ja-intermediate-2",

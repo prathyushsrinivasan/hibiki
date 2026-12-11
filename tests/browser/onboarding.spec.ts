@@ -3,6 +3,44 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import catalogue from "../../src/optional-pack-catalogue.json" with { type: "json" };
 
+test("phone practice preferences use equal controls and readable label styling", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await chooseLanguage(page);
+  await page
+    .getByRole("button", { name: "Continue with Beginner 1", exact: true })
+    .click();
+  const styles = await page
+    .locator(".setup-toggles label")
+    .evaluateAll((labels) =>
+      labels.map((label) => {
+        const input = label.querySelector("input")!;
+        const box = input.getBoundingClientRect();
+        const style = getComputedStyle(label);
+        return {
+          size: [box.width, box.height],
+          font: style.fontSize,
+          weight: style.fontWeight,
+          height: label.getBoundingClientRect().height,
+        };
+      }),
+    );
+  expect(styles).toHaveLength(3);
+  for (const style of styles) {
+    expect(style.size).toEqual([20, 20]);
+    expect(style.font).toBe(styles[0].font);
+    expect(style.weight).toBe(styles[0].weight);
+    expect(style.height).toBeGreaterThanOrEqual(44);
+  }
+  const checkboxes = page.locator(".setup-toggles input");
+  for (let index = 0; index < 3; index++) {
+    const checked = await checkboxes.nth(index).isChecked();
+    await checkboxes.nth(index).click();
+    expect(await checkboxes.nth(index).isChecked()).toBe(!checked);
+  }
+});
+
 async function chooseLanguage(page: Page, language = "Japanese") {
   await page.goto("/");
   await expect(

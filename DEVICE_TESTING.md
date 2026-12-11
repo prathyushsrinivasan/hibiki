@@ -34,6 +34,21 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
+- In version 1.2.5, open setup on a phone with a cutout/status bar and confirm
+  the report flag is comfortably tappable. All three practice preferences should
+  use equal checkbox sizes and label styling. Open a report, show/hide the
+  keyboard, rotate, and tap near the lower edge: the dialog must fill the visible
+  area and retain its draft. Back and the close button should still dismiss it.
+- Play short and long Japanese/Mandarin sentences from both card sides. The
+  graph should scroll into view together with revealed text where space permits,
+  respecting hidden reading/sentence preferences. Swipe vertically on the graph
+  to scroll; drag horizontally and confirm a single seek when released. Cancel
+  a gesture by switching apps and confirm no unexpected replay. Open the pitch
+  comparison and confirm its explanation stays hidden until How scoring works.
+- Open the existing Japanese Intermediate 1 決める and Advanced 2 検証する packs
+  offline: their month aids should read hachigatsu and nigatsu, respectively,
+  while saved recordings, recall dates, and installed pack versions stay intact.
+
 - In version 1.2.4, choose several starting levels in both languages. Confirm the
   pack download is clearly optional, details begin closed, a failed/cancelled
   download leaves skipping available, and successful installation enters the

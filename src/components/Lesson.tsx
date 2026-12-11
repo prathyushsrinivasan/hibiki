@@ -318,6 +318,7 @@ function WordCard(p: Props) {
               </div>
             </section>
             <SentencePlayback
+              scrollOnPlay
               clip={clip}
               sectionState={sentenceSection}
               graphId={`${contentId}-sentence-prosody`}
@@ -419,7 +420,10 @@ function WordCard(p: Props) {
                       : "Listen to native sentence"
                   }
                   disabled={recordingBusy}
-                  onClick={() => p.onListen(clip.id)}
+                  onClick={() => {
+                    setProsodyTarget("sentence");
+                    p.onListen(clip.id);
+                  }}
                 >
                   {p.playing === `lesson:${clip.id}` ? (
                     <Square size={19} />
@@ -433,6 +437,7 @@ function WordCard(p: Props) {
               </p>
               <p className="card-sentence-meaning">{clip.meaning}</p>
               <SentencePlayback
+                scrollOnPlay
                 clip={clip}
                 sectionState={sentenceSection}
                 range={p.range}

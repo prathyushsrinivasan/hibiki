@@ -22,7 +22,20 @@ export default function Dialog({
     const overflow = document.body.style.overflow;
     node.showModal();
     document.body.style.overflow = "hidden";
+    const viewport = window.visualViewport;
+    const resize = () => {
+      node.style.setProperty(
+        "--dialog-height",
+        `${viewport?.height ?? innerHeight}px`,
+      );
+      node.style.setProperty("--dialog-top", `${viewport?.offsetTop ?? 0}px`);
+    };
+    resize();
+    viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", resize);
     return () => {
+      viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", resize);
       node.close();
       document.body.style.overflow = overflow;
       previous?.focus();

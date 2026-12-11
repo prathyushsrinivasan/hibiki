@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play, Square } from "lucide-react";
 import type { Clip } from "../storage";
 import type { PlaybackOptions } from "../usePlayback";
@@ -31,6 +31,7 @@ export default function SentencePlayback({
   onShowGraph,
   sectionState,
   graphId,
+  scrollOnPlay = false,
 }: {
   clip: Clip;
   speed: number;
@@ -46,13 +47,58 @@ export default function SentencePlayback({
   onShowGraph?: () => void;
   sectionState?: ReturnType<typeof useSentenceSection>;
   graphId?: string;
+  scrollOnPlay?: boolean;
 }) {
+  const graphRef = useRef<HTMLElement>(null);
   const localSection = useSentenceSection(clip.duration);
   const [section, setSection] = sectionState ?? localSection;
   const { open, duration, start, end, repeat } = section;
   useEffect(() => {
     if (clip.url) void sentencePlaybackBlob(clip.url).catch(() => {});
   }, [clip.url]);
+  useEffect(() => {
+    const graph = graphRef.current;
+    if (!scrollOnPlay || !playing || (!graphOpen && !open) || !graph) return;
+    let frame = 0;
+    const reveal = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!graph.getClientRects().length) return;
+        const sentence =
+          graph
+            .closest(".card-meaning-pair")
+            ?.querySelector(".card-recall-sentence") ??
+          graph
+            .closest(".card-practice-step")
+            ?.querySelector(".card-native-example");
+        const top =
+          sentence?.getBoundingClientRect().top ??
+          graph.getBoundingClientRect().top;
+        const bottom = graph.getBoundingClientRect().bottom;
+        const viewport = window.visualViewport;
+        const visibleTop = (viewport?.offsetTop ?? 0) + 16;
+        const visibleBottom =
+          (viewport?.offsetTop ?? 0) +
+          (viewport?.height ?? innerHeight) -
+          (innerWidth <= 760 ? 84 : 16);
+        const delta =
+          bottom - top <= visibleBottom - visibleTop
+            ? top < visibleTop
+              ? top - visibleTop
+              : Math.max(0, bottom - visibleBottom)
+            : bottom - visibleBottom;
+        if (Math.abs(delta) > 1)
+          window.scrollBy({ top: delta, behavior: "instant" });
+      });
+    };
+    const observer = new ResizeObserver(reveal);
+    observer.observe(graph);
+    reveal();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [scrollOnPlay, playing, graphOpen, open, clip.id]);
   function seek(time: number) {
     const bounded = open ? Math.max(start, Math.min(end - 0.01, time)) : time;
     if (playing) onSeek(bounded);
@@ -131,6 +177,7 @@ export default function SentencePlayback({
         )}
       </details>
       <section
+        ref={graphRef}
         id={graphId}
         className="card-prosody"
         hidden={!graphOpen && !open}

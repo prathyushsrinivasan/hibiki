@@ -64,8 +64,8 @@
 }
 .onboarding-report {
   position: absolute;
-  top: 12px;
-  right: 20px;
+  top: calc(12px + env(safe-area-inset-top));
+  right: calc(20px + env(safe-area-inset-right));
   z-index: 2;
 }
 .dialog-report {

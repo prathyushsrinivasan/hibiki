@@ -12,13 +12,16 @@ separately and is not published here.
 
 In Hibiki, open Words → Optional vocabulary packs and download a level. It becomes
 available in Word sets and works offline once installed. Alternatively download
-the corresponding `.hibikipack` file from the `packs-v1.1.0` release and choose
+the corresponding `.hibikipack` file from the `packs-v1.1.1` release and choose
 Install from file. These archives require the updated Hibiki app catalogue that
 includes the 40-word packs.
 The app checks actual AAC decoding support and selects a PCM WAV edition when
 needed. For manual transfer to a browser without AAC, choose `-wav.hibikipack`.
 
-Downloads are pinned to the `packs-v1.1.0` Git tag. Published files are immutable;
+Downloads are pinned to the `packs-v1.1.1` Git tag. Japanese Intermediate 1 is
+version 1.1.1, replacing the noisy 生活 sentence with a shorter recording by yomi;
+other packs retain their existing 1.1.0 bytes. The app also corrects the August
+and February reading aids without requiring a download. Published files are immutable;
 future versions use a new tag and matching app catalogue. `catalogue.json` gives
 actual archive sizes, SHA-256 hashes, file indexes, and playback metadata. The
 twelve language/level JSON files retain full individual recording, dictionary,

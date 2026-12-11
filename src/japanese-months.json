@@ -1,0 +1,17 @@
+{
+  "source": "https://www.bunka.go.jp/seisaku/kokugo_nihongo/kyoiku/seikatsusha/h24_nihongo_program_a/pdf/a_56.pdf",
+  "months": [
+    ["いちがつ", "ichigatsu"],
+    ["にがつ", "nigatsu"],
+    ["さんがつ", "sangatsu"],
+    ["しがつ", "shigatsu"],
+    ["ごがつ", "gogatsu"],
+    ["ろくがつ", "rokugatsu"],
+    ["しちがつ", "shichigatsu"],
+    ["はちがつ", "hachigatsu"],
+    ["くがつ", "kugatsu"],
+    ["じゅうがつ", "juugatsu"],
+    ["じゅういちがつ", "juuichigatsu"],
+    ["じゅうにがつ", "juunigatsu"]
+  ]
+}

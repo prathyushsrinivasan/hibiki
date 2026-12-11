@@ -3,6 +3,33 @@ import AxeBuilder from "@axe-core/playwright";
 import { openLibrary, setupLegacyLearning } from "./helpers";
 
 const endpoint = "https://feedback.test/issues";
+
+test("phone report fills the keyboard viewport and tapping its lower padding keeps the draft open", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await openReport(page);
+  await page
+    .getByLabel("Describe the issue", { exact: true })
+    .fill("Keep this keyboard draft.");
+  await page.setViewportSize({ width: 390, height: 400 });
+  const dialog = page.getByRole("dialog");
+  await expect
+    .poll(async () => (await dialog.boundingBox())!.height)
+    .toBeCloseTo(400, 0);
+  const box = (await dialog.boundingBox())!;
+  expect(box.y).toBeCloseTo(0, 0);
+  await page.mouse.click(box.x + box.width - 8, box.y + box.height - 8);
+  await expect(dialog).toBeVisible();
+  await expect(
+    page.getByLabel("Describe the issue", { exact: true }),
+  ).toHaveValue("Keep this keyboard draft.");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect
+    .poll(async () => (await dialog.boundingBox())!.height)
+    .toBeCloseTo(844, 0);
+});
 async function openReport(page: Page) {
   await page
     .getByRole("button", { name: "Report an issue", exact: true })

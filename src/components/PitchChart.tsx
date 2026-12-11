@@ -1,4 +1,4 @@
-import { memo, useMemo } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import type { Analysis, PitchPoint } from "../audio";
 import { median, semitones } from "../audio";
 type Props = {
@@ -14,6 +14,7 @@ type Props = {
   normalized?: boolean;
   cursorDuration?: number;
   onSeek?: (time: number) => void;
+  explain?: boolean;
   selection?: {
     start: number;
     end: number;
@@ -33,8 +34,18 @@ function PitchChart({
   normalized = false,
   cursorDuration,
   onSeek,
+  explain = true,
   selection,
 }: Props) {
+  const gesture = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    horizontal: boolean;
+  } | null>(null);
+  const rangeDragging = useRef(false);
+  const [preview, setPreview] = useState<number | null>(null);
+  const rangeValue = useRef(0);
   const contours = useMemo(() => {
     const values = (analysis: Analysis | null | undefined) =>
       analysis
@@ -77,6 +88,26 @@ function PitchChart({
   const selectionDuration = normalized
     ? (reference?.duration ?? maxTime)
     : maxTime;
+  const seekDuration = normalized
+    ? (cursorDuration ?? reference?.duration ?? 2)
+    : maxTime;
+  function pointerTime(node: SVGSVGElement, clientX: number) {
+    const rect = node.getBoundingClientRect();
+    return (
+      Math.max(
+        0,
+        Math.min(
+          1,
+          (((clientX - rect.left) / rect.width) * width - left) / plot,
+        ),
+      ) * seekDuration
+    );
+  }
+  function cancelSeek() {
+    gesture.current = null;
+    rangeDragging.current = false;
+    setPreview(null);
+  }
   function path(
     points: PitchPoint[],
     values: (number | null)[],
@@ -138,46 +169,45 @@ function PitchChart({
             onSeek ? { touchAction: "pan-y", cursor: "pointer" } : undefined
           }
           onPointerMove={(e) => {
-            if (onSeek && e.currentTarget.hasPointerCapture(e.pointerId)) {
-              const rect = e.currentTarget.getBoundingClientRect();
-              onSeek(
-                Math.max(
-                  0,
-                  Math.min(
-                    1,
-                    (((e.clientX - rect.left) / rect.width) * width - left) /
-                      plot,
-                  ),
-                ) *
-                  (normalized
-                    ? (cursorDuration ?? reference?.duration ?? 2)
-                    : maxTime),
-              );
+            const pending = gesture.current;
+            if (!onSeek || !pending || pending.id !== e.pointerId) return;
+            const dx = Math.abs(e.clientX - pending.x);
+            const dy = Math.abs(e.clientY - pending.y);
+            if (!pending.horizontal && dy > 8 && dy > dx) {
+              cancelSeek();
+              return;
             }
+            if (!pending.horizontal && dx > 8 && dx > dy) {
+              pending.horizontal = true;
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }
+            if (pending.horizontal)
+              setPreview(pointerTime(e.currentTarget, e.clientX));
           }}
           onPointerDown={
             onSeek
               ? (e) => {
                   if (e.button !== 0) return;
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const fraction = Math.max(
-                    0,
-                    Math.min(
-                      1,
-                      (((e.clientX - rect.left) / rect.width) * width - left) /
-                        plot,
-                    ),
-                  );
-                  onSeek(
-                    fraction *
-                      (normalized
-                        ? (cursorDuration ?? reference?.duration ?? 2)
-                        : maxTime),
-                  );
+                  gesture.current = {
+                    id: e.pointerId,
+                    x: e.clientX,
+                    y: e.clientY,
+                    horizontal: false,
+                  };
                 }
               : undefined
           }
+          onPointerUp={(e) => {
+            if (gesture.current?.id !== e.pointerId) return;
+            const time = pointerTime(e.currentTarget, e.clientX);
+            cancelSeek();
+            onSeek?.(time);
+          }}
+          onPointerCancel={cancelSeek}
+          onLostPointerCapture={cancelSeek}
+          onPointerLeave={() => {
+            if (!gesture.current?.horizontal) cancelSeek();
+          }}
         >
           {selection && (
             <rect
@@ -247,7 +277,7 @@ function PitchChart({
               strokeWidth="3"
             />
           )}
-          {(showCursor || cursor > 0) && (
+          {(showCursor || cursor > 0 || preview !== null) && (
             <line
               className="pitch-playhead"
               aria-label="Playback position"
@@ -255,7 +285,7 @@ function PitchChart({
                 left +
                 Math.min(
                   1,
-                  cursor /
+                  (preview ?? cursor) /
                     (normalized
                       ? (cursorDuration ?? reference?.duration ?? 2)
                       : maxTime),
@@ -266,7 +296,7 @@ function PitchChart({
                 left +
                 Math.min(
                   1,
-                  cursor /
+                  (preview ?? cursor) /
                     (normalized
                       ? (cursorDuration ?? reference?.duration ?? 2)
                       : maxTime),
@@ -325,18 +355,39 @@ function PitchChart({
             normalized ? (cursorDuration ?? reference?.duration ?? 2) : maxTime
           }
           step="0.01"
-          value={cursor}
-          onChange={(event) => onSeek(Number(event.target.value))}
+          value={preview ?? cursor}
+          onPointerDown={() => {
+            rangeDragging.current = true;
+            rangeValue.current = cursor;
+          }}
+          onPointerUp={() => {
+            if (!rangeDragging.current) return;
+            const time = rangeValue.current;
+            cancelSeek();
+            onSeek(time);
+          }}
+          onPointerCancel={cancelSeek}
+          onLostPointerCapture={cancelSeek}
+          onChange={(event) => {
+            const time = Number(event.target.value);
+            if (rangeDragging.current) {
+              rangeValue.current = time;
+              setPreview(time);
+            } else onSeek(time);
+          }}
         />
       )}
-      {(attempt || live.length > 0) && (
-        <p className="pitch-gap-note">
-          Gaps mark pauses, unvoiced sounds, or uncertain pitch.
-          {!absolute &&
-            " Each voice is centered on its own median pitch; st means semitones."}
-          {normalized &&
-            " Positions show progress through each phrase, before the small timing shifts used for scoring."}
-        </p>
+      {explain && (attempt || live.length > 0) && (
+        <details className="pitch-explanation">
+          <summary>About this chart</summary>
+          <p className="pitch-gap-note">
+            Gaps mark pauses, unvoiced sounds, or uncertain pitch.
+            {!absolute &&
+              " Each voice is centered on its own median pitch; st means semitones."}
+            {normalized &&
+              " Positions show progress through each phrase, before the small timing shifts used for scoring."}
+          </p>
+        </details>
       )}
       {!reference && (
         <p className="chart-placeholder">

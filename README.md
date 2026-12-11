@@ -7,6 +7,18 @@ device. No account, server API, or generated speech is required.
 
 ## The app
 
+The December 10 follow-up adds safe-area spacing to setup reporting, consistent
+practice checkboxes, and phone dialogs that follow the visible keyboard viewport.
+Sentence playback brings its graph and any revealed sentence into view. Graph
+scrubbing commits once on release; vertical scrolling and cancelled gestures do
+not seek. Comparison explanations are collapsed under How scoring works.
+Existing Japanese packs also display corrected August/February readings without
+reinstallation. The current-slang bundle is tracked in
+[its sourced recording brief](content/themed-packs/ja-gen-z-plan.json); licensed
+native recordings are still required before it can ship.
+The optional Intermediate 1 update replaces the noisy 生活 example; install its
+1.1.1 update in Words to hear the new sentence.
+
 First setup asks for one language, then a starting level or a short vocabulary
 check. Six levels map to the actual optional packs; reading support, speaking,
 prosody, and daily goal are separate preferences. Setup fills the screen with a

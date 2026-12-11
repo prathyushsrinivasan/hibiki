@@ -60,6 +60,101 @@ const language = async (page: Page, name: string) =>
     .getByRole("button", { name, exact: true })
     .click();
 
+test("the cleaner Intermediate 1 sentence and corrected month reading work offline with stable reviews", async ({
+  page,
+  context,
+}, testInfo) => {
+  const pack = {
+    ...catalogue.packs.find((pack) => pack.id === "ja-intermediate-1")!,
+  };
+  const wav = { ...pack, ...pack.compatibility };
+  const file = readFileSync(packFile(wav.filename));
+  const length = file.readUInt32LE(8);
+  const audio = wav.files.find(
+    (file) => file.id === "ja-lex-15d208d1b4c9-sentence",
+  )!;
+  const recording = file.subarray(
+    12 + length + audio.offset,
+    12 + length + audio.offset + audio.bytes,
+  );
+  await openPacks(page);
+  await page
+    .getByLabel("Install Intermediate 1 from file", { exact: true })
+    .setInputFiles(packFile(wav.filename));
+  await expect(
+    page.getByRole("article", { name: "Intermediate 1 pack", exact: true }),
+  ).toContainText("Available offline");
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open("hibiki", 4);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction("learning", "readwrite");
+      const store = tx.objectStore("learning");
+      const request = store.get("profile");
+      request.onsuccess = () =>
+        store.put({
+          ...request.result,
+          revision: request.result.revision + 1,
+          active: {
+            id: "feedback-card",
+            setId: "ja-intermediate-1",
+            startedAt: Date.now(),
+            index: 0,
+            steps: ["ja-lex-15d208d1b4c9", "ja-lex-ab2b1fa8a68b"].map(
+              (targetId) => ({ kind: "card", targetId }),
+            ),
+          },
+        });
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(tx.error);
+    });
+    db.close();
+  });
+  if (testInfo.project.name === "offline") {
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+  }
+  await page.reload();
+  await page.getByRole("button", { name: "Learn", exact: true }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("生活");
+  await page
+    .getByRole("button", { name: "Reveal sentence", exact: true })
+    .click();
+  await expect(page.locator(".card-example-text")).toHaveText(
+    "ドイツでの生活はどう？",
+  );
+  await expect(
+    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+  ).toBeEnabled();
+  await page
+    .getByLabel("Import a sentence recording", { exact: true })
+    .setInputFiles({
+      name: "seikatsu.wav",
+      mimeType: "audio/wav",
+      buffer: recording,
+    });
+  await expect(page.locator(".comparison-score strong")).toHaveText("100%");
+  await showMeaning(page);
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("決める");
+  await page
+    .getByRole("button", { name: "Reveal sentence", exact: true })
+    .click();
+  await expect(page.locator(".card-example-reading")).toContainText(
+    "hachigatsu",
+  );
+  expect(
+    (await savedLearning(page)).events.some(
+      (event) =>
+        event.targetId === "ja-lex-15d208d1b4c9" && event.rating === "good",
+    ),
+  ).toBe(true);
+});
+
 test("the additional words in each language have playable word and sentence audio and save reviews", async ({
   page,
 }) => {

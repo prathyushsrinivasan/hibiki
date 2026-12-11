@@ -200,7 +200,16 @@ test("a 20-word installation stays playable until the 40-word update commits", a
   }
 });
 
-test("the 40-word expansion preserves every original entry, recording, and review alias", () => {
+test("the expansion preserves original entries, recordings, and aliases except the documented feedback replacement", () => {
+  const correction = JSON.parse(
+    readFileSync(
+      new URL(
+        "../content/level-packs/feedback-corrections.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
   const baseline = JSON.parse(
     readFileSync(
       new URL(
@@ -231,8 +240,17 @@ test("the 40-word expansion preserves every original entry, recording, and revie
       );
       assert.equal(
         pack.files.find((file) => file.id === `${entry.id}-sentence`)!.sha256,
-        entry.sentenceSha256,
+        pack.id === correction.packId && entry.id === correction.wordId
+          ? correction.replacementValidation.preparedSha256
+          : entry.sentenceSha256,
       );
+      if (pack.id === correction.packId && entry.id === correction.wordId) {
+        assert.equal(
+          entry.sentenceSha256,
+          correction.previousValidation.preparedSha256,
+        );
+        assert.equal(pack.version, correction.packVersion);
+      }
     }
   }
   for (const [alias, canonical] of Object.entries(baseline.aliases))

@@ -1,5 +1,17 @@
 # Hibiki for Android
 
+December 10 phone feedback: version 1.2.5 (versionCode 9) adds safe-area spacing
+for the setup flag, equal practice checkbox styling, and phone dialogs sized to
+the visible viewport as the keyboard opens. Sentence playback scrolls its graph
+and already revealed sentence into view. Dragging the chart seeks once on release;
+vertical or cancelled gestures do not seek. The comparison note is under How
+scoring works. Existing installed packs receive the month-reading correction
+without a download. Package and signing identity are unchanged. Physical status
+bar, keyboard, and gesture acceptance remains pending in DEVICE_TESTING.md.
+Japanese Intermediate 1 version 1.1.1 is a separate optional download: choose
+Update Intermediate 1 in Words for the cleaner 生活 sentence. Its audio stays
+outside the APK; old pack installations and personal recordings remain usable.
+
 December 10 learner interface follow-up: version 1.2.4 (versionCode 8) simplifies
 starting-pack setup and automatically enters learning after installation. Add
 language is hidden during cards; profiles with both languages retain the switch.

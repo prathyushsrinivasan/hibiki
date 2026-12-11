@@ -9,6 +9,55 @@ import {
 import { optionalPacks, packEdition } from "../src/optionalContent.ts";
 import { unpack } from "../src/packArchive.ts";
 
+test("the replacement for noisy 生活 retains speech with much lower quiet-frame energy", async () => {
+  const pack = packEdition(
+    optionalPacks.find((pack) => pack.id === "ja-intermediate-1")!,
+    true,
+  );
+  const bytes = Uint8Array.from(
+    readFileSync(
+      new URL(`../artifacts/optional-packs/${pack.filename}`, import.meta.url),
+    ),
+  ).buffer;
+  const blob = (await unpack(bytes, pack)).get("ja-lex-15d208d1b4c9-sentence")!;
+  const replacement = await decodeAudio(blob);
+  const old = readFileSync(
+    new URL(
+      "../content/level-packs/compatibility/ja-intermediate-1-1.1.0-wav.hibikipack",
+      import.meta.url,
+    ),
+  );
+  const headerLength = old.readUInt32LE(8);
+  const header = JSON.parse(old.subarray(12, 12 + headerLength).toString());
+  const entry = header.files.find(
+    (file: { id: string }) => file.id === "ja-lex-15d208d1b4c9-sentence",
+  );
+  const original = await decodeAudio(
+    new Blob([
+      old.subarray(
+        12 + headerLength + entry.offset,
+        12 + headerLength + entry.offset + entry.bytes,
+      ),
+    ]),
+  );
+  const quietDb = (buffer: AudioBuffer) => {
+    const samples = buffer.getChannelData(0),
+      rms = [];
+    for (let start = 0; start + 1024 <= samples.length; start += 512) {
+      let sum = 0;
+      for (let i = start; i < start + 1024; i++) sum += samples[i] ** 2;
+      rms.push(Math.sqrt(sum / 1024));
+    }
+    rms.sort((a, b) => a - b);
+    return 20 * Math.log10(rms[Math.floor(rms.length * 0.1)]);
+  };
+  assert.ok(quietDb(replacement) < quietDb(original) - 15);
+  assert.ok(replacement.duration > 2.4 && replacement.duration < 2.6);
+  assert.ok(
+    replacement.getChannelData(0).some((sample) => Math.abs(sample) > 0.2),
+  );
+});
+
 test("reported quiet advanced sentence becomes audible without clipping or changing timing/source bytes", async () => {
   const pack = packEdition(
     optionalPacks.find((pack) => pack.id === "ja-advanced-1")!,

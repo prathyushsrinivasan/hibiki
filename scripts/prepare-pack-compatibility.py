@@ -4,6 +4,7 @@ These optional containers stay outside the app bundle. The Node pack builder
 checks their AAC source identities before including them in a release.
 """
 import hashlib
+import argparse
 import base64
 import io
 import json
@@ -25,8 +26,15 @@ release = json.loads((source / "release.json").read_text(encoding="utf-8"))
 output = source / "compatibility"
 output.mkdir(exist_ok=True)
 manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
-for item in ([] if "--probe-only" in sys.argv else manifest["packs"]):
+parser = argparse.ArgumentParser()
+parser.add_argument("--probe-only", action="store_true")
+parser.add_argument("--pack", choices=[item["id"] for item in manifest["packs"]])
+args = parser.parse_args()
+for item in ([] if args.probe_only else manifest["packs"]):
+    if args.pack and item["id"] != args.pack:
+        continue
     pack = json.loads((source / item["path"]).read_text(encoding="utf-8"))
+    version = release.get("packVersions", {}).get(pack["id"], release["version"])
     files, payload, offset = [], [], 0
     for entry in pack["entries"]:
         for kind, audio in (("word", entry["wordAudio"]), ("sentence", entry["example"]["audio"])):
@@ -44,11 +52,11 @@ for item in ([] if "--probe-only" in sys.argv else manifest["packs"]):
             files.append({"id": entry["id"] + "-" + kind, "offset": offset, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "type": "audio/wav", "sourceSha256": audio["preparedSha256"]})
             payload.append(data)
             offset += len(data)
-    header = json.dumps({"schemaVersion": 1, "id": pack["id"], "version": release["version"], "files": files}, separators=(",", ":")).encode()
+    header = json.dumps({"schemaVersion": 1, "id": pack["id"], "version": version, "files": files}, separators=(",", ":")).encode()
     data = b"HBPK0001" + struct.pack("<I", len(header)) + header + b"".join(payload)
     if len(data) > release["maxPackBytes"]:
         raise ValueError("Compatibility pack exceeds the app's bounded install size")
-    (output / (pack["id"] + "-" + release["version"] + "-wav.hibikipack")).write_bytes(data)
+    (output / (pack["id"] + "-" + version + "-wav.hibikipack")).write_bytes(data)
     print(pack["id"], len(data), "PCM WAV compatibility bytes verified", flush=True)
 
 probe = root / "artifacts/aac-probe.m4a"

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "1.1.0",
-  "baseUrl": "https://raw.githubusercontent.com/prathyushsrinivasan/hibiki-content/packs-v1.1.0/",
+  "baseUrl": "https://raw.githubusercontent.com/prathyushsrinivasan/hibiki-content/packs-v1.1.1/",
   "aliases": {
     "ja-lex-50f5d65d5729": "ja-freq-0008",
     "ja-lex-dc6e2aafeb9e": "ja-freq-0244",
@@ -5950,13 +5950,13 @@
     },
     {
       "id": "ja-intermediate-1",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "language": "ja",
       "level": "intermediate-1",
       "title": "Intermediate 1",
-      "filename": "ja-intermediate-1-1.1.0.hibikipack",
-      "bytes": 1324515,
-      "sha256": "e9655ad0de2fa2ab75feb9a97ed75010c90f72c34802dc6f54c9d6be647ffab4",
+      "filename": "ja-intermediate-1-1.1.1.hibikipack",
+      "bytes": 1288891,
+      "sha256": "bbbcf333205cd1439871d47b9f1ecf2a3c88dc7bd1260979b2bb72ad1964cfa9",
       "wordCount": 40,
       "longestSentence": 11.4,
       "files": [
@@ -6026,505 +6026,505 @@
         {
           "id": "ja-lex-15d208d1b4c9-sentence",
           "offset": 105455,
-          "bytes": 52211,
-          "sha256": "66392bcffae12c5a4a749bb58cdd1d29e830d9c2447e64d2aa767e91f56daecf",
+          "bytes": 16589,
+          "sha256": "a9cc851ddca88a5fbb458cc33f1226a5447c4f828cd61a8427ce2971ff236ddf",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-ab2b1fa8a68b-word",
-          "offset": 157666,
+          "offset": 122044,
           "bytes": 5362,
           "sha256": "7bf222f5936fde5d9de39a1d045cebf088e72ed12ecb34ca2fe3f367ccbd370a",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-ab2b1fa8a68b-sentence",
-          "offset": 163028,
+          "offset": 127406,
           "bytes": 70846,
           "sha256": "525585ffc999e9341a26cff6b9da0a76b45f4de28c0ca39a3dd083ca48d4b157",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-f751bed20659-word",
-          "offset": 233874,
+          "offset": 198252,
           "bytes": 6320,
           "sha256": "5e0ccffbfb28fc44893d4ca38e6826717f866bdb0c758f76ae3b2373fc31c4bc",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-f751bed20659-sentence",
-          "offset": 240194,
+          "offset": 204572,
           "bytes": 24690,
           "sha256": "fa89cd87f39389067e70cf5ed5e4868c8000ce1d109deba6df700591e78c2ed1",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-2c01205b05f1-word",
-          "offset": 264884,
+          "offset": 229262,
           "bytes": 6023,
           "sha256": "0d986b60efbe1245a20c5e77c3fd7ee36722d6664d71c14c2876de0d646e7878",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-2c01205b05f1-sentence",
-          "offset": 270907,
+          "offset": 235285,
           "bytes": 40159,
           "sha256": "36c5a79589a35eff55b310c7ec27b0b14b2a48add1e432673d77cea92dd86770",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-162459c6ef3e-word",
-          "offset": 311066,
+          "offset": 275444,
           "bytes": 6433,
           "sha256": "ee8eac7a13ff1eddcbc877e6dbfb8a27ab722ad7dfe5ad583b9bcd876ca2ed34",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-162459c6ef3e-sentence",
-          "offset": 317499,
+          "offset": 281877,
           "bytes": 21640,
           "sha256": "5db3d1623208cf3756e4345d822793d751db47bc4ad41daab7fdd67ad2ea8187",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-de67fd012731-word",
-          "offset": 339139,
+          "offset": 303517,
           "bytes": 6860,
           "sha256": "b25f456e95f6064b68ca7519e42ed89c38e612ee67944fea4a46e86154746a9c",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-de67fd012731-sentence",
-          "offset": 345999,
+          "offset": 310377,
           "bytes": 10542,
           "sha256": "cbbe184f744802ffd4a083d6e19ecfddadd043e1ef30eca51a4756d80f6ec809",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-884e78e7d501-word",
-          "offset": 356541,
+          "offset": 320919,
           "bytes": 7631,
           "sha256": "e0dc7877ac51b901875f9ca83700c992ee416a6e23851b6cca1922b6a051b6f5",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-884e78e7d501-sentence",
-          "offset": 364172,
+          "offset": 328550,
           "bytes": 13650,
           "sha256": "b8ee68b7b80e57057531b543909517627d3884b75737103b82a2527584e4471e",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-bec6d2630605-word",
-          "offset": 377822,
+          "offset": 342200,
           "bytes": 7196,
           "sha256": "a2addcf910813490141cabacca676e6dee0aeab9bda00b620723c46a51d50c36",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-bec6d2630605-sentence",
-          "offset": 385018,
+          "offset": 349396,
           "bytes": 36042,
           "sha256": "f776c10f8dd56d766713ef19f4160cc4f647c7b44e3df9bbe7ea404277c36156",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-a80b8051b166-word",
-          "offset": 421060,
+          "offset": 385438,
           "bytes": 5610,
           "sha256": "8b66ae2b983c23f69c2448ab908f8b74db2020e9fec4431d86df565959f14296",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-a80b8051b166-sentence",
-          "offset": 426670,
+          "offset": 391048,
           "bytes": 21648,
           "sha256": "9f0aaf901c53ef891130dc74bb5377ec8b87bf29ec13acf48ec249d3bcc984a4",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-b5fc8152c02c-word",
-          "offset": 448318,
+          "offset": 412696,
           "bytes": 5114,
           "sha256": "c8b0227bf397f306d5a1b526506df0375b70cbf7e8a8c1ee853d8532169198e4",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-b5fc8152c02c-sentence",
-          "offset": 453432,
+          "offset": 417810,
           "bytes": 30043,
           "sha256": "4706bd38819baa3eb6857bf120e3e7004d68bc88a7d4a402f0655fdb3408d70f",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-d1047eed5dd5-word",
-          "offset": 483475,
+          "offset": 447853,
           "bytes": 6022,
           "sha256": "cad57b3924f3d0b0b6a6a74fe78006e29143ddc1b3d9d3e45514bbe67131b07d",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-d1047eed5dd5-sentence",
-          "offset": 489497,
+          "offset": 453875,
           "bytes": 10887,
           "sha256": "3a036e9982e02a13a156a87d3e33e33b81112c2e62c52ba3b798f3a5a5542345",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-a273c25c9d9d-word",
-          "offset": 500384,
+          "offset": 464762,
           "bytes": 5159,
           "sha256": "2ccbd5322a2aeb6fc3ce6e9a7d0fb098579a6c622e951b01a7c31c866e67adde",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-a273c25c9d9d-sentence",
-          "offset": 505543,
+          "offset": 469921,
           "bytes": 23329,
           "sha256": "fcbf7e42a58688a7195799064ffd9bc26a1ba648234886fa461d60a89eb9d19c",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-4ee9164e30a0-word",
-          "offset": 528872,
+          "offset": 493250,
           "bytes": 7757,
           "sha256": "201780ac5a99a0b92100e35178bfab13e13e9a6531cced60ae5f6bf08f062afb",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-4ee9164e30a0-sentence",
-          "offset": 536629,
+          "offset": 501007,
           "bytes": 17861,
           "sha256": "d8512fee1bedaa8ba6c9c19225dc821f6d0008a2ecc8496488b7bafd4cff59ee",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-997a5e6e513f-word",
-          "offset": 554490,
+          "offset": 518868,
           "bytes": 7301,
           "sha256": "df94368db6f27b349f14cf0cd885a71ffd5879343083a59c6eac611747f32bc1",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-997a5e6e513f-sentence",
-          "offset": 561791,
+          "offset": 526169,
           "bytes": 15531,
           "sha256": "5b291dc7bc2172821fa19c8375e910f7a1ae140480636056fc2ddd2c717ed0a8",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-91a3c41d8025-word",
-          "offset": 577322,
+          "offset": 541700,
           "bytes": 6029,
           "sha256": "daa14a8dda2ba3caec877ce8978591521ab9347ce9952c7ac602f0a289268ea8",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-91a3c41d8025-sentence",
-          "offset": 583351,
+          "offset": 547729,
           "bytes": 50658,
           "sha256": "db521a62235a869af3776b0818c706a3fa1feb12ab2c5e03790c3c55903cb9eb",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-7a1159e6097d-word",
-          "offset": 634009,
+          "offset": 598387,
           "bytes": 5998,
           "sha256": "1e4db630e041f282b6c9dd5a0c6051c01a8121217b1762a6166a0f3e9ae752da",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-7a1159e6097d-sentence",
-          "offset": 640007,
+          "offset": 604385,
           "bytes": 43253,
           "sha256": "33b12a94774af12b1b6daa8403169bc6900f146a7db2fc49ad24078e472e0a53",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-b12e914c1f82-word",
-          "offset": 683260,
+          "offset": 647638,
           "bytes": 6113,
           "sha256": "b4a5f5a68640f067eab699832a836c0413427d7c8fae4aad348dc9a24f1e398b",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-b12e914c1f82-sentence",
-          "offset": 689373,
+          "offset": 653751,
           "bytes": 50480,
           "sha256": "370b8cc67a2a317eec25ab4a45ea8b6e47e00124da3d14290f1157c357df4367",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-e8643de5960e-word",
-          "offset": 739853,
+          "offset": 704231,
           "bytes": 5699,
           "sha256": "1d4131f21c908c559c442d4f49c8f5de87ba95488267bb20c6994ef9f88cd6f5",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-e8643de5960e-sentence",
-          "offset": 745552,
+          "offset": 709930,
           "bytes": 27069,
           "sha256": "63e6dbccd2ce286c35471ba0ef5d6ff8a7306e30551de47428e88729c511f11c",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-b36f8b3680eb-word",
-          "offset": 772621,
+          "offset": 736999,
           "bytes": 5628,
           "sha256": "f72292a5b40fbffdb092394f55e13cb6634160d3d337b08f249f7455108f669c",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-b36f8b3680eb-sentence",
-          "offset": 778249,
+          "offset": 742627,
           "bytes": 25492,
           "sha256": "2fa213edecc96154f99136427abd29a904fcb36fb033de1df7f483c2d178bd42",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-498fc9621097-word",
-          "offset": 803741,
+          "offset": 768119,
           "bytes": 7110,
           "sha256": "beab3b35b001b51f1c86b22df04c282c31495b16d22b7155c99dbf516df00a6c",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-498fc9621097-sentence",
-          "offset": 810851,
+          "offset": 775229,
           "bytes": 24414,
           "sha256": "0cc9bac0840f18bfc535350eecbcc58381d6e228278ab8538004271c3379e88c",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-cfbeaa72b649-word",
-          "offset": 835265,
+          "offset": 799643,
           "bytes": 7122,
           "sha256": "abbadf3b4db667e09c94a6fa59104a92b6dd4f5ef1581a5b105466ffe448c0ae",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-cfbeaa72b649-sentence",
-          "offset": 842387,
+          "offset": 806765,
           "bytes": 24121,
           "sha256": "f0a30514023f1415700df07f383a02a9faf8bcf1a097a3491ff97688b270a029",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-6ac7913ed4f0-word",
-          "offset": 866508,
+          "offset": 830886,
           "bytes": 7356,
           "sha256": "db80c76aaab358462b43ac96713ff86911db4e93a6f87ab957adc569be1348b8",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-6ac7913ed4f0-sentence",
-          "offset": 873864,
+          "offset": 838242,
           "bytes": 12665,
           "sha256": "03a54590a73f05baa3333bbb3f90020dfdb3653581296d066ef29b97c5412913",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-cefca9281425-word",
-          "offset": 886529,
+          "offset": 850907,
           "bytes": 6772,
           "sha256": "f47b259d3a51b59b9fec746cae044d3cf12fc9ebdbc8f76b2b0f9435c952e00d",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-cefca9281425-sentence",
-          "offset": 893301,
+          "offset": 857679,
           "bytes": 23567,
           "sha256": "2f786206e66d97bc2a82d3135becfc3bd75528aead8860bf7ac581348d6ac177",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-2a438695d5f5-word",
-          "offset": 916868,
+          "offset": 881246,
           "bytes": 7246,
           "sha256": "ca467d968a2d043c96b708b51ca3411fb5d23257e007a181083cf4d280f28964",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-2a438695d5f5-sentence",
-          "offset": 924114,
+          "offset": 888492,
           "bytes": 15235,
           "sha256": "54ff6867a7d8b6c69f3df182c229f53f00ae56f6f32a83125d5571755a2b77e5",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-c6b4dc8de3ac-word",
-          "offset": 939349,
+          "offset": 903727,
           "bytes": 5914,
           "sha256": "99af5be8d30c0b9bd7be8807f93065d85a15f197e3a36c60f16516a3dd282e8a",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-c6b4dc8de3ac-sentence",
-          "offset": 945263,
+          "offset": 909641,
           "bytes": 8614,
           "sha256": "c6e7399e93649299519fe02f30c217dd5c02e5912ccd5a90f2cbfae2e4bfcd6b",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-bd299ba674ff-word",
-          "offset": 953877,
+          "offset": 918255,
           "bytes": 4881,
           "sha256": "1cb63b12137219c0390fb41cf3f3e1133f2787d48eefc1658787c40e9ab7721b",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-bd299ba674ff-sentence",
-          "offset": 958758,
+          "offset": 923136,
           "bytes": 25505,
           "sha256": "83d0d001416a14103317e724da54589b0294605c23cf2307d7a2f13a41f9b076",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-9937d004acc6-word",
-          "offset": 984263,
+          "offset": 948641,
           "bytes": 8414,
           "sha256": "55a4d163006d9e42fb390d0c67c79749feeb446ca8d905775764cf700845045e",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-9937d004acc6-sentence",
-          "offset": 992677,
+          "offset": 957055,
           "bytes": 30125,
           "sha256": "949eecfa26f7a185037e21e0d71ba886cdd1cbeb11441dc8c8613223135bd7f9",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-afb63a620bdc-word",
-          "offset": 1022802,
+          "offset": 987180,
           "bytes": 7476,
           "sha256": "d0a99ed5c1059d466a8f26f63e5c1ab0dd89a474b163bdd86c2720077c0a352f",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-afb63a620bdc-sentence",
-          "offset": 1030278,
+          "offset": 994656,
           "bytes": 44040,
           "sha256": "0ca790b1bc7465b518ba7f4412d7731129b7626d2bb329983fc1e1fab259d7e8",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-8643e2cd1bbf-word",
-          "offset": 1074318,
+          "offset": 1038696,
           "bytes": 5413,
           "sha256": "95f9bb0e16f36cffa16c7fbb7e4b5b35a50655dbc21e9986f5033a5f63c64d00",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-8643e2cd1bbf-sentence",
-          "offset": 1079731,
+          "offset": 1044109,
           "bytes": 22435,
           "sha256": "e543ae423ffecac0f757f8c748f96f2af658b780d533bcf4b58ed7c033354710",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-6ad3a876dda6-word",
-          "offset": 1102166,
+          "offset": 1066544,
           "bytes": 6735,
           "sha256": "073bde56de155ed2638e9ff60bd982562f1a8828fee9d5f7ed5f8e791a674b2f",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-6ad3a876dda6-sentence",
-          "offset": 1108901,
+          "offset": 1073279,
           "bytes": 15022,
           "sha256": "bc133701cbfbbf12de8d85768e46e2770d143e39a64cd3d4e6af70c635933594",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-ac51997ce7ab-word",
-          "offset": 1123923,
+          "offset": 1088301,
           "bytes": 6429,
           "sha256": "1f391fd8cfb983f6155a963a8e94709161bd1dcf970926865ad3b8cebb0e52bb",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-ac51997ce7ab-sentence",
-          "offset": 1130352,
+          "offset": 1094730,
           "bytes": 21849,
           "sha256": "c1e409f1722ee96a27b98307e7262ffc01981bced2ae8b75834cb2be24853864",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-3f995fd2410c-word",
-          "offset": 1152201,
+          "offset": 1116579,
           "bytes": 6753,
           "sha256": "4e2fc4e051d90d0626560122954c7ad96c7fd79f0e12aaff419ca3eb9e1fe453",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-3f995fd2410c-sentence",
-          "offset": 1158954,
+          "offset": 1123332,
           "bytes": 14587,
           "sha256": "f08f3cdf7195df5475c7f53c92629cd9e5901849f2353987e966706b49f307bb",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-46fbcdee1f61-word",
-          "offset": 1173541,
+          "offset": 1137919,
           "bytes": 6263,
           "sha256": "47389df9b2febb052b153bc0eb8abdea413b930a2af7fa34d2aebbe75f64e0b2",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-46fbcdee1f61-sentence",
-          "offset": 1179804,
+          "offset": 1144182,
           "bytes": 15074,
           "sha256": "6524c7083bd5f96159e604553ccab107fb1aae3d18ad0687425d377e4435c29f",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-72a974c5fcfc-word",
-          "offset": 1194878,
+          "offset": 1159256,
           "bytes": 4871,
           "sha256": "32bbfb8f65574016e0723885b65e51e5933a5f11ee3cec798fc13e40e287ef69",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-72a974c5fcfc-sentence",
-          "offset": 1199749,
+          "offset": 1164127,
           "bytes": 26562,
           "sha256": "f878470d394421bc01252b159a9c6341e5f6e75aaddbd2890bb67e96a71e2356",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-2a3a30439b20-word",
-          "offset": 1226311,
+          "offset": 1190689,
           "bytes": 7074,
           "sha256": "029ffcd60d3bca885a3bd56be4d3ed4dbb1dd08cc8f6f19ea3cc394303dfd1ad",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-2a3a30439b20-sentence",
-          "offset": 1233385,
+          "offset": 1197763,
           "bytes": 45109,
           "sha256": "feab76237a87cc78b5931cf33888b271a3296701b8c3af894c5df5a08471ba4e",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-e7a8858dec7c-word",
-          "offset": 1278494,
+          "offset": 1242872,
           "bytes": 8915,
           "sha256": "cbbc7720ffc49ab83fee035038afd9fd534f9f33104efe28569bacd058046fe9",
           "type": "audio/mp4"
         },
         {
           "id": "ja-lex-e7a8858dec7c-sentence",
-          "offset": 1287409,
+          "offset": 1251787,
           "bytes": 24179,
           "sha256": "650f53c42b4865ac30c2e24de71c488da8cee6116ab9958ff946c6ea73b4acf5",
           "type": "audio/mp4"
         }
       ],
       "compatibility": {
-        "filename": "ja-intermediate-1-1.1.0-wav.hibikipack",
-        "bytes": 6179466,
-        "sha256": "8ffadcfa8709d80955eb02f815271caa8cbb4a37f94c017b7eac04d04b1767f8",
+        "filename": "ja-intermediate-1-1.1.1-wav.hibikipack",
+        "bytes": 5991047,
+        "sha256": "9b8a13027ec544b86f94b94c0aeb7a065635a6d27a0bf95e0b0557315d5a6871",
         "files": [
           {
             "id": "ja-lex-1b1b5806b28b-word",
@@ -6601,14 +6601,14 @@
           {
             "id": "ja-lex-15d208d1b4c9-sentence",
             "offset": 490554,
-            "bytes": 267650,
-            "sha256": "e2df61d8829cdfa0bc559d1d7320ac0bc95318317a1482243c1c1cdd6a014530",
+            "bytes": 79234,
+            "sha256": "d73b5609a27cefd1f198ea473662f861208461f70ee7a80a3a180326f729d02d",
             "type": "audio/wav",
-            "sourceSha256": "66392bcffae12c5a4a749bb58cdd1d29e830d9c2447e64d2aa767e91f56daecf"
+            "sourceSha256": "a9cc851ddca88a5fbb458cc33f1226a5447c4f828cd61a8427ce2971ff236ddf"
           },
           {
             "id": "ja-lex-ab2b1fa8a68b-word",
-            "offset": 758204,
+            "offset": 569788,
             "bytes": 21890,
             "sha256": "13e57d780b44bde43120249579b94faabd5618558926f2885651f34d8ed02c4c",
             "type": "audio/wav",
@@ -6616,7 +6616,7 @@
           },
           {
             "id": "ja-lex-ab2b1fa8a68b-sentence",
-            "offset": 780094,
+            "offset": 591678,
             "bytes": 365954,
             "sha256": "da075fafb084b27151c39b063c478eed91905bbe6895f24381e3c2ce04b563c4",
             "type": "audio/wav",
@@ -6624,7 +6624,7 @@
           },
           {
             "id": "ja-lex-f751bed20659-word",
-            "offset": 1146048,
+            "offset": 957632,
             "bytes": 28716,
             "sha256": "1f210af2df2c72d5147f9ba44a593539d5380a2f3a3a06fcf9ef1d8953ab4cd1",
             "type": "audio/wav",
@@ -6632,7 +6632,7 @@
           },
           {
             "id": "ja-lex-f751bed20659-sentence",
-            "offset": 1174764,
+            "offset": 986348,
             "bytes": 113368,
             "sha256": "94a8f5cf1366bd92fcc0ea9cf866c99576685de8543b97a44acc849b262e87e6",
             "type": "audio/wav",
@@ -6640,7 +6640,7 @@
           },
           {
             "id": "ja-lex-2c01205b05f1-word",
-            "offset": 1288132,
+            "offset": 1099716,
             "bytes": 24620,
             "sha256": "cd82bc1524039a5a13c3462438ba00b4622567a7360c3632830bfee3e57aa5dd",
             "type": "audio/wav",
@@ -6648,7 +6648,7 @@
           },
           {
             "id": "ja-lex-2c01205b05f1-sentence",
-            "offset": 1312752,
+            "offset": 1124336,
             "bytes": 204844,
             "sha256": "a0b2767aad590fbad358ba5f6176782bb7faed4cb04a2ceb168ae261b78210d4",
             "type": "audio/wav",
@@ -6656,7 +6656,7 @@
           },
           {
             "id": "ja-lex-162459c6ef3e-word",
-            "offset": 1517596,
+            "offset": 1329180,
             "bytes": 27352,
             "sha256": "3b397a951b97b3c033fe7a3b440de4e58677171f97e3679c9e3b20d6443179c5",
             "type": "audio/wav",
@@ -6664,7 +6664,7 @@
           },
           {
             "id": "ja-lex-162459c6ef3e-sentence",
-            "offset": 1544948,
+            "offset": 1356532,
             "bytes": 105176,
             "sha256": "ba1d4b6b4295ee3047bc2f096e9c8d714c8303792f789779e1abef052af05338",
             "type": "audio/wav",
@@ -6672,7 +6672,7 @@
           },
           {
             "id": "ja-lex-de67fd012731-word",
-            "offset": 1650124,
+            "offset": 1461708,
             "bytes": 28716,
             "sha256": "18c20cc979c12559940d3bb40c2f792beb46733e59e351d5352b9a823786e892",
             "type": "audio/wav",
@@ -6680,7 +6680,7 @@
           },
           {
             "id": "ja-lex-de67fd012731-sentence",
-            "offset": 1678840,
+            "offset": 1490424,
             "bytes": 47832,
             "sha256": "67cef1ae0676c819d82288ee9540953f97dcb286368ebedda61a062aa5e26146",
             "type": "audio/wav",
@@ -6688,7 +6688,7 @@
           },
           {
             "id": "ja-lex-884e78e7d501-word",
-            "offset": 1726672,
+            "offset": 1538256,
             "bytes": 32812,
             "sha256": "f4b77cdb151e49a894e096bfef5ff850fa1fec1994b17b0e5f28e95c20d13195",
             "type": "audio/wav",
@@ -6696,7 +6696,7 @@
           },
           {
             "id": "ja-lex-884e78e7d501-sentence",
-            "offset": 1759484,
+            "offset": 1571068,
             "bytes": 65580,
             "sha256": "7f9f5a7a4c89362402daa52bf42ba46f740e17d5476c074b7050bb996c3a095e",
             "type": "audio/wav",
@@ -6704,7 +6704,7 @@
           },
           {
             "id": "ja-lex-bec6d2630605-word",
-            "offset": 1825064,
+            "offset": 1636648,
             "bytes": 30082,
             "sha256": "b1b364d0c8cdfc0ff86ca95637e704860d24b961219472e7fe6df537da9b96dd",
             "type": "audio/wav",
@@ -6712,7 +6712,7 @@
           },
           {
             "id": "ja-lex-bec6d2630605-sentence",
-            "offset": 1855146,
+            "offset": 1666730,
             "bytes": 176172,
             "sha256": "f14e3bf733ea92620d35fb95408b9624d3cbfd90a67f6ff1a9ca16f4a28eb082",
             "type": "audio/wav",
@@ -6720,7 +6720,7 @@
           },
           {
             "id": "ja-lex-a80b8051b166-word",
-            "offset": 2031318,
+            "offset": 1842902,
             "bytes": 23256,
             "sha256": "ee92c49cfe4c585e30426afbd4d996335b62458c10a832498cc2f42b20091f08",
             "type": "audio/wav",
@@ -6728,7 +6728,7 @@
           },
           {
             "id": "ja-lex-a80b8051b166-sentence",
-            "offset": 2054574,
+            "offset": 1866158,
             "bytes": 107906,
             "sha256": "c67c6065b34d0138b777e791aea4f0ea6f3ed5f2ab99288a69b3382596feafc3",
             "type": "audio/wav",
@@ -6736,7 +6736,7 @@
           },
           {
             "id": "ja-lex-b5fc8152c02c-word",
-            "offset": 2162480,
+            "offset": 1974064,
             "bytes": 21890,
             "sha256": "f0eb8e0e59395e97f650efdd5944fab025b1ced5fb9780e1e772f0d643e60c41",
             "type": "audio/wav",
@@ -6744,7 +6744,7 @@
           },
           {
             "id": "ja-lex-b5fc8152c02c-sentence",
-            "offset": 2184370,
+            "offset": 1995954,
             "bytes": 142040,
             "sha256": "d4ad5c5ade11065c4e1214d5ce504102c93f1110af6c550bfb7505386636304c",
             "type": "audio/wav",
@@ -6752,7 +6752,7 @@
           },
           {
             "id": "ja-lex-d1047eed5dd5-word",
-            "offset": 2326410,
+            "offset": 2137994,
             "bytes": 24620,
             "sha256": "df758535ab7584c9c107976aabf93b5dfad48884d4652eb5de3d1b0207adba7e",
             "type": "audio/wav",
@@ -6760,7 +6760,7 @@
           },
           {
             "id": "ja-lex-d1047eed5dd5-sentence",
-            "offset": 2351030,
+            "offset": 2162614,
             "bytes": 49196,
             "sha256": "31ba261890bee3cb580f8ca6d901130a9209238032cbe284e9aeb8867f7c958e",
             "type": "audio/wav",
@@ -6768,7 +6768,7 @@
           },
           {
             "id": "ja-lex-a273c25c9d9d-word",
-            "offset": 2400226,
+            "offset": 2211810,
             "bytes": 21890,
             "sha256": "db1401dafe3cf747dfb76c0ef88061ce17774e437c5348f459b9ca8cd7f9be8e",
             "type": "audio/wav",
@@ -6776,7 +6776,7 @@
           },
           {
             "id": "ja-lex-a273c25c9d9d-sentence",
-            "offset": 2422116,
+            "offset": 2233700,
             "bytes": 103810,
             "sha256": "d6dbc0fae13d26d7e7ce313e971105648cb643f9fffd1f678a3042c27e4fab85",
             "type": "audio/wav",
@@ -6784,7 +6784,7 @@
           },
           {
             "id": "ja-lex-4ee9164e30a0-word",
-            "offset": 2525926,
+            "offset": 2337510,
             "bytes": 34178,
             "sha256": "08e9bda5ec0e1e104c735bada9131703d5f95e620040a7225f16242e5185c7e6",
             "type": "audio/wav",
@@ -6792,7 +6792,7 @@
           },
           {
             "id": "ja-lex-4ee9164e30a0-sentence",
-            "offset": 2560104,
+            "offset": 2371688,
             "bytes": 86060,
             "sha256": "04788cdce9f807b4a81914dc51552799fe3061ef518eef55680c389ba3f4b03a",
             "type": "audio/wav",
@@ -6800,7 +6800,7 @@
           },
           {
             "id": "ja-lex-997a5e6e513f-word",
-            "offset": 2646164,
+            "offset": 2457748,
             "bytes": 31448,
             "sha256": "f4bcb55cc58bc25ea0086515b0185f19e08c3d48102a63026682ec809d75386c",
             "type": "audio/wav",
@@ -6808,7 +6808,7 @@
           },
           {
             "id": "ja-lex-997a5e6e513f-sentence",
-            "offset": 2677612,
+            "offset": 2489196,
             "bytes": 73772,
             "sha256": "2bd4707bd210e1cfa7a1ab47499813999f43007668aabe0eec6acd958d55de0a",
             "type": "audio/wav",
@@ -6816,7 +6816,7 @@
           },
           {
             "id": "ja-lex-91a3c41d8025-word",
-            "offset": 2751384,
+            "offset": 2562968,
             "bytes": 24620,
             "sha256": "5ba32bfb0c8e4822502cc3a4b9c8714f5e56423af08687ba6c79f56d15bdbfa0",
             "type": "audio/wav",
@@ -6824,7 +6824,7 @@
           },
           {
             "id": "ja-lex-91a3c41d8025-sentence",
-            "offset": 2776004,
+            "offset": 2587588,
             "bytes": 259458,
             "sha256": "85f644482cdb71a394051a45419bc5177ccc2fab3240d4aeaebd0d26eb0a562b",
             "type": "audio/wav",
@@ -6832,7 +6832,7 @@
           },
           {
             "id": "ja-lex-7a1159e6097d-word",
-            "offset": 3035462,
+            "offset": 2847046,
             "bytes": 24620,
             "sha256": "2c43f7367cc905f56546961eadec97fe0efeab5924d66c2878ec0c8c7ab3883c",
             "type": "audio/wav",
@@ -6840,7 +6840,7 @@
           },
           {
             "id": "ja-lex-7a1159e6097d-sentence",
-            "offset": 3060082,
+            "offset": 2871666,
             "bytes": 219864,
             "sha256": "06611645f31be2cf67ffb160ad7cd74f676339c9ba0c7152d52b3a70c983da64",
             "type": "audio/wav",
@@ -6848,7 +6848,7 @@
           },
           {
             "id": "ja-lex-b12e914c1f82-word",
-            "offset": 3279946,
+            "offset": 3091530,
             "bytes": 25986,
             "sha256": "24d983c6879bbcb5b35668455639815976a8ca4f12482ab4adfd980a13bc34e9",
             "type": "audio/wav",
@@ -6856,7 +6856,7 @@
           },
           {
             "id": "ja-lex-b12e914c1f82-sentence",
-            "offset": 3305932,
+            "offset": 3117516,
             "bytes": 249900,
             "sha256": "b03d7bee75b178e05962eadd9c31500d9377f1115ee59476ffc016f5466b9e75",
             "type": "audio/wav",
@@ -6864,7 +6864,7 @@
           },
           {
             "id": "ja-lex-e8643de5960e-word",
-            "offset": 3555832,
+            "offset": 3367416,
             "bytes": 24620,
             "sha256": "7072964ccb6f2e2da2f86917a59634a9a0ce9d438e7f56c5fc6fa59764b074a8",
             "type": "audio/wav",
@@ -6872,7 +6872,7 @@
           },
           {
             "id": "ja-lex-e8643de5960e-sentence",
-            "offset": 3580452,
+            "offset": 3392036,
             "bytes": 124290,
             "sha256": "0f67bfa9fecc9aab266ac1d24f92f13fe1f18ad615178247bc9bae48baa5c3fc",
             "type": "audio/wav",
@@ -6880,7 +6880,7 @@
           },
           {
             "id": "ja-lex-b36f8b3680eb-word",
-            "offset": 3704742,
+            "offset": 3516326,
             "bytes": 23256,
             "sha256": "c568358a089514236f0d8b3bfb4f72d2a8b90109c1192d8f5a0cd75a672b7783",
             "type": "audio/wav",
@@ -6888,7 +6888,7 @@
           },
           {
             "id": "ja-lex-b36f8b3680eb-sentence",
-            "offset": 3727998,
+            "offset": 3539582,
             "bytes": 113368,
             "sha256": "b842698a8ce67fe358b6e672d414500e5395922b28d5e141e2073af3dcb83938",
             "type": "audio/wav",
@@ -6896,7 +6896,7 @@
           },
           {
             "id": "ja-lex-498fc9621097-word",
-            "offset": 3841366,
+            "offset": 3652950,
             "bytes": 30082,
             "sha256": "c20fe5d87c73fc1b274c05225c6364045880330b8f77a79873539c5486ff8406",
             "type": "audio/wav",
@@ -6904,7 +6904,7 @@
           },
           {
             "id": "ja-lex-498fc9621097-sentence",
-            "offset": 3871448,
+            "offset": 3683032,
             "bytes": 107906,
             "sha256": "e4735f6eb72491a188473c40b038114eafba660643ee23969cec5ddac7336687",
             "type": "audio/wav",
@@ -6912,7 +6912,7 @@
           },
           {
             "id": "ja-lex-cfbeaa72b649-word",
-            "offset": 3979354,
+            "offset": 3790938,
             "bytes": 30082,
             "sha256": "d218bec328b775cda67baab0d0dd61e483b3c9665fab74530909f0ace78af1b9",
             "type": "audio/wav",
@@ -6920,7 +6920,7 @@
           },
           {
             "id": "ja-lex-cfbeaa72b649-sentence",
-            "offset": 4009436,
+            "offset": 3821020,
             "bytes": 107906,
             "sha256": "5bf257b131f7adda7b99fbfb3000355fcb1348ceda6cecd87852ed7ac19de87f",
             "type": "audio/wav",
@@ -6928,7 +6928,7 @@
           },
           {
             "id": "ja-lex-6ac7913ed4f0-word",
-            "offset": 4117342,
+            "offset": 3928926,
             "bytes": 31448,
             "sha256": "38484dc91db8a0a61e6b8350bae5415c0f2c51a0df0812ff9068f63f2c197439",
             "type": "audio/wav",
@@ -6936,7 +6936,7 @@
           },
           {
             "id": "ja-lex-6ac7913ed4f0-sentence",
-            "offset": 4148790,
+            "offset": 3960374,
             "bytes": 58754,
             "sha256": "a2c1e025cee0976e863ac6c82ba3ba27db8fbe9e40d71296c0831ab31847ac70",
             "type": "audio/wav",
@@ -6944,7 +6944,7 @@
           },
           {
             "id": "ja-lex-cefca9281425-word",
-            "offset": 4207544,
+            "offset": 4019128,
             "bytes": 28716,
             "sha256": "d0ceb6f6c01837e95300d83283078d7a1d9a09f9a5a456b79b953a69d6a80590",
             "type": "audio/wav",
@@ -6952,7 +6952,7 @@
           },
           {
             "id": "ja-lex-cefca9281425-sentence",
-            "offset": 4236260,
+            "offset": 4047844,
             "bytes": 105176,
             "sha256": "4c9446a9d8bb8b975d7ded54758fbcf5e3a703be568810dc610cd8aae116018c",
             "type": "audio/wav",
@@ -6960,7 +6960,7 @@
           },
           {
             "id": "ja-lex-2a438695d5f5-word",
-            "offset": 4341436,
+            "offset": 4153020,
             "bytes": 31448,
             "sha256": "71dc8a144cc97eb83984ad6c15b1391c8a53d6d374f3a12835c44f8bfe42e982",
             "type": "audio/wav",
@@ -6968,7 +6968,7 @@
           },
           {
             "id": "ja-lex-2a438695d5f5-sentence",
-            "offset": 4372884,
+            "offset": 4184468,
             "bytes": 72408,
             "sha256": "118997a8591a69edf18375bf25522f8a5f6893ef8679219f3c29662d31e53758",
             "type": "audio/wav",
@@ -6976,7 +6976,7 @@
           },
           {
             "id": "ja-lex-c6b4dc8de3ac-word",
-            "offset": 4445292,
+            "offset": 4256876,
             "bytes": 25986,
             "sha256": "7e8e570209809230dbbb6472b602d68602dc890bcb4a51c42032181304771b5c",
             "type": "audio/wav",
@@ -6984,7 +6984,7 @@
           },
           {
             "id": "ja-lex-c6b4dc8de3ac-sentence",
-            "offset": 4471278,
+            "offset": 4282862,
             "bytes": 38274,
             "sha256": "b5350242321684dd42207bd14b7f49fc4f6648e9dfc3980bcbffcc46c0554a77",
             "type": "audio/wav",
@@ -6992,7 +6992,7 @@
           },
           {
             "id": "ja-lex-bd299ba674ff-word",
-            "offset": 4509552,
+            "offset": 4321136,
             "bytes": 20524,
             "sha256": "144ff6b76788ca81bbbef50fcf4802249f1f7a90279b1e8f61d82a254a29ce77",
             "type": "audio/wav",
@@ -7000,7 +7000,7 @@
           },
           {
             "id": "ja-lex-bd299ba674ff-sentence",
-            "offset": 4530076,
+            "offset": 4341660,
             "bytes": 110636,
             "sha256": "5bb6473ac0fb0de859cdc47d5a1cc3e61596a2f05760356efcc4b5d813ec2e28",
             "type": "audio/wav",
@@ -7008,7 +7008,7 @@
           },
           {
             "id": "ja-lex-9937d004acc6-word",
-            "offset": 4640712,
+            "offset": 4452296,
             "bytes": 36908,
             "sha256": "47ca132adbcde61ce9c72e3155ddb45eb489b604bef0a5532ee1fe6adfe4cceb",
             "type": "audio/wav",
@@ -7016,7 +7016,7 @@
           },
           {
             "id": "ja-lex-9937d004acc6-sentence",
-            "offset": 4677620,
+            "offset": 4489204,
             "bytes": 140674,
             "sha256": "5d1f1b7fb268890016fffc81361760582afc513a73a7eac2c8b4de3edbfe591f",
             "type": "audio/wav",
@@ -7024,7 +7024,7 @@
           },
           {
             "id": "ja-lex-afb63a620bdc-word",
-            "offset": 4818294,
+            "offset": 4629878,
             "bytes": 32812,
             "sha256": "34387a706c5c5ed64ec75996f0904e33ca260eb3626dddb0d1dbfa3e8f8c9fda",
             "type": "audio/wav",
@@ -7032,7 +7032,7 @@
           },
           {
             "id": "ja-lex-afb63a620bdc-sentence",
-            "offset": 4851106,
+            "offset": 4662690,
             "bytes": 215768,
             "sha256": "91419d7bc047bef483bd53f04f9a9a1fa27e8cffab4619b3ab513a730f686542",
             "type": "audio/wav",
@@ -7040,7 +7040,7 @@
           },
           {
             "id": "ja-lex-8643e2cd1bbf-word",
-            "offset": 5066874,
+            "offset": 4878458,
             "bytes": 21890,
             "sha256": "70e267b68e76027916163bd14a1554d4f53edabffaf148516991188aabcd996f",
             "type": "audio/wav",
@@ -7048,7 +7048,7 @@
           },
           {
             "id": "ja-lex-8643e2cd1bbf-sentence",
-            "offset": 5088764,
+            "offset": 4900348,
             "bytes": 112002,
             "sha256": "b4aeb11619f4548ba67f2d0ced38761291d0aa789b43d786fdcdebc29b781c7a",
             "type": "audio/wav",
@@ -7056,7 +7056,7 @@
           },
           {
             "id": "ja-lex-6ad3a876dda6-word",
-            "offset": 5200766,
+            "offset": 5012350,
             "bytes": 30082,
             "sha256": "4ecff5950f664c634ae9330a3b17e60a3ba923c371ae70983a72392a8c722069",
             "type": "audio/wav",
@@ -7064,7 +7064,7 @@
           },
           {
             "id": "ja-lex-6ad3a876dda6-sentence",
-            "offset": 5230848,
+            "offset": 5042432,
             "bytes": 65580,
             "sha256": "972ab8cb812e70b3d8502b8612dc27eb371ee55f93862da85e01b37dc6c22a46",
             "type": "audio/wav",
@@ -7072,7 +7072,7 @@
           },
           {
             "id": "ja-lex-ac51997ce7ab-word",
-            "offset": 5296428,
+            "offset": 5108012,
             "bytes": 27352,
             "sha256": "c672be57744720365fc6d500ec1153b60682d9a091e56e560b6b0369640cd8c1",
             "type": "audio/wav",
@@ -7080,7 +7080,7 @@
           },
           {
             "id": "ja-lex-ac51997ce7ab-sentence",
-            "offset": 5323780,
+            "offset": 5135364,
             "bytes": 98348,
             "sha256": "b3d148c2c8864ffc381bc6b120de1dc780450049d4274396559cd1853a3e31b5",
             "type": "audio/wav",
@@ -7088,7 +7088,7 @@
           },
           {
             "id": "ja-lex-3f995fd2410c-word",
-            "offset": 5422128,
+            "offset": 5233712,
             "bytes": 28716,
             "sha256": "90aa1529f274c24135f66b99d64820cdd146408f0e11df90b4e261e4f6394584",
             "type": "audio/wav",
@@ -7096,7 +7096,7 @@
           },
           {
             "id": "ja-lex-3f995fd2410c-sentence",
-            "offset": 5450844,
+            "offset": 5262428,
             "bytes": 68312,
             "sha256": "2ff058c979b1a9d11dc09d06cd48dd040539a56809bd80fef10b17f6cee6cf43",
             "type": "audio/wav",
@@ -7104,7 +7104,7 @@
           },
           {
             "id": "ja-lex-46fbcdee1f61-word",
-            "offset": 5519156,
+            "offset": 5330740,
             "bytes": 27352,
             "sha256": "2e841e9be687747207c4b2cedb07b7edcf9dc58cc2087d49a2b2554941a248b9",
             "type": "audio/wav",
@@ -7112,7 +7112,7 @@
           },
           {
             "id": "ja-lex-46fbcdee1f61-sentence",
-            "offset": 5546508,
+            "offset": 5358092,
             "bytes": 72408,
             "sha256": "a8233ff463b38ad6e0311a93f8d61cfa3e22abe863c5cdfd5d775570065dff8d",
             "type": "audio/wav",
@@ -7120,7 +7120,7 @@
           },
           {
             "id": "ja-lex-72a974c5fcfc-word",
-            "offset": 5618916,
+            "offset": 5430500,
             "bytes": 20524,
             "sha256": "7fbb0129afbc675f2905c19da755bd864ac99a91c021ac7ad82e6f00a9391ece",
             "type": "audio/wav",
@@ -7128,7 +7128,7 @@
           },
           {
             "id": "ja-lex-72a974c5fcfc-sentence",
-            "offset": 5639440,
+            "offset": 5451024,
             "bytes": 116098,
             "sha256": "29846229de9ee05221a74072efaf376da4ecbf936fd579cf32641f8b99ad912f",
             "type": "audio/wav",
@@ -7136,7 +7136,7 @@
           },
           {
             "id": "ja-lex-2a3a30439b20-word",
-            "offset": 5755538,
+            "offset": 5567122,
             "bytes": 30082,
             "sha256": "d91e8382837b4e28f7829b49480e75fa41f529b2778c99a18fc43ddc12a07eeb",
             "type": "audio/wav",
@@ -7144,7 +7144,7 @@
           },
           {
             "id": "ja-lex-2a3a30439b20-sentence",
-            "offset": 5785620,
+            "offset": 5597204,
             "bytes": 214402,
             "sha256": "bd39101e2a1728969452a373893aba73aa4c99339cd57d264bc352a6c0dced75",
             "type": "audio/wav",
@@ -7152,7 +7152,7 @@
           },
           {
             "id": "ja-lex-e7a8858dec7c-word",
-            "offset": 6000022,
+            "offset": 5811606,
             "bytes": 39640,
             "sha256": "224a262801a57475163b12dea2dd93e617134cf12ba3d225c55fd3f7e7f8b9fc",
             "type": "audio/wav",
@@ -7160,7 +7160,7 @@
           },
           {
             "id": "ja-lex-e7a8858dec7c-sentence",
-            "offset": 6039662,
+            "offset": 5851246,
             "bytes": 120194,
             "sha256": "789cf3ca76aa13dba05aeb1037467c8f685ef549501191501ae179ee9cfc6948",
             "type": "audio/wav",
@@ -7359,19 +7359,19 @@
           "clip": {
             "id": "ja-lex-15d208d1b4c9-sentence",
             "language": "ja",
-            "text": "そういったものは、実生活の問題解決に焦点を当てた別の分野になっています。",
-            "reading": "souitta mono wa , jisseikatsu no mondai kaiketsu ni shouten o ate ta betsu no bunya ni natte i masu .",
-            "meaning": "Such things have become separate disciplines, which focus on providing solutions to real life problems.",
+            "text": "ドイツでの生活はどう？",
+            "reading": "doitsu de no seikatsu wa dou ?",
+            "meaning": "How is life in Germany?",
             "category": "sentences",
-            "author": "Google FLEURS contributors; Conneau et al. (2022)",
-            "source": "https://huggingface.co/datasets/google/fleurs",
-            "license": "CC BY 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-            "textAuthor": "Google FLEURS contributors; Conneau et al. (2022)",
-            "textLicense": "CC BY 4.0",
-            "textLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-            "duration": 8.34,
-            "revision": "66392bcffae12c5a4a749bb58cdd1d29e830d9c2447e64d2aa767e91f56daecf",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/3244928",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "tommy_san",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 2.45,
+            "revision": "a9cc851ddca88a5fbb458cc33f1226a5447c4f828cd61a8427ce2971ff236ddf",
             "difficulty": "Intermediate",
             "note": "Generated reading aid; contextual pronunciation may vary."
           },
@@ -7403,7 +7403,7 @@
             "id": "ja-lex-ab2b1fa8a68b-sentence",
             "language": "ja",
             "text": "8月にエイムズの模擬投票で勝利したバックマン議員は、選挙戦を終了することに決めた。",
-            "reading": "8 tsuki ni eimuzu no mogi touhyou de shouri shi ta bakku man giin wa , senkyo sen o shuuryou suru koto ni kime ta .",
+            "reading": "hachigatsu ni eimuzu no mogi touhyou de shouri shi ta bakku man giin wa , senkyo sen o shuuryou suru koto ni kime ta .",
             "meaning": "Bachmann, who won the Ames Straw Poll in August, decided to end her campaign.",
             "category": "sentences",
             "author": "Google FLEURS contributors; Conneau et al. (2022)",
@@ -16404,7 +16404,7 @@
             "id": "ja-lex-c43b493ce382-sentence",
             "language": "ja",
             "text": "この発見は、2月初旬までに数人が異なるハードウェアとソフトウェアを使用して検証し、火曜日に発表されました。",
-            "reading": "kono hakken wa , 2 tsuki shojun made ni suu nin ga kotonaru haadouea to sofutouea o shiyou shi te kenshou shi , kayoubi ni happyou sa re mashi ta .",
+            "reading": "kono hakken wa , nigatsu shojun made ni suu nin ga kotonaru haadouea to sofutouea o shiyou shi te kenshou shi , kayoubi ni happyou sa re mashi ta .",
             "meaning": "Several people verified the discovery using different hardware and software by the beginning of February and it was announced on Tuesday.",
             "category": "sentences",
             "author": "Google FLEURS contributors; Conneau et al. (2022)",

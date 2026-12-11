@@ -1,6 +1,7 @@
 import catalogue from "./optional-pack-catalogue.json" with { type: "json" };
 import type { Word, WordSet, Expression } from "./curriculum.ts";
 import type { Clip } from "./storage.ts";
+import { correctJapaneseReading } from "./japaneseReadings.ts";
 
 export type PackFile = {
   id: string;
@@ -93,6 +94,10 @@ export function activatePack(pack: OptionalPack, audio: Map<string, Blob>) {
       wordAudio[entry.word.id] = { ...entry.wordAudio, url: wordUrl };
       clips.push({
         ...entry.clip,
+        reading:
+          pack.language === "ja"
+            ? correctJapaneseReading(entry.clip.text, entry.clip.reading)
+            : entry.clip.reading,
         packId: pack.id,
         revision: pack.files.find((file) => file.id === entry.clip.id)!.sha256,
         url: sentenceUrl,

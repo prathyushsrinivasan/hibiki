@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { format } from "prettier";
 import { words as bundledWords } from "../src/curriculum.ts";
+import { correctJapaneseReading } from "../src/japaneseReadings.ts";
 
 // HBPK0001 + uint32 little-endian JSON length + JSON + concatenated AAC files.
 // Bounded single-pack containers avoid ZIP extraction and path traversal on phones.
@@ -73,7 +74,7 @@ for (const item of source.packs) {
         id: `${entry.id}-sentence`,
         language: pack.language,
         text: entry.example.text,
-        reading: entry.example.reading,
+        reading: pack.language === "ja" ? correctJapaneseReading(entry.example.text, entry.example.reading) : entry.example.reading,
         meaning: entry.example.meaning,
         category: "sentences",
         author: entry.example.audio.author,
@@ -104,7 +105,7 @@ for (const item of source.packs) {
       },
     });
   }
-  const version = release.version;
+  const version = release.packVersions?.[pack.id] ?? release.version;
   const header = Buffer.from(
     JSON.stringify({ schemaVersion: 1, id: pack.id, version, files }),
   );

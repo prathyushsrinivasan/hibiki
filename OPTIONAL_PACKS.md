@@ -1,5 +1,21 @@
 # Optional vocabulary packs
 
+December 10 reading correction: the app fixes the generated numeric-month aid
+in 決める (8月 → hachigatsu) and 検証する (2月 → nigatsu), including metadata
+retained by older installations. Verified archive bytes, hashes, versions, and
+audio remain unchanged; no pack reinstallation is needed. The builder applies
+the same correction to new catalogues. The preparation helper now preserves
+numeric calendar months as whole readings, including irregular April/July/September.
+Other generated number/counter readings still need contextual listening review.
+
+The `packs-v1.1.1` snapshot also contains Japanese Intermediate 1 version 1.1.1.
+Its 生活 card now uses the complete 2.45-second human recording
+ドイツでの生活はどう？, replacing the reported noisy FLEURS example. In Words,
+choose **Update Intermediate 1** to receive it. Other packs remain version 1.1.0.
+An existing installation keeps playing until the verified update commits; reviews
+and personal recordings retain their word identities. Previous sentence provenance
+and validation remain in `content/level-packs/feedback-corrections.json`.
+
 Words → Optional vocabulary packs offers Beginner 1/2, Intermediate 1/2, and
 Advanced 1/2 for Japanese and Mandarin. Each of the twelve packs contains 40
 entries and 80 separate human recordings: 480 entries and 960 recordings in total.
@@ -55,7 +71,7 @@ packs change. Browser/app data clearing still removes local data.
 
 Public content repository: `prathyushsrinivasan/hibiki-content`. App source stays
 private. Versioned archives and full per-recording source JSON are published
-separately. The updated app catalogue uses the `packs-v1.1.0` Git tag on `raw.githubusercontent.com` for
+separately. The updated app catalogue uses the `packs-v1.1.1` Git tag on `raw.githubusercontent.com` for
 anonymous CORS-enabled downloads; matching GitHub Release assets provide manual
 downloads. No personal token is embedded in the application.
 
@@ -92,7 +108,12 @@ npm run test:all-browsers
 produces twelve AAC and twelve compatible WAV archives plus
 catalogue/source JSON under `artifacts/optional-packs/`, and regenerates
 `src/optional-pack-catalogue.json`. It does not download audio or publish anything.
-Only the selected edition downloads. Exact sizes are recorded in the generated
+Only the selected edition downloads. `release.json` can pin a patch version for
+an individual pack; unchanged packs retain their existing archive bytes. Use
+`python scripts/prepare-pack-compatibility.py --pack ja-intermediate-1` to rebuild
+only that pack's WAV edition after a source correction. JSON exports use the
+CRLF representation pinned by `.gitattributes`, so inventory hashes agree across
+Windows and CI. Exact sizes are recorded in the generated
 catalogue and shown before download. These files
 are excluded from the production app shell and APK. To regenerate WAV editions
 after changing AAC sources, run `python scripts/prepare-pack-compatibility.py`

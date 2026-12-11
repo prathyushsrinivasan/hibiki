@@ -13,6 +13,48 @@ async function startCard(page: Page, language = "Japanese") {
   await expect(page.locator(".word-study-card")).toBeVisible();
 }
 
+test("scroll and cancelled touch gestures on the graph never start playback", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    HTMLMediaElement.prototype.play = async function () {};
+  });
+  await startCard(page);
+  await page.locator(".sentence-section > summary").click();
+  const graph = page.locator(".native-pitch-contour svg");
+  await expect(graph).toBeVisible();
+  await graph.scrollIntoViewIfNeeded();
+  const box = (await graph.boundingBox())!;
+  const pointer = {
+    pointerId: 1,
+    pointerType: "touch",
+    button: 0,
+    clientX: box.x + box.width / 2,
+    clientY: box.y + 30,
+  };
+  await graph.dispatchEvent("pointerdown", pointer);
+  await expect(
+    page.getByRole("button", { name: "Play section", exact: true }),
+  ).toBeVisible();
+  await graph.dispatchEvent("pointermove", {
+    ...pointer,
+    clientY: pointer.clientY + 50,
+  });
+  await graph.dispatchEvent("pointerup", {
+    ...pointer,
+    clientY: pointer.clientY + 50,
+  });
+  await expect(
+    page.getByRole("button", { name: "Play section", exact: true }),
+  ).toBeVisible();
+  await graph.dispatchEvent("pointerdown", pointer);
+  await graph.dispatchEvent("pointercancel", pointer);
+  await graph.dispatchEvent("pointerup", pointer);
+  await expect(
+    page.getByRole("button", { name: "Play section", exact: true }),
+  ).toBeVisible();
+});
+
 for (const [language, file] of [
   ["Japanese", "public/audio/ja-context-greeting.wav"],
   ["Mandarin", "public/audio/zh-context-well-thanks.wav"],
@@ -41,6 +83,7 @@ for (const [language, file] of [
     await expect(result.locator(".score-comment")).not.toBeEmpty();
     const comment = await result.locator(".score-comment").innerText();
     await result.getByText("See the pitch comparison", { exact: true }).click();
+    await expect(result.locator(".pitch-gap-note")).toBeHidden();
     await result.getByText("How scoring works", { exact: true }).click();
     await expect(result).toContainText(
       "too little shared pitch produces no score",
@@ -84,6 +127,10 @@ test("report and Help stay together when phone headers wrap", async ({
   await startCard(page);
   for (const width of [320, 390, 760, 1440]) {
     await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
+    );
     const flag = await page
       .getByRole("button", { name: "Report an issue", exact: true })
       .boundingBox();
@@ -231,11 +278,13 @@ test("the pitch graph seeks, drags both section bars, clamps keyboard edits, and
     seekBox.y + seekBox.height * 0.5,
   );
   await page.mouse.down();
+  const beforeSeek = await time();
   await page.mouse.move(
     seekBox.x + seekBox.width * 0.6,
     seekBox.y + seekBox.height * 0.5,
     { steps: 4 },
   );
+  expect(await time()).toBe(beforeSeek);
   await page.mouse.up();
   await expect.poll(time).toBeCloseTo(duration * ((0.6 * 650 - 100) / 510), 1);
 });
@@ -306,6 +355,9 @@ for (const language of ["Japanese", "Mandarin"]) {
     await expect(page.locator(".card-prosody")).toBeVisible();
     expect(Math.abs((await top()) - before)).toBeLessThan(2);
     await expect(sentence).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".card-prosody .pitch-plot")).toBeInViewport({
+      ratio: 1,
+    });
     const explanation = page.locator(".pitch-explanation");
     await expect(explanation).not.toHaveAttribute("open", "");
     await expect(explanation.locator("p")).toBeHidden();

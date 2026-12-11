@@ -42,9 +42,10 @@ async function compareAndReveal(
   await expect(chart.locator('path[stroke="#b85d37"]')).not.toHaveAttribute(
     "stroke-dasharray",
   );
-  await expect(chart.locator(".pitch-gap-note")).toContainText(
-    "Gaps mark pauses",
-  );
+  const note = page.locator(".card-comparison .pitch-gap-note");
+  await expect(note).toBeHidden();
+  await page.getByText("How scoring works", { exact: true }).click();
+  await expect(note).toContainText("Gaps mark pauses");
   await page.getByRole("button", { name: "Show meaning", exact: true }).click();
   await expect(page.locator(".card-back")).toBeVisible();
 }

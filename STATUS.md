@@ -1,5 +1,43 @@
 # Done and remaining
 
+December 11 follow-up for learner reports #14–#20: Android 1.2.5 (versionCode 9)
+adds safe-area spacing to the setup report flag, equal practice-preference
+controls, and phone dialogs that fill the visible viewport when the keyboard
+opens. Sentence playback scrolls the graph and already revealed sentence into
+view. Graph dragging previews position and seeks once on release; vertical and
+cancelled gestures leave playback position alone. The comparison's explanatory
+note is collapsed under How scoring works.
+
+Calendar-month readings are corrected in 決める (hachigatsu) and 検証する
+(nigatsu), including metadata from older installations. Preparation also keeps
+numeric calendar readings intact. Japanese Intermediate 1 version 1.1.1 replaces
+the reported noisy 生活 sentence with the complete 2.45-second human recording
+ドイツでの生活はどう？ by yomi. The lexical ID and isolated recording stay the
+same. Quiet-frame energy is substantially lower, and the new recording compares
+with itself at 100%; these checks do not certify native intelligibility. Choose
+Update Intermediate 1 in Words to receive it. The immutable content snapshot is
+[packs-v1.1.1](https://github.com/prathyushsrinivasan/hibiki-content/releases/tag/packs-v1.1.1);
+both new audio editions download with their expected sizes and hashes. All 960
+prepared recordings pass strict inventory validation. Eleven preparation tests
+and two new month-generation tests pass. Native listening and physical-device
+acceptance remain pending.
+
+Report #21 remains open for the requested current Japanese slang collection with
+newly sourced audio. The sourced four-term brief is
+`content/themed-packs/ja-gen-z-plan.json`. Appropriate redistributable native
+expression/example recordings have not been located; the draft is excluded from
+the shipped curriculum, audio downloads, and APK.
+
+Validation covers 139 distinct browser/mobile/offline cases across the full run
+and focused reruns. The full run passed 135/139; the new content regression first
+used the wrong resume control for the persisted Words page, then imported before
+the reference analysis was ready. It now navigates to Learn and waits for Repeat
+sentence to become enabled. That regression passes in all three projects,
+including offline comparison, corrected readings, and saving the original review
+ID. The header-layout regression now waits a frame after viewport resizing; it
+passes in all three projects. Physical phones and native microphones remain
+unverified.
+
 December 10 learner interface follow-up addresses reports
 [#7](https://github.com/prathyushsrinivasan/hibiki/issues/7),
 [#8](https://github.com/prathyushsrinivasan/hibiki/issues/8),

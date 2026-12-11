@@ -1,5 +1,19 @@
 # Six vocabulary levels
 
+December 10 correction for learner report #19: Japanese Intermediate 1 archive
+version 1.1.1 replaces the noisy 生活 example with ドイツでの生活はどう？ by yomi
+(CC BY-NC 4.0 audio; tommy_san text under CC BY 2.0 FR; Hibiki translation).
+The lexical ID and separate isolated-word recording are retained. Other archives
+remain 1.1.0 under the immutable `packs-v1.1.1` snapshot. The original FLEURS
+provenance, hashes, and the replacement's validation are retained in
+`feedback-corrections.json`. Quiet-frame energy is substantially lower; this
+signal check does not certify intelligibility or physical-phone playback.
+
+The application also corrects calendar-month reading aids in 決める and 検証する,
+including older installed metadata. Source reading aids remain available for
+audit; the app catalogue builder applies the correction and future sentence
+preparation keeps numeric month readings intact. See ../../OPTIONAL_PACKS.md.
+
 Updated November 26, 2026. All twelve packs are integrated as **optional downloads**
 in Words. The application ships their catalogue and learning identities; the 960
 recordings download only when a user chooses a pack. Installed packs work offline.

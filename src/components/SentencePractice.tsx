@@ -322,10 +322,17 @@ export default function SentencePractice(p: Props) {
               absolute={false}
               cursor={0}
               normalized
+              explain={false}
             />
           </details>
           <details>
             <summary>How scoring works</summary>
+            <p className="pitch-gap-note">
+              Gaps mark pauses, unvoiced sounds, or uncertain pitch. Each voice
+              is centered on its own median pitch; st means semitones. Positions
+              show progress through each phrase, before the small timing shifts
+              used for scoring.
+            </p>
             <p>
               This estimates delivery similarity. It does not check which words
               you said. Pitch shape compares rises and falls around each voice’s

@@ -197,6 +197,7 @@
   pointer-events: auto;
 }
 .pitch-chart .pitch-seek {
+  touch-action: pan-y;
   display: block;
   width: 78.46%;
   margin: 0 6.15% 8px 15.38%;
