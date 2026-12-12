@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#201e4a"/>
+      <stop offset=".37" stop-color="#514b92"/>
+      <stop offset=".64" stop-color="#c77ba0"/>
+      <stop offset=".82" stop-color="#ffac72"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#78639b"/>
+      <stop offset=".5" stop-color="#4b407b"/>
+      <stop offset="1" stop-color="#201e4a"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffb05e" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ff955b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="paper" cy=".39" r=".63">
+      <stop stop-color="#ffe497"/>
+      <stop offset=".49" stop-color="#ff9854"/>
+      <stop offset="1" stop-color="#e7354b"/>
+    </radialGradient>
+    <g id="lantern">
+      <circle r="90" fill="url(#light)"/>
+      <path d="M0 -68V-27" stroke="#221d45" stroke-width="4"/>
+      <rect x="-15" y="-43" width="30" height="86" rx="5" fill="#382044"/>
+      <rect x="-29" y="-36" width="58" height="72" rx="25" fill="url(#paper)"/>
+      <path d="M-22 -25Q0 -21 22 -25M-27 -15Q0 -10 27 -15M-28 -4Q0 1 28 -4M-28 7Q0 12 28 7M-27 18Q0 23 27 18M-21 28Q0 32 21 28" fill="none" stroke="#bf3246" stroke-width="2" opacity=".45"/>
+      <rect x="-18" y="-20" width="6" height="18" rx="3" fill="#fff7cd" opacity=".55"/>
+      <path d="M0 43V54" stroke="#ffce68" stroke-width="3"/>
+      <path d="M0 49L-5 69H5Z" fill="#ff7654"/>
+    </g>
+    <g id="swag">
+      <path d="M-16 75Q77 136 199 0" stroke="#191938" stroke-width="4" fill="none"/>
+      <use xlink:href="#lantern" transform="translate(40 162) rotate(-8) scale(1.1)"/>
+      <use xlink:href="#lantern" transform="translate(116 109) rotate(9) scale(.7)"/>
+      <use xlink:href="#lantern" transform="translate(171 53) rotate(-5) scale(.46)"/>
+    </g>
+    <path id="star" d="M0 -9Q1 -1 7 0Q1 1 0 9Q-1 1 -7 0Q-1 -1 0 -9" fill="#ffe394"/>
+    <g id="stall">
+      <path d="M0 96V29L56 0H145L187 45V96Z" fill="#392f64"/>
+      <path d="M0 41H175V73H0Z" fill="#ffab75"/>
+      <path d="M6 40V75M68 40V75M132 40V75" stroke="#392f64" stroke-width="7"/>
+      <path d="M0 41H178V51H0Z" fill="#a54567"/>
+      <circle cx="32" cy="52" r="9" fill="#ffe18f"/>
+      <circle cx="100" cy="52" r="9" fill="#ffe18f"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H600V800H0Z"/>
+  <use xlink:href="#swag"/>
+  <use xlink:href="#swag" transform="translate(600 0) scale(-1 1)"/>
+  <g fill="#fff5c7">
+    <circle cx="157" cy="185" r="2"/><circle cx="257" cy="131" r="2"/>
+    <circle cx="381" cy="27" r="2.5"/><circle cx="210" cy="91" r="2"/>
+    <circle cx="420" cy="118" r="2"/><circle cx="501" cy="228" r="3"/>
+    <circle cx="525" cy="364" r="2"/><circle cx="29" cy="421" r="3"/>
+    <circle cx="88" cy="317" r="2"/><circle cx="50" cy="277" r="3"/>
+    <circle cx="570" cy="303" r="2"/><circle cx="566" cy="399" r="4"/>
+    <circle cx="78" cy="470" r="2"/><circle cx="462" cy="165" r="2"/>
+  </g>
+  <use xlink:href="#star" x="68" y="353"/>
+  <use xlink:href="#star" x="404" y="76"/>
+  <use xlink:href="#star" x="550" y="258"/>
+  <use xlink:href="#star" x="549" y="447"/>
+  <use xlink:href="#star" x="219" y="135"/>
+  <g fill="#fcc4b7" opacity=".26">
+    <rect x="-31" y="433" width="87" height="8" rx="4"/>
+    <rect x="-25" y="448" width="121" height="11" rx="5.5"/>
+    <rect x="478" y="398" width="144" height="10" rx="5"/>
+    <rect x="511" y="416" width="95" height="6" rx="3"/>
+  </g>
+  <path fill="#57437c" d="M0 567Q42 487 105 528Q175 481 252 552Q390 461 499 534Q549 486 600 490V627H0Z"/>
+  <g opacity=".77">
+    <use xlink:href="#stall" transform="translate(-54 511) scale(1.2)"/>
+    <use xlink:href="#stall" transform="translate(672 512) scale(-1.2 1.2)"/>
+  </g>
+  <path fill="url(#floor)" d="M0 611Q300 600 600 611V800H0Z"/>
+  <ellipse cx="300" cy="650" rx="302" ry="60" fill="url(#light)"/>
+  <g fill="#fbcba6" opacity=".32">
+    <ellipse cx="105" cy="663" rx="20" ry="2"/><ellipse cx="499" cy="646" rx="15" ry="1.8"/>
+    <ellipse cx="464" cy="673" rx="28" ry="2"/><ellipse cx="144" cy="636" rx="19" ry="1.5"/>
+  </g>
+</svg>

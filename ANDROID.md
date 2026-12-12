@@ -1,5 +1,11 @@
 # Hibiki for Android
 
+Version 1.2.6 (versionCode 10) adds **Meet Suzu** on the Japanese Learn home.
+The APK includes the Rive character and matching Canvas Lite WebAssembly
+runtime for offline use. The preview opens in a dialog and closes with Back.
+Package ID, signing identity and stored data are unchanged. Physical-device
+acceptance remains pending.
+
 December 10 phone feedback: version 1.2.5 (versionCode 9) adds safe-area spacing
 for the setup flag, equal practice checkbox styling, and phone dialogs sized to
 the visible viewport as the keyboard opens. Sentence playback scrolls its graph

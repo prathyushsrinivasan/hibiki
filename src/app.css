@@ -8,6 +8,11 @@
 @import "./lesson-flow.css";
 @import "./feedback.css";
 
+.button.secondary.suzu-open {
+  padding: 5px 14px 5px 8px;
+  border-radius: 24px;
+}
+
 .onboarding-shell > .sidebar,
 .onboarding-shell > .mobile-nav,
 .onboarding-shell .topbar {

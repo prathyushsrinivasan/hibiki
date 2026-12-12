@@ -35,6 +35,7 @@ import {
   packNotificationSource,
 } from "./packStore";
 import Dialog from "./components/Dialog";
+import suzuIcon from "./suzu-icon.png";
 import OfflineStatus from "./components/OfflineStatus";
 import { usePreference } from "./preferences";
 import type { Attempt, Clip } from "./storage";
@@ -89,6 +90,7 @@ const Guide = lazy(() => import("./components/Guide"));
 const PackManager = lazy(() => import("./components/PackManager"));
 const Onboarding = lazy(() => import("./components/Onboarding"));
 const ReportIssue = lazy(() => import("./components/ReportIssue"));
+const SuzuPreview = lazy(() => import("./components/SuzuPreview"));
 
 const bundledAssets: Record<string, { hash: string; duration: number }> =
   audioManifest;
@@ -118,9 +120,6 @@ export default function App() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [learningNow, setLearningNow] = useState(Date.now);
   const [lessonAudioBusy, setLessonAudioBusy] = useState(false);
-  useEffect(() => {
-    history.replaceState(null, "", `#${view}`);
-  }, [view]);
   const [language, setLanguage] = useState<"ja" | "zh">(() => {
     try {
       return localStorage.getItem("hibiki-language") === "zh" ? "zh" : "ja";
@@ -215,8 +214,12 @@ export default function App() {
   const [issueBusy, setIssueBusy] = useState(false);
   const [reportContext, setReportContext] = useState<IssueContext | null>(null);
   const [modal, setModal] = useState<
-    "upload" | "help" | "settings" | "issue" | null
-  >(null);
+    "upload" | "help" | "settings" | "issue" | "suzu" | null
+  >(() => (location.hash === "#suzu" ? "suzu" : null));
+  const previewingSuzu = modal === "suzu";
+  useEffect(() => {
+    history.replaceState(null, "", previewingSuzu ? "#suzu" : `#${view}`);
+  }, [view, previewingSuzu]);
   const [file, setFile] = useState<File | null>(null),
     [uploadBuffer, setUploadBuffer] = useState<AudioBuffer | null>(null),
     [uploadBusy, setUploadBusy] = useState(false),
@@ -1224,6 +1227,19 @@ export default function App() {
                             : "Progress"}
                   </h1>
                 </div>
+                {view === "learn" &&
+                  language === "ja" &&
+                  !summaryId &&
+                  !(languageSession && lessonOpen) && (
+                    <button
+                      className="button secondary suzu-open"
+                      aria-haspopup="dialog"
+                      onClick={() => setModal("suzu")}
+                    >
+                      <img src={suzuIcon} width={40} height={32} alt="" /> Meet
+                      Suzu
+                    </button>
+                  )}
                 {view === "practice" && (
                   <button
                     className="button secondary"
@@ -1600,10 +1616,11 @@ export default function App() {
         </nav>
         {modal && (
           <Dialog
+            className={previewingSuzu ? "suzu-dialog" : undefined}
             returnFocus={modalOpener.current}
             busy={uploadBusy || issueBusy}
             onReport={
-              modal === "issue"
+              modal === "issue" || previewingSuzu
                 ? undefined
                 : () =>
                     openIssue({
@@ -1620,7 +1637,11 @@ export default function App() {
               setModal(null);
             }}
           >
-            {modal === "issue" && reportContext ? (
+            {previewingSuzu ? (
+              <Suspense fallback={<h2 id="modal-title">Suzu</h2>}>
+                <SuzuPreview />
+              </Suspense>
+            ) : modal === "issue" && reportContext ? (
               <ReportIssue
                 context={reportContext}
                 onBusyChange={setIssueBusy}

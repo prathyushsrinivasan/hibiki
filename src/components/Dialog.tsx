@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 export default function Dialog({
   children,
+  className = "",
   busy,
   onClose,
   returnFocus,
   onReport,
 }: {
   children: ReactNode;
+  className?: string;
   busy: boolean;
   onClose: () => void;
   returnFocus?: HTMLElement | null;
@@ -44,7 +46,7 @@ export default function Dialog({
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={`modal ${className}`.trim()}
       aria-labelledby="modal-title"
       onCancel={(event) => {
         event.preventDefault();

@@ -1,0 +1,145 @@
+dialog.modal.suzu-dialog {
+  --space: calc(
+    var(--dialog-height, 100dvh) - env(safe-area-inset-top) -
+      env(safe-area-inset-bottom)
+  );
+  width: min(540px, 100%, (var(--space) - 52px) * 0.75);
+  padding: 0;
+  border-radius: 28px;
+  background: #201e4a;
+  color: #fff9ef;
+}
+
+.suzu {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: url("./matsuri.svg") center / 100% 100% no-repeat;
+}
+
+.suzu-dialog .icon-button {
+  position: absolute;
+  top: 16px;
+  z-index: 2;
+  color: #fff9ef;
+  background: #16133299;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+}
+
+.suzu-dialog .modal-close {
+  right: 16px;
+}
+
+.suzu-dialog .suzu-play {
+  left: 16px;
+}
+
+.suzu-dialog .icon-button:hover {
+  color: white;
+  background: #161332df;
+}
+
+.suzu-dialog button:focus-visible {
+  outline-color: #ffe098;
+}
+
+.suzu-dialog h2 {
+  position: absolute;
+  top: 5%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  pointer-events: none;
+  font-size: clamp(25px, min(8.5vw, 4.7dvh), 38px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.suzu-dialog h2 span {
+  display: block;
+  color: #ffdc98;
+  font-size: 14px;
+  margin-top: 5px;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+}
+
+.suzu-stage {
+  position: absolute;
+  inset: 10% 0 0;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  touch-action: pinch-zoom;
+}
+
+.suzu-stage:focus-visible {
+  outline-offset: -6px;
+  border-radius: 24px;
+}
+
+.suzu-stage canvas {
+  flex-shrink: 0;
+  width: 100%;
+  height: 88.889%;
+  pointer-events: none;
+}
+
+.suzu-cue {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 15px;
+  height: 8%;
+}
+
+.suzu-cue svg {
+  color: #ffdb99;
+  transform: rotate(-20deg);
+}
+
+@media (max-width: 760px) {
+  dialog.modal.suzu-dialog {
+    width: 100%;
+    padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+    margin: 0;
+    border-radius: 0;
+  }
+  dialog.modal.suzu-dialog[open] {
+    display: grid;
+    place-items: center;
+    grid-template-columns: min(100%, var(--space) * 0.75);
+    justify-content: center;
+  }
+  dialog.modal.suzu-dialog .icon-button {
+    top: calc(12px + env(safe-area-inset-top));
+  }
+}
+
+@media (max-aspect-ratio: 2/3) and (max-width: 760px) {
+  .suzu-dialog h2 {
+    top: clamp(-14%, 5% - (var(--space) - 133.333vw) * 0.24, 4%);
+    font-size: clamp(30px, 10vw, 44px);
+  }
+  .suzu-cue {
+    margin-top: min(5dvh, (var(--space) - 133.333vw) * 0.15);
+  }
+}
+
+@media (max-height: 490px), (max-width: 360px) {
+  .suzu-cue {
+    font-size: 13px;
+  }
+  .suzu-dialog h2 span {
+    font-size: 11px;
+  }
+}

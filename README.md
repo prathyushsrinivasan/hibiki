@@ -7,6 +7,14 @@ device. No account, server API, or generated speech is required.
 
 ## The app
 
+**Meet Suzu** opens a Japanese festival cat preview from the Japanese Learn
+home. During a lesson, choose **Save and exit** first. On the web, open
+`/#suzu` directly to try the preview even before setup. Move a pointer or drag
+a finger to guide Suzu's gaze. Tap, click or press Enter on the character for
+a silent festival cheer. Pause freezes the animation and lets you tap between
+two still poses. Reduced motion starts paused. The preview works offline and
+has no effect on lessons or progress. See [Suzu's art and animation](art/suzu/README.md).
+
 The December 10 follow-up adds safe-area spacing to setup reporting, consistent
 practice checkboxes, and phone dialogs that follow the visible keyboard viewport.
 Sentence playback brings its graph and any revealed sentence into view. Graph

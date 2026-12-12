@@ -1,5 +1,14 @@
 # Done and remaining
 
+December 12, version 1.2.6 (Android versionCode 10) adds a standalone
+[Suzu preview](art/suzu/README.md) on Japanese Learn and at `/#suzu`.
+One original bipedal white calico has a breathing idle, pointer gaze and a
+tap-triggered festival jump. The offline shell includes the art and runtime.
+No lesson events, scoring, rewards, storage or microphone access are involved.
+Automated coverage includes reopening, offline first use after caching,
+keyboard activation, reduced motion, orientation changes and the language
+boundary. Physical Android acceptance remains pending.
+
 December 11 follow-up for learner reports #14–#20: Android 1.2.5 (versionCode 9)
 adds safe-area spacing to the setup report flag, equal practice-preference
 controls, and phone dialogs that fill the visible viewport when the keyboard
