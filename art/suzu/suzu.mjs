@@ -1,107 +1,102 @@
 import { joint, fade, path, oval, line, save } from "./scene.mjs";
-import { portrait } from "./portrait.mjs";
+import { portrait, blossom } from "./portrait.mjs";
 import { timelines, sparks } from "./motion.mjs";
 
-const milk = "#fffcf6",
-  red = "#f34042",
-  border = "#28263f";
-const blue = fade("#4182e5", "#3052b0", -45, 48);
+const milk = "#fffcf5",
+  cream = "#ffe8cf",
+  red = "#ff6352",
+  berry = "#aa4031",
+  indigo = "#3f4163",
+  blue = fade("#689ade", "#5076bd", -45, 50);
 
 function tail(body) {
   const t = joint("tail", body, 86, -79);
-  path(t, "M6 28 Q56 56 125 12 Q162 -12 159 -64 C155 -106 100 -109 98 -67 Q103 -20 48 -22 L0 -30Z", milk, 7);
-  path(t, "M68 33 Q79 3 56 -19 Q81 -19 92 -37 Q120 -28 123 9 Q98 26 68 33Z", "#ff9d39");
-  path(t, "M95 -43 Q101 -55 101 -68 C101 -102 151 -103 156 -64 Q158 -47 154 -34 Q134 -52 95 -43Z", "#504357");
-  path(t, "M12 15 Q105 42 154 -37 Q141 57 10 28Z", "#40402848");
-  line(t, "M115 -74 Q121 -86 134 -81", 5, "#887484");
+  const shape =
+    "M2 29 Q39 57 91 40 Q107 44 116 29 C146 21 170 -12 163 -40 Q172 -59 159 -71 C157 -97 125 -110 108 -95 Q87 -91 91 -68 Q81 -55 88 -45 Q77 -12 17 -31Z";
+  path(t, shape, milk);
+  path(t, "M29 30 Q117 46 158 -37 Q162 5 112 26 Q106 40 90 36 Q62 46 29 30Z", cream);
+  path(t, "M55 43 Q75 12 52 -25 Q74 -23 84 -39 Q118 -32 129 19 Q90 43 55 43Z", "#ffb068");
+  path(t, "M88 -45 Q81 -55 91 -68 Q87 -91 108 -95 C125 -110 157 -97 159 -71 Q172 -59 163 -40 Q150 -50 134 -44 Q116 -53 88 -45Z", "#594d50");
+  line(t, "M107 -73 Q108 -82 116 -83 M126 -86 Q133 -88 140 -82", 5, "#857478");
+  line(t, shape, 7);
 }
 
 function foot(body, side) {
-  const leg = joint("foot" + side, body, side * 48, -84, { scaleX: side });
-  path(leg, "M-31 -5 L32 -12 L32 36 Q53 47 49 68 Q48 85 17 85 L-9 85 Q-32 85 -32 64Z", milk, 7);
-  path(leg, "M-28 3 L28 1 L29 36 Q7 42 -28 31Z", "#e4dce3");
-  path(leg, "M-28 65 Q1 81 45 67 Q42 82 17 82 L-8 82 Q-28 81 -28 65Z", "#e4dce3");
-  line(leg, "M12 83 Q10 76 14 71 M31 81 Q31 74 34 71", 4.5, "#a58282");
+  const leg = joint("foot" + side, body, side * 49, -84, { scaleX: side });
+  const shape = "M-28 -3 L32 -6 Q38 20 33 39 Q46 43 45 53 C57 64 48 86 29 84 Q19 91 7 85 Q-12 91 -22 80 Q-38 72 -30 54 Q-36 38 -28 -3Z";
+  path(leg, shape, milk);
+  path(leg, "M-28 13 L30 13 L31 39 Q6 53 -28 44Z", cream);
+  path(leg, "M-29 65 Q3 81 45 66 Q41 84 28 81 Q19 87 7 82 C-15 87 -30 75 -29 65Z", cream);
+  line(leg, shape, 7);
+  line(leg, "M7 85 Q3 77 8 72 M29 84 Q25 77 30 71", 4, "#bb7952");
 }
 
 function happi(torso) {
-  const coat = "M-68 -118 C-103 -95 -84 -53 -96 -16 L-116 32 Q-120 42 -105 45 Q0 64 105 45 Q120 42 116 32 L96 -16 C84 -53 103 -95 68 -118Z";
-  path(torso, coat, blue, 7, border);
-  path(torso, "M-88 -72 Q-80 -40 -62 -20 L-93 -13 Q-86 -58 -88 -72 M88 -72 Q80 -40 62 -20 L93 -13 Q86 -58 88 -72Z", "#234083");
-  // Seigaiha trim and dark woven lapels.
+  const coat = "M-63 -119 C-99 -88 -81 -57 -94 -14 L-113 26 Q-122 42 -97 44 Q0 61 97 44 Q122 42 113 26 L94 -14 C81 -57 99 -88 63 -119Z";
+  path(torso, coat, blue, 7, indigo);
+  path(torso, "M-55 -106 L55 -106 L24 -25 L-24 -25Z", milk);
+  // Wide indigo lapels, flower print and a line of pale stitching.
   for (const side of [-1, 1]) {
     const half = joint("coat" + side, torso, 0, 0, { scaleX: side });
-    line(half, "M27 40 L104 34", 4.5, "#88dadd");
-    for (let i = 0; i < 2; i++) {
-      const wave = joint("wave" + side + "-" + i, half, 55 + i * 33, 30 - i * 3);
-      for (const r of [6, 12, 18]) line(wave, `M${-r} 0 Q${-r} ${-r} 0 ${-r} Q${r} ${-r} ${r} 0`, 3.5, "#bde9e7");
-    }
-    path(half, "M10 -19 L33 -18 L42 49 L13 51Z", "#222440", 3, border);
+    path(half, "M39 -109 L73 -107 L40 -27 L51 49 L19 51 L9 -22Z", indigo, 3, indigo);
+    line(half, "M37 -90 L16 -31 M22 10 L27 46", 4, "#accdf3");
+    line(half, "M62 38 L98 32", 4, "#a6d8ed");
+    blossom(half, "print" + side, 75, 18, 0.52, "#ffe9d8", "#ffb549");
+    oval(half, 95, 20, 3.5, 3.5, "#a6d8ed");
+    oval(half, 57, 28, 3, 3, "#a6d8ed");
   }
-  path(torso, "M-53 -111 L54 -111 L25 -22 L-25 -22Z", milk);
-  for (const side of [-1, 1]) {
-    const lapel = joint("lapel" + side, torso, 0, 0, { scaleX: side });
-    path(lapel, "M38 -111 L71 -106 L42 -19 L9 -19Z", "#262844", 3, border);
-    line(lapel, "M36 -97 L11 -29", 4, "#80c6ff");
-    path(lapel, "M36 -68 L44 -54 L30 -47 L24 -59Z", milk);
-    line(lapel, "M26 -40 L35 -37", 4, milk);
-  }
-  path(
-    torso,
-    "M-98 -38 Q0 -27 98 -38 Q106 -37 106 -26 L106 -5 Q106 2 95 3 Q0 13 -95 3 Q-106 2 -106 -5 L-106 -26 Q-106 -37 -98 -38Z",
-    fade("#ff5c43", "#d4213c", -29, 0),
-    6,
-  );
-  line(torso, "M-100 -24 Q0 -11 100 -24", 4, "#ffb358");
-  const bow = joint("obi", torso, -59, -15);
-  path(bow, "M-9 -5 Q-37 3 -53 34 L-32 31 L-24 44 Q-21 21 6 5Z", red, 5);
-  path(bow, "M-5 -14 Q18 -37 24 -20 L29 -3 Q29 13 1 4 Q-17 19 -27 11 L-33 -8 Q-33 -24 -5 -14Z", red, 5);
-  oval(bow, -4, -5, 11, 14, "#ff6946", 4);
-  const bell = joint("bell", torso, 0, -74);
+  path(torso, "M-94 -36 Q0 -26 94 -36 Q102 -36 102 -26 L102 -6 Q102 1 94 2 Q0 14 -94 2 Q-102 1 -102 -6 L-102 -26 Q-102 -36 -94 -36Z",
+    fade("#ff7352", "#ed4d49", -28, 1), 6, berry);
+  line(torso, "M-98 -20 Q0 -8 98 -20", 5, "#ffbd69");
+  const bow = joint("obi", torso, -46, -12);
+  path(bow, "M-9 -5 Q-39 8 -45 41 L-29 34 L-18 45 Q-18 20 6 5Z", red, 5, berry);
+  path(bow, "M-5 -10 Q18 -36 24 -20 L27 -2 Q29 14 1 4 Q-17 19 -27 11 L-32 -8 Q-34 -24 -5 -10Z", red, 5, berry);
+  oval(bow, -4, -3, 10, 13, "#ff8955", 4, berry);
+  const bell = joint("bell", torso, 0, -79);
   line(bell, "M0 4 L0 16", 9);
-  oval(bell, 0, 22, 21, 20, fade("#ffec6a", "#f78a20", 5, 35), 5);
-  path(bell, "M-18 22 L17 22 Q13 35 -5 35 Q-16 32 -18 22Z", "#ffca2f");
-  line(bell, "M-21 21 Q0 15 21 21", 5);
-  oval(bell, 0, 30, 4.5, 4.5, border);
+  oval(bell, 0, 22, 20, 20, fade("#ffe97e", "#ffae32", 5, 36), 5);
+  line(bell, "M-20 21 Q0 15 20 21", 4.5);
+  oval(bell, 0, 29, 4.5, 4.5, "#88502d");
   line(bell, "M0 33 L0 40", 4);
-  oval(bell, -8, 11, 5, 3, "#fffccc");
+  oval(bell, -7, 10, 5, 3, "#fffccc");
 }
 
 function sleeve(torso, side) {
   const arm = joint("arm" + side, torso, side * 76, -78, { scaleX: side });
   const sleeve = joint("sleeve" + side, arm);
-  path(sleeve, "M-7 7 Q-9 -26 18 -34 L81 -20 Q94 0 95 50 Q90 68 60 72 L26 78 Q7 76 6 57Z", blue, 6, border);
-  path(sleeve, "M6 30 Q11 56 39 58 L90 45 Q90 66 55 70 L27 75 Q12 74 10 57Z", "#243e8f");
-  path(sleeve, "M-3 3 Q21 25 85 4 L94 24 Q38 47 0 22Z", "#1d2441", 4, border);
-  line(sleeve, "M2 12 Q32 30 88 12", 6, milk);
-  line(sleeve, "M22 46 L24 54 M37 46 L39 54", 5, "#77aefe");
+  path(sleeve, "M-10 7 Q-10 -26 18 -34 L78 -20 Q99 7 90 48 C86 69 55 75 26 73 Q6 71 0 44Z", blue, 6, indigo);
+  path(sleeve, "M6 38 Q14 69 87 44 Q80 67 33 69 Q10 71 6 38Z", "#445c9c");
+  path(sleeve, "M-7 2 Q23 24 84 -2 L90 22 Q35 49 -3 26Z", indigo, 5, indigo);
+  line(sleeve, "M0 14 Q32 33 84 11", 5, milk);
+  line(sleeve, "M24 45 L26 51 M38 45 L40 51", 5, "#aed2f7");
 
   const paw = joint("paw" + side, arm, 47, -15);
-  path(paw, "M-30 20 Q-44 10 -39 -10 Q-35 -24 -24 -26 C-22 -42 -2 -47 7 -38 Q20 -42 28 -30 Q46 -26 43 -2 Q42 17 29 23 Q-4 32 -30 20Z", milk, 6);
-  path(paw, "M-34 9 Q-15 21 36 10 Q32 23 18 22 Q-15 29 -34 16Z", "#e4dce3");
+  const fluff = "M-38 9 Q-48 -2 -39 -15 C-42 -26 -34 -34 -24 -34 Q-15 -49 0 -42 Q14 -51 25 -36 Q40 -36 40 -20 Q51 -6 41 6 Q42 25 16 26 C-3 31 -33 26 -38 9Z";
+  path(paw, fluff, milk);
+  path(paw, "M-38 6 Q-6 24 41 4 Q39 24 15 25 Q-23 30 -38 6Z", cream);
+  line(paw, fluff, 6.5);
 
   const curl = joint("curl" + side, paw, 0, 0, { opacity: 0 });
-  line(curl, "M-11 -31 Q-15 -25 -11 -19 M10 -34 Q6 -28 10 -22", 4, "#906969");
+  line(curl, "M-23 -34 Q-24 -28 -19 -24 M0 -42 Q-3 -37 0 -31 M24 -35 Q19 -31 20 -26", 4, "#c6895b");
   const beans = joint("pads" + side, paw, 0, -5);
-  path(beans, "M-15 10 C-22 3 -10 -9 0 -10 C11 -11 24 5 16 11 Q12 15 2 12 Q-10 16 -15 10Z", "#ff9a9b");
-  for (const [x, y] of [
-    [-22, -9],
-    [-7, -21],
-    [10, -21],
-    [25, -9],
-  ])
-    oval(beans, x, y, 5, 6, "#ff9a9b");
+  path(beans, "M-17 8 C-18 1 -8 -11 0 -11 C9 -11 22 4 16 11 Q12 16 2 13 Q-14 18 -17 8Z", "#ff9686");
+  for (const [x, y] of [[-23, -9], [-8, -22], [10, -22], [25, -9]])
+    oval(beans, x, y, 5.5, 6.5, "#ff9f91");
 }
 
-const ground = joint("ground", undefined, 300, 580);
-oval(ground, 0, 0, 152, 20, "#40311f5d");
-oval(ground, 0, 0, 108, 12, "#60291b4e");
+function shoulder(torso, side) {
+  // Unfold the back of the sleeve as the paw reaches past the cheek.
+  const shoulder = joint("shoulder" + side, torso, side * 70, -72, { scaleX: side });
+  path(shoulder, "M0 -35 Q42 -42 95 -32 L94 29 Q48 38 0 26", "#5076bd", 6, indigo);
+}
+
 const body = joint("jump", undefined, 300, 580);
 tail(body);
 for (const side of [-1, 1]) foot(body, side);
 const torso = joint("torso", body, 0, -103);
 happi(torso);
+for (const side of [-1, 1]) shoulder(torso, side);
 portrait(torso);
 for (const side of [-1, 1]) sleeve(torso, side);
 sparks();
-save(timelines());
+await save(timelines());

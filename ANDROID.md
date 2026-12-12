@@ -1,5 +1,11 @@
 # Hibiki for Android
 
+Version 1.2.7 (versionCode 11) shows Suzu on the Japanese session card and
+plays one silent cheer on the summary. The character has a transparent
+artboard and uses the bundled Rive runtime offline. Android reduced motion
+starts the preview paused and shows a still cheer on the summary. Package
+ID and signing identity are unchanged. Physical-device checks remain pending.
+
 Version 1.2.6 (versionCode 10) adds **Meet Suzu** on the Japanese Learn home.
 The APK includes the Rive character and matching Canvas Lite WebAssembly
 runtime for offline use. The preview opens in a dialog and closes with Back.

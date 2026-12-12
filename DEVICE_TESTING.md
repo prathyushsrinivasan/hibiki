@@ -34,12 +34,15 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
-- In 1.2.6, open Japanese Learn → Meet Suzu in airplane mode. Check the headband,
+- In 1.2.7, open Japanese Learn → Meet Suzu in airplane mode. Check the headband,
   paws and tail throughout the jump in portrait and landscape. Drag a finger to
   guide the eyes, tap for the cheer and check the landing. Pause, switch still
   poses and resume. Try the system reduced-motion setting. Background and reopen
   the app, then press Back. Confirm the same session is available and the
-  preview is absent on Mandarin Learn.
+  preview is absent on Mandarin Learn. Finish a Japanese session and check
+  that Suzu appears without scenery, cheers once and rests. With reduced
+  motion enabled the summary should hold the raised-paw pose. Finish a
+  Mandarin session and confirm its usual check mark remains.
 
 - In version 1.2.5, open setup on a phone with a cutout/status bar and confirm
   the report flag is comfortably tappable. All three practice preferences should

@@ -36,10 +36,13 @@ import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
 import { wordExampleById } from "../wordExamples";
 import { languageName } from "../placement";
+import { SuzuCheer } from "./SuzuCheer";
+import suzuIcon from "../suzu-icon.png";
 
 type Props = {
   browse?: boolean;
   onBrowse: () => void;
+  onMeetSuzu: () => void;
   onAudio: () => void;
   state: LearningState;
   language: LearningLanguage;
@@ -320,7 +323,18 @@ export default function LearningHub(p: Props) {
           className={`today-session${today.complete ? " daily-complete" : ""}`}
           aria-label="Today’s learning"
         >
-          <div>
+          <div className="session-overview">
+            {p.language === "ja" && (
+              <button
+                type="button"
+                className="suzu-open"
+                aria-haspopup="dialog"
+                onClick={p.onMeetSuzu}
+              >
+                <img src={suzuIcon} width={120} height={128} alt="" />
+                Meet Suzu
+              </button>
+            )}
             {today.complete && (
               <span className="learning-kicker">
                 <Check size={18} /> TODAY’S GOAL REACHED
@@ -610,9 +624,13 @@ export function LessonSummary({
   ];
   return (
     <section className="lesson-summary">
-      <span className="onboarding-icon">
-        <Check size={32} />
-      </span>
+      {set.language === "ja" ? (
+        <SuzuCheer />
+      ) : (
+        <span className="onboarding-icon">
+          <Check size={32} />
+        </span>
+      )}
       <span className="learning-kicker">
         {today.complete ? "TODAY’S GOAL REACHED" : "SESSION COMPLETE"}
       </span>

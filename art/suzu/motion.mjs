@@ -1,4 +1,5 @@
 import { joint, path } from "./scene.mjs";
+import { blossom } from "./portrait.mjs";
 
 const idle = { name: "Idle", fps: 60, duration: 540, loop: "loop", tracks: [] };
 const cheer = { name: "Wasshoi", fps: 60, duration: 90, loop: "oneShot", tracks: [] };
@@ -18,19 +19,19 @@ function act(target, property, ...poses) {
 }
 
 export function sparks() {
-  // Little folded paper stars, emanating from the paws in two staggered arcs.
+  // A short flurry of blossoms and glints follows the raised paws.
   for (const side of [-1, 1]) {
     for (const [i, x, y, size] of [
-      [0, 232, 189, 19],
-      [1, 191, 117, 12],
-      [2, 264, 270, 11],
-      [3, 255, 378, 15],
+      [0, 250, 155, 15],
+      [1, 240, 55, 17],
+      [2, 275, 200, 8],
     ]) {
       const star = joint("spark" + side + "." + i, undefined, 300 + side * x, y, { opacity: 0 });
-      path(star, `M0 -${size * 1.4} Q2 -3 ${size} 0 Q2 3 0 ${size * 1.4} Q-2 3 -${size} 0 Q-2 -3 0 -${size * 1.4}Z`, i % 2 ? "#fff6cb" : "#ffce54");
+      if (i % 2) blossom(star, "petal" + side + "." + i, 0, 0, size / 26, "#ffada5", "#ffcf4c");
+      else path(star, `M0 -${size * 1.4} Q2 -3 ${size} 0 Q2 3 0 ${size * 1.4} Q-2 3 -${size} 0 Q-2 -3 0 -${size * 1.4}Z`, "#ffb62e");
       const t = 16 + i * 3 + (side === 1 ? 0 : 3);
       act(star, "opacity", [0, 0], [t, 0], [t + 5, 1], [t + 20, 1], [t + 36, 0]);
-      act(star, "x", [t, 300 + side * (x - 40)], [t + 35, 300 + side * x, out]);
+      act(star, "x", [t, 300 + side * (x - 12)], [t + 35, 300 + side * x, out]);
       act(star, "y", [t, y + 78], [t + 18, y, out], [t + 36, y + 28, into]);
       act(star, "rotation", [t, -30 * side], [t + 35, 55 * side, out]);
       for (const axis of ["scaleX", "scaleY"]) act(star, axis, [t, 0.05], [t + 9, 1.2, out], [t + 36, 0.05]);
@@ -132,12 +133,10 @@ function rest() {
 function wasshoi() {
   // Weight into the feet, take off, an arc with a soft apex, then impact.
   act("jump", "y", [0, 580], [12, 580], [27, 523, out], [42, 580, into], [90, 580]);
-  act("ground", "scaleX", [0, 1], [12, 1], [27, 0.73], [42, 1], [47, 1.07], [56, 1]);
-  act("ground", "opacity", [0, 1], [12, 1], [27, 0.52], [42, 1]);
   act("torso", "y", [0, -103], [10, -83, into], [17, -110, out], [29, -105], [40, -108], [46, -82, out], [56, -108], [67, -101], [80, -103]);
   act("torso", "scaleY", [0, 1], [10, 0.9], [17, 1.05, out], [28, 1], [42, 1.025], [46, 0.9], [56, 1.018], [73, 1]);
   act("torso", "scaleX", [0, 1], [10, 1.055], [17, 0.97], [29, 1], [42, 0.99], [46, 1.055], [58, 0.99], [72, 1]);
-  act("neck", "rotation", [0, -3], [11, -1], [24, 4], [38, 2], [48, -6], [62, 1], [83, -3]);
+  act("neck", "rotation", [0, -3], [11, 2], [24, -8], [38, -6], [48, 4], [62, -5], [83, -3]);
   act("head", "y", [0, -87], [12, -80], [23, -90], [42, -90], [49, -79], [62, -90], [77, -87]);
   act("tail", "rotation", [0, 5], [12, -5], [20, 14], [31, 3], [44, -14], [55, 12], [70, -6], [88, 5]);
   act("obi", "rotation", [0, 0], [13, 10], [22, -18], [42, 27], [49, -20], [62, 8], [78, 0]);
@@ -162,6 +161,8 @@ function wasshoi() {
       [78, 0],
     );
     act("foot" + side, "rotation", [0, 0], [13, 0], [28, -side * (left ? 9 : 19)], [41, 0]);
+    act("shoulder" + side, "scaleX", [0, side * 0.35], [11, side * 0.35], [24 + lag, side], [36, side], [48, side * 0.35]);
+    act("shoulder" + side, "rotation", [0, 0], [11, 0], [24 + lag, -side * 30], [36, -side * 27], [48, 0]);
     act("lid" + side, "scaleY", [0, 1], [5, 1], [11, 0.08], [59, 0.08], [66, 1, out]);
     act("blink" + side, "opacity", [0, 0]);
     act("lid" + side, "opacity", [0, 1], [8, 1], [11, 0], [58, 0], [62, 1]);
@@ -174,8 +175,8 @@ function wasshoi() {
       "x",
       [0, side * 76],
       [11, side * 69],
-      [24 + lag, side * 117, out],
-      [36, side * 116],
+      [24 + lag, side * 135, out],
+      [36, side * 133],
       [48, side * 73],
       [63, side * 79],
       [80, side * 76],

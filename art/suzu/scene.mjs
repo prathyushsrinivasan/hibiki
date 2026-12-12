@@ -5,9 +5,12 @@ import { createRiv } from "rive-mcp-server/dist/rivWriter.js";
 import { writeFileSync } from "node:fs";
 
 const shapes = [],
-  groups = [];
+  groups = [],
+  layers = [];
 export function joint(id, parent, x = 0, y = 0, options = {}) {
-  groups.push({ id, parent, x, y, ...options });
+  const group = { id, parent, x, y, ...options };
+  groups.push(group);
+  layers.push(group);
   return id;
 }
 export function fade(top, bottom, y1, y2) {
@@ -16,8 +19,10 @@ export function fade(top, bottom, y1, y2) {
 function paint(parent, shape, color, thickness, ink) {
   const id = parent + "-" + shapes.length;
   const fill = typeof color === "string" ? { color } : color && { gradient: color };
-  const stroke = thickness && { color: ink ?? "#38263b", thickness, cap: "round", join: "round" };
-  shapes.push({ ...shape, id, parent, fill, stroke });
+  const stroke = thickness && { color: ink ?? "#925a41", thickness, cap: "round", join: "round" };
+  const layer = { ...shape, id, parent, fill, stroke };
+  shapes.push(layer);
+  layers.push(layer);
   return id;
 }
 export function path(parent, d, color, thickness, ink) {
@@ -38,12 +43,28 @@ export function oval(parent, x, y, rx, ry, color, thickness, ink) {
 }
 export const line = (parent, d, width, color) => path(parent, d, null, width, color);
 
-export function save(animations) {
+export async function save(animations) {
+  if (process.argv[2] === "--project") {
+    const { exportProject } = await import("./project.mjs");
+    return exportProject(process.argv[3], layers, animations);
+  }
   const { bytes, warnings } = createRiv({
     artboard: { name: "Suzu", width: 600, height: 640 },
     groups,
     shapes,
     animations,
+    // Standalone players can run the same tap interaction without Hibiki.
+    stateMachine: {
+      name: "Suzu",
+      inputs: [{ name: "Cheer", type: "trigger" }],
+      states: ["Idle", "Wasshoi"].map((name) => ({ name, animation: name })),
+      transitions: [
+        { from: "entry", to: "Idle" },
+        { from: "Idle", to: "Wasshoi", durationMs: 100, condition: { input: "Cheer" } },
+        { from: "Wasshoi", to: "Idle", exitTimeMs: 1220, durationMs: 280 },
+      ],
+      listeners: [{ target: "jump", type: "click", actions: [{ input: "Cheer" }] }],
+    },
   });
   if (warnings.length) throw Error(warnings.join("\n"));
   writeFileSync(new URL("../../src/suzu.riv", import.meta.url), bytes);

@@ -35,7 +35,6 @@ import {
   packNotificationSource,
 } from "./packStore";
 import Dialog from "./components/Dialog";
-import suzuIcon from "./suzu-icon.png";
 import OfflineStatus from "./components/OfflineStatus";
 import { usePreference } from "./preferences";
 import type { Attempt, Clip } from "./storage";
@@ -1227,19 +1226,6 @@ export default function App() {
                             : "Progress"}
                   </h1>
                 </div>
-                {view === "learn" &&
-                  language === "ja" &&
-                  !summaryId &&
-                  !(languageSession && lessonOpen) && (
-                    <button
-                      className="button secondary suzu-open"
-                      aria-haspopup="dialog"
-                      onClick={() => setModal("suzu")}
-                    >
-                      <img src={suzuIcon} width={40} height={32} alt="" /> Meet
-                      Suzu
-                    </button>
-                  )}
                 {view === "practice" && (
                   <button
                     className="button secondary"
@@ -1392,6 +1378,7 @@ export default function App() {
                     onSpeed={setSpeed}
                     onStop={stopAudio}
                     browse={view === "words"}
+                    onMeetSuzu={() => setModal("suzu")}
                     onBrowse={() => setView("words")}
                     onAudio={() => setView("library")}
                     state={visibleLearning}

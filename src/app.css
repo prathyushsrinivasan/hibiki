@@ -8,9 +8,83 @@
 @import "./lesson-flow.css";
 @import "./feedback.css";
 
-.button.secondary.suzu-open {
-  padding: 5px 14px 5px 8px;
-  border-radius: 24px;
+.session-overview:has(.suzu-open) {
+  flex: 1;
+}
+.suzu-open {
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+  color: #3e634e;
+  font-weight: 750;
+  font-size: 13px;
+}
+.suzu-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.suzu-cheer {
+  float: right;
+  margin: -18px 0 4px 16px;
+  width: clamp(100px, 26vw, 156px);
+  aspect-ratio: 15 / 16;
+}
+.suzu-cheer canvas,
+.suzu-cheer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.suzu-cheer + .learning-kicker {
+  display: flex;
+}
+@media (min-width: 761px) {
+  .session-overview:has(.suzu-open) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .suzu-open {
+    grid-row: 1 / span 6;
+    align-self: center;
+  }
+  .today-session:has(.suzu-open) .today-actions {
+    flex-direction: column;
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .today-session:has(.suzu-open),
+  .today-session:has(.suzu-open) .today-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 760px) {
+  .suzu-open {
+    float: right;
+    margin: -12px 0 12px 10px;
+    font-size: 12px;
+  }
+  .suzu-open img {
+    width: clamp(84px, 24vw, 116px);
+    height: auto;
+  }
+  .session-overview:has(.suzu-open) {
+    width: 100%;
+  }
+  .suzu-open ~ h2 {
+    line-height: 1.2;
+    font-size: 22px;
+  }
+  .session-overview .session-preview {
+    clear: both;
+  }
+}
+.suzu-cheer ~ .summary-checks {
+  clear: both;
 }
 
 .onboarding-shell > .sidebar,

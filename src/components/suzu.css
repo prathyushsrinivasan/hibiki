@@ -6,24 +6,22 @@ dialog.modal.suzu-dialog {
   width: min(540px, 100%, (var(--space) - 52px) * 0.75);
   padding: 0;
   border-radius: 28px;
-  background: #201e4a;
-  color: #fff9ef;
+  color: #193e33;
 }
 
 .suzu {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: url("./matsuri.svg") center / 100% 100% no-repeat;
 }
 
 .suzu-dialog .icon-button {
   position: absolute;
   top: 16px;
   z-index: 2;
-  color: #fff9ef;
-  background: #16133299;
-  border: 1px solid #ffffff38;
+  color: #345644;
+  background: #eff4e9;
+  border: 1px solid #dbe5d4;
   border-radius: 50%;
 }
 
@@ -36,12 +34,7 @@ dialog.modal.suzu-dialog {
 }
 
 .suzu-dialog .icon-button:hover {
-  color: white;
-  background: #161332df;
-}
-
-.suzu-dialog button:focus-visible {
-  outline-color: #ffe098;
+  background: #dbe8d2;
 }
 
 .suzu-dialog h2 {
@@ -59,7 +52,7 @@ dialog.modal.suzu-dialog {
 
 .suzu-dialog h2 span {
   display: block;
-  color: #ffdc98;
+  color: #ae4832;
   font-size: 14px;
   margin-top: 5px;
   letter-spacing: 0.26em;
@@ -72,6 +65,7 @@ dialog.modal.suzu-dialog {
   width: 100%;
   padding: 0;
   background: transparent;
+  color: inherit;
   border: none;
   display: flex;
   flex-direction: column;
@@ -103,7 +97,7 @@ dialog.modal.suzu-dialog {
 }
 
 .suzu-cue svg {
-  color: #ffdb99;
+  color: #ae4832;
   transform: rotate(-20deg);
 }
 

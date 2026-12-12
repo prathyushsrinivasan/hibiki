@@ -3,12 +3,13 @@ import wasm from "@rive-app/canvas-advanced-lite/rive.wasm?url";
 import character from "./suzu.riv?url";
 
 // Vite emits both files into the precached assets directory. The module is
-// loaded with the preview, so normal lessons never initialize WebAssembly.
+// loaded with the preview or Japanese summary, outside the word card flow.
 let runtime: ReturnType<typeof Rive> | undefined;
 export async function openSuzu(
   canvas: HTMLCanvasElement,
   signal: AbortSignal,
   paused: boolean,
+  mode: "preview" | "celebrate" = "preview",
 ) {
   runtime ??= Rive({ locateFile: () => wasm }).catch((error) => {
     runtime = undefined;
@@ -41,9 +42,9 @@ export async function openSuzu(
     gazeY = 0.5;
   let last = 0,
     pending: number | undefined;
-  let elapsed = -1;
   const duration = 90 / 60;
   const peak = 27 / 60;
+  let elapsed = mode === "celebrate" ? (paused ? peak : 0) : -1;
 
   function request() {
     if (!document.hidden && pending === undefined)
@@ -87,7 +88,7 @@ export async function openSuzu(
     );
     board.draw(renderer);
     renderer.restore();
-    if (!paused) request();
+    if (!paused && (mode === "preview" || elapsed >= 0)) request();
   }
 
   function resize() {

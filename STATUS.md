@@ -1,5 +1,17 @@
 # Done and remaining
 
+December 12, version 1.2.7 (Android versionCode 11) places the full-body
+[Suzu](art/suzu/README.md) beside the next Japanese session and adds one
+silent cheer to its summary. The transparent calico has a fluffy silhouette,
+a twisted headband with a blossom, and matching embroidery. The preview has
+no scenery. Reduced motion holds the summary at the top of the cheer.
+The interactive Rive model also works independently of the app. Mandarin,
+lesson scheduling, progress, recordings and pack storage are unchanged.
+Rive CLI 1.14.1 verified the editable project. The standalone model played
+two successive tap-triggered cheers. All 70 unit checks and 148 Chromium,
+WebKit phone and offline tests passed locally. Physical Android acceptance
+is pending.
+
 December 12, version 1.2.6 (Android versionCode 10) adds a standalone
 [Suzu preview](art/suzu/README.md) on Japanese Learn and at `/#suzu`.
 One original bipedal white calico has a breathing idle, pointer gaze and a
