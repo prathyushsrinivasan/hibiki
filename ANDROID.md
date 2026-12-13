@@ -1,5 +1,10 @@
 # Hibiki for Android
 
+Version 1.2.8 (versionCode 12) updates Suzu's artwork, Learn card icon
+and cheer. The new Rive model still runs offline. Android package ID,
+signing identity and saved data are unchanged. Physical-device checks
+remain pending.
+
 Version 1.2.7 (versionCode 11) shows Suzu on the Japanese session card and
 plays one silent cheer on the summary. The character has a transparent
 artboard and uses the bundled Rive runtime offline. Android reduced motion

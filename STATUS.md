@@ -1,5 +1,13 @@
 # Done and remaining
 
+December 13, version 1.2.8 (Android versionCode 12) redraws
+[Suzu](art/suzu/README.md) with warm brown outlines, uneven tufts and
+a tilted laugh. The Learn icon and Rive Design pose match the first
+frame. The cheer turns both forepaws outward and lifts one hind paw.
+The model remains transparent and works offline. The Rive CLI verified
+the editable project, and the standalone model played two consecutive
+cheers. Physical Android acceptance is pending.
+
 December 12, version 1.2.7 (Android versionCode 11) places the full-body
 [Suzu](art/suzu/README.md) beside the next Japanese session and adds one
 silent cheer to its summary. The transparent calico has a fluffy silhouette,

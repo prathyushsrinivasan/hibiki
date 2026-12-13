@@ -1,9 +1,16 @@
 # Suzu すず
 
-Suzu is a bipedal white calico in an indigo happi, a twisted red and white
-hachimaki, and a red obi. A blossom on the headband matches the embroidery
-on the coat. The 600 × 640 artboard is transparent, including the space
-below the feet. Blossoms and glints appear briefly during the cheer.
+Suzu is a white calico standing on two legs in a blue happi with indigo
+lapels, a striped red and white hachimaki and a red obi. A plum blossom
+and two petals decorate the hem. The 600 × 640 artboard is transparent,
+including the space below the feet.
+
+The opening drawing is also the Design pose in Rive. Suzu tilts her head
+into a laugh and curls her paws toward her cheeks. During **Idle** she
+opens her eyes for short glances. In **Wasshoi** her forepaws turn outward
+and one hind paw kicks forward. The sole appears above the hem from frame
+18 through 37. Both foot drawings use hold keys so only one is visible
+at a time.
 
 ## In Hibiki
 
@@ -62,7 +69,7 @@ JavaScript source. The CLI can preview locally while signed out. Its own
 signed export (`--publish`) requires an account. Keep working copies and
 preview images outside source control.
 
-- `portrait.mjs` draws the calico patches, face, ears, blossom and headband.
+- `portrait.mjs` draws the calico patches, face, ears and headband.
 - `suzu.mjs` draws the body, paws, tail and clothing. `scene.mjs` places
   joint origins and converts the paths to cubic vertices.
 - `motion.mjs` keys a nine-second **Idle** and a 90-frame **Wasshoi** at

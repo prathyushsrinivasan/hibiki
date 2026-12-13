@@ -53,8 +53,10 @@ function track({ property, keyframes }) {
   const keys = keyframes.map(({ frame, value }, i) => {
     const number = property === "rotation" ? radians(value) : value;
     // RML stores the easing on the preceding key.
-    const curve = EASING_BEZIER[keyframes[i + 1]?.easing];
+    const easing = keyframes[i + 1]?.easing;
+    const curve = EASING_BEZIER[easing];
     const key = `<KeyFrameDouble frame="${frame}" value="${number}"`;
+    if (easing === "hold") return key + ' interpolationType="hold"/>';
     if (!curve) return key + ' interpolationType="linear"/>';
     const [x1, y1, x2, y2] = curve;
     return `${key} interpolationType="cubic">

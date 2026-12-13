@@ -8,9 +8,10 @@ device. No account, server API, or generated speech is required.
 ## The app
 
 On Japanese Learn, **Meet Suzu** opens the fluffy festival calico beside
-today's words. Suzu stands on two legs and wears a flower-print happi.
-The transparent character also cheers once when you finish a Japanese
-session. Reduced motion shows a still pose on the summary. During a lesson,
+today's words. Suzu stands on two legs in a blue happi, head tilted and
+paws curled up toward her cheeks. She jumps and kicks one paw forward
+when you finish a Japanese session. Reduced motion shows a still pose
+on the summary. During a lesson,
 choose **Save and exit** to return to Learn. On the web, open
 `/#suzu` directly to try the preview even before setup. Move a pointer or drag
 a finger to guide Suzu's gaze. Tap, click or press Enter on the character for

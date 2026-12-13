@@ -13,13 +13,11 @@ export function joint(id, parent, x = 0, y = 0, options = {}) {
   layers.push(group);
   return id;
 }
-export function fade(top, bottom, y1, y2) {
-  return { type: "linear", start: { x: 0, y: y1 }, end: { x: 0, y: y2 }, stops: [{ color: top }, { color: bottom }] };
-}
+const furInk = "#bf7847";
 function paint(parent, shape, color, thickness, ink) {
   const id = parent + "-" + shapes.length;
   const fill = typeof color === "string" ? { color } : color && { gradient: color };
-  const stroke = thickness && { color: ink ?? "#925a41", thickness, cap: "round", join: "round" };
+  const stroke = thickness && { color: ink ?? furInk, thickness, cap: "round", join: "round" };
   const layer = { ...shape, id, parent, fill, stroke };
   shapes.push(layer);
   layers.push(layer);
@@ -44,6 +42,12 @@ export function oval(parent, x, y, rx, ry, color, thickness, ink) {
 export const line = (parent, d, width, color) => path(parent, d, null, width, color);
 
 export async function save(animations) {
+  // Rive's Design tab shows the unkeyed rig. Match the opening drawing
+  // exactly, including the head tilt and the different angles of the paws.
+  const byName = new Map(groups.map((group) => [group.id, group]));
+  for (const { target, property, keyframes } of animations.find((clip) => clip.name === "Idle").tracks) {
+    byName.get(target)[property] = keyframes[0].value;
+  }
   if (process.argv[2] === "--project") {
     const { exportProject } = await import("./project.mjs");
     return exportProject(process.argv[3], layers, animations);
