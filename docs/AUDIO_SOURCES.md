@@ -7,7 +7,7 @@ from [Lingua Libre on Wikimedia Commons](https://commons.wikimedia.org/wiki/Cate
 LoquaxFR recorded the words and ten expressions. WikiLucas00 recorded
 *Bonne chance !* and Mecanautes recorded *À quelle heure ?* Each file keeps
 its own terms (CC BY-SA 4.0, CC BY 4.0 or CC0). See
-[the recording ledger](source-audio/french-attribution.json) for individual
+[the recording ledger](../source-audio/french-attribution.json) for individual
 source pages, speaker names, license links, original transcripts, file hashes
 and playback durations. The same credits and licenses are available on the
 cards. English glosses, punctuation, usage notes and sound guides are

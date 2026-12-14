@@ -129,7 +129,7 @@ No raster artwork or animation library is added in this update.
 
 ## Content catalogue
 
-The [Excel content catalogue](content/catalogue/hibiki-content-catalogue.xlsx)
+The [Excel content catalogue](../content/catalogue/hibiki-content-catalogue.xlsx)
 contains **6,160 entries** for review. The same data is available in eight CSV
 files under `content/catalogue/`.
 
@@ -178,7 +178,7 @@ Group; CC-CEDICT credits belong to its contributors and MDBG. Sentence text
 comes from [Tatoeba via ManyThings](https://www.manythings.org/anki/), with both
 sentence owners and source IDs retained under CC BY 2.0 FR. Original dialogue
 and practice-target drafts are labelled separately. Source hashes and counts
-are recorded in [the catalogue manifest](content/catalogue/manifest.json).
+are recorded in [the catalogue manifest](../content/catalogue/manifest.json).
 
 Recreate the catalogue with:
 

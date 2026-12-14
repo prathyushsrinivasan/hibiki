@@ -18,7 +18,7 @@ Japanese and Mandarin optional packs are unchanged. Native listening review
 and physical Android acceptance remain pending.
 
 December 13, version 1.2.8 (Android versionCode 12) redraws
-[Suzu](art/suzu/README.md) with warm brown outlines, uneven tufts and
+[Suzu](../art/suzu/README.md) with warm brown outlines, uneven tufts and
 a tilted laugh. The Learn icon and Rive Design pose match the first
 frame. The cheer turns both forepaws outward and lifts one hind paw.
 The model remains transparent and works offline. The Rive CLI verified
@@ -26,7 +26,7 @@ the editable project, and the standalone model played two consecutive
 cheers. Physical Android acceptance is pending.
 
 December 12, version 1.2.7 (Android versionCode 11) places the full-body
-[Suzu](art/suzu/README.md) beside the next Japanese session and adds one
+[Suzu](../art/suzu/README.md) beside the next Japanese session and adds one
 silent cheer to its summary. The transparent calico has a fluffy silhouette,
 a twisted headband with a blossom, and matching embroidery. The preview has
 no scenery. Reduced motion holds the summary at the top of the cheer.
@@ -38,7 +38,7 @@ WebKit phone and offline tests passed locally. Physical Android acceptance
 is pending.
 
 December 12, version 1.2.6 (Android versionCode 10) adds a standalone
-[Suzu preview](art/suzu/README.md) on Japanese Learn and at `/#suzu`.
+[Suzu preview](../art/suzu/README.md) on Japanese Learn and at `/#suzu`.
 One original bipedal white calico has a breathing idle, pointer gaze and a
 tap-triggered festival jump. The offline shell includes the art and runtime.
 No lesson events, scoring, rewards, storage or microphone access are involved.
@@ -239,7 +239,7 @@ Cloudflare secret. A fresh browser without GitHub authentication submitted live
 [verification issue #1](https://github.com/prathyushsrinivasan/hibiki/issues/1);
 its matching receipt and card context were verified, then the synthetic issue
 was closed. No learner reports were open at completion. Future issue review and
-completion reporting are recorded in AGENTS.md; setup/rotation is in FEEDBACK.md.
+completion reporting are recorded in [AGENTS.md](../AGENTS.md); setup/rotation is in FEEDBACK.md.
 Android is version 1.2.0, versionCode 3; application ID and signing configuration
 are unchanged.
 

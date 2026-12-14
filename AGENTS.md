@@ -17,9 +17,9 @@ instructions when they override this workflow.
   prevent a safe update, use an isolated worktree or report the conflict.
 - Never discard, overwrite, stage, or publish unrelated user changes. Do not
   force-push or reset shared history to resolve a synchronization problem.
-- Read `README.md`, `STATUS.md`, and the documentation relevant to the task.
-  For Android work, read `ANDROID.md` and `DEVICE_TESTING.md`; for content or
-  downloads, read `OPTIONAL_PACKS.md` and `content/level-packs/README.md`.
+- Read `README.md`, `docs/STATUS.md`, and the documentation relevant to the task.
+  For Android work, read `docs/ANDROID.md` and `docs/DEVICE_TESTING.md`; for content or
+  downloads, read `docs/OPTIONAL_PACKS.md` and `content/level-packs/README.md`.
 
 ## Implement and verify
 
@@ -68,7 +68,7 @@ instructions when they override this workflow.
   Pushes to `main` then publish that APK and its SHA-256 checksum as GitHub Release
   assets under a unique build tag pointing to the exact source commit. Pull-request
   builds retain CI artifacts without publishing a release. For local builds,
-  follow `ANDROID.md` and use the same command, then upload the APK to a Release.
+  follow `docs/ANDROID.md` and use the same command, then upload the APK to a Release.
 - After pushing, wait for the Android APK and App checks workflows for that commit.
   Verify successful completion, the published Release's source commit, and that
   its APK asset downloads successfully, is nonempty, and matches its published

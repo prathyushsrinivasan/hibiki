@@ -23,7 +23,7 @@ if (
   !existsSync(join(android, "local.properties"))
 ) {
   console.error(
-    "Android SDK not found. Install Android SDK Platform 36 and Build Tools 35.0.0 with Android Studio, then set ANDROID_HOME to the SDK directory. See ANDROID.md.",
+    "Android SDK not found. Install Android SDK Platform 36 and Build Tools 35.0.0 with Android Studio, then set ANDROID_HOME to the SDK directory. See docs/ANDROID.md.",
   );
   process.exit(1);
 }

@@ -7,6 +7,6 @@ Listen to a recorded sentence, reveal its meaning, and rate your recall.
 
 With Node.js 24, run `npm ci`, then `npm run dev`.
 
-Check the [audio credits](source-audio/README.md), [French sources](AUDIO_SOURCES.md#french-foundations),
+Check the [audio credits](source-audio/README.md), [French sources](docs/AUDIO_SOURCES.md#french-foundations),
 and [licences](public/licenses/) before reuse. Some recordings are restricted
 to personal or noncommercial use.

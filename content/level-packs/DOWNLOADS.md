@@ -5,7 +5,7 @@ sets, with 480 entries and 960 verified word/sentence recordings. Existing
 20-word installations remain playable until their explicit update succeeds.
 
 November 26 implementation: optional downloads and file installation are now
-integrated in Words. See [OPTIONAL_PACKS.md](../../OPTIONAL_PACKS.md) for the
+integrated in Words. See [OPTIONAL_PACKS.md](../../docs/OPTIONAL_PACKS.md) for the
 implemented format, storage, review preservation, and public hosting. The
 original proposal below records the design research; ZIP archives and a native
 filesystem downloader were replaced by bounded binary packs in persistent
@@ -105,6 +105,6 @@ Keep optional packs outside the app shell's blanket service-worker precache.
 At the time of this proposal, the original 480 recordings were prepared and
 file-verified, and the draft manifest lacked release archive URLs and checksums.
 The implemented preview releases now include those archive details and hashes;
-see [OPTIONAL_PACKS.md](../../OPTIONAL_PACKS.md) for the current format and the
+see [OPTIONAL_PACKS.md](../../docs/OPTIONAL_PACKS.md) for the current format and the
 native editorial/listening review status. Future unfinished clips must remain
 explicitly marked and unavailable for playback.

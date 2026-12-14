@@ -12,18 +12,18 @@ signal check does not certify intelligibility or physical-phone playback.
 The application also corrects calendar-month reading aids in 決める and 検証する,
 including older installed metadata. Source reading aids remain available for
 audit; the app catalogue builder applies the correction and future sentence
-preparation keeps numeric month readings intact. See ../../OPTIONAL_PACKS.md.
+preparation keeps numeric month readings intact. See the [pack guide](../../docs/OPTIONAL_PACKS.md).
 
 Updated December 14, 2026. All 18 packs are available as optional
 downloads in Words. The app ships metadata. Audio downloads on request
 and works offline after installation. See the
-[integration guide](../../OPTIONAL_PACKS.md).
+[integration guide](../../docs/OPTIONAL_PACKS.md).
 
 [The workbook](hibiki-level-packs.xlsx) contains six levels each for
 Japanese, Mandarin and French, with 40 words per level (720 total).
 Levels are editorial teaching groups. French includes English-style
 sound guides, usage notes and human word and sentence recordings.
-See [French sources](../../AUDIO_SOURCES.md#french-expansion).
+See [French sources](../../docs/AUDIO_SOURCES.md#french-expansion).
 Edit French entries in the six source JSON files. The export script
 preserves them during refresh and regenerates the inventory, CSV and
 workbook alongside the dictionary-based Japanese and Mandarin levels.
