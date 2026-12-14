@@ -162,14 +162,15 @@ test("context-sensitive readings avoid misleading dictionary homographs", () => 
   );
 });
 
-test("French foundations pair each word with a credited, usable beginner recording", async () => {
+test("French sets pair each word with a credited, usable beginner recording", async () => {
   const sources = JSON.parse(
     read("source-audio/french-attribution.json").toString(),
   );
   const sets = wordSets.filter((s) => s.language === "fr");
   const french = words.filter((w) => w.language === "fr");
-  assert.equal(sets.length, 3);
-  assert.equal(french.length, 12);
+  assert.equal(sets.length, 17);
+  assert.equal(french.length, 124);
+  assert.equal(new Set(french.map((w) => w.text)).size, 124);
   assert.deepEqual(
     sets.flatMap((s) => s.wordIds),
     french.map((w) => w.id),
@@ -181,7 +182,7 @@ test("French foundations pair each word with a credited, usable beginner recordi
     assert.ok(clip.text.toLowerCase().includes(word.text));
     assert.ok(word.pronunciation && word.note);
     for (const entry of [word, clip]) {
-      assert.match(entry.reading, /^\/.+\/$/);
+      assert.match(entry.reading, /^[a-zü .,\-]+$/);
       const asset = entry === word ? wordAudioFor(word.id)! : clip;
       const source = sources[entry.id];
       assert.equal(asset.source, source.source);

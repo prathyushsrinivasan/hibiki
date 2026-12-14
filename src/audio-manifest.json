@@ -1058,5 +1058,453 @@
   "fr-bientot-context": {
     "hash": "f074456c95d6144f",
     "duration": 0.8753125
+  },
+  "fr-maison-context": {
+    "hash": "a1daed769c8a8476",
+    "duration": 1.1299375
+  },
+  "fr-chambre-context": {
+    "hash": "dbc022311f891583",
+    "duration": 1.1700625
+  },
+  "fr-lit-context": {
+    "hash": "8b40406a50580af9",
+    "duration": 0.8799375
+  },
+  "fr-porte-context": {
+    "hash": "015680ee88809f67",
+    "duration": 1.3200625
+  },
+  "fr-fenetre-context": {
+    "hash": "d84b0b4e1186a3db",
+    "duration": 1.1700625
+  },
+  "fr-chaise-context": {
+    "hash": "dd214246a180c174",
+    "duration": 0.9799375
+  },
+  "fr-table-context": {
+    "hash": "287d0ba1a690b3e5",
+    "duration": 1.567375
+  },
+  "fr-cuisine-context": {
+    "hash": "446537f8697eee6d",
+    "duration": 2.50775
+  },
+  "fr-eau-context": {
+    "hash": "5237502954d6e3c8",
+    "duration": 1.2200625
+  },
+  "fr-lait-context": {
+    "hash": "4e3556da6e20a4be",
+    "duration": 1.2200625
+  },
+  "fr-cafe-context": {
+    "hash": "fdd17e3209e48d2f",
+    "duration": 1.35
+  },
+  "fr-the-context": {
+    "hash": "329d986495d8becd",
+    "duration": 1.2200625
+  },
+  "fr-pain-context": {
+    "hash": "2bd310b9b7eb4aa1",
+    "duration": 1.0200625
+  },
+  "fr-riz-context": {
+    "hash": "c0646db8529d2a47",
+    "duration": 0.8799375
+  },
+  "fr-viande-context": {
+    "hash": "834f3ed20d1e2e41",
+    "duration": 1.1299375
+  },
+  "fr-poisson-context": {
+    "hash": "3ace3e6c9db37297",
+    "duration": 1.3200625
+  },
+  "fr-pere-context": {
+    "hash": "efa6e0f02969bbc3",
+    "duration": 1.1700625
+  },
+  "fr-mere-context": {
+    "hash": "c8d28ab20fd4e98b",
+    "duration": 1.0200625
+  },
+  "fr-frere-context": {
+    "hash": "7bf3f190d5362a6d",
+    "duration": 1.619625
+  },
+  "fr-soeur-context": {
+    "hash": "ab08b73204f77528",
+    "duration": 1.2200625
+  },
+  "fr-famille-context": {
+    "hash": "c7145f1d694f4765",
+    "duration": 0.9799375
+  },
+  "fr-oncle-context": {
+    "hash": "cca90f02880d281c",
+    "duration": 1.5299375
+  },
+  "fr-fils-context": {
+    "hash": "e2aeb12aea54bb11",
+    "duration": 1.2700625
+  },
+  "fr-enfant-context": {
+    "hash": "ecabe355602e67bc",
+    "duration": 1.0700625
+  },
+  "fr-train-context": {
+    "hash": "4f1cdea60eb412c5",
+    "duration": 1.410625
+  },
+  "fr-voiture-context": {
+    "hash": "98ec98f8a2b3169c",
+    "duration": 1.8546875
+  },
+  "fr-bus-context": {
+    "hash": "3d924032bd3e2fd0",
+    "duration": 1.9069375
+  },
+  "fr-taxi-context": {
+    "hash": "6845918a2597ee12",
+    "duration": 1.8546875
+  },
+  "fr-velo-context": {
+    "hash": "613545979c5411a3",
+    "duration": 1.1299375
+  },
+  "fr-billet-context": {
+    "hash": "fe438a3a4d96a8d4",
+    "duration": 0.9200625
+  },
+  "fr-route-context": {
+    "hash": "d74e22b414a05281",
+    "duration": 1.619625
+  },
+  "fr-voyage-context": {
+    "hash": "23be1c983dd4c629",
+    "duration": 1.0700625
+  },
+  "fr-matin-context": {
+    "hash": "6fb45737b9a8965e",
+    "duration": 1.2700625
+  },
+  "fr-soir-context": {
+    "hash": "4dae47b6634db3a4",
+    "duration": 1.3200625
+  },
+  "fr-nuit-context": {
+    "hash": "29d39803afcf76f8",
+    "duration": 0.9220625
+  },
+  "fr-midi-context": {
+    "hash": "2fad7b85f9001079",
+    "duration": 1.2200625
+  },
+  "fr-demain-context": {
+    "hash": "9fc8350486234b71",
+    "duration": 1.0700625
+  },
+  "fr-hier-context": {
+    "hash": "aca4c0456227174c",
+    "duration": 1.2200625
+  },
+  "fr-semaine-context": {
+    "hash": "cb3a0699514e0c4a",
+    "duration": 1.9591875
+  },
+  "fr-journee-context": {
+    "hash": "4d63492b74c14884",
+    "duration": 0.9799375
+  },
+  "fr-faim-context": {
+    "hash": "f1d89eea71d7847b",
+    "duration": 0.9799375
+  },
+  "fr-soif-context": {
+    "hash": "933d9b0907a84e88",
+    "duration": 1.0700625
+  },
+  "fr-chaud-context": {
+    "hash": "3d131ddb0a99305b",
+    "duration": 0.7700625
+  },
+  "fr-froid-context": {
+    "hash": "01f8f78845fce4f2",
+    "duration": 1.567375
+  },
+  "fr-malade-context": {
+    "hash": "0f52d41d15695c94",
+    "duration": 1.1299375
+  },
+  "fr-fatigue-context": {
+    "hash": "f2dcaf7afcb8892b",
+    "duration": 1.1700625
+  },
+  "fr-heureux-context": {
+    "hash": "207906690b1a6f13",
+    "duration": 1.1299375
+  },
+  "fr-triste-context": {
+    "hash": "3da56fc8142bb659",
+    "duration": 1.2700625
+  },
+  "fr-manger-context": {
+    "hash": "66cf324e4625ebdf",
+    "duration": 1.619625
+  },
+  "fr-boire-context": {
+    "hash": "61ce95194b158297",
+    "duration": 1.3200625
+  },
+  "fr-dormir-context": {
+    "hash": "059bba18fa12beb9",
+    "duration": 1.0700625
+  },
+  "fr-lire-context": {
+    "hash": "2c1ff2c0f3cba6e6",
+    "duration": 1.1299375
+  },
+  "fr-ecrire-context": {
+    "hash": "1c70c8d327baae17",
+    "duration": 1.1700625
+  },
+  "fr-parler-context": {
+    "hash": "55f782a701f3aed0",
+    "duration": 1.0700625
+  },
+  "fr-ecouter-context": {
+    "hash": "2c25a95b00663b47",
+    "duration": 1.1299375
+  },
+  "fr-chanter-context": {
+    "hash": "a83e5459d5a21f43",
+    "duration": 1.0700625
+  },
+  "fr-grand-context": {
+    "hash": "c8499ffbed4a75d5",
+    "duration": 1.1299375
+  },
+  "fr-petit-context": {
+    "hash": "8717d68ffa09c2b3",
+    "duration": 1.0200625
+  },
+  "fr-jeune-context": {
+    "hash": "e718f6739b0a0d5c",
+    "duration": 0.8200625
+  },
+  "fr-vieux-context": {
+    "hash": "21a499c632aec2a3",
+    "duration": 1.328375
+  },
+  "fr-bon-context": {
+    "hash": "ccabda1a06283c31",
+    "duration": 1.1700625
+  },
+  "fr-mauvais-context": {
+    "hash": "15b1e1c4f43b5f9c",
+    "duration": 0.9799375
+  },
+  "fr-joli-context": {
+    "hash": "6d0af81c81fea3d8",
+    "duration": 0.9799375
+  },
+  "fr-gentil-context": {
+    "hash": "55111840de79e008",
+    "duration": 1.515125
+  },
+  "fr-ecole-context": {
+    "hash": "ed9a0379d49bfbe0",
+    "duration": 1.1700625
+  },
+  "fr-livre-context": {
+    "hash": "9aef44edebf247a7",
+    "duration": 0.9200625
+  },
+  "fr-stylo-context": {
+    "hash": "0c257905f8255f03",
+    "duration": 0.7299375
+  },
+  "fr-papier-context": {
+    "hash": "1a32a33136e1e2db",
+    "duration": 1.2886875
+  },
+  "fr-classe-context": {
+    "hash": "22132feabb5ef6e3",
+    "duration": 0.7299375
+  },
+  "fr-professeur-context": {
+    "hash": "f5a6dfd1ee5eb24e",
+    "duration": 1.4200625
+  },
+  "fr-question-context": {
+    "hash": "4cb6cbc240824561",
+    "duration": 1.1700625
+  },
+  "fr-reponse-context": {
+    "hash": "b2e4d0ef208f0a71",
+    "duration": 1.619625
+  },
+  "fr-argent-context": {
+    "hash": "7d28284714cf8600",
+    "duration": 1.7240625
+  },
+  "fr-prix-context": {
+    "hash": "868c3e44f283161e",
+    "duration": 1.0200625
+  },
+  "fr-cher-context": {
+    "hash": "639168db38712744",
+    "duration": 0.9200625
+  },
+  "fr-payer-context": {
+    "hash": "5b84d3f7c0ca1497",
+    "duration": 1.0700625
+  },
+  "fr-acheter-context": {
+    "hash": "1d0bcfc9a3f84a32",
+    "duration": 1.7240625
+  },
+  "fr-magasin-context": {
+    "hash": "9e3136d1432ce784",
+    "duration": 2.0636875
+  },
+  "fr-carte-context": {
+    "hash": "e9c6559d9b9aa9d4",
+    "duration": 1.0200625
+  },
+  "fr-monnaie-context": {
+    "hash": "20fee2c90113e351",
+    "duration": 1.2700625
+  },
+  "fr-tete-context": {
+    "hash": "02e658dd3b0b58ad",
+    "duration": 1.2700625
+  },
+  "fr-main-context": {
+    "hash": "7ae618c9036a08e0",
+    "duration": 0.9799375
+  },
+  "fr-yeux-context": {
+    "hash": "e5830e32bbdc9c46",
+    "duration": 0.9799375
+  },
+  "fr-nez-context": {
+    "hash": "c7dcf8bf2ab5f425",
+    "duration": 1.462875
+  },
+  "fr-cheveux-context": {
+    "hash": "c497e0b3791cf22d",
+    "duration": 1.8024375
+  },
+  "fr-dents-context": {
+    "hash": "2c9506b491885551",
+    "duration": 1.0200625
+  },
+  "fr-bras-context": {
+    "hash": "f7b01d066457254c",
+    "duration": 1.1299375
+  },
+  "fr-jambe-context": {
+    "hash": "f1f6496ff84bb834",
+    "duration": 1.0200625
+  },
+  "fr-chien-context": {
+    "hash": "9b87f5183a55b754",
+    "duration": 1.0200625
+  },
+  "fr-chat-context": {
+    "hash": "715f70987a4d007c",
+    "duration": 1.1700625
+  },
+  "fr-oiseau-context": {
+    "hash": "d81edf708576c57a",
+    "duration": 1.2200625
+  },
+  "fr-cheval-context": {
+    "hash": "a6c45b681a4cf69f",
+    "duration": 1.671875
+  },
+  "fr-arbre-context": {
+    "hash": "066b175a7465fab1",
+    "duration": 1.2200625
+  },
+  "fr-terre-context": {
+    "hash": "c80a023b91d7aebb",
+    "duration": 1.8546875
+  },
+  "fr-soleil-context": {
+    "hash": "a4a005de4aa60ca5",
+    "duration": 1.0700625
+  },
+  "fr-neige-context": {
+    "hash": "3b7297d8ceedb30c",
+    "duration": 2.1681875
+  },
+  "fr-musique-context": {
+    "hash": "6c73a31be05a9d28",
+    "duration": 1.1299375
+  },
+  "fr-film-context": {
+    "hash": "6093c8227ba512d8",
+    "duration": 1.1700625
+  },
+  "fr-photo-context": {
+    "hash": "13034d390a103cd9",
+    "duration": 1.1299375
+  },
+  "fr-fete-context": {
+    "hash": "677b8883e9bcd556",
+    "duration": 1.2700625
+  },
+  "fr-tennis-context": {
+    "hash": "1c3e43e4c1169348",
+    "duration": 1.0200625
+  },
+  "fr-jouer-context": {
+    "hash": "ec0c5f4bf7c48fdb",
+    "duration": 1.3200625
+  },
+  "fr-courir-context": {
+    "hash": "0e489347b4a504f2",
+    "duration": 1.1700625
+  },
+  "fr-nager-context": {
+    "hash": "ad17cca58715073d",
+    "duration": 0.9799375
+  },
+  "fr-quand-context": {
+    "hash": "18d428abe836080c",
+    "duration": 1.410625
+  },
+  "fr-pourquoi-context": {
+    "hash": "9b86f3487080b3c1",
+    "duration": 1.1299375
+  },
+  "fr-combien-context": {
+    "hash": "0244c11dbb9b65d8",
+    "duration": 1.0200625
+  },
+  "fr-ici-context": {
+    "hash": "c2a3bbc18e478480",
+    "duration": 1.567375
+  },
+  "fr-pres-context": {
+    "hash": "ca5d88688f76b66d",
+    "duration": 1.619625
+  },
+  "fr-loin-context": {
+    "hash": "0e1f561556806a1a",
+    "duration": 0.9799375
+  },
+  "fr-souvent-context": {
+    "hash": "1dca18aa1c4e23fb",
+    "duration": 1.0200625
+  },
+  "fr-jamais-context": {
+    "hash": "2076300f9ebf14fa",
+    "duration": 1.0200625
   }
 }

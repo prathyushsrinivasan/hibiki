@@ -1,9 +1,21 @@
 # Content notices
 
-Each entry in the twelve language/level JSON files identifies its audio author,
+Each entry in the eighteen language/level JSON files identifies its audio author,
 original URL, licence, licence URL, preparation changes, and source/prepared
 hashes. Sentence text, English translation, and dictionary data have separate
 credits. The app displays word/sentence and dictionary credits on its cards.
+
+## French
+
+French word recordings are by Vion Nicolas © 2006, Shtooka Project,
+Base Audio Libre de Mots Français, CC BY 2.0 France. Each word records the
+source archive member and original hash. The complete source archive is at
+https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar
+French sentence recordings retain their individual Tatoeba terms, including
+CC BY-SA 4.0 and CC BY-NC 4.0. French text and credited English translations
+via ManyThings retain CC BY 2.0 France. Hibiki wrote the word meanings,
+sound guides and translations marked Hibiki. Audio preparation preserves
+the full recording and applies the gain specified in the JSON.
 
 ## Dictionary data
 
@@ -46,7 +58,7 @@ credits. The app displays word/sentence and dictionary credits on its cards.
 
 ## Preparation changes
 
-Audio has been converted to mono 24 kHz AAC-LC at 48 kbps. Compatibility editions
+Audio has been converted to mono AAC-LC (16 kHz French, 24 kHz Japanese and Mandarin) at 48 kbps. Compatibility editions
 decode those same AAC sources into mono 16 kHz, 16-bit PCM WAV; their indexes
 retain the AAC source hashes as well as WAV hashes. Some sentence files
 are complete excerpts from longer corpus recordings, with exact source regions

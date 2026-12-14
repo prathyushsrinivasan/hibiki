@@ -34,8 +34,10 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
-- Start French in airplane mode. Confirm setup goes straight to preferences.
-  Play an isolated word and the whole expression, reveal IPA, import or record
+- Start French in airplane mode. Choose a level or take the vocabulary check,
+  then skip the download. Verify 17 sets in Words. With network access,
+  install a French level and check it again after an offline restart.
+  Play an isolated word and the whole expression, reveal the sound guide, import or record
   a take and rate a card. Verify the French journal filter, search for bientôt
   with and without the accent, switch between all three languages and check
   each paused lesson after restart and backup restore.

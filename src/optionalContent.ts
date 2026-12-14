@@ -1,5 +1,10 @@
 import catalogue from "./optional-pack-catalogue.json" with { type: "json" };
-import type { Word, WordSet, Expression } from "./curriculum.ts";
+import type {
+  Word,
+  WordSet,
+  Expression,
+  LearningLanguage,
+} from "./curriculum.ts";
 import type { Clip } from "./storage.ts";
 import { correctJapaneseReading } from "./japaneseReadings.ts";
 
@@ -23,7 +28,7 @@ export type WordAudio = {
 export type OptionalPack = {
   id: string;
   version: string;
-  language: "ja" | "zh";
+  language: LearningLanguage;
   level: string;
   title: string;
   filename: string;

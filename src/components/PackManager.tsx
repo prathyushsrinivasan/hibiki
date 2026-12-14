@@ -16,7 +16,7 @@ import {
 import { supportsPackAAC } from "../packAudioSupport";
 import { downloadPack } from "../packArchive";
 import { storageMessage } from "../storage";
-import { wordById } from "../curriculum";
+import { wordById, type LearningLanguage } from "../curriculum";
 import type { LearningState } from "../learning";
 import "../packs.css";
 
@@ -28,7 +28,7 @@ export default function PackManager({
   onlyPackId,
   onInstalled,
 }: {
-  language: "ja" | "zh";
+  language: LearningLanguage;
   state: LearningState;
   disabled: boolean;
   onlyPackId?: string;

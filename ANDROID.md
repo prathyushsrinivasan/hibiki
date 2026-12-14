@@ -1,5 +1,11 @@
 # Hibiki for Android
 
+Version 1.4.0 (Android versionCode 15) includes French sound guides, a
+level picker, a vocabulary check and 17 bundled French sets. The six
+additional French packs download on request and stay outside the APK.
+Package ID, signing identity and saved progress are unchanged. Physical
+device acceptance remains pending.
+
 Version 1.3.1 (Android versionCode 14) keeps the Japanese and Mandarin
 starting-level explanation in learning preferences alongside the French
 IPA guidance. French recordings and saved progress are unchanged.
@@ -100,7 +106,7 @@ comparison of all 225 packaged production files passed. Size: 16.75 MiB.
 Physical-device testing remains pending.
 
 Hibiki has an installable Android app using Capacitor 8. It packages the word-card
-learning flow, 31 word sets with 244 words, all attributed context clips, 28 isolated human word
+learning flow, 45 word sets with 356 words, all attributed context clips, 140 isolated human word
 recordings, fonts, audio workers, and local storage inside
 the APK. It does not load a hosted website and works offline from its first
 launch. The interface uses React inside Android System WebView; the Android

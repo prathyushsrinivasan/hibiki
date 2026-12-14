@@ -62,8 +62,11 @@ export default function Guide({
           Japanese practice focuses on pitch accent and intonation. Mandarin
           practice focuses on lexical tones and intonation. In French, listen
           for sounds that link across words and the rhythm of the whole phrase.
-          French readings use the International Phonetic Alphabet (IPA). A tilde
-          marks a nasal vowel, as in the first syllable of bonjour /bɔ̃.ʒuʁ/.
+          French sound guides use familiar English sounds. In <i>bohn-zhoor</i>
+          (bonjour), the dash separates beats and “zh” sounds like the s in
+          “measure”. Let the first vowel resonate through your nose without a
+          hard n. For “ü”, say “ee” with rounded lips. Listen to the recording
+          for the exact sound.
         </p>
       </div>
       <h3 className="credits-heading">Make room for a daily practice</h3>
@@ -116,9 +119,8 @@ export default function Guide({
         >
           ManyThings / Tatoeba
         </a>{" "}
-        · CC BY 2.0 FR, with individual authors below. Tatoeba sentence audio is
-        CC BY-NC 4.0 and requires noncommercial use. Reading aids for the new
-        sentences are generated from text; follow the actual speaker for
+        · CC BY 2.0 FR, with individual authors below. Tatoeba recordings marked
+        CC BY-NC 4.0 require noncommercial use. Follow the speaker for
         pronunciation. Verified Japanese accent diagrams are shown only where
         available.
       </p>
@@ -140,11 +142,10 @@ export default function Guide({
         translated by Hibiki. Individual credits and terms appear below.
       </p>
       <p>
-        French words and expressions come from Lingua Libre contributors on
-        Wikimedia Commons. The complete recordings were converted to mono PCM.
-        Each retains its individual Creative Commons license. Hibiki supplies
-        the English meanings and broad IPA guides. Word recording credits appear
-        on each card.
+        French recordings come from Lingua Libre, the Shtooka Project and
+        Tatoeba. Each keeps its own license. Some recordings allow only
+        noncommercial use. Hibiki wrote the word meanings and sound guides.
+        Sentence and translation credits appear with the recordings.
       </p>
       <h3 className="credits-heading">Audio credits</h3>
       {nativeClips.map((c) => (

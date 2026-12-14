@@ -228,9 +228,7 @@ export default function UploadDialog({
           Reading <span>optional</span>
           <input
             placeholder={
-              language === "fr"
-                ? "Pronunciation or IPA"
-                : "Romanization or pinyin"
+              language === "fr" ? "e.g. bohn-zhoor" : "Romanization or pinyin"
             }
             value={uploadReading}
             onChange={(e) => setUploadReading(e.target.value)}

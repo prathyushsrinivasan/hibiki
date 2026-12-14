@@ -2,7 +2,7 @@
 
 ## French foundations
 
-The three beginner sets use 12 full word recordings and 12 distinct expressions
+The three original beginner sets use 12 full word recordings and 12 distinct expressions
 from [Lingua Libre on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-fra).
 LoquaxFR recorded the words and ten expressions. WikiLucas00 recorded
 *Bonne chance !* and Mecanautes recorded *À quelle heure ?* Each file keeps
@@ -10,10 +10,10 @@ its own terms (CC BY-SA 4.0, CC BY 4.0 or CC0). See
 [the recording ledger](source-audio/french-attribution.json) for individual
 source pages, speaker names, license links, original transcripts, file hashes
 and playback durations. The same credits and licenses are available on the
-cards. English glosses, punctuation, usage notes and broad IPA guides are
+cards. English glosses, punctuation, usage notes and sound guides are
 editorial additions. Native listening and editorial review remain pending.
 
-To reproduce a playback file, check the source WAV against its original
+To reproduce one of these 24 playback files, check the source WAV against its original
 SHA-256 and convert the complete recording using FFmpeg 7.1 with
 `-ar 16000 -ac 1 -map_metadata -1 -bitexact`. Keep the resulting WAV under
 `public/audio/words/` for a word or `public/audio/` for an expression.
@@ -22,6 +22,25 @@ The ledger uses the corresponding word or clip ID as its key.
 `src/word-audio.json` maps each word to its independent recording.
 `npm run check` verifies the playback hashes and compares each complete
 expression with itself using the app’s pitch and timing analysis.
+
+### French expansion
+
+The next 112 bundled cards and 240 optional cards use full isolated
+recordings by Vion Nicolas (© 2006, Shtooka Project, CC BY 2.0 FR).
+The [French vocabulary archive](https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar)
+includes the recording index. Complete sentence recordings come from
+[Tatoeba](https://tatoeba.org/en/downloads), with individual CC BY-NC 4.0
+or CC BY-SA 4.0 terms. Sentence text and linked English translations via
+[ManyThings](https://www.manythings.org/anki/) retain their CC BY 2.0 FR
+credits. Other translations, word meanings and sound guides are by Hibiki.
+
+For the bundled cards see the French ledger and `src/french.json`. For each
+download see `content/level-packs/fr-*.json`. Match the archive member or
+sentence download to its original SHA-256. FFmpeg 7.1 decodes the full
+recording to 16 kHz mono signed 16-bit PCM. Multiply samples by the recorded
+gain and round to the nearest integer. Bundled files use PCM WAV. Optional
+files use AAC at 48 kbps and a WAV edition decoded from that AAC. Keep the
+archive and original downloads outside the shipped app.
 
 Reviewed November 24, 2026 against provider documentation. This is a documentation
 review, not a production integration or an availability/load test of each API.

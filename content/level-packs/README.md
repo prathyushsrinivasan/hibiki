@@ -14,28 +14,31 @@ including older installed metadata. Source reading aids remain available for
 audit; the app catalogue builder applies the correction and future sentence
 preparation keeps numeric month readings intact. See ../../OPTIONAL_PACKS.md.
 
-Updated November 26, 2026. All twelve packs are integrated as **optional downloads**
-in Words. The application ships their catalogue and learning identities; the 960
-recordings download only when a user chooses a pack. Installed packs work offline.
-See [the integration guide](../../OPTIONAL_PACKS.md) for installation and hosting.
+Updated December 14, 2026. All 18 packs are available as optional
+downloads in Words. The app ships metadata. Audio downloads on request
+and works offline after installation. See the
+[integration guide](../../OPTIONAL_PACKS.md).
 
-Open [hibiki-level-packs.xlsx](hibiki-level-packs.xlsx) for twelve sheets: six
-levels each for Japanese and Mandarin, with 40 words per level (480 total).
-Each level mixes nouns, verbs, adjectives, and adverbs/modifiers. Temporal nouns
-used adverbially are labelled separately. Levels are editorial, not certified
-JLPT/HSK mappings.
+[The workbook](hibiki-level-packs.xlsx) contains six levels each for
+Japanese, Mandarin and French, with 40 words per level (720 total).
+Levels are editorial teaching groups. French includes English-style
+sound guides, usage notes and human word and sentence recordings.
+See [French sources](../../AUDIO_SOURCES.md#french-expansion).
+Edit French entries in the six source JSON files. The export script
+preserves them during refresh and regenerates the inventory, CSV and
+workbook alongside the dictionary-based Japanese and Mandarin levels.
 
 ## Current completion and review
 
-All **480 isolated-word and 480 sentence recording sources** are referenced,
+All **720 isolated-word and 720 sentence recording sources** are referenced,
 with source URLs, authors, licences, transcripts, and archive/excerpt information
-where needed. All 960 local clips are prepared and file-verified for release.
+where needed. All 1,440 local clips are prepared and file-verified for release.
 
 | Audio | Prepared and file-verified | Explicit placeholders |
 |---|---:|---:|
-| Isolated words | 480 | 0 |
-| Complete sentences | 480 | 0 |
-| Total | 960 | 0 |
+| Isolated words | 720 | 0 |
+| Complete sentences | 720 | 0 |
+| Total | 1,440 | 0 |
 
 The earlier 20-word-pack handoff contained 116 explicit placeholders: 79 isolated words and
 37 sentences. Those recordings are now prepared from the retained human sources,
@@ -61,8 +64,8 @@ word/sentence provenance. Mandarin entries include numeric pinyin and tones.
 Word IDs do not depend on level. The generated app catalogue maps overlapping
 words to their existing learning identities, sharing recall without deleting or
 rewriting saved events. With every pack installed, 57 overlaps share reviews and
-the vocabulary browser shows 655 distinct available words;
-all 480 pack entries retain their own examples and audio.
+the vocabulary browser shows 1,019 distinct available words;
+all 720 pack entries retain their own examples and audio.
 
 Five Japanese examples were corrected during text review: 人 now uses the reading
 ひと, 家 refers to a house, 本 refers to a book, 聞く means listening, and いつも

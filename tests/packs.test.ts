@@ -32,8 +32,8 @@ import { unpack, downloadPack } from "../src/packArchive.ts";
 import { bundledClips } from "../src/bundledAudio.ts";
 import { wordExampleById } from "../src/wordExamples.ts";
 
-test("all twelve optional archives verify every recording and keep full longer examples", async () => {
-  assert.equal(optionalPacks.length, 12);
+test("all eighteen optional archives verify every recording and keep full longer examples", async () => {
+  assert.equal(optionalPacks.length, 18);
   for (const pack of optionalPacks) {
     const buffer = readFileSync(
       new URL(`../artifacts/optional-packs/${pack.filename}`, import.meta.url),
@@ -54,7 +54,17 @@ test("all twelve optional archives verify every recording and keep full longer e
       assert.ok(audio.get(entry.clip.id)!.size > 100);
       assert.equal(wordById.get(entry.word.id)?.language, pack.language);
     }
-    if (pack.level.startsWith("advanced")) assert.ok(pack.longestSentence > 8);
+    if (pack.level.startsWith("advanced"))
+      assert.ok(pack.longestSentence > (pack.language === "fr" ? 5 : 8));
+    if (pack.language === "fr") {
+      for (const { word, clip } of pack.entries) {
+        assert.ok(
+          word.pronunciation && clip.text.toLowerCase().includes(word.text),
+        );
+        assert.match(word.reading, /^[a-zü-]+$/);
+        assert.match(clip.reading, /^[a-zü .,\-]+$/);
+      }
+    }
     const fallback = packEdition(pack, true);
     assert.notEqual(fallback.filename, pack.filename);
     const wavBytes = Uint8Array.from(
@@ -226,7 +236,7 @@ test("the expansion preserves original entries, recordings, and aliases except t
     aliases: Record<string, string>;
   };
   assert.equal(Object.keys(baseline.packs).length, 12);
-  for (const pack of optionalPacks) {
+  for (const pack of optionalPacks.filter((p) => p.language !== "fr")) {
     const previous = baseline.packs[pack.id];
     assert.equal(previous.length, 20);
     assert.deepEqual(

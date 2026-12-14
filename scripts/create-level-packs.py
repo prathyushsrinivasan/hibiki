@@ -210,13 +210,19 @@ def main():
     workbook = Workbook()
     workbook.remove(workbook.active)
     snapshots = previous["sourceSnapshots"] if args.refresh_audio else {name: hashlib.sha256((CACHE / name).read_bytes()).hexdigest() for name in ("jmdict", "cedict", "pairs-ja", "pairs-zh", "audio-index")}
-    manifest = {"schemaVersion": 1, "version": SOURCE_VERSION, "preparedOn": "2026-11-26", "status": "all recordings sourced; optional preview integration; native editorial review pending", "packs": [], "sourceSnapshots": snapshots}
+    manifest = {"schemaVersion": 1, "version": SOURCE_VERSION, "preparedOn": "2026-12-14", "status": "all recordings sourced; optional preview integration; native editorial review pending", "packs": [], "sourceSnapshots": snapshots}
     all_entries = []
-    for lang, levels in SELECTIONS.items():
-        sentences = [] if args.refresh_audio else sentence_candidates(lang)
+    # French is hand-authored directly in the six source JSON files.
+    # Reuse the same inventory and spreadsheet exports without running
+    # Japanese/Mandarin dictionary or reading generation on French.
+    french = {level: {} for level in SELECTIONS["ja"]}
+    for lang, levels in {**SELECTIONS, "fr": french}.items():
+        sentences = [] if args.refresh_audio or lang == "fr" else sentence_candidates(lang)
         used = set()
         for level, groups in levels.items():
             entries = []
+            if lang == "fr":
+                entries = json.loads((OUT / f"fr-{level}.json").read_text(encoding="utf-8"))["entries"]
             for group, text_list in groups.items():
                 for text in text_list.split():
                     word = copy.deepcopy(existing[word_id(lang, text)]) if args.refresh_audio else prepare_word(lang, text, group, dictionary)
@@ -260,10 +266,12 @@ def main():
                     entries.append(word)
             pack_id = lang + "-" + level
             pack = {"schemaVersion": 1, "id": pack_id, "version": SOURCE_VERSION, "language": lang, "level": level, "title": level.replace("-", " ").title(), "status": "all recordings file-verified; optional preview; native editorial review pending", "levelBasis": "authored teaching progression; not a JLPT/HSK certification", "entries": entries}
+            if lang == "fr":
+                pack["levelBasis"] = "Hibiki teaching progression"
             pack["placeholderCount"] = sum(bool(a.get("placeholder")) for w in entries for a in (w["wordAudio"], w["example"]["audio"]))
             if pack["placeholderCount"]:
                 pack["status"] = "draft outside app bundle; unfinished audio is explicitly marked as placeholders"
-            if existing:
+            if existing and lang != "fr":
                 previous_order = {word_id: index for index, word_id in enumerate(existing)}
                 entries.sort(key=lambda word: previous_order.get(word["id"], len(previous_order)))
             filename = pack_id + ".json"
@@ -274,7 +282,7 @@ def main():
             for w in entries:
                 e, a = w["example"] or {}, w["wordAudio"] or {}
                 ea = e.get("audio") or {}
-                rows.append({"id": w["id"], "word": w["text"], "reading": w["reading"], "kana": w["kana"], "meaning": w["meaning"], "part_of_speech": w["partOfSpeech"], "word_audio_source": a.get("source", "Hibiki native-speaker recording brief; not yet recorded"), "word_audio_download": a.get("downloadUrl", ""), "word_audio_author": a.get("author", ""), "word_audio_license": a.get("license", ""), "word_audio_status": a.get("status", "needs sourcing or recording"), "word_audio_discovery": w["wordAudioDiscovery"], "example": e.get("text", ""), "example_reading": e.get("reading", ""), "example_meaning": e.get("meaning", ""), "example_text_source": e.get("source", ""), "example_audio_source": ea.get("source", "Hibiki native-speaker recording brief; not yet recorded"), "example_audio_download": ea.get("downloadUrl", ""), "example_audio_author": ea.get("author", ""), "example_audio_license": ea.get("license", ""), "example_audio_status": ea.get("status", "needs sourcing or recording"), "example_audio_discovery": e.get("audioDiscovery", ""), "dictionary_source": w["dictionarySource"], "release_blockers": "; ".join(w["releaseBlockers"])})
+                rows.append({"id": w["id"], "word": w["text"], "reading": w["reading"], "kana": w.get("kana", ""), "meaning": w["meaning"], "part_of_speech": w["partOfSpeech"], "word_audio_source": a.get("source", "Hibiki native-speaker recording brief; not yet recorded"), "word_audio_download": a.get("downloadUrl", ""), "word_audio_author": a.get("author", ""), "word_audio_license": a.get("license", ""), "word_audio_status": a.get("status", "needs sourcing or recording"), "word_audio_discovery": w.get("wordAudioDiscovery", ""), "example": e.get("text", ""), "example_reading": e.get("reading", ""), "example_meaning": e.get("meaning", ""), "example_text_source": e.get("source", ""), "example_audio_source": ea.get("source", "Hibiki native-speaker recording brief; not yet recorded"), "example_audio_download": ea.get("downloadUrl", ""), "example_audio_author": ea.get("author", ""), "example_audio_license": ea.get("license", ""), "example_audio_status": ea.get("status", "needs sourcing or recording"), "example_audio_discovery": e.get("audioDiscovery", ""), "dictionary_source": w.get("dictionarySource", "Hibiki"), "release_blockers": "; ".join(w["releaseBlockers"])})
                 rows[-1].update({"word_audio_local_file": a.get("localPath", ""), "word_audio_sha256": a.get("preparedSha256", ""), "word_audio_seconds": a.get("duration", ""), "example_audio_local_file": ea.get("localPath", ""), "example_audio_sha256": ea.get("preparedSha256", ""), "example_audio_seconds": ea.get("duration", ""), "example_audio_archive_member": ea.get("archiveMember", ""), "example_audio_start_seconds": ea.get("startSample", 0) / ea.get("sampleRate", 1) if "startSample" in ea else "", "example_audio_end_seconds": ea.get("endSample", 0) / ea.get("sampleRate", 1) if "endSample" in ea else "", "pinyin_numeric": w.get("pinyinNumeric", "")})
                 rows[-1].update({"word_audio_preparation": a.get("preparationStatus", ""), "word_audio_placeholder": a.get("placeholder", False), "example_audio_preparation": ea.get("preparationStatus", ""), "example_audio_placeholder": ea.get("placeholder", False)})
             with (OUT / (pack_id + ".csv")).open("w", encoding="utf-8-sig", newline="") as handle:

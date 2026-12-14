@@ -394,7 +394,8 @@ test("French setup and reviews merge with both legacy sessions without inventing
   assert.equal(dueWords(merged, "zh", now + 600000).length, 0);
   const path = merged.onboarding!.paths!.fr!;
   for (const bad of [
-    { packId: "fr-advanced-1" },
+    { packId: "fr-advanced-3" },
+    { packId: "ja-advanced-1" },
     { placement: "quiz" },
     { readingSupport: "true" },
   ]) {

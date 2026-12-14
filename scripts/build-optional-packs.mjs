@@ -63,6 +63,7 @@ for (const item of source.packs) {
         kana: entry.kana ?? undefined,
         tones: entry.tones ?? undefined,
         partOfSpeech: entry.partOfSpeech,
+        pronunciation: entry.pronunciation,
         dictionarySource: entry.dictionarySource,
         dictionaryId: entry.dictionaryId,
         clipId: `${entry.id}-sentence`,
@@ -82,6 +83,7 @@ for (const item of source.packs) {
         license: entry.example.audio.license,
         licenseUrl: entry.example.audio.licenseUrl,
         textAuthor: entry.example.author,
+        sources: entry.example.sources,
         textLicense: entry.example.textLicense,
         textLicenseUrl: entry.example.textLicenseUrl,
         duration: entry.example.audio.duration,
@@ -93,7 +95,9 @@ for (const item of source.packs) {
             : "Advanced",
         note:
           entry.example.style ||
-          "Generated reading aid; contextual pronunciation may vary.",
+          (pack.language === "fr"
+            ? "Approximate sound guide by Hibiki. Listen for linked sounds."
+            : "Generated reading aid; contextual pronunciation may vary."),
       },
       wordAudio: {
         author: entry.wordAudio.author,

@@ -1,5 +1,11 @@
 # Done and remaining
 
+Version 1.4.0 (Android versionCode 15) replaces French IPA with approximate
+English sound guides and adds 112 bundled words in 14 themed sets. Six
+optional levels add 240 more words. French uses the shared placement check
+and level picker. Existing French profiles without a starting pack remain
+valid. Native listening and physical-device review remain pending.
+
 Version 1.3.1 (Android versionCode 14) keeps the Japanese and Mandarin
 starting-level explanation in learning preferences alongside the French
 IPA guidance. French recordings and saved progress are unchanged.

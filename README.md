@@ -7,14 +7,16 @@ device. No account, server API, or generated speech is required.
 
 ## The app
 
-**French foundations** includes 12 beginner cards in three sets. Say hello,
-respond to thanks, make plans and say goodbye. Choose **French** in setup or
-use **Add language** (the + beside the switch for two active languages).
-Choose a goal and practice preferences, then start offline. French skips
-placement and downloads. Word playback offers pronunciation tips. The full
-expression supports measured pitch, slowing, looping, recording and comparison.
-IPA readings are broad guides. Search accepts unaccented French in Words and
-Audio library. See [French audio credits](AUDIO_SOURCES.md#french-foundations).
+**French** includes 124 cards in 17 offline sets. Start with greetings or
+try a topic like shopping, travel or family. Sound guides use familiar
+English spellings. For example, *bonjour* is **bohn-zhoor**, with the “zh”
+sound in “measure”. Hyphens separate beats. For “ü”, round your lips while
+saying “ee”. Use the recordings for French vowels, linking and rhythm.
+
+Choose a level or take the vocabulary check. Six optional packs add another
+240 cards, each with a separate word and sentence recording. Skip downloads
+to start offline. Words and Audio library accept unaccented French.
+See [French audio credits](AUDIO_SOURCES.md#french-foundations).
 
 On Japanese Learn, **Meet Suzu** opens the fluffy festival calico beside
 today's words. Suzu stands on two legs in a blue happi, head tilted and
@@ -40,7 +42,7 @@ native recordings are still required before it can ship.
 The optional Intermediate 1 update replaces the noisy 生活 example; install its
 1.1.1 update in Words to hear the new sentence.
 
-For Japanese and Mandarin, setup offers a starting level or a short vocabulary
+For all three languages, setup offers a starting level or a short vocabulary
 check. Six levels map to the actual optional packs; reading support, speaking,
 prosody, and daily goal are separate preferences. Setup fills the screen with a
 centered leaf icon, without the main navigation, enclosing card, numbered step
@@ -62,7 +64,7 @@ for future contexts, gamification, profiles, and artwork.
   recording journal with playback, export, deletion, and failed-save recovery.
 
 Cards include a unique complete native sentence where available and word audio
-where an isolated recording exists. All 244 bundled cards have their own complete human
+where an isolated recording exists. All 356 bundled cards have their own complete human
 sentence or expression recording, with no shared sentence text or playback recordings.
 **Show meaning is available without recording.** Speaking
 practice is optional and visible inside the card by default. Again, Hard, Good, and Easy
@@ -110,12 +112,12 @@ editing, and atomic deletion. Trimming preserves the original. Source limits:
 
 ## Vocabulary and recording sources
 
-**244 bundled words in 31 sets** include 124 Japanese, 108 Mandarin and 12 French.
+**356 bundled words in 45 sets** include 124 Japanese, 108 Mandarin and 124 French.
 Japanese and Mandarin each add 100
 frequency-ranked entries beyond their original eight starter words/chunks. Every
 addition has a gloss, reading aid, original frequency rank/count, dictionary
 attribution, and a candidate sentence link. Each sentence is displayed on one
-word card only: all 244 words have unique examples. The former 77 gaps now have
+word card only: all 356 words have unique examples. The former 77 gaps now have
 new recordings (27 Japanese and 50 Mandarin); `content/missing-word-examples.json`
 is empty. Another 16 curated Japanese
 verbs, adjectives, and adverbs add useful teaching senses. Three mixed
@@ -127,21 +129,21 @@ than every grammatical use. These additions live in `src/mixedVocabulary.ts`.
 audio APIs. [App size](APP_SIZE.md) explains the per-build payload/growth report.
 The [content catalogue](IDEAS.md#content-catalogue) adds 6,160 planning entries
 across both languages in Excel and CSV, with source credits and preparation
-status. It is separate from the 244 words currently shipped in the app.
+status. It is separate from the 356 words currently shipped in the app.
 
-[Six level packs each for Japanese and Mandarin](content/level-packs/README.md) contain 480 preview
+[Six level packs each for Japanese, Mandarin and French](content/level-packs/README.md) contain 720 preview
 entries in Excel, CSV, and JSON, available through optional downloads in Words. Each has a word,
 reading, meaning, teaching part of speech, complete example, and separate audio
-provenance. All 960 word/sentence recordings are prepared and file-verified;
+provenance. All 1,440 word/sentence recordings are prepared and file-verified;
 native editorial/listening review remains pending. The app includes pack metadata;
 audio downloads only on request and works offline after installation. With every
-pack installed there are 667 distinct words, with shared reviews for 57 overlaps.
+pack installed there are 1,019 distinct words, with shared reviews for 57 overlaps.
 Each pack now contains 40 words; existing 20-word installations remain playable
 until the user updates, preserving their original entries and saved reviews.
 See the [optional-pack guide](OPTIONAL_PACKS.md) for downloads, file installation,
 removal, backups, hosting, and longer complete sentence recordings.
 
-Selection follows [FrequencyWords / OpenSubtitles 2018](https://github.com/hermitdave/FrequencyWords)
+Japanese and Mandarin frequency selection follows [FrequencyWords / OpenSubtitles 2018](https://github.com/hermitdave/FrequencyWords)
 token ranks, constrained to dictionary headwords with suitable licensed native
 audio. Punctuation, incomplete tokens, proper names, existing words, and words
 without eligible context are skipped. This is a high-frequency expansion, not
@@ -162,7 +164,7 @@ native. **Their CC BY-NC 4.0 audio requires noncommercial use.** Clips without r
 terms are excluded. New sentence reading aids are generated from text and are not
 verified pronunciation transcripts.
 
-The original 16 starter words and all 12 French words have separate audio.
+The original 16 starter words and all 124 bundled French words have separate audio.
 The 200 frequency additions use full
 sentences; no sentence cuts are presented as isolated word audio. Original
 provider recordings retain separate terms; no open redistribution licence is

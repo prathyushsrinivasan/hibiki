@@ -285,10 +285,11 @@ export default function LearningHub(p: Props) {
         </div>
         <p className="learning-muted">
           {languageName(p.language)} starting set:{" "}
-          {startingPack ? setById.get(startingPack)?.title : "Bundled starter"}.
-          {p.language === "fr"
-            ? " Readings use the International Phonetic Alphabet (IPA)."
-            : " Reading support controls sentence hints, and your starting level chooses which new words come first."}{" "}
+          {startingPack ? setById.get(startingPack)?.title : "Bundled starter"}.{" "}
+          Reading support controls sentence hints, and your starting level
+          chooses which new words come first.
+          {p.language === "fr" &&
+            " French sound guides use English spelling as a rough guide."}{" "}
           Reviews keep their saved schedule.
         </p>
         <button
@@ -296,9 +297,7 @@ export default function LearningHub(p: Props) {
           disabled={p.saving}
           onClick={p.onConfigure}
         >
-          {p.language === "fr"
-            ? "Choose a learning language"
-            : "Change starting level or add a language"}
+          Change starting level or add a language
         </button>
       </details>
       {p.browse && p.state.active && (

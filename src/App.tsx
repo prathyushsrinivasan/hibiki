@@ -1370,7 +1370,7 @@ export default function App() {
                 />
               ) : (
                 <>
-                  {view === "words" && language !== "fr" && (
+                  {view === "words" && (
                     <PackManager
                       language={language}
                       state={learning.state}

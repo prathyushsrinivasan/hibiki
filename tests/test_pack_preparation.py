@@ -89,8 +89,13 @@ class RefreshExportsTests(unittest.TestCase):
             self.assertEqual(manifest["sourceSnapshots"], refreshed["sourceSnapshots"])
             for inventory in refreshed["packs"]:
                 entries = json.loads((out / inventory["path"]).read_text(encoding="utf-8"))["entries"]
+                if inventory["id"].startswith("fr-"):
+                    self.assertEqual(before[inventory["id"]], entries)
                 for previous, current in zip(before[inventory["id"]], entries, strict=True):
-                    for field in ("id", "text", "reading", "kana", "meaning", "partOfSpeech", "dictionaryId", "pinyinNumeric", "tones"):
+                    fields = ("id", "text", "reading", "meaning", "partOfSpeech")
+                    if current["language"] != "fr":
+                        fields += ("kana", "dictionaryId", "pinyinNumeric", "tones")
+                    for field in fields:
                         self.assertEqual(previous[field], current[field], field)
                     for field in ("text", "reading", "meaning", "source"):
                         self.assertEqual(previous["example"][field], current["example"][field], field)

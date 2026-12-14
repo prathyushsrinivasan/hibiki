@@ -391,7 +391,7 @@ test("every starting level keeps downloads optional and explanations tucked away
   }
 });
 
-test("French starts offline without placement or downloads and saves a spoken review", async ({
+test("French supports placement and an offline start and saves a spoken review", async ({
   page,
   context,
 }, info) => {
@@ -400,10 +400,14 @@ test("French starts offline without placement or downloads and saves a spoken re
   await chooseLanguage(page, "French");
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
+  await page.getByRole("button", { name: /check my vocabulary/ }).click();
+  await expect(page.locator(".placement-word")).toHaveAttribute("lang", "fr");
+  await button("I don’t know this word").click();
+  await button("I don’t know this word").click();
   await expect(page.locator(".path-onboarding")).toContainText(
-    "French foundations",
+    "Suggested starting point: Beginner 1 in French",
   );
-  await expect(page.locator(".stage-options, .pack-manager")).toHaveCount(0);
+  await button("Back").click();
   await button("Back").click();
   await button("Continue with French").click();
   if (info.project.name === "offline") {
@@ -411,7 +415,8 @@ test("French starts offline without placement or downloads and saves a spoken re
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await context.setOffline(true);
   }
-  await button("Start learning French").click();
+  await readyForPack(page);
+  await button("Use bundled starter for now").click();
   const title = page.locator(".card-word-front h2");
   await expect(title).toHaveText("bonjour");
   await expect(title).toHaveAttribute("lang", "fr");
@@ -423,7 +428,9 @@ test("French starts offline without placement or downloads and saves a spoken re
   await expect(page.locator(".card-example-text")).toHaveText(
     "Bien le bonjour !",
   );
-  await expect(page.locator(".card-example-reading")).toContainText("ʒuʁ");
+  await expect(page.locator(".card-example-reading")).toContainText(
+    "bohn-zhoor",
+  );
   await button("Listen to native sentence").click();
   await expect(button("Stop sentence audio")).toBeVisible();
   await expect(button("Repeat sentence")).toBeEnabled();
@@ -441,18 +448,18 @@ test("French starts offline without placement or downloads and saves a spoken re
   await expect(title).toHaveText("comment");
   const state = await savedLearning(page);
   expect(state.onboarding.languages).toEqual(["fr"]);
-  expect(state.onboarding.paths.fr.packId).toBeUndefined();
+  expect(state.onboarding.paths.fr.packId).toBe("fr-beginner-1");
   expect(state.events).toHaveLength(2);
   await button("Save and exit").click();
   await button("Words").click();
-  await expect(page.locator(".word-set-card")).toHaveCount(3);
-  await expect(page.locator(".pack-manager")).toHaveCount(0);
+  await expect(page.locator(".word-set-card")).toHaveCount(17);
+  await expect(page.locator(".pack-card")).toHaveCount(6);
   await page.getByRole("button", { name: /All words/ }).click();
   await page.getByLabel("Search your words").fill("bientot");
   await expect(page.locator(".collection-word")).toHaveCount(1);
   await expect(page.locator(".collection-word")).toContainText("bientôt");
   await button("Audio library").click();
-  await expect(page.locator(".library-card")).toHaveCount(12);
+  await expect(page.locator(".library-card")).toHaveCount(20);
   await page.getByLabel("Search audio").fill("ca va");
   await expect(page.locator(".library-card")).toHaveCount(2);
   await page
@@ -469,9 +476,68 @@ test("French starts offline without placement or downloads and saves a spoken re
   await expect(page.locator(".history-row")).toContainText("Bien le bonjour !");
 });
 
+test("French Advanced 2 starts with the downloaded words and retains sound guides on restart", async ({
+  page,
+  context,
+}, info) => {
+  const pack = catalogue.packs.find((item) => item.id === "fr-advanced-2")!;
+  test.slow();
+  await page.route("**/*.hibikipack", async (route) => {
+    const file = new URL(route.request().url()).pathname.split("/").pop()!;
+    expect([pack.filename, pack.compatibility.filename]).toContain(file);
+    await route.fulfill({ path: "artifacts/optional-packs/" + file });
+  });
+  await chooseLanguage(page, "French");
+  await page.getByRole("button", { name: /I want a challenge/ }).click();
+  await readyForPack(page);
+  await page
+    .getByRole("button", { name: "Download Advanced 2", exact: true })
+    .click();
+  const front = page.locator(".card-word-front");
+  await expect(front).toContainText("améliorer");
+  await expect(front).toContainText("ah-may-lyoh-ray");
+  expect((await savedLearning(page)).active.setId).toBe(pack.id);
+  if (info.project.name === "offline") {
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+  }
+  await page.reload();
+  await expect(front).toContainText("améliorer");
+  await page
+    .getByRole("button", { name: "Reveal sentence", exact: true })
+    .click();
+  await expect(page.locator(".card-example-reading")).toBeHidden();
+  await page.getByRole("button", { name: "Show reading", exact: true }).click();
+  await expect(page.locator(".card-example-reading")).toHaveText(
+    pack.entries[0].clip.reading,
+  );
+  if (await page.evaluate(() => typeof AudioContext !== "undefined")) {
+    await page
+      .getByRole("button", { name: "Listen to native sentence", exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Stop sentence audio", exact: true }),
+    ).toBeVisible();
+  } else {
+    // Windows WebKit cannot play Blob audio. Exercise the decoded WAV after
+    // reload by comparing the same sentence against its installed reference.
+    const wav = pack.compatibility;
+    const archive = readFileSync("artifacts/optional-packs/" + wav.filename);
+    const file = wav.files.find((f) => f.id === pack.entries[0].clip.id)!;
+    const offset = 12 + archive.readUInt32LE(8) + file.offset;
+    await page.getByLabel("Import a sentence recording").setInputFiles({
+      name: "sentence.wav",
+      mimeType: "audio/wav",
+      buffer: archive.subarray(offset, offset + file.bytes),
+    });
+    await expect(page.locator(".card-comparison")).toContainText("100");
+  }
+});
+
 test("a two-language profile can add French and resume each language independently", async ({
   page,
 }) => {
+  test.slow();
   await setupLegacyLearning(page);
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
@@ -486,7 +552,8 @@ test("a two-language profile can add French and resume each language independent
     .getByRole("button", { name: /French/ })
     .click();
   await button("Continue with French").click();
-  await button("Start learning French").click();
+  await readyForPack(page);
+  await button("Use bundled starter for now").click();
   await expect(page.locator(".card-word-front h2")).toHaveText("bonjour");
   await page.reload();
   await expect(page.locator(".card-word-front h2")).toHaveText("bonjour");

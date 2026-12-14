@@ -190,8 +190,8 @@ export default function LanguageNotes({
         </p>
       ) : clip.language === "fr" ? (
         <p>
-          Follow the rhythm of the whole phrase. The IPA reading is a guide, and
-          the speaker may join sounds or leave out a vowel.
+          Follow the rhythm of the whole phrase. The sound guide is approximate,
+          and the speaker may join sounds or leave out a vowel.
         </p>
       ) : (
         <p>

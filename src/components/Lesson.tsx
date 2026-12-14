@@ -560,7 +560,7 @@ function WordCard(p: Props) {
             </a>
           </p>
         )}
-        {word.packId && (
+        {word.packId && word.language !== "fr" && (
           <p>
             Word reading and meaning:{" "}
             <a href={word.dictionarySource} target="_blank" rel="noreferrer">
@@ -597,6 +597,15 @@ function WordCard(p: Props) {
                 {clip.license}
               </a>
             </p>
+            {clip.language === "fr" &&
+              clip.sources?.map((source) => (
+                <p key={source.url}>
+                  {source.author} ·{" "}
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    {source.text}
+                  </a>
+                </p>
+              ))}
             {clip.textLicense && (
               <p>
                 Sentence text: {clip.textAuthor} ·{" "}

@@ -17,14 +17,17 @@ and personal recordings retain their word identities. Previous sentence provenan
 and validation remain in `content/level-packs/feedback-corrections.json`.
 
 Words → Optional vocabulary packs offers Beginner 1/2, Intermediate 1/2, and
-Advanced 1/2 for Japanese and Mandarin. Each of the twelve packs contains 40
-entries and 80 separate human recordings: 480 entries and 960 recordings in total.
-Complete intermediate/advanced examples
-can be longer; none is shortened to meet a beginner sentence length.
+Advanced 1/2 for Japanese, Mandarin and French. Each of the 18 packs
+contains 40 entries and 80 separate human recordings. That makes 720
+entries and 1,440 recordings. Complete intermediate and advanced examples
+can be longer.
 
-The 244 bundled words remain available without downloading. Optional packs add
-423 distinct words (57 overlap bundled vocabulary), for 667 distinct words with
-every pack installed. French uses only the bundled beginner sets and skips the installer.
+The 356 bundled words remain available without downloading. Optional packs
+add 663 distinct words (57 overlap bundled vocabulary), for 1,019 distinct
+words with every pack installed. French adds 240 distinct words on top of
+124 bundled words. The `packs-v1.2.0` snapshot adds the six French packs
+and keeps all Japanese and Mandarin archive bytes unchanged.
+
 Overlaps share recall scheduling through an explicit alias map; existing events
 and word IDs are preserved. Optional sets retain their own words and examples.
 
@@ -71,7 +74,7 @@ packs change. Browser/app data clearing still removes local data.
 
 Public content repository: `prathyushsrinivasan/hibiki-content`. App source stays
 private. Versioned archives and full per-recording source JSON are published
-separately. The updated app catalogue uses the `packs-v1.1.1` Git tag on `raw.githubusercontent.com` for
+separately. The updated app catalogue uses the `packs-v1.2.0` Git tag on `raw.githubusercontent.com` for
 anonymous CORS-enabled downloads; matching GitHub Release assets provide manual
 downloads. No personal token is embedded in the application.
 
@@ -105,7 +108,7 @@ npm run test:all-browsers
 ```
 
 `packs:build` verifies all source AAC hashes and the prepared WAV editions,
-produces twelve AAC and twelve compatible WAV archives plus
+produces eighteen AAC and eighteen compatible WAV archives plus
 catalogue/source JSON under `artifacts/optional-packs/`, and regenerates
 `src/optional-pack-catalogue.json`. It does not download audio or publish anything.
 Only the selected edition downloads. `release.json` can pin a patch version for
@@ -122,7 +125,7 @@ Publish only the generated content artifacts and notices, never source caches or
 the private app repository. See each entry's separate audio, dictionary, text,
 and translation attribution; some audio permits noncommercial use only.
 
-All 960 files must pass preparation and verification before building the release.
+All 1,440 files must pass preparation and verification before building the release.
 They remain preview content:
 native listening/editorial review and physical-phone acceptance remain pending.
 The Windows WebKit test runtime has no Web Audio decoder; its checks cover PCM

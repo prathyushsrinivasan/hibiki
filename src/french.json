@@ -9,17 +9,17 @@
         "word": {
           "id": "fr-bonjour",
           "text": "bonjour",
-          "reading": "/bɔ̃.ʒuʁ/",
+          "reading": "bohn-zhoor",
           "meaning": "hello / good morning",
           "partOfSpeech": "greeting",
           "note": "Bonjour works throughout the day. Bien le bonjour sounds more playful or old-fashioned.",
-          "pronunciation": "The on in bonjour is a nasal vowel. For the j, use the sound in the middle of the English word “measure”."
+          "pronunciation": "The on in bonjour is a nasal vowel. Let air pass through your nose without a hard n. Say “zh” like the s in “measure”."
         },
         "clip": {
           "id": "fr-bonjour-context",
           "language": "fr",
           "text": "Bien le bonjour !",
-          "reading": "/bjɛ̃ lə bɔ̃.ʒuʁ/",
+          "reading": "byehn luh bohn-zhoor",
           "meaning": "A very good day to you!",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -29,25 +29,25 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-bien_le_bonjour.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
-          "annotation": "Let air flow through your nose for /ɔ̃/ in bon. There is no separate n sound."
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
+          "annotation": "Let air flow through your nose for the vowel in bon. There is no separate n sound."
         }
       },
       {
         "word": {
           "id": "fr-comment",
           "text": "comment",
-          "reading": "/kɔ.mɑ̃/",
+          "reading": "koh-mahn",
           "meaning": "how",
           "partOfSpeech": "adverb",
           "note": "Use this familiar question to check in with someone.",
-          "pronunciation": "Pronounce the double m as one sound. End on the nasal vowel /ɑ̃/ without saying the t."
+          "pronunciation": "Pronounce the double m as one sound. End on the nasal vowel in “mahn” without saying the t."
         },
         "clip": {
           "id": "fr-comment-context",
           "language": "fr",
           "text": "Comment ça va ?",
-          "reading": "/kɔ.mɑ̃ sa va/",
+          "reading": "koh-mahn sah vah",
           "meaning": "How’s it going?",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -57,7 +57,7 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-comment_%C3%A7a_va.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
           "annotation": "The final t in comment is silent here. Move from the nasal vowel directly into the s sound of ça."
         }
       },
@@ -65,7 +65,7 @@
         "word": {
           "id": "fr-ca",
           "text": "ça",
-          "reading": "/sa/",
+          "reading": "sah",
           "meaning": "it / that",
           "partOfSpeech": "pronoun",
           "note": "As a reply, ça va means things are going well. With questioning intonation it can also mean “Are you OK?”",
@@ -75,7 +75,7 @@
           "id": "fr-ca-context",
           "language": "fr",
           "text": "Ça va.",
-          "reading": "/sa va/",
+          "reading": "sah vah",
           "meaning": "I’m fine.",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -85,7 +85,7 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-%C3%A7a_va.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
           "annotation": "The cedilla in ça makes the c sound like s. Keep the vowel in ça and va similar."
         }
       },
@@ -93,17 +93,17 @@
         "word": {
           "id": "fr-tu",
           "text": "tu",
-          "reading": "/ty/",
+          "reading": "tü",
           "meaning": "you (informal singular)",
           "partOfSpeech": "pronoun",
           "note": "Use tu with one friend, relative or child. For a more formal greeting, ask Comment allez-vous ?",
-          "pronunciation": "Start with the vowel in “see”, then round your lips without moving your tongue back. That gives you /y/."
+          "pronunciation": "Start with the vowel in “see”, then round your lips without moving your tongue back. That gives you the French “ü” sound."
         },
         "clip": {
           "id": "fr-tu-context",
           "language": "fr",
           "text": "Comment vas-tu ?",
-          "reading": "/kɔ.mɑ̃ va.ty/",
+          "reading": "koh-mahn vah tü",
           "meaning": "How are you?",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -113,15 +113,15 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-comment_vas-tu.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
-          "annotation": "Round your lips for /y/ in tu while keeping your tongue forward. The s in vas is silent here."
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
+          "annotation": "Round your lips for the French “ü” sound in tu while keeping your tongue forward. The s in vas is silent here."
         }
       },
       {
         "word": {
           "id": "fr-vous",
           "text": "vous",
-          "reading": "/vu/",
+          "reading": "voo",
           "meaning": "you (formal or plural)",
           "partOfSpeech": "pronoun",
           "note": "Use vous when speaking politely to one person or addressing a group. With a friend you can ask Comment vas-tu ?",
@@ -131,7 +131,7 @@
           "id": "fr-vous-context",
           "language": "fr",
           "text": "Comment allez-vous ?",
-          "reading": "/kɔ.mɑ̃ ta.le.vu/",
+          "reading": "koh-mahn tah-lay voo",
           "meaning": "How are you?",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -141,8 +141,8 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-comment_allez-vous.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
-          "annotation": "In this question the final t of comment links to allez. Listen for the /t/ just before the vowel."
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
+          "annotation": "In this question the final t of comment links to allez. Listen for the t sound just before the vowel."
         }
       }
     ]
@@ -157,17 +157,17 @@
         "word": {
           "id": "fr-merci",
           "text": "merci",
-          "reading": "/mɛʁ.si/",
+          "reading": "mehr-see",
           "meaning": "thank you",
           "partOfSpeech": "expression",
           "note": "Add beaucoup after merci to make the thanks stronger.",
-          "pronunciation": "Give the c an s sound before i. Finish with a clear /i/ as in “see”."
+          "pronunciation": "Give the c an s sound before i. Finish with a clear ee as in “see”."
         },
         "clip": {
           "id": "fr-merci-context",
           "language": "fr",
           "text": "Merci beaucoup !",
-          "reading": "/mɛʁ.si bo.ku/",
+          "reading": "mehr-see boh-koo",
           "meaning": "Thank you very much!",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -177,25 +177,25 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-merci_beaucoup.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
-          "annotation": "Listen for the clear final /i/ in merci. The p at the end of beaucoup is silent."
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
+          "annotation": "Listen for the clear final ee in merci. The p at the end of beaucoup is silent."
         }
       },
       {
         "word": {
           "id": "fr-rien",
           "text": "rien",
-          "reading": "/ʁjɛ̃/",
+          "reading": "ryehn",
           "meaning": "nothing",
           "partOfSpeech": "pronoun",
           "note": "De rien is a common reply to merci. It suggests the favor was no trouble.",
-          "pronunciation": "Keep rien to one syllable. Glide quickly from the French r through /j/ into a nasal vowel."
+          "pronunciation": "Keep rien to one syllable. Glide quickly from the French r through a quick y sound into a nasal vowel."
         },
         "clip": {
           "id": "fr-rien-context",
           "language": "fr",
           "text": "De rien.",
-          "reading": "/də ʁjɛ̃/",
+          "reading": "duh ryehn",
           "meaning": "You’re welcome.",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -205,15 +205,15 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-de_rien.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
-          "annotation": "Say rien as a single syllable. Glide through /j/ into the nasal vowel."
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
+          "annotation": "Say rien as a single syllable. Glide through a quick y sound into the nasal vowel."
         }
       },
       {
         "word": {
           "id": "fr-plaisir",
           "text": "plaisir",
-          "reading": "/plɛ.ziʁ/",
+          "reading": "pleh-zeer",
           "meaning": "pleasure",
           "partOfSpeech": "noun · masculine",
           "note": "Use this warm reply to accept a request or respond to thanks.",
@@ -223,7 +223,7 @@
           "id": "fr-plaisir-context",
           "language": "fr",
           "text": "Avec plaisir !",
-          "reading": "/a.vɛk plɛ.ziʁ/",
+          "reading": "ah-vehk pleh-zeer",
           "meaning": "With pleasure!",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -233,25 +233,25 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-avec_plaisir.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
-          "annotation": "Listen for /k/ at the end of avec and the /z/ sound in plaisir."
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
+          "annotation": "Listen for the k sound at the end of avec and the z sound in plaisir."
         }
       },
       {
         "word": {
           "id": "fr-moi",
           "text": "moi",
-          "reading": "/mwa/",
+          "reading": "mwah",
           "meaning": "me",
           "partOfSpeech": "pronoun",
           "note": "Say excusez-moi to get a stranger’s attention before asking a question.",
-          "pronunciation": "The letters oi sound like /wa/. Say the whole word in one beat."
+          "pronunciation": "The letters oi sound like “wah”. Say the whole word in one beat."
         },
         "clip": {
           "id": "fr-moi-context",
           "language": "fr",
           "text": "Excusez-moi.",
-          "reading": "/ɛks.ky.ze.mwa/",
+          "reading": "ehks-kü-zay mwah",
           "meaning": "Excuse me.",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -261,8 +261,8 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-excusez-moi.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
-          "annotation": "The letters oi make a single glide /wa/. Link the last syllable of excusez directly to moi."
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
+          "annotation": "The letters oi make a single glide “wah”. Link the last syllable of excusez directly to moi."
         }
       }
     ]
@@ -277,7 +277,7 @@
         "word": {
           "id": "fr-chance",
           "text": "chance",
-          "reading": "/ʃɑ̃s/",
+          "reading": "shahns",
           "meaning": "luck",
           "partOfSpeech": "noun · feminine",
           "note": "Wish someone luck before an exam, interview or game.",
@@ -287,7 +287,7 @@
           "id": "fr-chance-context",
           "language": "fr",
           "text": "Bonne chance !",
-          "reading": "/bɔn ʃɑ̃s/",
+          "reading": "bohn shahns",
           "meaning": "Good luck!",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -297,7 +297,7 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-bonne_chance.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
           "annotation": "The n in bonne is pronounced. In chance the vowel is nasal, followed by an s sound."
         }
       },
@@ -305,7 +305,7 @@
         "word": {
           "id": "fr-heure",
           "text": "heure",
-          "reading": "/œʁ/",
+          "reading": "uhr",
           "meaning": "hour / time",
           "partOfSpeech": "noun · feminine",
           "note": "Use this short question to agree on a time for a plan you’ve already discussed.",
@@ -315,7 +315,7 @@
           "id": "fr-heure-context",
           "language": "fr",
           "text": "À quelle heure ?",
-          "reading": "/a kɛ.lœʁ/",
+          "reading": "ah kehl uhr",
           "meaning": "At what time?",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -325,7 +325,7 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Mecanautes-%C3%A0_quelle_heure.wav",
           "license": "CC0",
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
           "annotation": "The h in heure is silent. Listen for the l of quelle flowing into the next vowel."
         }
       },
@@ -333,7 +333,7 @@
         "word": {
           "id": "fr-bientot",
           "text": "bientôt",
-          "reading": "/bjɛ̃.to/",
+          "reading": "byehn-toh",
           "meaning": "soon",
           "partOfSpeech": "adverb",
           "note": "À bientôt leaves the next meeting open. Use à demain when it will be tomorrow.",
@@ -343,7 +343,7 @@
           "id": "fr-bientot-context",
           "language": "fr",
           "text": "À bientôt !",
-          "reading": "/a bjɛ̃.to/",
+          "reading": "ah byehn-toh",
           "meaning": "See you soon!",
           "category": "French foundations",
           "difficulty": "Beginner",
@@ -353,8 +353,4370 @@
           "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-%C3%A0_bient%C3%B4t.wav",
           "license": "CC BY-SA 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and sound guide by Hibiki.",
           "annotation": "Glide into the nasal vowel in bien. Only the first t in bientôt is pronounced."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-home",
+    "title": "At home",
+    "subtitle": "Rooms and furniture",
+    "description": "Find your room, set the table and open the door.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-maison",
+          "text": "maison",
+          "reading": "meh-zohn",
+          "meaning": "house",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la maison”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-maison-context",
+          "language": "fr",
+          "text": "Où est ta maison ?",
+          "reading": "oo eh tah meh-zohn",
+          "meaning": "Where's your house?",
+          "category": "At home",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-maison-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/485330",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Hel",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2254684"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-chambre",
+          "text": "chambre",
+          "reading": "shahm-bruh",
+          "meaning": "bedroom",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la chambre”.",
+          "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        },
+        "clip": {
+          "id": "fr-chambre-context",
+          "language": "fr",
+          "text": "Où est ta chambre ?",
+          "reading": "oo eh tah shahm-bruh",
+          "meaning": "Where is your room?",
+          "category": "At home",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-chambre-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/372133",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "nimfeo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/70408"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-lit",
+          "text": "lit",
+          "reading": "lee",
+          "meaning": "bed",
+          "partOfSpeech": "noun · masculine",
+          "note": "Aller au lit means “to go to bed”.",
+          "pronunciation": "Leave the final t silent. Hold the ee sound briefly."
+        },
+        "clip": {
+          "id": "fr-lit-context",
+          "language": "fr",
+          "text": "Je vais au lit.",
+          "reading": "zhuh veh oh lee",
+          "meaning": "I'm off to bed.",
+          "category": "At home",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-lit-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/889608",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "U2FS",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/3635815"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Leave the final t silent. Hold the ee sound briefly."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-porte",
+          "text": "porte",
+          "reading": "port",
+          "meaning": "door",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la porte”.",
+          "pronunciation": "Let the t sound at the end, with no extra beat for the e."
+        },
+        "clip": {
+          "id": "fr-porte-context",
+          "language": "fr",
+          "text": "Garde la porte ouverte.",
+          "reading": "gard lah port oo-vehrt",
+          "meaning": "Keep the door open.",
+          "category": "At home",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-porte-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/12758",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "mouche",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/39010"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Let the t sound at the end, with no extra beat for the e."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-fenetre",
+          "text": "fenêtre",
+          "reading": "fuh-nehtr",
+          "meaning": "window",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la fenêtre”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-fenetre-context",
+          "language": "fr",
+          "text": "Ferme la fenêtre.",
+          "reading": "fehrm lah fuh-nehtr",
+          "meaning": "Close the window.",
+          "category": "At home",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-fenetre-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/129048",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Archibald",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/274237"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-chaise",
+          "text": "chaise",
+          "reading": "shehz",
+          "meaning": "chair",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la chaise”.",
+          "pronunciation": "Start with sh. The single s between vowels sounds like z."
+        },
+        "clip": {
+          "id": "fr-chaise-context",
+          "language": "fr",
+          "text": "C'est ma chaise.",
+          "reading": "seh mah shehz",
+          "meaning": "That's my chair.",
+          "category": "At home",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-chaise-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4198639",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "olivier",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/3735679"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Start with sh. The single s between vowels sounds like z."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-table",
+          "text": "table",
+          "reading": "tahbl",
+          "meaning": "table",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la table”.",
+          "pronunciation": "Keep the b and l together at the end."
+        },
+        "clip": {
+          "id": "fr-table-context",
+          "language": "fr",
+          "text": "Essuie la table.",
+          "reading": "eh-swee lah tahbl",
+          "meaning": "Wipe the table.",
+          "category": "At home",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-table-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/10356054",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "sundown",
+              "url": "https://tatoeba.org/en/sentences/show/9977578"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Keep the b and l together at the end."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-cuisine",
+          "text": "cuisine",
+          "reading": "kwee-zeen",
+          "meaning": "cooking / cuisine",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la cuisine”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-cuisine-context",
+          "language": "fr",
+          "text": "J'aime la cuisine épicée.",
+          "reading": "zhehm lah kwee-zeen ay-pee-say",
+          "meaning": "I like spicy food.",
+          "category": "At home",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-cuisine-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/9704470",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/8825441"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-food",
+    "title": "Food and drink",
+    "subtitle": "At the table",
+    "description": "Say what you like to eat and ask for a drink.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-eau",
+          "text": "eau",
+          "reading": "oh",
+          "meaning": "water",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “l’eau”.",
+          "pronunciation": "All three letters make one sound, like the start of “oh”."
+        },
+        "clip": {
+          "id": "fr-eau-context",
+          "language": "fr",
+          "text": "Voici un peu d'eau.",
+          "reading": "vwah-see uhn puh doh",
+          "meaning": "Here's some water.",
+          "category": "Food and drink",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-eau-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/332239",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "TRANG",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/61738"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "All three letters make one sound, like the start of “oh”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-lait",
+          "text": "lait",
+          "reading": "leh",
+          "meaning": "milk",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le lait”.",
+          "pronunciation": "The final t is silent. The vowel sounds like the e in “bed”."
+        },
+        "clip": {
+          "id": "fr-lait-context",
+          "language": "fr",
+          "text": "Je déteste le lait.",
+          "reading": "zhuh day-tehst luh leh",
+          "meaning": "I hate milk.",
+          "category": "Food and drink",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-lait-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/5545288",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Theocracy",
+              "url": "https://tatoeba.org/en/sentences/show/3177296"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The final t is silent. The vowel sounds like the e in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-cafe",
+          "text": "café",
+          "reading": "kah-fay",
+          "meaning": "coffee",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le café”.",
+          "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        },
+        "clip": {
+          "id": "fr-cafe-context",
+          "language": "fr",
+          "text": "Ce café sent bon.",
+          "reading": "suh kah-fay sahn bohn",
+          "meaning": "That coffee smells good.",
+          "category": "Food and drink",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-cafe-context.wav",
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/589163",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/50495"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-the",
+          "text": "thé",
+          "reading": "tay",
+          "meaning": "tea",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le thé”.",
+          "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        },
+        "clip": {
+          "id": "fr-the-context",
+          "language": "fr",
+          "text": "Je prépare le thé.",
+          "reading": "zhuh pray-pahr luh tay",
+          "meaning": "I'm making tea.",
+          "category": "Food and drink",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-the-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2269510",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "MartinShadock",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2248106"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-pain",
+          "text": "pain",
+          "reading": "pehn",
+          "meaning": "bread",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le pain”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-pain-context",
+          "language": "fr",
+          "text": "Je mange du pain.",
+          "reading": "zhuh mahnzh dü pehn",
+          "meaning": "I eat bread.",
+          "category": "Food and drink",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-pain-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2723492",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "Aiji",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1867478"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-riz",
+          "text": "riz",
+          "reading": "ree",
+          "meaning": "rice",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le riz”.",
+          "pronunciation": "The final z is silent. Finish on the ee sound."
+        },
+        "clip": {
+          "id": "fr-riz-context",
+          "language": "fr",
+          "text": "J'ai fait du riz.",
+          "reading": "zhay feh dü ree",
+          "meaning": "I made rice.",
+          "category": "Food and drink",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-riz-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6486816",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "GB3",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/5828951"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The final z is silent. Finish on the ee sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-viande",
+          "text": "viande",
+          "reading": "vyahnd",
+          "meaning": "meat",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la viande”.",
+          "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        },
+        "clip": {
+          "id": "fr-viande-context",
+          "language": "fr",
+          "text": "La viande est dure.",
+          "reading": "lah vyahnd eh dür",
+          "meaning": "The meat is tough.",
+          "category": "Food and drink",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-viande-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/128035",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "hortusdei",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/57553"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-poisson",
+          "text": "poisson",
+          "reading": "pwah-sohn",
+          "meaning": "fish",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le poisson”.",
+          "pronunciation": "The double s sounds like s. A single s here would sound like z and change the meaning."
+        },
+        "clip": {
+          "id": "fr-poisson-context",
+          "language": "fr",
+          "text": "Je déteste le poisson.",
+          "reading": "zhuh day-tehst luh pwah-sohn",
+          "meaning": "I hate fish.",
+          "category": "Food and drink",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-poisson-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3720081",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "GB3",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2797586"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The double s sounds like s. A single s here would sound like z and change the meaning."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-family",
+    "title": "Family ties",
+    "subtitle": "Parents and siblings",
+    "description": "Introduce your family and ask about someone’s children.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-pere",
+          "text": "père",
+          "reading": "pehr",
+          "meaning": "father",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le père”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-pere-context",
+          "language": "fr",
+          "text": "Mon père est sorti.",
+          "reading": "mohn pehr eh sor-tee",
+          "meaning": "My father is out.",
+          "category": "Family ties",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-pere-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/135766",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "minti",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/319099"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-mere",
+          "text": "mère",
+          "reading": "mehr",
+          "meaning": "mother",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la mère”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-mere-context",
+          "language": "fr",
+          "text": "Où est ta mère ?",
+          "reading": "oo eh tah mehr",
+          "meaning": "Where's your mom?",
+          "category": "Family ties",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-mere-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3628063",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "fleur74",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2254687"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-frere",
+          "text": "frère",
+          "reading": "frehr",
+          "meaning": "brother",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le frère”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-frere-context",
+          "language": "fr",
+          "text": "Appelle ton frère.",
+          "reading": "ah-pehl tohn frehr",
+          "meaning": "Call your brother.",
+          "category": "Family ties",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-frere-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7415196",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2245034"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-soeur",
+          "text": "sœur",
+          "reading": "suhr",
+          "meaning": "sister",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la sœur”.",
+          "pronunciation": "Start with s, round your lips for the vowel, then finish with a soft French r."
+        },
+        "clip": {
+          "id": "fr-soeur-context",
+          "language": "fr",
+          "text": "Ma sœur est célèbre.",
+          "reading": "mah suhr eh say-lehbr",
+          "meaning": "My sister is famous.",
+          "category": "Family ties",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-soeur-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/560046",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "SUZIE",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/251921"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Start with s, round your lips for the vowel, then finish with a soft French r."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-famille",
+          "text": "famille",
+          "reading": "fah-meey",
+          "meaning": "family",
+          "partOfSpeech": "noun · feminine",
+          "note": "Use ma with famille, even when speaking about a whole group.",
+          "pronunciation": "Let the final ille glide into a soft y sound."
+        },
+        "clip": {
+          "id": "fr-famille-context",
+          "language": "fr",
+          "text": "C'est ma famille.",
+          "reading": "seh mah fah-meey",
+          "meaning": "This is my family.",
+          "category": "Family ties",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-famille-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4479383",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "mouche",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2648419"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Let the final ille glide into a soft y sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-oncle",
+          "text": "oncle",
+          "reading": "ohnkl",
+          "meaning": "uncle",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “l’oncle”.",
+          "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        },
+        "clip": {
+          "id": "fr-oncle-context",
+          "language": "fr",
+          "text": "J'habite avec mon oncle.",
+          "reading": "zhah-beet ah-vehk mohn nohnkl",
+          "meaning": "I live with my uncle.",
+          "category": "Family ties",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-oncle-context.wav",
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6340",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "qdii",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Joseph",
+              "url": "https://tatoeba.org/en/sentences/show/2628971"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-fils",
+          "text": "fils",
+          "reading": "fees",
+          "meaning": "son",
+          "partOfSpeech": "noun · masculine",
+          "note": "The spelling stays the same for one son and several sons.",
+          "pronunciation": "Pronounce the s and skip the l. It sounds like “fees”."
+        },
+        "clip": {
+          "id": "fr-fils-context",
+          "language": "fr",
+          "text": "Avez-vous un fils ?",
+          "reading": "ah-vay voo zuhn fees",
+          "meaning": "Do you have a son?",
+          "category": "Family ties",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-fils-context.wav",
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1152575",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2648552"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Pronounce the s and skip the l. It sounds like “fees”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-enfant",
+          "text": "enfant",
+          "reading": "ahn-fahn",
+          "meaning": "child",
+          "partOfSpeech": "noun",
+          "note": "Use un enfant or une enfant for one child.",
+          "pronunciation": "The final t is silent. Listen for where the word ends."
+        },
+        "clip": {
+          "id": "fr-enfant-context",
+          "language": "fr",
+          "text": "L’enfant va bien.",
+          "reading": "lahn-fahn vah byehn",
+          "meaning": "The child is doing well.",
+          "category": "Family ties",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-enfant-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2269503",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "MartinShadock",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki. English translation by Hibiki.",
+          "annotation": "The final t is silent. Listen for where the word ends."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-travel",
+    "title": "Getting around",
+    "subtitle": "Tickets and transport",
+    "description": "Catch a train, hail a taxi and set off on a trip.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-train",
+          "text": "train",
+          "reading": "trehn",
+          "meaning": "train",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le train”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-train-context",
+          "language": "fr",
+          "text": "C'est notre train.",
+          "reading": "seh no-truh trehn",
+          "meaning": "That's our train.",
+          "category": "Getting around",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-train-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7411533",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2251187"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-voiture",
+          "text": "voiture",
+          "reading": "vwah-tür",
+          "meaning": "car",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la voiture”.",
+          "pronunciation": "For “ü”, start with the ee in “see” and round your lips without moving your tongue."
+        },
+        "clip": {
+          "id": "fr-voiture-context",
+          "language": "fr",
+          "text": "Ma voiture est rouge.",
+          "reading": "mah vwah-tür eh roozh",
+          "meaning": "My car is red.",
+          "category": "Getting around",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-voiture-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7414751",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "MethodGT",
+              "url": "https://tatoeba.org/en/sentences/show/2610583"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “ü”, start with the ee in “see” and round your lips without moving your tongue."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-bus",
+          "text": "bus",
+          "reading": "büs",
+          "meaning": "bus",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le bus”.",
+          "pronunciation": "For “ü”, start with the ee in “see” and round your lips without moving your tongue."
+        },
+        "clip": {
+          "id": "fr-bus-context",
+          "language": "fr",
+          "text": "J'étais dans ce bus.",
+          "reading": "zhay-teh dahn suh büs",
+          "meaning": "I was on that bus.",
+          "category": "Getting around",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-bus-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11593994",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Adrien_FR",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/5858711"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “ü”, start with the ee in “see” and round your lips without moving your tongue."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-taxi",
+          "text": "taxi",
+          "reading": "tahk-see",
+          "meaning": "taxi",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le taxi”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-taxi-context",
+          "language": "fr",
+          "text": "J'ai hélé un taxi.",
+          "reading": "zhay ay-lay uhn tahk-see",
+          "meaning": "I hailed a cab.",
+          "category": "Getting around",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-taxi-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/10014887",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/5852152"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-velo",
+          "text": "vélo",
+          "reading": "vay-loh",
+          "meaning": "bicycle",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le vélo”.",
+          "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        },
+        "clip": {
+          "id": "fr-velo-context",
+          "language": "fr",
+          "text": "Avez-vous un vélo ?",
+          "reading": "ah-vay voo zuhn vay-loh",
+          "meaning": "Do you have a bicycle?",
+          "category": "Getting around",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-velo-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1970029",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Hikari",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/264497"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-billet",
+          "text": "billet",
+          "reading": "bee-yeh",
+          "meaning": "ticket",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le billet”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-billet-context",
+          "language": "fr",
+          "text": "As-tu un billet ?",
+          "reading": "ah tü uhn bee-yeh",
+          "meaning": "Do you have a ticket?",
+          "category": "Getting around",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-billet-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1461919",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "nimfeo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1256377"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-route",
+          "text": "route",
+          "reading": "root",
+          "meaning": "road / way",
+          "partOfSpeech": "noun · feminine",
+          "note": "En route means “on the way”.",
+          "pronunciation": "Round your lips for the oo sound in “food”. Keep it short."
+        },
+        "clip": {
+          "id": "fr-route-context",
+          "language": "fr",
+          "text": "Ils sont en route.",
+          "reading": "eel sohn tahn root",
+          "meaning": "They're on their way.",
+          "category": "Getting around",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-route-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11238325",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2647058"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Round your lips for the oo sound in “food”. Keep it short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-voyage",
+          "text": "voyage",
+          "reading": "vwah-yahzh",
+          "meaning": "trip",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le voyage”.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-voyage-context",
+          "language": "fr",
+          "text": "Je pars en voyage.",
+          "reading": "zhuh pahr ahn vwah-yahzh",
+          "meaning": "I'm going on a trip.",
+          "category": "Getting around",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-voyage-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3225893",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Dreamk33",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/3174262"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-time",
+    "title": "Making plans",
+    "subtitle": "From morning to night",
+    "description": "Arrange a call and talk about yesterday and tomorrow.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-matin",
+          "text": "matin",
+          "reading": "mah-tehn",
+          "meaning": "morning",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le matin”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-matin-context",
+          "language": "fr",
+          "text": "Venez demain matin.",
+          "reading": "vuh-nay duh-mehn mah-tehn",
+          "meaning": "Come tomorrow morning.",
+          "category": "Making plans",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-matin-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/135360",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "nimfeo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/323209"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-soir",
+          "text": "soir",
+          "reading": "swahr",
+          "meaning": "evening",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le soir”.",
+          "pronunciation": "Glide from w to ah in one beat."
+        },
+        "clip": {
+          "id": "fr-soir-context",
+          "language": "fr",
+          "text": "Appelez-moi ce soir.",
+          "reading": "ah-play mwah suh swahr",
+          "meaning": "Call me this evening.",
+          "category": "Making plans",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-soir-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/8392",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "qdii",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/243271"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Glide from w to ah in one beat."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-nuit",
+          "text": "nuit",
+          "reading": "nwee",
+          "meaning": "night",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la nuit”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-nuit-context",
+          "language": "fr",
+          "text": "Il fait nuit.",
+          "reading": "eel feh nwee",
+          "meaning": "It's night.",
+          "category": "Making plans",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-nuit-context.wav",
+          "author": "sacredceltic · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2190272",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2187224"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-midi",
+          "text": "midi",
+          "reading": "mee-dee",
+          "meaning": "noon",
+          "partOfSpeech": "noun · masculine",
+          "note": "Use à midi to say “at noon”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-midi-context",
+          "language": "fr",
+          "text": "Je déjeune à midi.",
+          "reading": "zhuh day-zhuhn ah mee-dee",
+          "meaning": "I have lunch at noon.",
+          "category": "Making plans",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-midi-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6268",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "TRANG",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/258971"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-demain",
+          "text": "demain",
+          "reading": "duh-mehn",
+          "meaning": "tomorrow",
+          "partOfSpeech": "adverb",
+          "note": "Listen for where the speaker places this word in the sentence.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-demain-context",
+          "language": "fr",
+          "text": "Il neigera demain.",
+          "reading": "eel nehzh-rah duh-mehn",
+          "meaning": "It'll snow tomorrow.",
+          "category": "Making plans",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-demain-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/15793",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "TRANG",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/323299"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-hier",
+          "text": "hier",
+          "reading": "yehr",
+          "meaning": "yesterday",
+          "partOfSpeech": "adverb",
+          "note": "Listen for where the speaker places this word in the sentence.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-hier-context",
+          "language": "fr",
+          "text": "J'étais occupé hier.",
+          "reading": "zhay-teh zoh-kü-pay yehr",
+          "meaning": "I was busy yesterday.",
+          "category": "Making plans",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-hier-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6468",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "TRANG",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/257809"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-semaine",
+          "text": "semaine",
+          "reading": "suh-mehn",
+          "meaning": "week",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la semaine”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-semaine-context",
+          "language": "fr",
+          "text": "Il a plu toute la semaine.",
+          "reading": "eel ah plü toot lah suh-mehn",
+          "meaning": "It rained all week.",
+          "category": "Making plans",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-semaine-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11426737",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Hybrid",
+              "url": "https://tatoeba.org/en/sentences/show/6310254"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-journee",
+          "text": "journée",
+          "reading": "zhoor-nay",
+          "meaning": "day",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la journée”.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-journee-context",
+          "language": "fr",
+          "text": "Quelle journée !",
+          "reading": "kehl zhoor-nay",
+          "meaning": "What a day!",
+          "category": "Making plans",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-journee-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1719439",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "Rovo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "belgavox",
+              "url": "https://tatoeba.org/en/sentences/show/1723781"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-feelings",
+    "title": "How you feel",
+    "subtitle": "Needs and feelings",
+    "description": "Recognize hunger, thirst, tiredness and changes in mood.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-faim",
+          "text": "faim",
+          "reading": "fehn",
+          "meaning": "hunger",
+          "partOfSpeech": "noun · feminine",
+          "note": "French uses avoir faim, literally “to have hunger”, to say someone is hungry.",
+          "pronunciation": "The letters aim make one nasal vowel. Leave the m silent."
+        },
+        "clip": {
+          "id": "fr-faim-context",
+          "language": "fr",
+          "text": "Tu n'as pas faim ?",
+          "reading": "tü nah pah fehn",
+          "meaning": "Aren't you hungry?",
+          "category": "How you feel",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-faim-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1321280",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "rene1596",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/64035"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The letters aim make one nasal vowel. Leave the m silent."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-soif",
+          "text": "soif",
+          "reading": "swahf",
+          "meaning": "thirst",
+          "partOfSpeech": "noun · feminine",
+          "note": "Avoir soif means “to be thirsty”. Je meurs de soif makes it stronger.",
+          "pronunciation": "Glide from w to ah in one beat."
+        },
+        "clip": {
+          "id": "fr-soif-context",
+          "language": "fr",
+          "text": "Je meurs de soif.",
+          "reading": "zhuh muhr duh swahf",
+          "meaning": "I'm very thirsty.",
+          "category": "How you feel",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-soif-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/13041",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "sysko",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/255235"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Glide from w to ah in one beat."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-chaud",
+          "text": "chaud",
+          "reading": "shoh",
+          "meaning": "hot",
+          "partOfSpeech": "adjective",
+          "note": "Il fait chaud describes the weather. J’ai chaud describes how you feel.",
+          "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        },
+        "clip": {
+          "id": "fr-chaud-context",
+          "language": "fr",
+          "text": "Il fait chaud ici.",
+          "reading": "eel feh shoh ee-see",
+          "meaning": "It's hot in here.",
+          "category": "How you feel",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-chaud-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/663094",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "U2FS",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/610130"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-froid",
+          "text": "froid",
+          "reading": "frwah",
+          "meaning": "cold",
+          "partOfSpeech": "adjective",
+          "note": "Use avoir froid for a person feeling cold. Il fait froid describes the weather.",
+          "pronunciation": "Glide from w to ah in one beat."
+        },
+        "clip": {
+          "id": "fr-froid-context",
+          "language": "fr",
+          "text": "Vous avez froid ?",
+          "reading": "voo zah-vay frwah",
+          "meaning": "Are you cold?",
+          "category": "How you feel",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-froid-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6637136",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "felix63",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2244935"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Glide from w to ah in one beat."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-malade",
+          "text": "malade",
+          "reading": "mah-lahd",
+          "meaning": "sick",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        },
+        "clip": {
+          "id": "fr-malade-context",
+          "language": "fr",
+          "text": "Il a l'air malade.",
+          "reading": "eel ah lehr mah-lahd",
+          "meaning": "He seems to be sick.",
+          "category": "How you feel",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-malade-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/540512",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "qdii",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/295580"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-fatigue",
+          "text": "fatigué",
+          "reading": "fah-tee-gay",
+          "meaning": "tired",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-fatigue-context",
+          "language": "fr",
+          "text": "Tu parais fatigué.",
+          "reading": "tü pah-reh fah-tee-gay",
+          "meaning": "You look tired.",
+          "category": "How you feel",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-fatigue-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/658819",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "U2FS",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/63218"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-heureux",
+          "text": "heureux",
+          "reading": "uh-ruh",
+          "meaning": "happy",
+          "partOfSpeech": "adjective",
+          "note": "For a woman, use heureuse and pronounce the final z sound.",
+          "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        },
+        "clip": {
+          "id": "fr-heureux-context",
+          "language": "fr",
+          "text": "Je suis si heureux.",
+          "reading": "zhuh swee see uh-ruh",
+          "meaning": "I'm so glad.",
+          "category": "How you feel",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-heureux-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/135171",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "Aiji",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1891125"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-triste",
+          "text": "triste",
+          "reading": "treest",
+          "meaning": "sad",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-triste-context",
+          "language": "fr",
+          "text": "Je ne suis pas triste.",
+          "reading": "zhuh nuh swee pah treest",
+          "meaning": "I'm not sad.",
+          "category": "How you feel",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-triste-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/970080",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "NomadSoul",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2248175"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-actions",
+    "title": "Everyday actions",
+    "subtitle": "Things you do",
+    "description": "Talk about eating, sleeping, reading and speaking.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-manger",
+          "text": "manger",
+          "reading": "mahn-zhay",
+          "meaning": "eat",
+          "partOfSpeech": "verb",
+          "note": "The ending -er sounds like “ay” in the infinitive.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-manger-context",
+          "language": "fr",
+          "text": "J'aimerais manger.",
+          "reading": "zhehm-reh mahn-zhay",
+          "meaning": "I'd like to eat.",
+          "category": "Everyday actions",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-manger-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6966811",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "felix63",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Vortarulo",
+              "url": "https://tatoeba.org/en/sentences/show/1169496"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-boire",
+          "text": "boire",
+          "reading": "bwahr",
+          "meaning": "drink",
+          "partOfSpeech": "verb",
+          "note": "This is the infinitive, the form you can use after vouloir (to want).",
+          "pronunciation": "Glide from w to ah in one beat."
+        },
+        "clip": {
+          "id": "fr-boire-context",
+          "language": "fr",
+          "text": "Je vais te payer à boire.",
+          "reading": "zhuh veh tuh pay-yay ah bwahr",
+          "meaning": "I'll buy you a drink.",
+          "category": "Everyday actions",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-boire-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/14004",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "nimfeo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/27377"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Glide from w to ah in one beat."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-dormir",
+          "text": "dormir",
+          "reading": "dor-meer",
+          "meaning": "sleep",
+          "partOfSpeech": "verb",
+          "note": "This is the infinitive, the form you can use after vouloir (to want).",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-dormir-context",
+          "language": "fr",
+          "text": "Je veux dormir.",
+          "reading": "zhuh vuh dor-meer",
+          "meaning": "I want to sleep.",
+          "category": "Everyday actions",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-dormir-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/135196",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "nimfeo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/321870"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-lire",
+          "text": "lire",
+          "reading": "leer",
+          "meaning": "read",
+          "partOfSpeech": "verb",
+          "note": "This is the infinitive, the form you can use after vouloir (to want).",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-lire-context",
+          "language": "fr",
+          "text": "Arrêtez de lire.",
+          "reading": "ah-reh-tay duh leer",
+          "meaning": "Stop reading.",
+          "category": "Everyday actions",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-lire-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4765903",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Doremi391",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1738962"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-ecrire",
+          "text": "écrire",
+          "reading": "ay-kreer",
+          "meaning": "write",
+          "partOfSpeech": "verb",
+          "note": "This is the infinitive, the form you can use after vouloir (to want).",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-ecrire-context",
+          "language": "fr",
+          "text": "Commence à écrire.",
+          "reading": "koh-mahns ah ay-kreer",
+          "meaning": "Start writing.",
+          "category": "Everyday actions",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-ecrire-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3217643",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Dreamk33",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2111519"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-parler",
+          "text": "parler",
+          "reading": "pahr-lay",
+          "meaning": "speak",
+          "partOfSpeech": "verb",
+          "note": "The ending -er sounds like “ay” in the infinitive.",
+          "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        },
+        "clip": {
+          "id": "fr-parler-context",
+          "language": "fr",
+          "text": "Laisse-moi parler.",
+          "reading": "lehs mwah pahr-lay",
+          "meaning": "Let me talk.",
+          "category": "Everyday actions",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-parler-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/803633",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Spamster",
+              "url": "https://tatoeba.org/en/sentences/show/1801730"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-ecouter",
+          "text": "écouter",
+          "reading": "ay-koo-tay",
+          "meaning": "listen",
+          "partOfSpeech": "verb",
+          "note": "The ending -er sounds like “ay” in the infinitive.",
+          "pronunciation": "Round your lips for the oo sound in “food”. Keep it short."
+        },
+        "clip": {
+          "id": "fr-ecouter-context",
+          "language": "fr",
+          "text": "Tu vas écouter.",
+          "reading": "tü vah ay-koo-tay",
+          "meaning": "You will listen.",
+          "category": "Everyday actions",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-ecouter-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4549001",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Whidou",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2255310"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Round your lips for the oo sound in “food”. Keep it short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-chanter",
+          "text": "chanter",
+          "reading": "shahn-tay",
+          "meaning": "sing",
+          "partOfSpeech": "verb",
+          "note": "The ending -er sounds like “ay” in the infinitive.",
+          "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        },
+        "clip": {
+          "id": "fr-chanter-context",
+          "language": "fr",
+          "text": "Je sais chanter.",
+          "reading": "zhuh seh shahn-tay",
+          "meaning": "I can sing.",
+          "category": "Everyday actions",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-chanter-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4594074",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2245645"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-descriptions",
+    "title": "Describing things",
+    "subtitle": "Size, age and character",
+    "description": "Describe an object or tell a friend what you think.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-grand",
+          "text": "grand",
+          "reading": "grahn",
+          "meaning": "big / tall",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        },
+        "clip": {
+          "id": "fr-grand-context",
+          "language": "fr",
+          "text": "C'est assez grand.",
+          "reading": "seh tah-say grahn",
+          "meaning": "It's quite large.",
+          "category": "Describing things",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-grand-context.wav",
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1760067",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Spamster",
+              "url": "https://tatoeba.org/en/sentences/show/1754892"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-petit",
+          "text": "petit",
+          "reading": "puh-tee",
+          "meaning": "small",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-petit-context",
+          "language": "fr",
+          "text": "C’est trop petit.",
+          "reading": "seh troh puh-tee",
+          "meaning": "It's too small.",
+          "category": "Describing things",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-petit-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/538591",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "zmoo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/267535"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-jeune",
+          "text": "jeune",
+          "reading": "zhuhn",
+          "meaning": "young",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-jeune-context",
+          "language": "fr",
+          "text": "Il est très jeune.",
+          "reading": "eel eh treh zhuhn",
+          "meaning": "He is very young.",
+          "category": "Describing things",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-jeune-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1451254",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Rovo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1433836"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-vieux",
+          "text": "vieux",
+          "reading": "vyuh",
+          "meaning": "old",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "The final x is silent. Listen for where the word ends."
+        },
+        "clip": {
+          "id": "fr-vieux-context",
+          "language": "fr",
+          "text": "Je me sens vieux.",
+          "reading": "zhuh muh sahn vyuh",
+          "meaning": "I feel old.",
+          "category": "Describing things",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-vieux-context.wav",
+          "author": "sacredceltic · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4678715",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1430734"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The final x is silent. Listen for where the word ends."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-bon",
+          "text": "bon",
+          "reading": "bohn",
+          "meaning": "good",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        },
+        "clip": {
+          "id": "fr-bon-context",
+          "language": "fr",
+          "text": "C'est un bon film.",
+          "reading": "seh tuhn bohn feelm",
+          "meaning": "It's a good movie.",
+          "category": "Describing things",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-bon-context.wav",
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/655252",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Snout",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "AlanF_US",
+              "url": "https://tatoeba.org/en/sentences/show/5222651"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-mauvais",
+          "text": "mauvais",
+          "reading": "moh-veh",
+          "meaning": "bad",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-mauvais-context",
+          "language": "fr",
+          "text": "Ils sont mauvais.",
+          "reading": "eel sohn moh-veh",
+          "meaning": "They're bad.",
+          "category": "Describing things",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-mauvais-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4729940",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2111330"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-joli",
+          "text": "joli",
+          "reading": "zhoh-lee",
+          "meaning": "pretty",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-joli-context",
+          "language": "fr",
+          "text": "C'est si joli.",
+          "reading": "seh see zhoh-lee",
+          "meaning": "It's so pretty.",
+          "category": "Describing things",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-joli-context.wav",
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/5411113",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Aiji",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2249270"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-gentil",
+          "text": "gentil",
+          "reading": "zhahn-tee",
+          "meaning": "kind",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-gentil-context",
+          "language": "fr",
+          "text": "Tu n'es pas gentil.",
+          "reading": "tü neh pah zhahn-tee",
+          "meaning": "You're unkind.",
+          "category": "Describing things",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-gentil-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/10779608",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2203521"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-school",
+    "title": "In the classroom",
+    "subtitle": "School and supplies",
+    "description": "Find a pen, ask a question and give an answer.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-ecole",
+          "text": "école",
+          "reading": "ay-kohl",
+          "meaning": "school",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “l’école”.",
+          "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        },
+        "clip": {
+          "id": "fr-ecole-context",
+          "language": "fr",
+          "text": "Où est ton école ?",
+          "reading": "oo eh tohn nay-kohl",
+          "meaning": "Where's your school?",
+          "category": "In the classroom",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-ecole-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/487974",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "franzmimm",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2883715"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-livre",
+          "text": "livre",
+          "reading": "leevr",
+          "meaning": "book",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le livre”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-livre-context",
+          "language": "fr",
+          "text": "Ceci est un livre.",
+          "reading": "suh-see eh tuhn leevr",
+          "meaning": "It is a book.",
+          "category": "In the classroom",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-livre-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1450483",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "martin9",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/42097"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-stylo",
+          "text": "stylo",
+          "reading": "stee-loh",
+          "meaning": "pen",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le stylo”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-stylo-context",
+          "language": "fr",
+          "text": "C'est ton stylo ?",
+          "reading": "seh tohn stee-loh",
+          "meaning": "Is that your pen?",
+          "category": "In the classroom",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-stylo-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/428885",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Archibald",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "sundown",
+              "url": "https://tatoeba.org/en/sentences/show/9464541"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-papier",
+          "text": "papier",
+          "reading": "pah-pyay",
+          "meaning": "paper",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le papier”.",
+          "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        },
+        "clip": {
+          "id": "fr-papier-context",
+          "language": "fr",
+          "text": "J'ai besoin de papier.",
+          "reading": "zhay buh-zwehn duh pah-pyay",
+          "meaning": "I need some paper.",
+          "category": "In the classroom",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-papier-context.wav",
+          "author": "sacredceltic · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1314134",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/263339"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-classe",
+          "text": "classe",
+          "reading": "klahs",
+          "meaning": "class",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la classe”.",
+          "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        },
+        "clip": {
+          "id": "fr-classe-context",
+          "language": "fr",
+          "text": "Ils sont en classe.",
+          "reading": "eel sohn tahn klahs",
+          "meaning": "They are in class.",
+          "category": "In the classroom",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-classe-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1119672",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Sibelius",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/317707"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-professeur",
+          "text": "professeur",
+          "reading": "proh-feh-suhr",
+          "meaning": "teacher",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le professeur”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-professeur-context",
+          "language": "fr",
+          "text": "Qui est ton professeur de français ?",
+          "reading": "kee eh tohn proh-feh-suhr duh frahn-seh",
+          "meaning": "Who's your French teacher?",
+          "category": "In the classroom",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-professeur-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/5420023",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "Aiji",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2451578"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-question",
+          "text": "question",
+          "reading": "kehs-tyohn",
+          "meaning": "question",
+          "partOfSpeech": "noun · feminine",
+          "note": "Use poser une question to say “ask a question”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-question-context",
+          "language": "fr",
+          "text": "J'ai une question.",
+          "reading": "zhay ün kehs-tyohn",
+          "meaning": "I have a question.",
+          "category": "In the classroom",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-question-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/182757",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "trotter",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/378292"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-reponse",
+          "text": "réponse",
+          "reading": "ray-pohns",
+          "meaning": "answer",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la réponse”.",
+          "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        },
+        "clip": {
+          "id": "fr-reponse-context",
+          "language": "fr",
+          "text": "C'est ma réponse.",
+          "reading": "seh mah ray-pohns",
+          "meaning": "That's my answer.",
+          "category": "In the classroom",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-reponse-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11153882",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2251089"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-shopping",
+    "title": "At the shops",
+    "subtitle": "Prices and payment",
+    "description": "Ask the price, offer to pay and collect your change.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-argent",
+          "text": "argent",
+          "reading": "ahr-zhahn",
+          "meaning": "money",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “l’argent”.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-argent-context",
+          "language": "fr",
+          "text": "Cet argent est à moi.",
+          "reading": "seht ahr-zhahn eh tah mwah",
+          "meaning": "That money's mine.",
+          "category": "At the shops",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-argent-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11185111",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "DJ_Saidez",
+              "url": "https://tatoeba.org/en/sentences/show/10104437"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-prix",
+          "text": "prix",
+          "reading": "pree",
+          "meaning": "price",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le prix”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-prix-context",
+          "language": "fr",
+          "text": "C'est à quel prix ?",
+          "reading": "seh tah kehl pree",
+          "meaning": "What's the price?",
+          "category": "At the shops",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-prix-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/181460",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Romira",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2234121"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-cher",
+          "text": "cher",
+          "reading": "shehr",
+          "meaning": "expensive",
+          "partOfSpeech": "adjective",
+          "note": "Listen for the adjective in the example and notice which word it describes.",
+          "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        },
+        "clip": {
+          "id": "fr-cher-context",
+          "language": "fr",
+          "text": "Ce n'est pas cher.",
+          "reading": "suh neh pah shehr",
+          "meaning": "It isn't expensive.",
+          "category": "At the shops",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-cher-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/12360",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "engone",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/42451"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-payer",
+          "text": "payer",
+          "reading": "pay-yay",
+          "meaning": "pay",
+          "partOfSpeech": "verb",
+          "note": "The ending -er sounds like “ay” in the infinitive.",
+          "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        },
+        "clip": {
+          "id": "fr-payer-context",
+          "language": "fr",
+          "text": "Laissez-moi payer.",
+          "reading": "leh-say mwah pay-yay",
+          "meaning": "Let me pay.",
+          "category": "At the shops",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-payer-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1302572",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1302459"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the first part of the ay in “say”. Keep the vowel steady."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-acheter",
+          "text": "acheter",
+          "reading": "ash-tay",
+          "meaning": "buy",
+          "partOfSpeech": "verb",
+          "note": "The ending -er sounds like “ay” in the infinitive.",
+          "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        },
+        "clip": {
+          "id": "fr-acheter-context",
+          "language": "fr",
+          "text": "Tu devrais l'acheter.",
+          "reading": "tü duh-vreh lash-tay",
+          "meaning": "You should buy it.",
+          "category": "At the shops",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-acheter-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11232477",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/3150437"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-magasin",
+          "text": "magasin",
+          "reading": "mah-gah-zehn",
+          "meaning": "store",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le magasin”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-magasin-context",
+          "language": "fr",
+          "text": "Le magasin est fermé.",
+          "reading": "luh mah-gah-zehn eh fehr-may",
+          "meaning": "The store's closed.",
+          "category": "At the shops",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-magasin-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6379909",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "felix63",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Joseph",
+              "url": "https://tatoeba.org/en/sentences/show/2638834"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-carte",
+          "text": "carte",
+          "reading": "kahrt",
+          "meaning": "card",
+          "partOfSpeech": "noun · feminine",
+          "note": "Carte can mean a card, a map or a menu. The example uses the card sense.",
+          "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        },
+        "clip": {
+          "id": "fr-carte-context",
+          "language": "fr",
+          "text": "Prends une carte.",
+          "reading": "prahn ün kahrt",
+          "meaning": "Take a card.",
+          "category": "At the shops",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-carte-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1845905",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1841186"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-monnaie",
+          "text": "monnaie",
+          "reading": "moh-neh",
+          "meaning": "change",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la monnaie”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-monnaie-context",
+          "language": "fr",
+          "text": "Voici votre monnaie.",
+          "reading": "vwah-see vo-truh moh-neh",
+          "meaning": "Here is your change.",
+          "category": "At the shops",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-monnaie-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4298",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "TRANG",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2421"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-body",
+    "title": "Head to toe",
+    "subtitle": "Parts of the body",
+    "description": "Name body parts and describe where something hurts.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-tete",
+          "text": "tête",
+          "reading": "teht",
+          "meaning": "head",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la tête”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-tete-context",
+          "language": "fr",
+          "text": "Garde ça en tête.",
+          "reading": "gahrd sah ahn teht",
+          "meaning": "Hold that thought.",
+          "category": "Head to toe",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-tete-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3428248",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Micsmithel",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2245582"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-main",
+          "text": "main",
+          "reading": "mehn",
+          "meaning": "hand",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la main”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-main-context",
+          "language": "fr",
+          "text": "Donne-moi la main.",
+          "reading": "dohn mwah lah mehn",
+          "meaning": "Give me your hand.",
+          "category": "Head to toe",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-main-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3259335",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "nimfeo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/3151444"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-yeux",
+          "text": "yeux",
+          "reading": "yuh",
+          "meaning": "eyes",
+          "partOfSpeech": "noun · masculine plural",
+          "note": "One eye is un œil. In aux yeux, the x in aux links to yeux with a z sound.",
+          "pronunciation": "Begin with a quick y sound, then round your lips. The x is silent."
+        },
+        "clip": {
+          "id": "fr-yeux-context",
+          "language": "fr",
+          "text": "J'ai mal aux yeux.",
+          "reading": "zhay mahl oh zyuh",
+          "meaning": "My eyes hurt.",
+          "category": "Head to toe",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-yeux-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/746301",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Jio15",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/417801"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Begin with a quick y sound, then round your lips. The x is silent."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-nez",
+          "text": "nez",
+          "reading": "nay",
+          "meaning": "nose",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le nez”.",
+          "pronunciation": "The final z is silent. The letters ez sound like “ay”."
+        },
+        "clip": {
+          "id": "fr-nez-context",
+          "language": "fr",
+          "text": "Mon nez coule.",
+          "reading": "mohn nay kool",
+          "meaning": "My nose is running.",
+          "category": "Head to toe",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-nez-context.wav",
+          "author": "sacredceltic · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/588673",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/318205"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The final z is silent. The letters ez sound like “ay”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-cheveux",
+          "text": "cheveux",
+          "reading": "shuh-vuh",
+          "meaning": "hair",
+          "partOfSpeech": "noun · masculine plural",
+          "note": "French normally uses the plural for the hair on your head.",
+          "pronunciation": "The first vowel is light. Round your lips for the second and leave the x silent."
+        },
+        "clip": {
+          "id": "fr-cheveux-context",
+          "language": "fr",
+          "text": "Je perds mes cheveux.",
+          "reading": "zhuh pehr may shuh-vuh",
+          "meaning": "I'm going bald.",
+          "category": "Head to toe",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-cheveux-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/9741205",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Spamster",
+              "url": "https://tatoeba.org/en/sentences/show/1923386"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The first vowel is light. Round your lips for the second and leave the x silent."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-dents",
+          "text": "dents",
+          "reading": "dahn",
+          "meaning": "teeth",
+          "partOfSpeech": "noun · feminine plural",
+          "note": "With the definite article, say “les dents”.",
+          "pronunciation": "The final s is silent. Listen for where the word ends."
+        },
+        "clip": {
+          "id": "fr-dents-context",
+          "language": "fr",
+          "text": "Brosse tes dents.",
+          "reading": "brohs tay dahn",
+          "meaning": "Brush your teeth.",
+          "category": "Head to toe",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-dents-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2790690",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "nimfeo",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/263638"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The final s is silent. Listen for where the word ends."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-bras",
+          "text": "bras",
+          "reading": "brah",
+          "meaning": "arm",
+          "partOfSpeech": "noun · masculine",
+          "note": "The spelling stays the same for one arm and for both arms.",
+          "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        },
+        "clip": {
+          "id": "fr-bras-context",
+          "language": "fr",
+          "text": "Tu t'es cassé le bras.",
+          "reading": "tü teh kah-say luh brah",
+          "meaning": "You broke your arm.",
+          "category": "Head to toe",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-bras-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3483263",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Lulantis",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/3331109"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-jambe",
+          "text": "jambe",
+          "reading": "zhahmb",
+          "meaning": "leg",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la jambe”.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-jambe-context",
+          "language": "fr",
+          "text": "Je me suis cassé la jambe.",
+          "reading": "zhuh muh swee kah-say lah zhahmb",
+          "meaning": "I broke my leg.",
+          "category": "Head to toe",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-jambe-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6222",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "hortusdei",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/259242"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-outside",
+    "title": "Out in nature",
+    "subtitle": "Animals and weather",
+    "description": "Spot a bird, find a tree and talk about the weather.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-chien",
+          "text": "chien",
+          "reading": "shyehn",
+          "meaning": "dog",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le chien”.",
+          "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        },
+        "clip": {
+          "id": "fr-chien-context",
+          "language": "fr",
+          "text": "Ce chien est gros.",
+          "reading": "suh shyehn eh groh",
+          "meaning": "That dog is big.",
+          "category": "Out in nature",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-chien-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1152621",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Wittydev",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/68734"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-chat",
+          "text": "chat",
+          "reading": "shah",
+          "meaning": "cat",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le chat”.",
+          "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        },
+        "clip": {
+          "id": "fr-chat-context",
+          "language": "fr",
+          "text": "Le chat est noir.",
+          "reading": "luh shah eh nwahr",
+          "meaning": "The cat is black.",
+          "category": "Out in nature",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-chat-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/963654",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Quazel",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1107280"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-oiseau",
+          "text": "oiseau",
+          "reading": "wah-zoh",
+          "meaning": "bird",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “l’oiseau”.",
+          "pronunciation": "Glide from w to ah in one beat."
+        },
+        "clip": {
+          "id": "fr-oiseau-context",
+          "language": "fr",
+          "text": "Quel est cet oiseau ?",
+          "reading": "kehl eh seht wah-zoh",
+          "meaning": "What's that bird?",
+          "category": "Out in nature",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-oiseau-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/444812",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Archibald",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/67082"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Glide from w to ah in one beat."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-cheval",
+          "text": "cheval",
+          "reading": "shuh-vahl",
+          "meaning": "horse",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le cheval”.",
+          "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        },
+        "clip": {
+          "id": "fr-cheval-context",
+          "language": "fr",
+          "text": "Le cheval a rué.",
+          "reading": "luh shuh-vahl ah rü-ay",
+          "meaning": "The horse bucked.",
+          "category": "Out in nature",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-cheval-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/10699341",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "Hybrid",
+              "url": "https://tatoeba.org/en/sentences/show/7088538"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “sh” as in “shoe”. Listen for how it joins the next sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-arbre",
+          "text": "arbre",
+          "reading": "ahrbr",
+          "meaning": "tree",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “l’arbre”.",
+          "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        },
+        "clip": {
+          "id": "fr-arbre-context",
+          "language": "fr",
+          "text": "Qui a planté l'arbre ?",
+          "reading": "kee ah plahn-tay lahrbr",
+          "meaning": "Who planted the tree?",
+          "category": "Out in nature",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-arbre-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1466812",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "ahtapot",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/276245"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-terre",
+          "text": "terre",
+          "reading": "tehr",
+          "meaning": "ground",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la terre”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-terre-context",
+          "language": "fr",
+          "text": "J'ai dormi par terre.",
+          "reading": "zhay dor-mee pahr tehr",
+          "meaning": "I slept on the ground.",
+          "category": "Out in nature",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-terre-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/9978178",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/5916848"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-soleil",
+          "text": "soleil",
+          "reading": "soh-lehy",
+          "meaning": "sun",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le soleil”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-soleil-context",
+          "language": "fr",
+          "text": "Le soleil se lève.",
+          "reading": "luh soh-lehy suh lehv",
+          "meaning": "The sun is rising.",
+          "category": "Out in nature",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-soleil-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/332414",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "TRANG",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/281049"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-neige",
+          "text": "neige",
+          "reading": "nehzh",
+          "meaning": "snow",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la neige”.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-neige-context",
+          "language": "fr",
+          "text": "Quelle quantité de neige est tombée ?",
+          "reading": "kehl kahn-tee-tay duh nehzh eh tohn-bay",
+          "meaning": "How much snow fell?",
+          "category": "Out in nature",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-neige-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/10568825",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/9353363"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-hobbies",
+    "title": "Free time",
+    "subtitle": "Arts and sports",
+    "description": "Talk about music, movies and favorite sports.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-musique",
+          "text": "musique",
+          "reading": "mü-zeek",
+          "meaning": "music",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la musique”.",
+          "pronunciation": "For “ü”, start with the ee in “see” and round your lips without moving your tongue."
+        },
+        "clip": {
+          "id": "fr-musique-context",
+          "language": "fr",
+          "text": "J'adore la musique.",
+          "reading": "zhah-dohr lah mü-zeek",
+          "meaning": "I love music.",
+          "category": "Free time",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-musique-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/6767",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Cocorico",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2245965"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “ü”, start with the ee in “see” and round your lips without moving your tongue."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-film",
+          "text": "film",
+          "reading": "feelm",
+          "meaning": "movie",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le film”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-film-context",
+          "language": "fr",
+          "text": "J'adore ce film.",
+          "reading": "zhah-dohr suh feelm",
+          "meaning": "I love that movie.",
+          "category": "Free time",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-film-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2946508",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Wakano",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1887551"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-photo",
+          "text": "photo",
+          "reading": "foh-toh",
+          "meaning": "photo",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la photo”.",
+          "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        },
+        "clip": {
+          "id": "fr-photo-context",
+          "language": "fr",
+          "text": "Prenons une photo.",
+          "reading": "pruh-nohn ün foh-toh",
+          "meaning": "Let's take a picture.",
+          "category": "Free time",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-photo-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2887867",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Popolon",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/265313"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Listen to the vowel first, then repeat the word in one smooth movement."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-fete",
+          "text": "fête",
+          "reading": "feht",
+          "meaning": "party",
+          "partOfSpeech": "noun · feminine",
+          "note": "With the definite article, say “la fête”.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-fete-context",
+          "language": "fr",
+          "text": "J'étais à la fête.",
+          "reading": "zhay-teh ah lah feht",
+          "meaning": "I was at the party.",
+          "category": "Free time",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-fete-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/839252",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "U2FS",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/255368"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-tennis",
+          "text": "tennis",
+          "reading": "teh-nees",
+          "meaning": "tennis",
+          "partOfSpeech": "noun · masculine",
+          "note": "With the definite article, say “le tennis”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-tennis-context",
+          "language": "fr",
+          "text": "Je jouais au tennis.",
+          "reading": "zhuh zhoo-eh oh teh-nees",
+          "meaning": "I played tennis.",
+          "category": "Free time",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-tennis-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/453150",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "mamat",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/255092"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-jouer",
+          "text": "jouer",
+          "reading": "zhoo-ay",
+          "meaning": "play",
+          "partOfSpeech": "verb",
+          "note": "The ending -er sounds like “ay” in the infinitive.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-jouer-context",
+          "language": "fr",
+          "text": "J'aime jouer au golf.",
+          "reading": "zhehm zhoo-ay oh gohlf",
+          "meaning": "I like playing golf.",
+          "category": "Free time",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-jouer-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/389535",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "trotter",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/253770"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-courir",
+          "text": "courir",
+          "reading": "koo-reer",
+          "meaning": "run",
+          "partOfSpeech": "verb",
+          "note": "This is the infinitive, the form you can use after vouloir (to want).",
+          "pronunciation": "Round your lips for the oo sound in “food”. Keep it short."
+        },
+        "clip": {
+          "id": "fr-courir-context",
+          "language": "fr",
+          "text": "Il me faut courir.",
+          "reading": "eel muh foh koo-reer",
+          "meaning": "I must run.",
+          "category": "Free time",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-courir-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2443537",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2245994"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Round your lips for the oo sound in “food”. Keep it short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-nager",
+          "text": "nager",
+          "reading": "nah-zhay",
+          "meaning": "swim",
+          "partOfSpeech": "verb",
+          "note": "The ending -er sounds like “ay” in the infinitive.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-nager-context",
+          "language": "fr",
+          "text": "Vous pouvez nager.",
+          "reading": "voo poo-vay nah-zhay",
+          "meaning": "You may swim.",
+          "category": "Free time",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-nager-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2944615",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "Wakano",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/26416"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-questions",
+    "title": "When and where",
+    "subtitle": "Questions and frequency",
+    "description": "Ask about opening hours, prices and distances.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-quand",
+          "text": "quand",
+          "reading": "kahn",
+          "meaning": "when",
+          "partOfSpeech": "adverb",
+          "note": "Listen for where the speaker places this word in the sentence.",
+          "pronunciation": "The final d is silent. Listen for where the word ends."
+        },
+        "clip": {
+          "id": "fr-quand-context",
+          "language": "fr",
+          "text": "Quand ouvrez-vous ?",
+          "reading": "kahn too-vray voo",
+          "meaning": "When do you open?",
+          "category": "When and where",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-quand-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/10649039",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/10646963"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "The final d is silent. Listen for where the word ends."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-pourquoi",
+          "text": "pourquoi",
+          "reading": "poor-kwah",
+          "meaning": "why",
+          "partOfSpeech": "adverb",
+          "note": "Listen for where the speaker places this word in the sentence.",
+          "pronunciation": "Glide from w to ah in one beat."
+        },
+        "clip": {
+          "id": "fr-pourquoi-context",
+          "language": "fr",
+          "text": "Pourquoi es-tu en retard ?",
+          "reading": "poor-kwah eh tü ahn ruh-tahr",
+          "meaning": "Why are you late?",
+          "category": "When and where",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-pourquoi-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2043987",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "jcgillet",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1495896"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Glide from w to ah in one beat."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-combien",
+          "text": "combien",
+          "reading": "kohn-byehn",
+          "meaning": "how much / how many",
+          "partOfSpeech": "adverb",
+          "note": "Listen for where the speaker places this word in the sentence.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-combien-context",
+          "language": "fr",
+          "text": "Combien ça coûte ?",
+          "reading": "kohn-byehn sah koot",
+          "meaning": "How much is it?",
+          "category": "When and where",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-combien-context.wav",
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/439117",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "franzmimm",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "brauliobezerra",
+              "url": "https://tatoeba.org/en/sentences/show/2418"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-ici",
+          "text": "ici",
+          "reading": "ee-see",
+          "meaning": "here",
+          "partOfSpeech": "adverb",
+          "note": "D’ici means “from here”.",
+          "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        },
+        "clip": {
+          "id": "fr-ici-context",
+          "language": "fr",
+          "text": "C'est près d'ici ?",
+          "reading": "seh preh dee-see",
+          "meaning": "Is it nearby?",
+          "category": "When and where",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-ici-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7414757",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2248463"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Use the ee sound in “see”. Keep the vowel clear and short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-pres",
+          "text": "près",
+          "reading": "preh",
+          "meaning": "near",
+          "partOfSpeech": "adverb",
+          "note": "Listen for where the speaker places this word in the sentence.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-pres-context",
+          "language": "fr",
+          "text": "Viens un peu plus près.",
+          "reading": "vyehn uhn puh plü preh",
+          "meaning": "Come a little closer.",
+          "category": "When and where",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-pres-context.wav",
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/10749996",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "lbdx",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "astyng",
+              "url": "https://tatoeba.org/en/sentences/show/2930559"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-loin",
+          "text": "loin",
+          "reading": "lwehn",
+          "meaning": "far",
+          "partOfSpeech": "adverb",
+          "note": "Listen for where the speaker places this word in the sentence.",
+          "pronunciation": "For “eh”, use the short vowel in “bed”."
+        },
+        "clip": {
+          "id": "fr-loin-context",
+          "language": "fr",
+          "text": "C'est loin d'ici ?",
+          "reading": "seh lwehn dee-see",
+          "meaning": "Is it far from here?",
+          "category": "When and where",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-loin-context.wav",
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3470",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "textAuthor": "SUZIE",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/1651"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "For “eh”, use the short vowel in “bed”."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-souvent",
+          "text": "souvent",
+          "reading": "soo-vahn",
+          "meaning": "often",
+          "partOfSpeech": "adverb",
+          "note": "Listen for where the speaker places this word in the sentence.",
+          "pronunciation": "Round your lips for the oo sound in “food”. Keep it short."
+        },
+        "clip": {
+          "id": "fr-souvent-context",
+          "language": "fr",
+          "text": "Je skie souvent.",
+          "reading": "zhuh skee soo-vahn",
+          "meaning": "I often ski.",
+          "category": "When and where",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-souvent-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7230",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/253884"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Round your lips for the oo sound in “food”. Keep it short."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-jamais",
+          "text": "jamais",
+          "reading": "zhah-meh",
+          "meaning": "never",
+          "partOfSpeech": "adverb",
+          "note": "Ne and jamais go around the verb to mean “never”.",
+          "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
+        },
+        "clip": {
+          "id": "fr-jamais-context",
+          "language": "fr",
+          "text": "Je ne parie jamais.",
+          "reading": "zhuh nuh pah-ree zhah-meh",
+          "meaning": "I never bet.",
+          "category": "When and where",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-jamais-context.wav",
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2497422",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "textAuthor": "sacredceltic",
+          "textLicense": "CC BY 2.0 FR",
+          "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "sources": [
+            {
+              "text": "English translation · CC BY 2.0 FR",
+              "author": "CK",
+              "url": "https://tatoeba.org/en/sentences/show/2246030"
+            }
+          ],
+          "note": "Complete human recording converted to mono PCM. Sound guide by Hibiki.",
+          "annotation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it."
         }
       }
     ]

@@ -298,5 +298,1013 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "duration": 0.43
+  },
+  "fr-maison": {
+    "url": "/audio/words/fr-maison.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2989375
+  },
+  "fr-chambre": {
+    "url": "/audio/words/fr-chambre.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-lit": {
+    "url": "/audio/words/fr-lit.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-porte": {
+    "url": "/audio/words/fr-porte.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8494375
+  },
+  "fr-fenetre": {
+    "url": "/audio/words/fr-fenetre.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2989375
+  },
+  "fr-chaise": {
+    "url": "/audio/words/fr-chaise.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-table": {
+    "url": "/audio/words/fr-table.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-cuisine": {
+    "url": "/audio/words/fr-cuisine.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-eau": {
+    "url": "/audio/words/fr-eau.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.99925
+  },
+  "fr-lait": {
+    "url": "/audio/words/fr-lait.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-cafe": {
+    "url": "/audio/words/fr-cafe.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-the": {
+    "url": "/audio/words/fr-the.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8989375
+  },
+  "fr-pain": {
+    "url": "/audio/words/fr-pain.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-riz": {
+    "url": "/audio/words/fr-riz.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-viande": {
+    "url": "/audio/words/fr-viande.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-poisson": {
+    "url": "/audio/words/fr-poisson.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-pere": {
+    "url": "/audio/words/fr-pere.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-mere": {
+    "url": "/audio/words/fr-mere.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-frere": {
+    "url": "/audio/words/fr-frere.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-soeur": {
+    "url": "/audio/words/fr-soeur.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-famille": {
+    "url": "/audio/words/fr-famille.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.348375
+  },
+  "fr-oncle": {
+    "url": "/audio/words/fr-oncle.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.348375
+  },
+  "fr-fils": {
+    "url": "/audio/words/fr-fils.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.948375
+  },
+  "fr-enfant": {
+    "url": "/audio/words/fr-enfant.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-train": {
+    "url": "/audio/words/fr-train.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.99925
+  },
+  "fr-voiture": {
+    "url": "/audio/words/fr-voiture.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.44875
+  },
+  "fr-bus": {
+    "url": "/audio/words/fr-bus.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04925
+  },
+  "fr-taxi": {
+    "url": "/audio/words/fr-taxi.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-velo": {
+    "url": "/audio/words/fr-velo.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2989375
+  },
+  "fr-billet": {
+    "url": "/audio/words/fr-billet.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-route": {
+    "url": "/audio/words/fr-route.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-voyage": {
+    "url": "/audio/words/fr-voyage.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.44875
+  },
+  "fr-matin": {
+    "url": "/audio/words/fr-matin.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2989375
+  },
+  "fr-soir": {
+    "url": "/audio/words/fr-soir.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-nuit": {
+    "url": "/audio/words/fr-nuit.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-midi": {
+    "url": "/audio/words/fr-midi.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-demain": {
+    "url": "/audio/words/fr-demain.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-hier": {
+    "url": "/audio/words/fr-hier.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-semaine": {
+    "url": "/audio/words/fr-semaine.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.348375
+  },
+  "fr-journee": {
+    "url": "/audio/words/fr-journee.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.348375
+  },
+  "fr-faim": {
+    "url": "/audio/words/fr-faim.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8494375
+  },
+  "fr-soif": {
+    "url": "/audio/words/fr-soif.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.9469375
+  },
+  "fr-chaud": {
+    "url": "/audio/words/fr-chaud.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8989375
+  },
+  "fr-froid": {
+    "url": "/audio/words/fr-froid.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8989375
+  },
+  "fr-malade": {
+    "url": "/audio/words/fr-malade.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2989375
+  },
+  "fr-fatigue": {
+    "url": "/audio/words/fr-fatigue.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-heureux": {
+    "url": "/audio/words/fr-heureux.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-triste": {
+    "url": "/audio/words/fr-triste.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.948375
+  },
+  "fr-manger": {
+    "url": "/audio/words/fr-manger.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-boire": {
+    "url": "/audio/words/fr-boire.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-dormir": {
+    "url": "/audio/words/fr-dormir.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-lire": {
+    "url": "/audio/words/fr-lire.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-ecrire": {
+    "url": "/audio/words/fr-ecrire.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-parler": {
+    "url": "/audio/words/fr-parler.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-ecouter": {
+    "url": "/audio/words/fr-ecouter.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-chanter": {
+    "url": "/audio/words/fr-chanter.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.99925
+  },
+  "fr-grand": {
+    "url": "/audio/words/fr-grand.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8989375
+  },
+  "fr-petit": {
+    "url": "/audio/words/fr-petit.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-jeune": {
+    "url": "/audio/words/fr-jeune.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-vieux": {
+    "url": "/audio/words/fr-vieux.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8974375
+  },
+  "fr-bon": {
+    "url": "/audio/words/fr-bon.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.948375
+  },
+  "fr-mauvais": {
+    "url": "/audio/words/fr-mauvais.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-joli": {
+    "url": "/audio/words/fr-joli.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-gentil": {
+    "url": "/audio/words/fr-gentil.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-ecole": {
+    "url": "/audio/words/fr-ecole.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.44875
+  },
+  "fr-livre": {
+    "url": "/audio/words/fr-livre.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-stylo": {
+    "url": "/audio/words/fr-stylo.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-papier": {
+    "url": "/audio/words/fr-papier.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-classe": {
+    "url": "/audio/words/fr-classe.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-professeur": {
+    "url": "/audio/words/fr-professeur.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.44875
+  },
+  "fr-question": {
+    "url": "/audio/words/fr-question.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-reponse": {
+    "url": "/audio/words/fr-reponse.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.44875
+  },
+  "fr-argent": {
+    "url": "/audio/words/fr-argent.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-prix": {
+    "url": "/audio/words/fr-prix.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-cher": {
+    "url": "/audio/words/fr-cher.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.948375
+  },
+  "fr-payer": {
+    "url": "/audio/words/fr-payer.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-acheter": {
+    "url": "/audio/words/fr-acheter.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-magasin": {
+    "url": "/audio/words/fr-magasin.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.499625
+  },
+  "fr-carte": {
+    "url": "/audio/words/fr-carte.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-monnaie": {
+    "url": "/audio/words/fr-monnaie.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-tete": {
+    "url": "/audio/words/fr-tete.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.749125
+  },
+  "fr-main": {
+    "url": "/audio/words/fr-main.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.1985625
+  },
+  "fr-yeux": {
+    "url": "/audio/words/fr-yeux.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.949125
+  },
+  "fr-nez": {
+    "url": "/audio/words/fr-nez.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-cheveux": {
+    "url": "/audio/words/fr-cheveux.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-dents": {
+    "url": "/audio/words/fr-dents.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-bras": {
+    "url": "/audio/words/fr-bras.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-jambe": {
+    "url": "/audio/words/fr-jambe.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-chien": {
+    "url": "/audio/words/fr-chien.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-chat": {
+    "url": "/audio/words/fr-chat.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-oiseau": {
+    "url": "/audio/words/fr-oiseau.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.348375
+  },
+  "fr-cheval": {
+    "url": "/audio/words/fr-cheval.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.348375
+  },
+  "fr-arbre": {
+    "url": "/audio/words/fr-arbre.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-terre": {
+    "url": "/audio/words/fr-terre.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-soleil": {
+    "url": "/audio/words/fr-soleil.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.44875
+  },
+  "fr-neige": {
+    "url": "/audio/words/fr-neige.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2989375
+  },
+  "fr-musique": {
+    "url": "/audio/words/fr-musique.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2989375
+  },
+  "fr-film": {
+    "url": "/audio/words/fr-film.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.2494375
+  },
+  "fr-photo": {
+    "url": "/audio/words/fr-photo.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-fete": {
+    "url": "/audio/words/fr-fete.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8494375
+  },
+  "fr-tennis": {
+    "url": "/audio/words/fr-tennis.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.149125
+  },
+  "fr-jouer": {
+    "url": "/audio/words/fr-jouer.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-courir": {
+    "url": "/audio/words/fr-courir.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
+  },
+  "fr-nager": {
+    "url": "/audio/words/fr-nager.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.147625
+  },
+  "fr-quand": {
+    "url": "/audio/words/fr-quand.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.7985625
+  },
+  "fr-pourquoi": {
+    "url": "/audio/words/fr-pourquoi.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-combien": {
+    "url": "/audio/words/fr-combien.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.948375
+  },
+  "fr-ici": {
+    "url": "/audio/words/fr-ici.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.549125
+  },
+  "fr-pres": {
+    "url": "/audio/words/fr-pres.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.8494375
+  },
+  "fr-loin": {
+    "url": "/audio/words/fr-loin.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.099625
+  },
+  "fr-souvent": {
+    "url": "/audio/words/fr-souvent.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 0.99925
+  },
+  "fr-jamais": {
+    "url": "/audio/words/fr-jamais.wav",
+    "kind": "human",
+    "author": "Vion Nicolas · Shtooka (2006)",
+    "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+    "license": "CC BY 2.0 FR",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "duration": 1.04875
   }
 }

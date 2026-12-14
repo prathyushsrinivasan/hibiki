@@ -524,11 +524,15 @@ export function validateLearning(value: unknown): LearningState {
       if (
         !isLanguage(language) ||
         !path ||
-        (language === "fr"
-          ? path.packId !== undefined || path.placement !== "self"
-          : !learningStages.some(
-              ([stage]) => path.packId === `${language}-${stage}`,
-            )) ||
+        // French profiles from 1.3 predate the level picker.
+        (!(
+          language === "fr" &&
+          path.packId === undefined &&
+          path.placement === "self"
+        ) &&
+          !learningStages.some(
+            ([stage]) => path.packId === `${language}-${stage}`,
+          )) ||
         !["self", "quiz"].includes(path.placement) ||
         typeof path.readingSupport !== "boolean" ||
         (v.onboarding.languages && !v.onboarding.languages.includes(language))

@@ -22,11 +22,11 @@ def main():
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     release = json.loads((OUT / "release.json").read_text(encoding="utf-8"))
     words_per_pack = release["wordsPerPack"]
-    total = words_per_pack * 12
-    expected = {lang + "-" + level for lang in ("ja", "zh") for level in ("beginner-1", "beginner-2", "intermediate-1", "intermediate-2", "advanced-1", "advanced-2")}
+    total = words_per_pack * 18
+    expected = {lang + "-" + level for lang in ("ja", "zh", "fr") for level in ("beginner-1", "beginner-2", "intermediate-1", "intermediate-2", "advanced-1", "advanced-2")}
     assert {p["id"] for p in manifest["packs"]} == expected
-    assert len(manifest["packs"]) == 12
-    ids, sentences = set(), {"ja": set(), "zh": set()}
+    assert len(manifest["packs"]) == len(expected)
+    ids, sentences = set(), {"ja": set(), "zh": set(), "fr": set()}
     word_audio = example_audio = prepared_audio = 0
     pending = set()
     audio_hashes = {"word": set(), "sentence": set()}
@@ -41,7 +41,14 @@ def main():
         for word in pack["entries"]:
             assert word["id"] not in ids, word["id"]
             ids.add(word["id"])
-            assert all(word[key] for key in ("text", "reading", "meaning", "partOfSpeech", "dictionaryId", "dictionarySource", "dictionaryLicense", "recordingBrief", "releaseBlockers")), word["text"]
+            fields = ("text", "reading", "meaning", "partOfSpeech", "releaseBlockers")
+            if pack["language"] == "fr":
+                fields += ("pronunciation",)
+                assert word["text"] in word["example"]["text"].lower()
+                assert word["example"]["translationAuthor"]
+            else:
+                fields += ("dictionaryId", "dictionarySource", "dictionaryLicense", "recordingBrief")
+            assert all(word[key] for key in fields), word["text"]
             assert word["language"] == pack["language"]
             example = word["example"]
             assert all(example[key] for key in ("text", "reading", "meaning", "source", "reviewStatus")), word["text"]
@@ -86,7 +93,7 @@ def main():
     assert {(p["id"], p["role"]) for p in placeholders["items"]} == pending
     assert manifest["placeholderCount"] == placeholders["count"]
     assert manifest["preparedAudioCount"] == prepared_audio
-    print(f"Validated 12 packs, {total} distinct words/examples, {total} human word recording sources and {total} human sentence recording sources.")
+    print(f"Validated 18 packs, {total} distinct words/examples, {total} human word recording sources and {total} human sentence recording sources.")
     print(f"Recording source gaps: 0. Prepared audio verified: {prepared_audio}/{total * 2}. Native editorial/listening review remains separate from source and file verification.")
 
 

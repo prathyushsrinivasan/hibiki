@@ -58,9 +58,8 @@ export default function Onboarding({
     step === "quiz"
       ? placementQuestion(language, answers, quizSeed)
       : undefined;
-  const packId =
-    language === "fr" ? undefined : `${language}-${learningStages[stage][0]}`;
-  const installed = packId && installedPackIds.has(packId);
+  const packId = `${language}-${learningStages[stage][0]}`;
+  const installed = installedPackIds.has(packId);
   const locked = saving || submitting;
   useEffect(() => {
     heading.current?.focus();
@@ -150,7 +149,7 @@ export default function Onboarding({
               );
               chooseStage(Math.max(0, index));
               if (path) setReadingSupport(path.readingSupport);
-              setStep(language === "fr" ? "preferences" : "level");
+              setStep("level");
             }}
           >
             Continue with {languageName(language)} <ArrowRight size={18} />
@@ -209,7 +208,7 @@ export default function Onboarding({
           <p className="learning-muted">
             Choose the meaning. Four correct answers out of five unlock the next
             stage; two misses stop the check. This suggests a vocabulary
-            starting point, not a JLPT or HSK score.
+            starting point for your lessons.
           </p>
           <div className="placement-word" lang={language}>
             {question.word.text}
@@ -244,9 +243,7 @@ export default function Onboarding({
       {step === "preferences" && (
         <>
           <p role="status">
-            {language === "fr"
-              ? "French foundations · 12 words included offline"
-              : `${placement === "quiz" ? "Suggested starting point" : "Starting point"}: ${learningStages[stage][1]} in ${languageName(language)}.`}
+            {`${placement === "quiz" ? "Suggested starting point" : "Starting point"}: ${learningStages[stage][1]} in ${languageName(language)}.`}
             {placement === "quiz" &&
               ` ${answers.filter(Boolean).length} of ${answers.length} answers correct. You can change this any time.`}
           </p>
@@ -273,7 +270,7 @@ export default function Onboarding({
                 onChange={(event) => setReadingSupport(event.target.checked)}
               />{" "}
               {language === "fr"
-                ? "Show IPA pronunciation when revealing sentences"
+                ? "Show sound guides when revealing sentences"
                 : "Show readings when revealing sentences"}
             </label>
             <label>
@@ -298,18 +295,13 @@ export default function Onboarding({
           <button
             className="button primary"
             disabled={locked}
-            onClick={() => (packId ? setStep("download") : void finish())}
+            onClick={() => setStep("download")}
           >
-            {packId
-              ? "Continue to your starting pack"
-              : locked
-                ? "Saving…"
-                : "Start learning French"}{" "}
-            <ArrowRight size={18} />
+            Continue to your starting pack <ArrowRight size={18} />
           </button>
         </>
       )}
-      {step === "download" && language !== "fr" && (
+      {step === "download" && (
         <>
           <PackManager
             key={packId}
@@ -350,7 +342,7 @@ export default function Onboarding({
           disabled={locked}
           onClick={() =>
             setStep(
-              step === "level" || language === "fr"
+              step === "level"
                 ? "language"
                 : step === "preferences"
                   ? "level"

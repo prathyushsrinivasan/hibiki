@@ -1,0 +1,2802 @@
+{
+  "schemaVersion": 1,
+  "id": "fr-beginner-1",
+  "version": "0.4.0",
+  "language": "fr",
+  "level": "beginner-1",
+  "title": "Beginner 1",
+  "status": "all recordings file-verified; optional preview; native editorial review pending",
+  "levelBasis": "Hibiki teaching progression",
+  "entries": [
+    {
+      "id": "fr-ami",
+      "language": "fr",
+      "text": "ami",
+      "reading": "ah-mee",
+      "meaning": "friend",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/5/fra-5269b413.ogg",
+        "originalSha256": "88694c43062868348b2d3be826c8beedb2ba6e3d6bec975c5f9baf084f516f90",
+        "preparedSha256": "a1afb0b702f42b2a9b8b854bda34e090eb3ae8daa2434dd4c85cc5fe6de970c6",
+        "duration": 1.152,
+        "preparedBytes": 7944,
+        "pcmSha256": "50f849274fb924e2f7846cd9c60de2278fadbd545d4002c67d44b1b884df0935",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-ami.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "J’ai rencontré ton ami.",
+        "reading": "zhay rahn-kohn-tray tohn nah-mee",
+        "meaning": "I met your friend.",
+        "author": "zmoo",
+        "source": "https://tatoeba.org/en/sentences/show/7415",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/252878"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “l’ami”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7415",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/7415.mp3",
+          "audioId": "2196",
+          "originalSha256": "3f0fcccbce49996123c9b645ddfe65a6df183c1e3a799be96041e2b53300d7b2",
+          "preparedSha256": "d9d6607b43b74767738e1ce81d86ff28406abf9ea03c5f0822b06dfd9b7c031c",
+          "duration": 1.472,
+          "preparedBytes": 9268,
+          "pcmSha256": "36e9d9afce547ca88f6bd1df6804775432a8682b690bdedbaad3227c6ffa4d35",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-ami.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-bebe",
+      "language": "fr",
+      "text": "bébé",
+      "reading": "bay-bay",
+      "meaning": "baby",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/6/fra-6ea64bf9.ogg",
+        "originalSha256": "680fd1a9c3f33cafc8b6e006e0c9fc88679c8bac0713c1139b747e196bff7628",
+        "preparedSha256": "38e6b22485a59e21fc41cc0fa223033c08f7df99b12f197447eef53e4e294e6c",
+        "duration": 1.28,
+        "preparedBytes": 9404,
+        "pcmSha256": "fe039e93003e4f1eb460099a0aa3e386b8aaac9e9bf7a640526157d52cbb5d15",
+        "gain": 0.9257389079647209,
+        "localPath": "audio/fr/words/fr-bebe.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Le bébé a pleuré.",
+        "reading": "luh bay-bay ah pluh-ray",
+        "meaning": "The baby cried.",
+        "author": "Aiji",
+        "source": "https://tatoeba.org/en/sentences/show/5702669",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "cntrational",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "cntrational",
+            "url": "https://tatoeba.org/en/sentences/show/1098672"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le bébé”.",
+        "audio": {
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/5702669",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/5702669.mp3",
+          "audioId": "351776",
+          "originalSha256": "8633a20590e7f0a9de7d36cf2503a0c4415e5dbc855ac4ceeb0eface17cf4437",
+          "preparedSha256": "9824af14b5f343b5ec8a17c5341b3303c829a1818cea9d6a16729d295598aba2",
+          "duration": 1.216,
+          "preparedBytes": 7519,
+          "pcmSha256": "75bc061d4f2a6affff4f8a1b31af07566a6a8728e7b60f70c1f1224d4958796a",
+          "gain": 0.9812317134089774,
+          "localPath": "audio/fr/sentences/fr-bebe.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-fille",
+      "language": "fr",
+      "text": "fille",
+      "reading": "feey",
+      "meaning": "girl",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/2/fra-23234e41.ogg",
+        "originalSha256": "73d8fb16057ab444ab3d27fff3ebc541eb1c41f0bcc523799f470e104c239394",
+        "preparedSha256": "1b0bf40e350e6853ef4b68c75642abc58e8e592c6f230f0d2b6b18fdb2e59a7d",
+        "duration": 1.088,
+        "preparedBytes": 6885,
+        "pcmSha256": "1b56e68535f604bca277a89d666348258fa0bef9d94d7121d74f19bae460d300",
+        "gain": 0.9239039139929447,
+        "localPath": "audio/fr/words/fr-fille.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Qui est cette fille ?",
+        "reading": "kee eh seht feey",
+        "meaning": "Who's that girl?",
+        "author": "Aiji",
+        "source": "https://tatoeba.org/en/sentences/show/181712",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/68220"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “la fille”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/181712",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/181712.mp3",
+          "audioId": "12623",
+          "originalSha256": "5563c646404afd00bb63d2b4e444e7cf109ad463b7a2c4f747519cb43afc38b8",
+          "preparedSha256": "f8b8310f4e0d7f445f53b0744dc02671c63f8d73f89676007093f4c3f4593d21",
+          "duration": 1.152,
+          "preparedBytes": 7738,
+          "pcmSha256": "73466d90dacbd8c626f35c4d16a104d31e74da2dd883624beafbaf5f5e535f7a",
+          "gain": 0.9332473614551872,
+          "localPath": "audio/fr/sentences/fr-fille.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-garcon",
+      "language": "fr",
+      "text": "garçon",
+      "reading": "gahr-sohn",
+      "meaning": "boy",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/6/fra-6367f37f.ogg",
+        "originalSha256": "f5a95f4a506da7c0897add26b42bb4174075f4ddef00e40894e445aa48469798",
+        "preparedSha256": "74e3bbdbe8bddec927729cb944015fc32ba9973ab2c75215dca8924f0294b14f",
+        "duration": 1.472,
+        "preparedBytes": 9631,
+        "pcmSha256": "5e1e55fd9ab87177cc16bee9012454efe36011ac3721a7940de8d3af3f134147",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-garcon.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Je connais ce garçon.",
+        "reading": "zhuh koh-neh suh gahr-sohn",
+        "meaning": "I know the boy.",
+        "author": "bourdu",
+        "source": "https://tatoeba.org/en/sentences/show/7121",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/254503"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le garçon”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7121",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/7121.mp3",
+          "audioId": "2172",
+          "originalSha256": "a5712df79b3aa1a2cb719166f453f225cda0e390d728bc0db9a398af75a42ee1",
+          "preparedSha256": "52278fbd2fbb5f7f16e6c4719475a773deb1b7f35586c596b1d116ad116df30c",
+          "duration": 1.088,
+          "preparedBytes": 6927,
+          "pcmSha256": "674b85d552dc3afbe0e28d5d9d3f7f7c955bc212a9403a65e3a55e0cccafa953",
+          "gain": 0.9606986899563319,
+          "localPath": "audio/fr/sentences/fr-garcon.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-homme",
+      "language": "fr",
+      "text": "homme",
+      "reading": "ohm",
+      "meaning": "man",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/a/fra-a1a1f48a.ogg",
+        "originalSha256": "88e144b3fcdb4b8d96bc7c41e1b4c8e70ebc730352230b6603ae80dc2d879f25",
+        "preparedSha256": "553563f205ea277818c3aaf67c006123d1f7df080434e93ad039d6b7b66e9408",
+        "duration": 1.024,
+        "preparedBytes": 6682,
+        "pcmSha256": "c4fca7c43a05d564766eba659eb3a00b155c85f3afb6ff60551cc4898d07e7a4",
+        "gain": 0.9550269143948602,
+        "localPath": "audio/fr/words/fr-homme.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Qui est cet homme ?",
+        "reading": "kee eh seht ohm",
+        "meaning": "Who's that man?",
+        "author": "sysko",
+        "source": "https://tatoeba.org/en/sentences/show/521386",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/1886552"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “l’homme”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/521386",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/521386.mp3",
+          "audioId": "38836",
+          "originalSha256": "6477ccf33a3d052438115a0a009f0ccc6b221b0e5bffbd2b09906f74e666da16",
+          "preparedSha256": "118e556f711e4ad974d3f64e094c38d56e1857631d71c28edfa43178fb521e23",
+          "duration": 1.152,
+          "preparedBytes": 8082,
+          "pcmSha256": "356e0c5664f38fcebb7d5e163593ea07f09c91b3c83f44453e355a0e98a21384",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-homme.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-femme",
+      "language": "fr",
+      "text": "femme",
+      "reading": "fahm",
+      "meaning": "woman",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/7/fra-712caa8f.ogg",
+        "originalSha256": "9be13251a84c51489d2b81e58fbceed793bd07e6d408e6656d8057b033228f0d",
+        "preparedSha256": "dab592eea4eb3919947352f9b28e6d60efab9556b9ffa2ebab17591b5982f185",
+        "duration": 1.088,
+        "preparedBytes": 6974,
+        "pcmSha256": "b70d96b3a7fcae750334c0bde24066d3eeba1b74ad2f6b5b91061f156df9e3a2",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-femme.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Qui est cette femme ?",
+        "reading": "kee eh seht fahm",
+        "meaning": "Who is that lady?",
+        "author": "qdii",
+        "source": "https://tatoeba.org/en/sentences/show/431320",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/68692"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “la femme”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/431320",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/431320.mp3",
+          "audioId": "33844",
+          "originalSha256": "8df1fc4d17561a5adfc9fb44cfd5ffcaf8ae5faac27d37d015a59ef8d75ad3b9",
+          "preparedSha256": "31ee5ec699a4d92fff75c3e9f0487ce1186a9fafc2ca45e93d3455ce9258f740",
+          "duration": 1.152,
+          "preparedBytes": 7677,
+          "pcmSha256": "e5e2c6ae1c149339739049f5d0623b5b98d23db89c2bef6f239f55def834bf02",
+          "gain": 0.9571876087713191,
+          "localPath": "audio/fr/sentences/fr-femme.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-nom",
+      "language": "fr",
+      "text": "nom",
+      "reading": "nohn",
+      "meaning": "name",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/6/fra-6c6e55b5.ogg",
+        "originalSha256": "c0602dc9ee0b74af20d25d07d7e7ae549449018d8cec22a6f15204f01af20405",
+        "preparedSha256": "1238e9c07aeb97ef264abbece343335e7d772b081c00d5a98837f4ed04b7a022",
+        "duration": 1.152,
+        "preparedBytes": 7926,
+        "pcmSha256": "22ae9acfe51f416715c43ee6e49cf9cedf7ea899f9734caabaf535cb4208e26a",
+        "gain": 0.9116223562951667,
+        "localPath": "audio/fr/words/fr-nom.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Quel est votre nom ?",
+        "reading": "kehl eh vo-truh nohn",
+        "meaning": "What's your name?",
+        "author": "Bruno",
+        "source": "https://tatoeba.org/en/sentences/show/497402",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/408293"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le nom”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/497402",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/497402.mp3",
+          "audioId": "37978",
+          "originalSha256": "231e7017393ac4337f69647759941092584cdd379071b373fe8337cf4a766883",
+          "preparedSha256": "25fdc16bee04329427acf45f8352b5d44b6969044254a4660fa70bb9b54fc1f8",
+          "duration": 1.216,
+          "preparedBytes": 8029,
+          "pcmSha256": "e767f566508ed26e3d3f51380cc965d41aa3c4a9555a5418a0c4b0f255c01ded",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-nom.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-prenom",
+      "language": "fr",
+      "text": "prénom",
+      "reading": "pray-nohn",
+      "meaning": "first name",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/3/fra-3a17ebbc.ogg",
+        "originalSha256": "39085851eae2eabf30af3a3a9f4a0de974a1eb4fc7b7f5d6193b68afb835f170",
+        "preparedSha256": "8c1756c57a27adb0b9d27a36047243003545b807f1962acce33de94de5347211",
+        "duration": 1.152,
+        "preparedBytes": 8327,
+        "pcmSha256": "68b7f2653bc75e21f04ec6d1e06572863e46e6a6c4693f8b86f05b582f62e587",
+        "gain": 0.9290540540540541,
+        "localPath": "audio/fr/words/fr-prenom.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Quel est votre prénom ?",
+        "reading": "kehl eh vo-truh pray-nohn",
+        "meaning": "What's your first name?",
+        "author": "sacredceltic",
+        "source": "https://tatoeba.org/en/sentences/show/14501",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "sacredceltic",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "sacredceltic",
+            "url": "https://tatoeba.org/en/sentences/show/558607"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le prénom”.",
+        "audio": {
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/14501",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/14501.mp3",
+          "audioId": "334163",
+          "originalSha256": "8a8593f175c530ceb300f9cdc106fa9b92e7a1713c64f98c2316148fed9a8d1f",
+          "preparedSha256": "b9be714a929d79d2aa75b5179cf7138fc08dc2b1b12af55e9a72752727946a63",
+          "duration": 1.408,
+          "preparedBytes": 9626,
+          "pcmSha256": "ddc639c03a6a4c7afa72b7d3086de5a00e90fdf99b5edbff59198b07145f3c7c",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-prenom.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-rouge",
+      "language": "fr",
+      "text": "rouge",
+      "reading": "roozh",
+      "meaning": "red",
+      "partOfSpeech": "adjective",
+      "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/6/fra-632b61eb.ogg",
+        "originalSha256": "8c84f1eb48eae9db413ec98e7ecc8359181168b9f36b7c34e42d9c00a1f76745",
+        "preparedSha256": "b6c6d4a171b00da495053996365429bb81a624419a5c2e502f2b517fe784e6ed",
+        "duration": 1.088,
+        "preparedBytes": 6790,
+        "pcmSha256": "52017f78932200a28c0f26e9fa2b5477f817763f8b45d33f57ec3da573e6e88a",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-rouge.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "J'ai une voiture rouge.",
+        "reading": "zhay ün vwah-tür roozh",
+        "meaning": "I have a red car.",
+        "author": "nimfeo",
+        "source": "https://tatoeba.org/en/sentences/show/3979741",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/3058028"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3979741",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/3979741.mp3",
+          "audioId": "240734",
+          "originalSha256": "0360c5743649b06d259a8f047f38a911def695196501a76dce33319dc3f56e9d",
+          "preparedSha256": "40f422971c75dda30d7ae866eabdf99619d4760fc5380ffea5cd5453a09d376e",
+          "duration": 1.024,
+          "preparedBytes": 7273,
+          "pcmSha256": "b60da4250f12231a5da9fdbb0186d36bac8cc922fed07f0908c811a4886ec982",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-rouge.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-noir",
+      "language": "fr",
+      "text": "noir",
+      "reading": "nwahr",
+      "meaning": "black",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Glide from w to ah in one beat.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/b/fra-b30213cf.ogg",
+        "originalSha256": "c9407c384eab5cf7f859247e6e79f65f970f730827b1be0ba5b20de86856292f",
+        "preparedSha256": "d59533c5656f6ee1691efb742487f1cedb3d1eed7fee583f73f0fcb8ab207213",
+        "duration": 1.216,
+        "preparedBytes": 7601,
+        "pcmSha256": "5f6bddf1468418192cced2262cb0d8814a123d6c62bc6d14ccaedf8eab051207",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-noir.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Je préfère le noir.",
+        "reading": "zhuh pray-fehr luh nwahr",
+        "meaning": "I prefer black.",
+        "author": "sacredceltic",
+        "source": "https://tatoeba.org/en/sentences/show/1812414",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "AlanF_US",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "AlanF_US",
+            "url": "https://tatoeba.org/en/sentences/show/5222698"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le noir”.",
+        "audio": {
+          "author": "Aiji · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1812414",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/1812414.mp3",
+          "audioId": "334316",
+          "originalSha256": "6057687f84f1aa647a3f769d7a6ea903d80fc3d15d50442c60fd70153af69998",
+          "preparedSha256": "779e3725ca84606880262005a95c924ec08746b3167270628dd16944f2059780",
+          "duration": 1.536,
+          "preparedBytes": 9966,
+          "pcmSha256": "1267420c4b02f45e8c6da1563bd9e555431fe47c4cbff80bd847a4461a436274",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-noir.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-blanc",
+      "language": "fr",
+      "text": "blanc",
+      "reading": "blahn",
+      "meaning": "white",
+      "partOfSpeech": "adjective",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/3/fra-32f04c57.ogg",
+        "originalSha256": "3149415322b3d96c477cbf877ea8b91245ef441de6881f8d78e31604a72a8021",
+        "preparedSha256": "100326be25fa0c51b2920fee462de0178e6c4bc2b308919dbf25dae931a21816",
+        "duration": 1.088,
+        "preparedBytes": 7212,
+        "pcmSha256": "ce0e08f58a9ddf3f0b5eb43959440e1bc9282c3b2a9d7a179c5cf19629eb4c24",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-blanc.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "C'était blanc.",
+        "reading": "say-teh blahn",
+        "meaning": "It was white.",
+        "author": "mouche",
+        "source": "https://tatoeba.org/en/sentences/show/4244618",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/2248901"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4244618",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/4244618.mp3",
+          "audioId": "249953",
+          "originalSha256": "1bb51e12c47937fd5e1e4aeaf91d2d432feb3c1993adc3449458eb92081ddb20",
+          "preparedSha256": "d1fe521fd8e4e2aa7a3c9dcda676bd561ceaf53ee1772d9d61ed9acb812da897",
+          "duration": 0.832,
+          "preparedBytes": 6196,
+          "pcmSha256": "cd6b7dd27d197c0229534986245b98ef6614c2820a804e7b4e651749feee833f",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-blanc.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-bleu",
+      "language": "fr",
+      "text": "bleu",
+      "reading": "bluh",
+      "meaning": "blue",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/c/fra-c943c881.ogg",
+        "originalSha256": "7af4917801e926641d5773fc6eb8415a82f319c0aa7a4f074416ff99d4bbd574",
+        "preparedSha256": "a69b6df9690c6744d97475d3a943fd71ba43ecd71ca64c87fda80d3349c8f029",
+        "duration": 1.152,
+        "preparedBytes": 8033,
+        "pcmSha256": "33360a6e988de50a56e708dc4cc182f5170cf88b72aefbcc1c7e614e8f300011",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-bleu.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "J'aime le bleu.",
+        "reading": "zhehm luh bluh",
+        "meaning": "I like blue.",
+        "author": "sacredceltic",
+        "source": "https://tatoeba.org/en/sentences/show/3633569",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/2245933"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le bleu”.",
+        "audio": {
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3633569",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/3633569.mp3",
+          "audioId": "474612",
+          "originalSha256": "ae52fed71234fac1c06e03bfb6a362dc6e707ac72360a4d6064842938c5b2ab0",
+          "preparedSha256": "48f14a025fa9dcd9277b28fb8dce4a3600e91317ebfdeebdf58a0792250ced67",
+          "duration": 0.896,
+          "preparedBytes": 5874,
+          "pcmSha256": "5d466fe0275aefbe60f5f6bbbc997f685587b20315a64cc0123eff06de34c91d",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-bleu.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending"
+      ]
+    },
+    {
+      "id": "fr-jour",
+      "language": "fr",
+      "text": "jour",
+      "reading": "zhoor",
+      "meaning": "day",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/d/fra-da17d9c5.ogg",
+        "originalSha256": "75d71b9904e8ed19f59bca8073597524cb218c376faf0987c72f7eaa4932d7d3",
+        "preparedSha256": "f585711e2a24d1efb1cc798b6c1cb60225d0a59e37b675435cc081e789280ec6",
+        "duration": 1.088,
+        "preparedBytes": 6922,
+        "pcmSha256": "e833540b65f0054c58806d760d11211bb7f8448c02a2dae5b4ada55f37261232",
+        "gain": 0.9199478138694678,
+        "localPath": "audio/fr/words/fr-jour.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "C'est un jour venteux.",
+        "reading": "seh tuhn zhoor vahn-tuh",
+        "meaning": "It's a windy day.",
+        "author": "hortusdei",
+        "source": "https://tatoeba.org/en/sentences/show/135975",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/319696"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le jour”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/135975",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/135975.mp3",
+          "audioId": "12498",
+          "originalSha256": "b663a48588e3a0c65556b1de8239e1515d806237a96932df0d01652b134604f4",
+          "preparedSha256": "14b0aa4ec91b9416a74d262fc2e5b882e398e14769739e03d0411996b6f079f4",
+          "duration": 1.088,
+          "preparedBytes": 7779,
+          "pcmSha256": "ffeef7fe8ad61830674e68c7b28b6de61089a96dc9aea9b6c3b8f79f2426b052",
+          "gain": 0.9631212131825028,
+          "localPath": "audio/fr/sentences/fr-jour.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-mois",
+      "language": "fr",
+      "text": "mois",
+      "reading": "mwah",
+      "meaning": "month",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Glide from w to ah in one beat.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/d/fra-d6b08cb7.ogg",
+        "originalSha256": "828f012c1721f6805b5ccab7e2073f121257247b4e80d2cae6e901066dad0eeb",
+        "preparedSha256": "0686cfcd34332a22cce7ddca96bfd9e4a1940644a7edfc0d51ecf4244c1ce6eb",
+        "duration": 1.152,
+        "preparedBytes": 7279,
+        "pcmSha256": "9a2a83e3cb1d49d4f46e2332aea56e4238c786f4fbef31d2c04d48c36e06d390",
+        "gain": 0.901343821697804,
+        "localPath": "audio/fr/words/fr-mois.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Ça fait un mois.",
+        "reading": "sah feh uhn mwah",
+        "meaning": "It's been a month.",
+        "author": "lbdx",
+        "source": "https://tatoeba.org/en/sentences/show/11243161",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "ddnktr",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "ddnktr",
+            "url": "https://tatoeba.org/en/sentences/show/11237478"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le mois”.",
+        "audio": {
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11243161",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/11243161.mp3",
+          "audioId": "1097780",
+          "originalSha256": "ad1bf9214f205b841d92eb36c23594b2691d2855891209cf43f86b5cee033b3a",
+          "preparedSha256": "c17c39e05dd1baed7b3efbd3788f29bd3bd00e818de45c731d8e1f869e8be058",
+          "duration": 1.536,
+          "preparedBytes": 10729,
+          "pcmSha256": "6e1540c447ac2106269222648f83562e350315572b72e53e9834a73edbad8e60",
+          "gain": 0.9439143269032745,
+          "localPath": "audio/fr/sentences/fr-mois.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-annee",
+      "language": "fr",
+      "text": "année",
+      "reading": "ah-nay",
+      "meaning": "year",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/5/fra-5e658e2e.ogg",
+        "originalSha256": "12103953606bdc4150c48edbc463843bd30d54e5aa472ff6072c0439a89042b1",
+        "preparedSha256": "8c16f4a0aaa3696e7366c2c5bf933c8f6914b6e9768cbe2cd06e26077ddb7f96",
+        "duration": 1.152,
+        "preparedBytes": 7738,
+        "pcmSha256": "4ad9351bd04e69ccdbf97b4aef76cec60038421dd1b14861b052755092a9cfa8",
+        "gain": 0.9038025437933415,
+        "localPath": "audio/fr/words/fr-annee.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Attends l'année prochaine.",
+        "reading": "ah-tahn lah-nay proh-shehn",
+        "meaning": "Wait till next year.",
+        "author": "lbdx",
+        "source": "https://tatoeba.org/en/sentences/show/9953290",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/4502793"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “l’année”.",
+        "audio": {
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/9953290",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/9953290.mp3",
+          "audioId": "1103007",
+          "originalSha256": "d46b78859c9c863f402593e09077a2c80251da85688bf0fea314c88b597f338f",
+          "preparedSha256": "d98db1021d81e12f1afa60f3311a22cec97203ca9918b561a7abd93c9c543f0a",
+          "duration": 1.856,
+          "preparedBytes": 13192,
+          "pcmSha256": "baacfe21023032c663a4d06fe338cd773c841c215124cfc8b417df8ea3806ed5",
+          "gain": 0.9485375275938189,
+          "localPath": "audio/fr/sentences/fr-annee.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-minute",
+      "language": "fr",
+      "text": "minute",
+      "reading": "mee-nüt",
+      "meaning": "minute",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "For “ü”, start with the ee in “see” and round your lips without moving your tongue.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/6/fra-6ec2abb5.ogg",
+        "originalSha256": "d17f90abd33080759e6942ca32e55a81f60677e054a5f4bc9339114f4f1fb74e",
+        "preparedSha256": "50adaf26d760127cc27f822c93056901a8c9e9d843ce0dbf8e01fa39ae6c18db",
+        "duration": 1.152,
+        "preparedBytes": 7370,
+        "pcmSha256": "f60423906ef69945fcaddf5030456d9a383b668dc5249ddae522e7a17ea4c246",
+        "gain": 0.9654203967000176,
+        "localPath": "audio/fr/words/fr-minute.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Donne-moi une minute.",
+        "reading": "dohn mwah ün mee-nüt",
+        "meaning": "Give me a minute.",
+        "author": "mamat",
+        "source": "https://tatoeba.org/en/sentences/show/661433",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/595454"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “la minute”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/661433",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/661433.mp3",
+          "audioId": "42279",
+          "originalSha256": "ad5d42a75357eeae008d67e518094ce058f148e92f9988f3150167a0ccef2591",
+          "preparedSha256": "7250c520ae43f35170b00715981b2761315efa3b047ed396741cb3165b4fc935",
+          "duration": 1.152,
+          "preparedBytes": 8249,
+          "pcmSha256": "7b81a4c5e3effb0bd73bbe8bb08458498cb4965bde7a75ca30c062ce580cc85b",
+          "gain": 0.9459273527793065,
+          "localPath": "audio/fr/sentences/fr-minute.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-tard",
+      "language": "fr",
+      "text": "tard",
+      "reading": "tahr",
+      "meaning": "late",
+      "partOfSpeech": "adverb",
+      "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/d/fra-dbdaf7f5.ogg",
+        "originalSha256": "e1c9587d3e94cebedabe6a66e7d6b5b48911cf7cb35453dbd83bb6a9d0a2f253",
+        "preparedSha256": "d5e4ce2870edd1c468b0ab50601bc75f37e85a8b53c45a100a5059cf5d89c4a1",
+        "duration": 1.088,
+        "preparedBytes": 7007,
+        "pcmSha256": "64fc9ee7c1cf496d116fae99e05063f9fea51388a0e449bbefa981c98e587182",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-tard.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Elle s'est levée tard.",
+        "reading": "ehl seh luh-vay tahr",
+        "meaning": "She got up late.",
+        "author": "Paiooooo",
+        "source": "https://tatoeba.org/en/sentences/show/678725",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/313150"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/678725",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/678725.mp3",
+          "audioId": "42598",
+          "originalSha256": "af7354e56953bc5ef19be22afaa75ddb99f1c6b985fc33b307c7617b4fd2f5fe",
+          "preparedSha256": "576d66529b84c351bed6c1594743fb9fcf7472389ab3f6ce040f1e7ad38daa4a",
+          "duration": 1.088,
+          "preparedBytes": 7327,
+          "pcmSha256": "48bb99a0e0a032a4bcb1142cb0e3539934a19119bb250011197ca737fa149442",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-tard.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-tot",
+      "language": "fr",
+      "text": "tôt",
+      "reading": "toh",
+      "meaning": "early",
+      "partOfSpeech": "adverb",
+      "pronunciation": "The final t is silent. Listen for where the word ends.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/8/fra-81311e57.ogg",
+        "originalSha256": "3b7b47d616416a941ff6fa7a0082272687154dfe2b8179fde9176d6f86f37776",
+        "preparedSha256": "5c1fb6d0c124f51368b8995960dc13d45bbc1284364d0f5eeac99bb53862dae1",
+        "duration": 0.832,
+        "preparedBytes": 5581,
+        "pcmSha256": "d1551c642c1b91d107f7fa389c9e130ae17ab09701fe751b30384df16f400e48",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-tot.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Il se lève tôt.",
+        "reading": "eel suh lehv toh",
+        "meaning": "He gets up early.",
+        "author": "rene1596",
+        "source": "https://tatoeba.org/en/sentences/show/1238043",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/1442081"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1238043",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/1238043.mp3",
+          "audioId": "68095",
+          "originalSha256": "9beef37efb3724dd2e5a40ffb91913f71e603e865dd35f8f5e63fcbc107453f3",
+          "preparedSha256": "eea013a6c84fa6c4d2e8572ab55bab2a62c9a74b3103817a6d4f08ab707125df",
+          "duration": 1.024,
+          "preparedBytes": 6823,
+          "pcmSha256": "1863952b9fa82dcd1217ca5eb59b1568e8332333130fcaeb4dcd13b2cb21744e",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-tot.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-temps",
+      "language": "fr",
+      "text": "temps",
+      "reading": "tahn",
+      "meaning": "time",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "End with a nasal vowel. The p and s are silent.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/6/fra-60b4b720.ogg",
+        "originalSha256": "f410011c8a6cb47278a9c7ff113cdb36ade665a96ceb7e3c96d71108845b8f10",
+        "preparedSha256": "586976376e4d5c2f2543fc81f6cc31a6f6fde4b761022488fe1674fcc4433f5a",
+        "duration": 0.96,
+        "preparedBytes": 6542,
+        "pcmSha256": "6e4fe113ecee250505e0a7069b4e268e561e3d5ceddfc813c4a229f3a2caf532",
+        "gain": 0.8972267536704731,
+        "localPath": "audio/fr/words/fr-temps.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Ça a pris du temps.",
+        "reading": "sah ah pree dü tahn",
+        "meaning": "It took time.",
+        "author": "themiska",
+        "source": "https://tatoeba.org/en/sentences/show/4395507",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/4394839"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le temps”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4395507",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/4395507.mp3",
+          "audioId": "251044",
+          "originalSha256": "2da093a1500637595f665a3cc4e7da9d7ebbd9e2f4dcea076d2b51ea8037b588",
+          "preparedSha256": "fa5a6e146f778b108e7b7affd677f4ec4d4002e7ac12671fa4445b8de607ae21",
+          "duration": 1.088,
+          "preparedBytes": 7945,
+          "pcmSha256": "69f86ea547190fe462ecf618edbc7ba7181f1cc01ed324b304b745b0db4dcf71",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-temps.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-retard",
+      "language": "fr",
+      "text": "retard",
+      "reading": "ruh-tahr",
+      "meaning": "delay / lateness",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/5/fra-5c64ddbd.ogg",
+        "originalSha256": "b1a48bd3b4a29fb46a08cd87ddfffd01d34a91c667ecc9193e9b6427db993349",
+        "preparedSha256": "db170d40bdd52b2c9b64e34a8df446021873e636bf57ccc4e931313ccb24c952",
+        "duration": 1.344,
+        "preparedBytes": 9412,
+        "pcmSha256": "5c9b8bd14b99ee686dc031be1febb41f1c262eabc08eaf81229eec94458751c9",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-retard.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Suis-je en retard ?",
+        "reading": "sweezh ahn ruh-tahr",
+        "meaning": "Am I late?",
+        "author": "sacredceltic",
+        "source": "https://tatoeba.org/en/sentences/show/5065447",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/3442146"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le retard”.",
+        "audio": {
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/5065447",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/5065447.mp3",
+          "audioId": "472987",
+          "originalSha256": "a5b60450c80802bc693e6cfaab245ff9e3962dff8d13a40716a6db1be754e187",
+          "preparedSha256": "b3c99d9e067ea7dd943a9b31facd32e623a2ed73aecf851ac1d7132830510ec0",
+          "duration": 0.96,
+          "preparedBytes": 7048,
+          "pcmSha256": "eb8c334b4f72b087f6b106c1c74526a84833af56420bd308585ffa51767bf7af",
+          "gain": 0.9695730352924585,
+          "localPath": "audio/fr/sentences/fr-retard.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending"
+      ]
+    },
+    {
+      "id": "fr-voir",
+      "language": "fr",
+      "text": "voir",
+      "reading": "vwahr",
+      "meaning": "see",
+      "partOfSpeech": "verb",
+      "pronunciation": "Glide from w to ah in one beat.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/2/fra-26af6cbf.ogg",
+        "originalSha256": "34fb9fa6089ce6cd2e6f82f010aef0034e77dbdfe997e38bb6677d1176d9ccab",
+        "preparedSha256": "c404254c097eb92b22a8e719a0a30768c1afc7fb5fe7c8e56f6e422e74dfd7d0",
+        "duration": 0.96,
+        "preparedBytes": 6261,
+        "pcmSha256": "f6e505367136894c13c6bb10ded3fc73b4c2d2076919fcf1b26f7609fbfdb0fa",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-voir.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Arrives-tu à voir ?",
+        "reading": "ah-reev tü ah vwahr",
+        "meaning": "Can you see?",
+        "author": "sacredceltic",
+        "source": "https://tatoeba.org/en/sentences/show/1554063",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/1553530"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1554063",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/1554063.mp3",
+          "audioId": "473728",
+          "originalSha256": "5f72966d112781adeb3ac32e1faaaf764c0059d4fb7907fd4c7f7e5f910372db",
+          "preparedSha256": "8ea2fa81ef6b6b40d52a4f70a5d5d208e97bcbc2a4cb8638d21a0f4fde531024",
+          "duration": 1.152,
+          "preparedBytes": 7235,
+          "pcmSha256": "c95e2e6030c115b93ba9056cc45e3720e59eebc3ae392c4c45859b985b4be516",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-voir.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending"
+      ]
+    },
+    {
+      "id": "fr-aller",
+      "language": "fr",
+      "text": "aller",
+      "reading": "ah-lay",
+      "meaning": "go",
+      "partOfSpeech": "verb",
+      "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/f/fra-f4cc5ced.ogg",
+        "originalSha256": "cd55fb0e9752233d0005596959840fcf55bfffff01bc54ce06899f1a9cfba751",
+        "preparedSha256": "3fdb836b245f4963e8fb51bf57294dbf00f484e4f0bd47598160a6b3b51bafde",
+        "duration": 0.96,
+        "preparedBytes": 6209,
+        "pcmSha256": "b3e5d9dbd6c6555706d478ca368054b3d04d815a7d40a05ebd90bb8f340729ef",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-aller.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Il me faut y aller.",
+        "reading": "eel muh foh ee ah-lay",
+        "meaning": "I must go.",
+        "author": "sacredceltic",
+        "source": "https://tatoeba.org/en/sentences/show/1996319",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "Dreamk33",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "Dreamk33",
+            "url": "https://tatoeba.org/en/sentences/show/2141970"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "sacredceltic · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1996319",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/1996319.mp3",
+          "audioId": "91564",
+          "originalSha256": "d8f3088f6428691f90d32c4955f90e6502c408285b1bbce82f9524e169f78436",
+          "preparedSha256": "57d79f707916c9b9bc8facedb8721d5cc7e42784d3b6ac363f44a958c88b157d",
+          "duration": 1.024,
+          "preparedBytes": 6571,
+          "pcmSha256": "c24b072404041e0f3160c22ffffa100bb5bc3f8f976cfda45bbb723b6c63623c",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-aller.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-venir",
+      "language": "fr",
+      "text": "venir",
+      "reading": "vuh-neer",
+      "meaning": "come",
+      "partOfSpeech": "verb",
+      "pronunciation": "Use the ee sound in “see”. Keep the vowel clear and short.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/f/fra-f435c397.ogg",
+        "originalSha256": "f014ac5c6ac6671b04b2463d802aee6278181aa205e5f0b845c46b4e6f714820",
+        "preparedSha256": "c1e22ad51af2e4165a19991d8e9e7a1a17be17dfe28cdb0f83f0fd00c438048a",
+        "duration": 1.152,
+        "preparedBytes": 7235,
+        "pcmSha256": "18b308af1dc57ee53203a13c0317f2bc7f3c689e6f01e4e4e92c6bcefc103ca9",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-venir.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Pouvons-nous venir ?",
+        "reading": "poo-vohn noo vuh-neer",
+        "meaning": "Can we come?",
+        "author": "sacredceltic",
+        "source": "https://tatoeba.org/en/sentences/show/4779565",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/2245043"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4779565",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/4779565.mp3",
+          "audioId": "473897",
+          "originalSha256": "11c7c141fbe67fd1ce5f87c868631c1257ccca73a72ff48542372096c686779b",
+          "preparedSha256": "7ff3f58371dbd35551a972b38a0f1b5c938e4f99e5a24ef2957ff2b802cde7af",
+          "duration": 1.024,
+          "preparedBytes": 6599,
+          "pcmSha256": "35bd4d52a3fef74d41ed3b4e21670dca2e165bf534e6162e58f67f6aaef504ed",
+          "gain": 0.9799379966503937,
+          "localPath": "audio/fr/sentences/fr-venir.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending"
+      ]
+    },
+    {
+      "id": "fr-marcher",
+      "language": "fr",
+      "text": "marcher",
+      "reading": "mahr-shay",
+      "meaning": "walk",
+      "partOfSpeech": "verb",
+      "pronunciation": "Say “sh” as in “shoe”. Listen for how it joins the next sound.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/f/fra-fe61d08c.ogg",
+        "originalSha256": "d76b4306b048b311ae089b734bfb47d47f3a5271998882d8789169e76d1d8bb0",
+        "preparedSha256": "5c6eda41a9efdfb106ec523f47ee6e9ac7787a091798cb006b9d86437130ada3",
+        "duration": 1.216,
+        "preparedBytes": 7879,
+        "pcmSha256": "275aab14e1cd602eeb5bf22f0e458c405e45a9e295be41d8d3b445fc348db271",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-marcher.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Continue à marcher.",
+        "reading": "kohn-tee-nü ah mahr-shay",
+        "meaning": "Keep walking.",
+        "author": "lbdx",
+        "source": "https://tatoeba.org/en/sentences/show/7414973",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/2111631"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7414973",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/7414973.mp3",
+          "audioId": "1093479",
+          "originalSha256": "5c4aec533b7de971fd57cc34bad8c292a129a4a30d10a138304187a7af53d8fb",
+          "preparedSha256": "5818bb6423cca823fdb98ac52521d8e94be2e069f7d9749baa66b4ca4827d22d",
+          "duration": 1.728,
+          "preparedBytes": 11860,
+          "pcmSha256": "1d047aa952b5bd46b54c7a547c69535ac628988363bab443b06a5f1633c9cf37",
+          "gain": 0.9582883228212008,
+          "localPath": "audio/fr/sentences/fr-marcher.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-prendre",
+      "language": "fr",
+      "text": "prendre",
+      "reading": "prahndr",
+      "meaning": "take",
+      "partOfSpeech": "verb",
+      "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/d/fra-d2ca36cd.ogg",
+        "originalSha256": "ba729147bfc6fe4c1baf4e122b25d6f5c336e507ed82928c1b00e3200ef9ac97",
+        "preparedSha256": "41b44e06b19d7f32d8309aeb559a9a52f19bfd0c12bfc7c72aee73f177d311d4",
+        "duration": 1.088,
+        "preparedBytes": 6983,
+        "pcmSha256": "6375ba3e70e14d9ce9160c337198c7b86ba1422f740f3c4d79fadcf4464ab28f",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-prendre.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Va prendre un bain !",
+        "reading": "vah prahndr uhn behn",
+        "meaning": "Take a bath.",
+        "author": "lbdx",
+        "source": "https://tatoeba.org/en/sentences/show/7416389",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/2250033"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "French uses prendre un bain for “take a bath”.",
+        "audio": {
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7416389",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/7416389.mp3",
+          "audioId": "1093555",
+          "originalSha256": "3589c673a43c0f07ff2a8c3b5a7afa056a5afdf87bcc7d2b87203b358ecc0663",
+          "preparedSha256": "96bc11cdc0dba281ff5d8d2ed2acaa15c77c55ebb695457abf5ef56e6a088ea5",
+          "duration": 1.536,
+          "preparedBytes": 10641,
+          "pcmSha256": "6645e244891be60d926d793af8d313925de1ab6b21e07ea6125d4734aacc1d01",
+          "gain": 0.9425878320479862,
+          "localPath": "audio/fr/sentences/fr-prendre.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-aider",
+      "language": "fr",
+      "text": "aider",
+      "reading": "eh-day",
+      "meaning": "help",
+      "partOfSpeech": "verb",
+      "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/c/fra-cd01fd67.ogg",
+        "originalSha256": "41affce2107c916ddc9277e71fe11968d5759f057b6a854b48c125c8baaef462",
+        "preparedSha256": "642e76c37f0d5195cbecfe8a4d52f4e8be9b0b513f0f5b84d139b13e40a49d1b",
+        "duration": 1.024,
+        "preparedBytes": 6701,
+        "pcmSha256": "af6963d7dfc18053270ebfd2a9fb41178afb8281843e8f7dcd8b5ac6e6a885bc",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-aider.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Je peux vous aider.",
+        "reading": "zhuh puh voo zeh-day",
+        "meaning": "I can help you.",
+        "author": "Dreamk33",
+        "source": "https://tatoeba.org/en/sentences/show/3230879",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/1887107"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3230879",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/3230879.mp3",
+          "audioId": "194858",
+          "originalSha256": "56eee5604115dd6e878109917df41e2f2cd8e921431a14676c804ce6fe041ecc",
+          "preparedSha256": "aac2b9299fd9b85081f329cabf229c37af695c5dab026ff13f72189f5ad63a07",
+          "duration": 1.024,
+          "preparedBytes": 6844,
+          "pcmSha256": "53fbc6342043aec1ec472cb5d45991c4b6d2ef2b64d7bdccb393e8ef08cb6659",
+          "gain": 0.9424586174988862,
+          "localPath": "audio/fr/sentences/fr-aider.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-ouvrir",
+      "language": "fr",
+      "text": "ouvrir",
+      "reading": "oo-vreer",
+      "meaning": "open",
+      "partOfSpeech": "verb",
+      "pronunciation": "Round your lips for the oo sound in “food”. Keep it short.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/6/fra-6a47f013.ogg",
+        "originalSha256": "7687e3ec1e9321bc228c4250c52dd3178caca52eed1bd27e33c303d7a5f452ae",
+        "preparedSha256": "c8b27651c189601a859cb909efbe66719e04b220485a4cfec8cb1acd04f29db7",
+        "duration": 1.152,
+        "preparedBytes": 7367,
+        "pcmSha256": "afbb3e91ad34c07251953928509876b2190573c64867492868cf83b9ee8ee9e8",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-ouvrir.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Veuillez ouvrir la porte.",
+        "reading": "vuh-yay oo-vreer lah port",
+        "meaning": "Please open the door.",
+        "author": "Cocorico",
+        "source": "https://tatoeba.org/en/sentences/show/793273",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/39008"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/793273",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/793273.mp3",
+          "audioId": "45356",
+          "originalSha256": "25f467e32ba24a3d19ff97158da02e30fb5b5467eec38db139850d02913fd0b2",
+          "preparedSha256": "3c7e1e59bba256622951e1efcf3b8fd2402a0807ce53029a6b0c71f7cc9e4729",
+          "duration": 1.216,
+          "preparedBytes": 7649,
+          "pcmSha256": "b9b4bfab9db70f68acfc0b4f22c87beb45fc6e61067585924452c977a3e3e823",
+          "gain": 0.9869365489520529,
+          "localPath": "audio/fr/sentences/fr-ouvrir.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-rester",
+      "language": "fr",
+      "text": "rester",
+      "reading": "rehs-tay",
+      "meaning": "stay",
+      "partOfSpeech": "verb",
+      "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/2/fra-2a09b558.ogg",
+        "originalSha256": "70f5fd2e0a3ddab1b4a92c4b8952c233b5a3db56b40723ab93a2d31f9dd0e874",
+        "preparedSha256": "9eb32cdb657d01ec33573bc71bbb23624190079b65c75a6cea79aadf58d2e19f",
+        "duration": 1.152,
+        "preparedBytes": 7312,
+        "pcmSha256": "d7047ac2918fcbd5e08044ad2f10cfc86fc2b372592a0fdaea1470a2f135f0ae",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-rester.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Devez-vous rester ?",
+        "reading": "duh-vay voo rehs-tay",
+        "meaning": "Do you have to stay?",
+        "author": "Wakano",
+        "source": "https://tatoeba.org/en/sentences/show/2965266",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/2647711"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": null,
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2965266",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/2965266.mp3",
+          "audioId": "177035",
+          "originalSha256": "8afdccd188dc415f2eadd762e3844ce84c3d944e1d6ac31690bd13402ebd4733",
+          "preparedSha256": "8cfc21bdb2bb85092dc9dd3e4ced60b0cb32d699c3c8b25c3539161a8c90f722",
+          "duration": 1.152,
+          "preparedBytes": 8507,
+          "pcmSha256": "9fc9ec4773f4694b163f4a8ccb7226759c5665b0f24bab2fe5326eddbd2d1bdf",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-rester.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-tasse",
+      "language": "fr",
+      "text": "tasse",
+      "reading": "tahs",
+      "meaning": "cup",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/2/fra-2697489f.ogg",
+        "originalSha256": "85f1cfdd25ff0fb6ebf2f6af438585c4364f87be6747363a397d2ad27dec240f",
+        "preparedSha256": "3f51e0c3613bdb1579ed51a41cbf29022ae5b447e3433deff1b50e8f07bdd223",
+        "duration": 1.152,
+        "preparedBytes": 7508,
+        "pcmSha256": "12e319c9a7bc43ba93db5825b74b23e699cf346234d1deef1050702958a19d3f",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-tasse.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Qui a cassé la tasse ?",
+        "reading": "kee ah kah-say lah tahs",
+        "meaning": "Who broke the cup?",
+        "author": "Christiane",
+        "source": "https://tatoeba.org/en/sentences/show/744203",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/61439"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “la tasse”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/744203",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/744203.mp3",
+          "audioId": "901203",
+          "originalSha256": "6977da2e19177c83d623db7765873f590064051e7cf9452b3248af5920edb6e1",
+          "preparedSha256": "edcc22c9afa42f2d916bad8422032786c31f4e14cccc64895140901444749d63",
+          "duration": 1.28,
+          "preparedBytes": 8516,
+          "pcmSha256": "451908a7b3a81acceada89f120597e884da4a22b8c82c8633f42e153fc56b41f",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-tasse.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-verre",
+      "language": "fr",
+      "text": "verre",
+      "reading": "vehr",
+      "meaning": "glass",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "For “eh”, use the short vowel in “bed”.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/c/fra-cbecd7de.ogg",
+        "originalSha256": "16826ddaf475af633e3fee289f5a5cbb4e7a5220ce2fc6430d3c7eccf33b5e96",
+        "preparedSha256": "d2abe55f9f184866082a028fceb59bc1f4f05c650c05097518617b383c50baab",
+        "duration": 1.408,
+        "preparedBytes": 9645,
+        "pcmSha256": "f063a6e5cb3d23a7ceee229a83bc011f00aa6b85e79859b2ac0bdf0810b4127a",
+        "gain": 0.8930601110642029,
+        "localPath": "audio/fr/words/fr-verre.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "J'ai cassé un verre.",
+        "reading": "zhay kah-say uhn vehr",
+        "meaning": "I broke a glass.",
+        "author": "BigMouse",
+        "source": "https://tatoeba.org/en/sentences/show/1593200",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/62898"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le verre”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/1593200",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/1593200.mp3",
+          "audioId": "75556",
+          "originalSha256": "9e3ce4c2249976bcb47fd710ab7baa06f98247906f1cdd7a9e78afc67d30869e",
+          "preparedSha256": "43ef10c5a66af28b80ef5f2d858a022197a753e58980c815b23a529f26dfea43",
+          "duration": 1.216,
+          "preparedBytes": 8051,
+          "pcmSha256": "ae11633a29bc352a5b92727cd76a0124c08ce734a070e735ef13360592aa4c58",
+          "gain": 0.9995638266938064,
+          "localPath": "audio/fr/sentences/fr-verre.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-repas",
+      "language": "fr",
+      "text": "repas",
+      "reading": "ruh-pah",
+      "meaning": "meal",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/a/fra-a8d351b3.ogg",
+        "originalSha256": "ae5c34b9e4e75a3d990a4a21df39d3d7f45ffec2379d3a9a843aeb3c49adb4c7",
+        "preparedSha256": "d675c8f617d05bca91b8b4d24d658689ebf65df415eb5f74bba4c583aef6a62a",
+        "duration": 1.28,
+        "preparedBytes": 8358,
+        "pcmSha256": "da230096e390287b0eeec183ab2c44129dd113cee5432aab6cd190a163d15896",
+        "gain": 0.9327409015364786,
+        "localPath": "audio/fr/words/fr-repas.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Merci pour le repas.",
+        "reading": "mehr-see poor luh ruh-pah",
+        "meaning": "Thanks for the meal.",
+        "author": "phil77",
+        "source": "https://tatoeba.org/en/sentences/show/939959",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/915168"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le repas”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/939959",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/939959.mp3",
+          "audioId": "48616",
+          "originalSha256": "9a3a98b72a8d8bde1c31d31e88511343c57408e5a37ae25ef45b29dc068a61ee",
+          "preparedSha256": "9248f8f6eecc485be6f9d5b01ea433dbbd0a077308a0db102325627b99c8f4fb",
+          "duration": 1.024,
+          "preparedBytes": 6566,
+          "pcmSha256": "78de72171d3ff24ddb2793465a71b89b0daae52a1bce210a5c4bb4ef7c3c8a0f",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-repas.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-pomme",
+      "language": "fr",
+      "text": "pomme",
+      "reading": "pohm",
+      "meaning": "apple",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/f/fra-f13128c9.ogg",
+        "originalSha256": "82177968e1d2c0beab3bb1dcb9e88ee3dbb929e010f2c2e3a54d9f5cc97d466d",
+        "preparedSha256": "8851838e575460ee2e6b181ec12ef6c908b2afc3425a5878d7e67661aba20563",
+        "duration": 1.216,
+        "preparedBytes": 7877,
+        "pcmSha256": "a6a08b733b8aeb5fb92cc8f6d0f6fda067e0b417c43888fd1221fa83ddf02ca4",
+        "gain": 0.9611015971761088,
+        "localPath": "audio/fr/words/fr-pomme.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Cette pomme est acide.",
+        "reading": "seht pohm eh tah-seed",
+        "meaning": "This apple is sour.",
+        "author": "Petrus",
+        "source": "https://tatoeba.org/en/sentences/show/4472080",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/4461698"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “la pomme”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4472080",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/4472080.mp3",
+          "audioId": "251768",
+          "originalSha256": "3531d9e2d64569edc35c3a5a62947da83784532f8057e3c361bd00b0acb61a87",
+          "preparedSha256": "39793993ad770385e7c6017379e81f72eeb13894afc2139e65aeeb37bd43be4c",
+          "duration": 1.28,
+          "preparedBytes": 8397,
+          "pcmSha256": "fd853fae07bcec10dbc150e990b978d3a5f7ccfa11f07660e5efb40e0ad76dfc",
+          "gain": 0.9242144177449169,
+          "localPath": "audio/fr/sentences/fr-pomme.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-gateau",
+      "language": "fr",
+      "text": "gâteau",
+      "reading": "gah-toh",
+      "meaning": "cake",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/b/fra-b82eecac.ogg",
+        "originalSha256": "05925a52f198e11bbc363517cd8655768f1a182b8cc7ba650e2705266aeaee66",
+        "preparedSha256": "b94ef3804fd90a67828f2f1027e11152c9aebcc230814717ee18e49b86b822ee",
+        "duration": 1.344,
+        "preparedBytes": 8694,
+        "pcmSha256": "477d9185bf3024bfe7b11171c59f0b9d8d9a9ce7ca822c8040762e74035ea60e",
+        "gain": 0.9747970649746552,
+        "localPath": "audio/fr/words/fr-gateau.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Essayons ce gâteau.",
+        "reading": "eh-seh-yohn suh gah-toh",
+        "meaning": "Let's try this cake.",
+        "author": "Lulantis",
+        "source": "https://tatoeba.org/en/sentences/show/11255",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/61162"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le gâteau”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11255",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/11255.mp3",
+          "audioId": "2505",
+          "originalSha256": "a50a8037576aead1c76cb0ef1d9bd26ce79c22110ca9d1b8af59a7028c484d95",
+          "preparedSha256": "67228777d99297f9d245f315af79dcfc278048b38875d5669d6accede32f6708",
+          "duration": 1.152,
+          "preparedBytes": 7638,
+          "pcmSha256": "e5b5f01d8ed3385c69b3cd21969748377b6b9e1222300df078c4d03598695c2b",
+          "gain": 0.9538674991328477,
+          "localPath": "audio/fr/sentences/fr-gateau.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-poulet",
+      "language": "fr",
+      "text": "poulet",
+      "reading": "poo-leh",
+      "meaning": "chicken",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Round your lips for the oo sound in “food”. Keep it short.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/f/fra-f34c04d3.ogg",
+        "originalSha256": "c04bf44bfca951fbc8d07921f25037468d1a02e42746734f4260e98decd3786f",
+        "preparedSha256": "33921aed4ba146292caedfb7a7090214ca803b31fc014b19d02d247431dd8058",
+        "duration": 1.024,
+        "preparedBytes": 6743,
+        "pcmSha256": "043fd3089b348a44cbf791f578097b4288cc689f2e6a9833e1ef3e6633e414e2",
+        "gain": 0.9509976830238268,
+        "localPath": "audio/fr/words/fr-poulet.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "J'adore le poulet rôti.",
+        "reading": "zhah-dohr luh poo-leh roh-tee",
+        "meaning": "I love roast chicken.",
+        "author": "lbdx",
+        "source": "https://tatoeba.org/en/sentences/show/11167455",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/4499924"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le poulet”.",
+        "audio": {
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11167455",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/11167455.mp3",
+          "audioId": "1102999",
+          "originalSha256": "97bbf1ea5671d8c585761597ff15fdcc9ec8e9183ca394d431aa7849f031e097",
+          "preparedSha256": "4389b2056bab13765368b691c53bdae0f16ea391b4c7b7abc3cbfd9c862a6b33",
+          "duration": 2.048,
+          "preparedBytes": 14035,
+          "pcmSha256": "080f07cda14d112701d76a384b26f67bc8f7ff8cae9aa496dbf67488bc0dbc19",
+          "gain": 0.9499792731794943,
+          "localPath": "audio/fr/sentences/fr-poulet.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-fromage",
+      "language": "fr",
+      "text": "fromage",
+      "reading": "froh-mahzh",
+      "meaning": "cheese",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/b/fra-bfbf0c89.ogg",
+        "originalSha256": "d2b58a8a5cd58486c206a2078bf0ae84297700dfbd065ae39c6046b3a2b0f7e0",
+        "preparedSha256": "9e6eec8bf55d64896ad653c5cabd3a160be3c67a6beac0dee9a3a6eeed238d24",
+        "duration": 1.408,
+        "preparedBytes": 9633,
+        "pcmSha256": "524189b861b08e113757c26ac8be3d2ad361ce001828c010913bba7a3ce31683",
+        "gain": 0.902290176520769,
+        "localPath": "audio/fr/words/fr-fromage.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "J'ai mangé du fromage.",
+        "reading": "zhay mahn-zhay dü froh-mahzh",
+        "meaning": "I ate some cheese.",
+        "author": "lbdx",
+        "source": "https://tatoeba.org/en/sentences/show/7411547",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/5858557"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le fromage”.",
+        "audio": {
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/7411547",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/7411547.mp3",
+          "audioId": "1097734",
+          "originalSha256": "fdc8a3f510e9f67a00d3971808461a00bd61e554f9bbecfdb305f244fc17fad1",
+          "preparedSha256": "a36cb3f7bb8a6e697ab53a1ccfddd883bb4252c618f490815a7705e3a59225fb",
+          "duration": 2.112,
+          "preparedBytes": 13589,
+          "pcmSha256": "783f82de286cbba3246ed4f3cb2debf57c828fdecdee0e32eb121f55853e9ad1",
+          "gain": 0.931540259476305,
+          "localPath": "audio/fr/sentences/fr-fromage.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-ville",
+      "language": "fr",
+      "text": "ville",
+      "reading": "veel",
+      "meaning": "town / city",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "Pronounce the l in ville. It sounds like the end of “feel”.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/4/fra-43c3d9c3.ogg",
+        "originalSha256": "e36b95d7f6eb60ec13b88199e59524dd3747731b75f5fdd0de1f78962f7413bf",
+        "preparedSha256": "9e8a06b12c14c1a682e17f5587653718de087d457d70b76ec1a0fa727fb8660a",
+        "duration": 1.28,
+        "preparedBytes": 8737,
+        "pcmSha256": "9bfe404fb8a808f60ede5c72aa61561dcf2710ad0f56e135108344ad0b72292e",
+        "gain": 0.9343889096530869,
+        "localPath": "audio/fr/words/fr-ville.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Ne quitte pas la ville.",
+        "reading": "nuh keet pah lah veel",
+        "meaning": "Don't leave town.",
+        "author": "nimfeo",
+        "source": "https://tatoeba.org/en/sentences/show/2005242",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/1860454"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “la ville”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/2005242",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/2005242.mp3",
+          "audioId": "91706",
+          "originalSha256": "a31b148514859bd43a2acea298d7ccae97e1c86d83faf9dd0126917dc8e69485",
+          "preparedSha256": "109e2e6ae0cd60562cb7d7c04bfebbdeec3c62084fb02f436281b7e06f90da57",
+          "duration": 1.024,
+          "preparedBytes": 6616,
+          "pcmSha256": "25d6faa4a947a8cd08c0b44ef19142e56d74a2906c31a7932236057e7f19fbdf",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-ville.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-parc",
+      "language": "fr",
+      "text": "parc",
+      "reading": "pahrk",
+      "meaning": "park",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Make the French r gently at the back of your mouth. Keep the tip of your tongue relaxed.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/c/fra-cadcf501.ogg",
+        "originalSha256": "7e651d6f012244677c7b1cdf5085081061accf96c17f26af8ac17d4b3a8f4b11",
+        "preparedSha256": "99677b9fefaeade67a767796d5e7816e8bdc76db4b30efec94c02bad6dbe2ba9",
+        "duration": 1.088,
+        "preparedBytes": 8575,
+        "pcmSha256": "f9f5ec05c88dadfe9e4836655645eba1c6b423478bc4847c09cf2254f31d50b3",
+        "gain": 0.9343254170488907,
+        "localPath": "audio/fr/words/fr-parc.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Allez au parc.",
+        "reading": "ah-lay oh pahrk",
+        "meaning": "Go to the park.",
+        "author": "felix63",
+        "source": "https://tatoeba.org/en/sentences/show/3121337",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/240431"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le parc”.",
+        "audio": {
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/3121337",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/3121337.mp3",
+          "audioId": "1092964",
+          "originalSha256": "92bb37a711f4cc53b8cca44421a7eb10621812df2e28b94e7eb01f968af0c714",
+          "preparedSha256": "9b55ef0f349c1a7485d0b1abb45aa7d3e350d2206d3e61ae258995b283da65f0",
+          "duration": 1.728,
+          "preparedBytes": 11862,
+          "pcmSha256": "53cf828f5d8599aa5c17075a53bf6200e485c08a7f07308d412669c9996598db",
+          "gain": 0.9437847484384653,
+          "localPath": "audio/fr/sentences/fr-parc.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-jardin",
+      "language": "fr",
+      "text": "jardin",
+      "reading": "zhahr-dehn",
+      "meaning": "garden",
+      "partOfSpeech": "noun · masculine",
+      "pronunciation": "Say “zh” like the s in “measure”. Keep your voice buzzing through it.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/2/fra-2c224438.ogg",
+        "originalSha256": "d8a66bf982b4120d5186a6df2544331fa5c3b7f107426a336213696ecbdeed3f",
+        "preparedSha256": "474a8467d3af86a794237c35d57a54c84c022f0651f864e7865ffee344d0168e",
+        "duration": 1.216,
+        "preparedBytes": 7537,
+        "pcmSha256": "a9f3b2c8742276b4bd9c1a8979584c4cae07c2f8f0371996cb239c0be86acbaa",
+        "gain": 1,
+        "localPath": "audio/fr/words/fr-jardin.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "J'ai arrosé le jardin.",
+        "reading": "zhay ah-roh-zay luh zhahr-dehn",
+        "meaning": "I watered the garden.",
+        "author": "lbdx",
+        "source": "https://tatoeba.org/en/sentences/show/11045274",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "sundown",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "sundown",
+            "url": "https://tatoeba.org/en/sentences/show/11038657"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “le jardin”.",
+        "audio": {
+          "author": "Adrien_FR · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/11045274",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/11045274.mp3",
+          "audioId": "1102739",
+          "originalSha256": "959febb877810a45c47b93f1b6f27f160e47f2d43c6edbe356df9069febb8d06",
+          "preparedSha256": "a3227612edea56c47df44f1ae1ee410b949fba87d7b9c17ddf88d1cb6cd56dc9",
+          "duration": 1.92,
+          "preparedBytes": 12752,
+          "pcmSha256": "1c252d387237501b2d02b673ca6f0cac751e8a61852675bbf68a9fd07cf25b8d",
+          "gain": 0.9664042732639865,
+          "localPath": "audio/fr/sentences/fr-jardin.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-cle",
+      "language": "fr",
+      "text": "clé",
+      "reading": "klay",
+      "meaning": "key",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "Use the first part of the ay in “say”. Keep the vowel steady.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/0/fra-06c72a74.ogg",
+        "originalSha256": "946497457789c7dc8189eb510d962ff481e6c1edf210ad3a46b2c98bfe742585",
+        "preparedSha256": "7c2cd83086f7eb0bf48963b43e19f4b73169f8587cdd8e7ec3290dff285eb609",
+        "duration": 1.088,
+        "preparedBytes": 8327,
+        "pcmSha256": "2422f42fe87a36fb44c1c7701db201be3a16725a9a5f13e58835e4a2d579c457",
+        "gain": 0.94397912947961,
+        "localPath": "audio/fr/words/fr-cle.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Passez-moi la clé.",
+        "reading": "pah-say mwah lah klay",
+        "meaning": "Please pass me the key.",
+        "author": "nimfeo",
+        "source": "https://tatoeba.org/en/sentences/show/12048",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "Hibiki",
+        "sources": [],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “la clé”.",
+        "audio": {
+          "author": "Phoenix · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/12048",
+          "license": "CC BY-NC 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/12048.mp3",
+          "audioId": "2560",
+          "originalSha256": "43aa8a97fd5afeda6d03e98f1338530083690f03f56ef032e84ca16e7741b991",
+          "preparedSha256": "fae4c2bd933ce117a756949e0853eed4db2193c432522e2f5ff8119507f4715e",
+          "duration": 1.024,
+          "preparedBytes": 6854,
+          "pcmSha256": "4b5453a07a6e3e52480cb2007a6cecdebfbe0568f8a1e69f7280e173758db48b",
+          "gain": 0.9994185201337403,
+          "localPath": "audio/fr/sentences/fr-cle.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending",
+        "Noncommercial audio"
+      ]
+    },
+    {
+      "id": "fr-place",
+      "language": "fr",
+      "text": "place",
+      "reading": "plahs",
+      "meaning": "place",
+      "partOfSpeech": "noun · feminine",
+      "pronunciation": "Listen to the vowel first, then repeat the word in one smooth movement.",
+      "wordAudio": {
+        "author": "Vion Nicolas · Shtooka (2006)",
+        "source": "https://downloadcenter.wimsedu.info/download/shtooka/",
+        "license": "CC BY 2.0 FR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "downloadUrl": "https://downloadcenter.wimsedu.info/download/shtooka/fra-balm-voc_ogg.tar",
+        "archiveMember": "fra-balm-voc_ogg/7/fra-741d53cd.ogg",
+        "originalSha256": "bad3e2c4f4692cf9fee5347815fbe27a090ec9bd94fc2ac19813bbd67d6ef4fb",
+        "preparedSha256": "72a29f8f28ccf79e89d1408eb5b3b9a0219375fdfd1ac219c2a02fed0bd4f6f5",
+        "duration": 1.28,
+        "preparedBytes": 9105,
+        "pcmSha256": "94b74cc73056b5e37502f4a35ef1973994ec5231833e4c4ec28339c1ad505357",
+        "gain": 0.9989828538215635,
+        "localPath": "audio/fr/words/fr-place.m4a",
+        "voiceType": "human",
+        "placeholder": false,
+        "status": "Complete human recording converted to 16 kHz mono AAC",
+        "preparationStatus": "prepared and file-verified"
+      },
+      "example": {
+        "text": "Remets-le en place !",
+        "reading": "ruh-meh luh ahn plahs",
+        "meaning": "Put it back.",
+        "author": "sacredceltic",
+        "source": "https://tatoeba.org/en/sentences/show/4897545",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "translationAuthor": "CK",
+        "sources": [
+          {
+            "text": "English translation · CC BY 2.0 FR",
+            "author": "CK",
+            "url": "https://tatoeba.org/en/sentences/show/2249836"
+          }
+        ],
+        "reviewStatus": "native review pending",
+        "style": "With the definite article, say “la place”.",
+        "audio": {
+          "author": "vlecomte · Tatoeba",
+          "source": "https://tatoeba.org/en/sentences/show/4897545",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "downloadUrl": "https://audio.tatoeba.org/sentences/fra/4897545.mp3",
+          "audioId": "474819",
+          "originalSha256": "53c7e6e1454c69a8b5668d4747564efa1723c1dcdf65519abfa735c12956ee31",
+          "preparedSha256": "e07b39cc060f7fe9ad20548ede8d2675af4699d5c5c6b906a53077dcb1f3d9f7",
+          "duration": 1.28,
+          "preparedBytes": 8319,
+          "pcmSha256": "d75c90197e1f83579c4538117400f45b797e110e79820f9fcd2c16ea0ddf1983",
+          "gain": 1,
+          "localPath": "audio/fr/sentences/fr-place.m4a",
+          "voiceType": "human",
+          "placeholder": false,
+          "status": "Complete human recording converted to 16 kHz mono AAC",
+          "preparationStatus": "prepared and file-verified"
+        }
+      },
+      "releaseBlockers": [
+        "Native listening and editorial review pending"
+      ]
+    }
+  ],
+  "placeholderCount": 0
+}
