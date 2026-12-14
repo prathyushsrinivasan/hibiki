@@ -288,7 +288,7 @@ export default function LearningHub(p: Props) {
           {startingPack ? setById.get(startingPack)?.title : "Bundled starter"}.
           {p.language === "fr"
             ? " Readings use the International Phonetic Alphabet (IPA)."
-            : " Reading support controls sentence hints. Your starting level chooses which new words come first."}{" "}
+            : " Reading support controls sentence hints, and your starting level chooses which new words come first."}{" "}
           Reviews keep their saved schedule.
         </p>
         <button

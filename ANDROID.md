@@ -1,5 +1,9 @@
 # Hibiki for Android
 
+Version 1.3.1 (Android versionCode 14) keeps the Japanese and Mandarin
+starting-level explanation in learning preferences alongside the French
+IPA guidance. French recordings and saved progress are unchanged.
+
 Version 1.3.0 (versionCode 13) adds French foundations with 24 bundled
 recordings and no French download. The app ID and signing identity are unchanged.
 Physical-device acceptance remains pending.

@@ -1,5 +1,9 @@
 # Done and remaining
 
+Version 1.3.1 (Android versionCode 14) keeps the Japanese and Mandarin
+starting-level explanation in learning preferences alongside the French
+IPA guidance. French recordings and saved progress are unchanged.
+
 December 14, version 1.3.0 (Android versionCode 13) adds French foundations.
 Three bundled beginner sets cover 12 words with separate human word and
 expression recordings. Setup skips levels, placement and downloads for French.
