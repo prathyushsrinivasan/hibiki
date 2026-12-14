@@ -1,3 +1,8 @@
+import { analyzeAudio, compare } from "../src/audio.ts";
+import { decodePcmWav } from "../src/wav.ts";
+import { recordingQuality } from "../src/recordingQuality.ts";
+import { wordAudioFor } from "../src/wordAudio.ts";
+import { bundledClips } from "../src/bundledAudio.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -155,4 +160,61 @@ test("context-sensitive readings avoid misleading dictionary homographs", () => 
     ).meaning,
     "Please keep this book with you.",
   );
+});
+
+test("French foundations pair each word with a credited, usable beginner recording", async () => {
+  const sources = JSON.parse(
+    read("source-audio/french-attribution.json").toString(),
+  );
+  const sets = wordSets.filter((s) => s.language === "fr");
+  const french = words.filter((w) => w.language === "fr");
+  assert.equal(sets.length, 3);
+  assert.equal(french.length, 12);
+  assert.deepEqual(
+    sets.flatMap((s) => s.wordIds),
+    french.map((w) => w.id),
+  );
+  for (const word of french) {
+    const clip = bundledClips.find((c) => c.id === word.clipId)!;
+    assert.equal(clip.language, "fr");
+    assert.equal(clip.difficulty, "Beginner");
+    assert.ok(clip.text.toLowerCase().includes(word.text));
+    assert.ok(word.pronunciation && word.note);
+    for (const entry of [word, clip]) {
+      assert.match(entry.reading, /^\/.+\/$/);
+      const asset = entry === word ? wordAudioFor(word.id)! : clip;
+      const source = sources[entry.id];
+      assert.equal(asset.source, source.source);
+      assert.equal(asset.licenseUrl, source.licenseUrl);
+      assert.match(source.originalSha256, /^[a-f0-9]{64}$/);
+      assert.equal(
+        entry.text.toLowerCase().replace(/[ .!?]+$/, ""),
+        source.transcript,
+      );
+      const bytes = read("public" + asset.url);
+      assert.equal(
+        createHash("sha256").update(bytes).digest("hex"),
+        source.playbackSha256,
+      );
+      const pcm = decodePcmWav(
+        bytes.buffer.slice(
+          bytes.byteOffset,
+          bytes.byteOffset + bytes.byteLength,
+        ),
+      );
+      assert.equal(pcm.duration, source.duration);
+      assert.ok(
+        pcm.getChannelData(0).some((sample) => Math.abs(sample) > 0.03),
+      );
+      if (entry === clip) {
+        const analysis = await analyzeAudio(pcm);
+        assert.equal(
+          recordingQuality(pcm, analysis).kind,
+          "suitable",
+          entry.id,
+        );
+        assert.equal(compare(analysis, analysis)?.overall, 100, entry.id);
+      }
+    }
+  }
 });

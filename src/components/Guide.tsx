@@ -60,8 +60,10 @@ export default function Guide({
         </p>
         <p>
           Japanese practice focuses on pitch accent and intonation. Mandarin
-          practice focuses on lexical tones and intonation. Listen to the actual
-          speaker: accents and context vary.
+          practice focuses on lexical tones and intonation. In French, listen
+          for sounds that link across words and the rhythm of the whole phrase.
+          French readings use the International Phonetic Alphabet (IPA). A tilde
+          marks a nasal vowel, as in the first syllable of bonjour /bɔ̃.ʒuʁ/.
         </p>
       </div>
       <h3 className="credits-heading">Make room for a daily practice</h3>
@@ -72,11 +74,11 @@ export default function Guide({
       </p>
       <h3 className="credits-heading">Vocabulary sources</h3>
       <p>
-        The additional 100 words per language are selected by subtitle frequency
-        and availability of licensed native sentence audio. Ranks describe the
-        OpenSubtitles 2018 corpus, rather than a universal top-word list. Each
-        sentence example appears on one word card. All 232 cards have a distinct
-        complete human recording.
+        The 100 additional words each for Japanese and Mandarin are selected by
+        subtitle frequency and availability of licensed native sentence audio.
+        Ranks describe the OpenSubtitles 2018 corpus, rather than a universal
+        top-word list. Each sentence example appears on one word card. Every
+        bundled card has a distinct human recording.
       </p>
       <p>
         <a
@@ -136,6 +138,13 @@ export default function Guide({
         under its personal-use / noncommercial research audio terms; its text
         has separate CC terms. English meanings for these corpus examples are
         translated by Hibiki. Individual credits and terms appear below.
+      </p>
+      <p>
+        French words and expressions come from Lingua Libre contributors on
+        Wikimedia Commons. The complete recordings were converted to mono PCM.
+        Each retains its individual Creative Commons license. Hibiki supplies
+        the English meanings and broad IPA guides. Word recording credits appear
+        on each card.
       </p>
       <h3 className="credits-heading">Audio credits</h3>
       {nativeClips.map((c) => (

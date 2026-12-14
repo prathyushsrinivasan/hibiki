@@ -1,9 +1,10 @@
+import { searchText, type LearningLanguage } from "../languages.ts";
 import { ArrowRight, Flag, Pencil, Play, Search, Trash2 } from "lucide-react";
 import { memo, useEffect, useMemo, useState } from "react";
 import type { Clip } from "../storage";
 type Props = {
   clips: Clip[];
-  language: "ja" | "zh";
+  language: LearningLanguage;
   onChoose: (clip: Clip) => void;
   onPreview: (clip: Clip) => void;
   onEdit: (clip: Clip) => void;
@@ -18,15 +19,15 @@ function LibraryView(p: Props) {
   const [limit, setLimit] = useState(20);
   useEffect(() => setLimit(20), [search, uploadsOnly, p.language]);
   const clips = useMemo(() => {
-    const query = search.normalize("NFKC").toLocaleLowerCase().trim();
+    const query = searchText(search, p.language).trim();
     return p.clips.filter(
       (c) =>
         c.language === p.language &&
         (!uploadsOnly || c.local || c.blob) &&
-        `${c.text} ${c.reading} ${c.meaning} ${c.category} ${(c.tags ?? []).join(" ")}`
-          .normalize("NFKC")
-          .toLocaleLowerCase()
-          .includes(query),
+        searchText(
+          `${c.text} ${c.reading} ${c.meaning} ${c.category} ${(c.tags ?? []).join(" ")}`,
+          p.language,
+        ).includes(query),
     );
   }, [p.clips, p.language, search, uploadsOnly]);
   return (

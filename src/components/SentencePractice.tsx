@@ -339,7 +339,7 @@ export default function SentencePractice(p: Props) {
               median, allowing small timing shifts. Gaps are excluded; too
               little shared pitch produces no score. Recording edges have less
               influence. Pace compares phrase durations. This does not identify
-              syllables or grade Japanese accent or Mandarin tones.
+              syllables or assess pronunciation.
             </p>
           </details>
         </div>

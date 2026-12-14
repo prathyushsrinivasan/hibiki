@@ -1,5 +1,9 @@
 # Hibiki for Android
 
+Version 1.3.0 (versionCode 13) adds French foundations with 24 bundled
+recordings and no French download. The app ID and signing identity are unchanged.
+Physical-device acceptance remains pending.
+
 Version 1.2.8 (versionCode 12) updates Suzu's artwork, Learn card icon
 and cheer. The new Rive model still runs offline. Android package ID,
 signing identity and saved data are unchanged. Physical-device checks
@@ -92,7 +96,7 @@ comparison of all 225 packaged production files passed. Size: 16.75 MiB.
 Physical-device testing remains pending.
 
 Hibiki has an installable Android app using Capacitor 8. It packages the word-card
-learning flow, 28 word sets with 232 words, all attributed context clips, 16 isolated human word
+learning flow, 31 word sets with 244 words, all attributed context clips, 28 isolated human word
 recordings, fonts, audio workers, and local storage inside
 the APK. It does not load a hosted website and works offline from its first
 launch. The interface uses React inside Android System WebView; the Android
@@ -189,8 +193,7 @@ not the installer. Each unique `build-<run>.<attempt>` tag identifies the exact
 source commit and retains its APK. Pull-request builds retain Actions artifacts
 without creating a Release. See `DEVICE_TESTING.md` for device acceptance.
 
-The current APK is rebuilt with the simplified three-tab interface, 25 word
-sets, and the frequency expansion. Physical Android device testing remains pending.
+Physical Android device testing remains pending.
 See the build output for local compilation/lint results.
 
 November 24, 2026 validation: debug compilation, Android lint, and APK signature

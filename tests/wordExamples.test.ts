@@ -26,8 +26,8 @@ test("every word card has unique sentence text and recording bytes", () => {
     sentences.add(sentence);
     recordings.add(hash);
   }
-  assert.equal(sentences.size, 232);
-  assert.equal(recordings.size, 232);
+  assert.equal(sentences.size, words.length);
+  assert.equal(recordings.size, words.length);
   const isolated = JSON.parse(
     readFileSync(new URL("../src/word-audio.json", import.meta.url), "utf8"),
   );

@@ -1,10 +1,10 @@
+import { languages, languageName, nativeName } from "../languages";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Sprout } from "lucide-react";
 import type { LearningLanguage } from "../curriculum";
 import type { LearningState } from "../learning";
 import type { LearningPath } from "../placement";
 import {
-  languageName,
   learningStages,
   placementProgress,
   placementQuestion,
@@ -54,9 +54,13 @@ export default function Onboarding({
   const [submitting, setSubmitting] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const progress = placementProgress(answers);
-  const question = placementQuestion(language, answers, quizSeed);
-  const packId = `${language}-${learningStages[stage][0]}`;
-  const installed = installedPackIds.has(packId);
+  const question =
+    step === "quiz"
+      ? placementQuestion(language, answers, quizSeed)
+      : undefined;
+  const packId =
+    language === "fr" ? undefined : `${language}-${learningStages[stage][0]}`;
+  const installed = packId && installedPackIds.has(packId);
   const locked = saving || submitting;
   useEffect(() => {
     heading.current?.focus();
@@ -125,15 +129,15 @@ export default function Onboarding({
       </h1>
       {step === "language" && (
         <>
-          <div className="setup-options">
-            {(["ja", "zh"] as const).map((id) => (
+          <div className="setup-options language-options">
+            {languages.map((id) => (
               <button
                 key={id}
                 aria-pressed={language === id}
                 onClick={() => setLanguage(id)}
               >
                 <strong>{languageName(id)}</strong>
-                <span lang={id}>{id === "ja" ? "日本語" : "中文"}</span>
+                <span lang={id}>{nativeName[id]}</span>
               </button>
             ))}
           </div>
@@ -146,7 +150,7 @@ export default function Onboarding({
               );
               chooseStage(Math.max(0, index));
               if (path) setReadingSupport(path.readingSupport);
-              setStep("level");
+              setStep(language === "fr" ? "preferences" : "level");
             }}
           >
             Continue with {languageName(language)} <ArrowRight size={18} />
@@ -240,10 +244,9 @@ export default function Onboarding({
       {step === "preferences" && (
         <>
           <p role="status">
-            {placement === "quiz"
-              ? "Suggested starting point"
-              : "Starting point"}
-            : {learningStages[stage][1]} in {languageName(language)}.
+            {language === "fr"
+              ? "French foundations · 12 words included offline"
+              : `${placement === "quiz" ? "Suggested starting point" : "Starting point"}: ${learningStages[stage][1]} in ${languageName(language)}.`}
             {placement === "quiz" &&
               ` ${answers.filter(Boolean).length} of ${answers.length} answers correct. You can change this any time.`}
           </p>
@@ -269,7 +272,9 @@ export default function Onboarding({
                 checked={readingSupport}
                 onChange={(event) => setReadingSupport(event.target.checked)}
               />{" "}
-              Show readings when revealing sentences
+              {language === "fr"
+                ? "Show IPA pronunciation when revealing sentences"
+                : "Show readings when revealing sentences"}
             </label>
             <label>
               <input
@@ -285,18 +290,26 @@ export default function Onboarding({
                 checked={prosody}
                 onChange={(event) => setProsody(event.target.checked)}
               />{" "}
-              Show pitch / tone during playback
+              {language === "fr"
+                ? "Show pronunciation tips and pitch during playback"
+                : "Show pitch / tone during playback"}
             </label>
           </fieldset>
           <button
             className="button primary"
-            onClick={() => setStep("download")}
+            disabled={locked}
+            onClick={() => (packId ? setStep("download") : void finish())}
           >
-            Continue to your starting pack <ArrowRight size={18} />
+            {packId
+              ? "Continue to your starting pack"
+              : locked
+                ? "Saving…"
+                : "Start learning French"}{" "}
+            <ArrowRight size={18} />
           </button>
         </>
       )}
-      {step === "download" && (
+      {step === "download" && language !== "fr" && (
         <>
           <PackManager
             key={packId}
@@ -337,7 +350,7 @@ export default function Onboarding({
           disabled={locked}
           onClick={() =>
             setStep(
-              step === "level"
+              step === "level" || language === "fr"
                 ? "language"
                 : step === "preferences"
                   ? "level"

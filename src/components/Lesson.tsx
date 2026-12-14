@@ -123,6 +123,12 @@ function WordCard(p: Props) {
   const [prosodyTarget, setProsodyTarget] = useState<"word" | "sentence">(
     audio ? "word" : "sentence",
   );
+  const prosodyLabel =
+    word.language === "fr"
+      ? prosodyTarget === "word"
+        ? "French pronunciation"
+        : "Sentence pitch"
+      : "Pitch / tone pattern";
   const autoOpened = useRef(false);
   const cardPlaying =
     p.playing === `word:${word.id}` ||
@@ -202,8 +208,8 @@ function WordCard(p: Props) {
             {!revealed && (
               <button
                 className="card-icon-button"
-                aria-label="Pitch / tone pattern"
-                title="Pitch / tone pattern"
+                aria-label={prosodyLabel}
+                title={prosodyLabel}
                 aria-expanded={prosodyOpen}
                 aria-controls={`${contentId}-${prosodyTarget}-prosody`}
                 onClick={() => {
@@ -518,7 +524,9 @@ function WordCard(p: Props) {
             checked={autoProsody}
             onChange={(e) => setAutoProsody(e.target.checked)}
           />{" "}
-          Show pitch / tone during playback
+          {word.language === "fr"
+            ? "Show pronunciation tips and pitch during playback"
+            : "Show pitch / tone during playback"}
         </label>
         {clip && (
           <button

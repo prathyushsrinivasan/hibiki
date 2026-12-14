@@ -1,3 +1,4 @@
+import french from "./french.json" with { type: "json" };
 import frequencyPack from "./frequencyPack.ts";
 import cardExamples from "./card-examples.json" with { type: "json" };
 import { additions, mixedSets, teachingParts } from "./mixedVocabulary.ts";
@@ -9,7 +10,8 @@ import {
   isSetAvailable,
   canonicalWordId,
 } from "./optionalContent.ts";
-export type LearningLanguage = "ja" | "zh";
+import type { LearningLanguage } from "./languages.ts";
+export type { LearningLanguage } from "./languages.ts";
 export type Word = {
   packId?: string;
   id: string;
@@ -20,6 +22,7 @@ export type Word = {
   clipId: string;
   exampleClipId?: string;
   note?: string;
+  pronunciation?: string;
   frequencyRank?: number;
   frequencyCount?: number;
   frequencySource?: string;
@@ -428,6 +431,33 @@ for (const replacement of cardExamples.assignments) {
     wordIds: [word.id],
     usage: cardExamples.clips.find((clip) => clip.id === replacement.clipId)!
       .meaning,
+  });
+}
+
+// Each French starter pairs one word with a full, independently recorded utterance.
+for (const set of french) {
+  const wordIds: string[] = [];
+  const expressionIds: string[] = [];
+  for (const { word, clip } of set.cards) {
+    words.push({ ...word, language: "fr", clipId: clip.id });
+    expressions.push({
+      id: clip.id,
+      language: "fr",
+      clipId: clip.id,
+      wordIds: [word.id],
+      usage: clip.meaning,
+    });
+    wordIds.push(word.id);
+    expressionIds.push(clip.id);
+  }
+  wordSets.push({
+    id: set.id,
+    language: "fr",
+    title: set.title,
+    subtitle: set.subtitle,
+    description: set.description,
+    wordIds,
+    expressionIds,
   });
 }
 

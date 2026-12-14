@@ -1,4 +1,11 @@
 import {
+  isLanguage,
+  languageName,
+  languages,
+  legacyLanguages,
+  type LearningLanguage,
+} from "./languages.ts";
+import {
   ArrowRight,
   AudioLines,
   ChartNoAxesCombined,
@@ -71,7 +78,7 @@ import {
   startLesson,
 } from "./learning";
 import type { LearningEvent } from "./learning";
-import { languageName } from "./placement";
+
 import type { Setup } from "./components/Onboarding";
 import LearningHub, {
   LearningEvidence,
@@ -119,24 +126,23 @@ export default function App() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [learningNow, setLearningNow] = useState(Date.now);
   const [lessonAudioBusy, setLessonAudioBusy] = useState(false);
-  const [language, setLanguage] = useState<"ja" | "zh">(() => {
+  const [language, setLanguage] = useState<LearningLanguage>(() => {
     try {
-      return localStorage.getItem("hibiki-language") === "zh" ? "zh" : "ja";
+      const saved = localStorage.getItem("hibiki-language");
+      return isLanguage(saved) ? saved : "ja";
     } catch {
       return "ja";
     }
   });
   useEffect(() => {
     const languages = learning.state.onboarding?.languages;
-    if (
-      view === "learn" &&
-      languages?.length === 1 &&
-      language !== languages[0]
-    )
+    if (view === "learn" && languages && !languages.includes(language))
       setLanguage(languages[0]);
   }, [learning.state.onboarding?.languages, language, view]);
   const [clips, setClips] = useState<Clip[]>(nativeClips),
     [attempts, setAttempts] = useState<Attempt[]>([]);
+  const enabledLanguages: readonly LearningLanguage[] =
+    learning.state.onboarding?.languages ?? legacyLanguages;
   const languageSession = activeSession(learning.state, language);
   const sessionAvailable =
     !languageSession ||
@@ -599,7 +605,7 @@ export default function App() {
     setLanguage(clip.language);
     setView("practice");
   }
-  function changeLanguage(lang: "ja" | "zh") {
+  function changeLanguage(lang: LearningLanguage) {
     if (busy) return;
     setLanguage(lang);
     setLessonOpen(false);
@@ -615,7 +621,7 @@ export default function App() {
   async function completeSetup(setup: Setup) {
     const saved = await learning.commit((state) => {
       const languages = state.onboarding
-        ? (state.onboarding.languages ?? (["ja", "zh"] as const))
+        ? (state.onboarding.languages ?? legacyLanguages)
         : [];
       let next = {
         ...state,
@@ -1146,38 +1152,16 @@ export default function App() {
               >
                 <Settings2 size={20} />
               </button>
-              {learning.state.onboarding?.languages?.length === 1
-                ? !(
-                    view === "learn" &&
-                    languageSession &&
-                    lessonOpen &&
-                    sessionAvailable &&
-                    !summaryId
-                  ) && (
-                    <button
-                      className="button secondary"
-                      disabled={busy || learning.saving}
-                      onClick={() => {
-                        setView("learn");
-                        setSetupOpen(true);
-                      }}
-                      aria-label="Manage learning languages"
-                    >
-                      {languageName(language)} · Add language
-                    </button>
-                  )
-                : (learning.state.onboarding || view !== "learn") && (
-                    <div
-                      className="language-switch"
-                      role="group"
-                      aria-label="Practice language"
-                    >
-                      {(
-                        [
-                          ["ja", "Japanese"],
-                          ["zh", "Mandarin"],
-                        ] as const
-                      ).map(([id, label]) => (
+              {(learning.state.onboarding || view !== "learn") &&
+                enabledLanguages.length > 1 && (
+                  <div
+                    className="language-switch"
+                    role="group"
+                    aria-label="Practice language"
+                  >
+                    {languages
+                      .filter((id) => enabledLanguages.includes(id))
+                      .map((id) => (
                         <button
                           key={id}
                           type="button"
@@ -1185,11 +1169,41 @@ export default function App() {
                           disabled={busy || learning.saving}
                           onClick={() => changeLanguage(id)}
                         >
-                          {label}
+                          {languageName(id)}
                         </button>
                       ))}
-                    </div>
-                  )}
+                  </div>
+                )}
+              {learning.state.onboarding &&
+                enabledLanguages.length < languages.length &&
+                !(
+                  view === "learn" &&
+                  languageSession &&
+                  lessonOpen &&
+                  sessionAvailable &&
+                  !summaryId
+                ) && (
+                  <button
+                    className={
+                      enabledLanguages.length === 1
+                        ? "button secondary"
+                        : "icon-button"
+                    }
+                    disabled={busy || learning.saving}
+                    onClick={() => {
+                      setView("learn");
+                      setSetupOpen(true);
+                    }}
+                    aria-label="Manage learning languages"
+                    title="Add language"
+                  >
+                    {enabledLanguages.length === 1 ? (
+                      `${languageName(language)} · Add language`
+                    ) : (
+                      <Plus size={18} />
+                    )}
+                  </button>
+                )}
             </div>
           </header>
           <OfflineStatus busy={busy} />
@@ -1356,7 +1370,7 @@ export default function App() {
                 />
               ) : (
                 <>
-                  {view === "words" && (
+                  {view === "words" && language !== "fr" && (
                     <PackManager
                       language={language}
                       state={learning.state}

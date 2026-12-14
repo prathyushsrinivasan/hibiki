@@ -190,5 +190,113 @@
     "licenseUrl": "https://www.japanesepod101.com/terms-of-service/",
     "sha256": "26a0bfafd4d7f310c4d9225f4cc91bd65669d81fe31f42ed177f338a81043780",
     "duration": 0.61
+  },
+  "fr-bonjour": {
+    "url": "/audio/words/fr-bonjour.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-bonjour.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.9653125
+  },
+  "fr-comment": {
+    "url": "/audio/words/fr-comment.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-comment.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.71
+  },
+  "fr-ca": {
+    "url": "/audio/words/fr-ca.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-%C3%A7a.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.4886875
+  },
+  "fr-tu": {
+    "url": "/audio/words/fr-tu.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-tu.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.7573125
+  },
+  "fr-merci": {
+    "url": "/audio/words/fr-merci.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-merci.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.6646875
+  },
+  "fr-rien": {
+    "url": "/audio/words/fr-rien.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-rien.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.7573125
+  },
+  "fr-plaisir": {
+    "url": "/audio/words/fr-plaisir.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-plaisir.wav",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "duration": 1.0
+  },
+  "fr-moi": {
+    "url": "/audio/words/fr-moi.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-moi.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.7859375
+  },
+  "fr-chance": {
+    "url": "/audio/words/fr-chance.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-chance.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.91
+  },
+  "fr-heure": {
+    "url": "/audio/words/fr-heure.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-heure.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.9430625
+  },
+  "fr-bientot": {
+    "url": "/audio/words/fr-bientot.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-bient%C3%B4t.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.742
+  },
+  "fr-vous": {
+    "url": "/audio/words/fr-vous.wav",
+    "kind": "human",
+    "author": "LoquaxFR · Lingua Libre",
+    "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-vous.wav",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "duration": 0.43
   }
 }

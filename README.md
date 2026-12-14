@@ -1,11 +1,20 @@
 # Hibiki
 
-An offline Japanese and Mandarin learning app for web and Android. Learn useful
-words through complete sentences recorded by human native speakers, reveal their
+An offline Japanese, Mandarin and French learning app for web and Android. Learn useful
+words through complete sentences and expressions recorded by people, reveal their
 meanings, and schedule the next review. Audio processing and progress stay on your
 device. No account, server API, or generated speech is required.
 
 ## The app
+
+**French foundations** includes 12 beginner cards in three sets. Say hello,
+respond to thanks, make plans and say goodbye. Choose **French** in setup or
+use **Add language** (the + beside the switch for two active languages).
+Choose a goal and practice preferences, then start offline. French skips
+placement and downloads. Word playback offers pronunciation tips. The full
+expression supports measured pitch, slowing, looping, recording and comparison.
+IPA readings are broad guides. Search accepts unaccented French in Words and
+Audio library. See [French audio credits](AUDIO_SOURCES.md#french-foundations).
 
 On Japanese Learn, **Meet Suzu** opens the fluffy festival calico beside
 today's words. Suzu stands on two legs in a blue happi, head tilted and
@@ -31,7 +40,7 @@ native recordings are still required before it can ship.
 The optional Intermediate 1 update replaces the noisy 生活 example; install its
 1.1.1 update in Words to hear the new sentence.
 
-First setup asks for one language, then a starting level or a short vocabulary
+For Japanese and Mandarin, setup offers a starting level or a short vocabulary
 check. Six levels map to the actual optional packs; reading support, speaking,
 prosody, and daily goal are separate preferences. Setup fills the screen with a
 centered leaf icon, without the main navigation, enclosing card, numbered step
@@ -40,7 +49,7 @@ start its lessons, or use bundled starters offline while retaining the chosen
 route. The download page shows the pack, size, optional label, and download/skip
 actions; explanations and file installation are under Pack details. Installed
 packs hide file installation unless an update is available. A single language
-shows Add language outside active cards; adding the second restores the switch,
+shows Add language outside active cards; two or three active languages show the switch,
 including on cards. Routes, paused sessions, and recall schedules survive
 reloads/backups.
 The check suggests a vocabulary starting point, not a JLPT/HSK score. Existing
@@ -53,12 +62,12 @@ for future contexts, gamification, profiles, and artwork.
   recording journal with playback, export, deletion, and failed-save recovery.
 
 Cards include a unique complete native sentence where available and word audio
-where an isolated recording exists. All 232 bundled cards have their own complete human
-sentence recording, with no shared sentence text or playback recordings.
+where an isolated recording exists. All 244 bundled cards have their own complete human
+sentence or expression recording, with no shared sentence text or playback recordings.
 **Show meaning is available without recording.** Speaking
 practice is optional and visible inside the card by default. Again, Hard, Good, and Easy
 schedule recall independently of acoustic scores. Sessions prioritize due words,
-advance through unseen words, and share one word limit. Japanese and Mandarin
+advance through unseen words, and share one word limit. All three languages
 retain separate paused sessions across reloads and backups.
 
 Sentence text, reading, and meaning start hidden until explicitly revealed.
@@ -67,9 +76,9 @@ the reading hidden until requested. Both preserve the word and its reading on
 the card front. The pitch/tone panel opens during audio playback,
 closes when playback stops unless selecting a section, and can be reopened.
 Sentence playback shows the
-measured complete sentence contour in both languages, with a purple playhead
+measured complete sentence contour in all three languages, with a purple playhead
 following the audio time and resetting on stop/end. Isolated word playback uses
-Japanese accent references or Mandarin dictionary tones and contextual guidance.
+Japanese accent references, Mandarin dictionary tones or French pronunciation tips.
 Cards offer 0.6×, 0.8×, and normal playback speed before and after revealing
 meaning. Tap or drag the sentence pitch graph to scrub playback. Choose a section
 opens draggable start/end bars on that graph, with keyboard controls and optional
@@ -101,11 +110,12 @@ editing, and atomic deletion. Trimming preserves the original. Source limits:
 
 ## Vocabulary and recording sources
 
-**232 bundled words: 124 Japanese and 108 Mandarin, in 28 sets.** Each language adds 100
-frequency-ranked entries beyond its original eight starter words/chunks. Every
+**244 bundled words in 31 sets** include 124 Japanese, 108 Mandarin and 12 French.
+Japanese and Mandarin each add 100
+frequency-ranked entries beyond their original eight starter words/chunks. Every
 addition has a gloss, reading aid, original frequency rank/count, dictionary
 attribution, and a candidate sentence link. Each sentence is displayed on one
-word card only: all 232 words have unique examples. The former 77 gaps now have
+word card only: all 244 words have unique examples. The former 77 gaps now have
 new recordings (27 Japanese and 50 Mandarin); `content/missing-word-examples.json`
 is empty. Another 16 curated Japanese
 verbs, adjectives, and adverbs add useful teaching senses. Three mixed
@@ -117,15 +127,15 @@ than every grammatical use. These additions live in `src/mixedVocabulary.ts`.
 audio APIs. [App size](APP_SIZE.md) explains the per-build payload/growth report.
 The [content catalogue](IDEAS.md#content-catalogue) adds 6,160 planning entries
 across both languages in Excel and CSV, with source credits and preparation
-status. It is separate from the 232 words currently shipped in the app.
+status. It is separate from the 244 words currently shipped in the app.
 
-[Six level packs per language](content/level-packs/README.md) contain 480 preview
+[Six level packs each for Japanese and Mandarin](content/level-packs/README.md) contain 480 preview
 entries in Excel, CSV, and JSON, available through optional downloads in Words. Each has a word,
 reading, meaning, teaching part of speech, complete example, and separate audio
 provenance. All 960 word/sentence recordings are prepared and file-verified;
 native editorial/listening review remains pending. The app includes pack metadata;
 audio downloads only on request and works offline after installation. With every
-pack installed there are 655 distinct words, with shared reviews for 57 overlaps.
+pack installed there are 667 distinct words, with shared reviews for 57 overlaps.
 Each pack now contains 40 words; existing 20-word installations remain playable
 until the user updates, preserving their original entries and saved reviews.
 See the [optional-pack guide](OPTIONAL_PACKS.md) for downloads, file installation,
@@ -152,7 +162,8 @@ native. **Their CC BY-NC 4.0 audio requires noncommercial use.** Clips without r
 terms are excluded. New sentence reading aids are generated from text and are not
 verified pronunciation transcripts.
 
-The original 16 isolated word recordings remain. The 200 additions use full
+The original 16 starter words and all 12 French words have separate audio.
+The 200 frequency additions use full
 sentences; no sentence cuts are presented as isolated word audio. Original
 provider recordings retain separate terms; no open redistribution licence is
 claimed for JapanesePod101/ChineseClass101 material. Commons recordings retain

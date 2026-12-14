@@ -1,8 +1,9 @@
+import { languageName, type LearningLanguage } from "./languages.ts";
 import type { Comparison } from "./audio";
 
 const comments = {
   low: [
-    "Are we practicing {language}, or did French just crash the lesson?",
+    "Are we practicing {language}, or did karaoke just crash the lesson?",
     "The native speaker drew a melody. You submitted modern art.",
     "That contour has entered witness protection.",
     "Your pitch and pace have agreed to disagree with the recording.",
@@ -97,7 +98,7 @@ const comments = {
 // A take's seed keeps its comment stable through playback and save retries.
 export function scoreComment(
   result: Comparison,
-  language: "ja" | "zh",
+  language: LearningLanguage,
   seed: string,
 ): string {
   let category: keyof typeof comments;
@@ -132,6 +133,6 @@ export function scoreComment(
   const pool = comments[category];
   return pool[(hash >>> 0) % pool.length].replaceAll(
     "{language}",
-    language === "ja" ? "Japanese" : "Chinese",
+    language === "zh" ? "Chinese" : languageName(language),
   );
 }

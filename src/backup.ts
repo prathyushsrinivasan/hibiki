@@ -1,3 +1,4 @@
+import { isLanguage } from "./languages.ts";
 import type { Attempt, Clip } from "./storage";
 import { isNative } from "./native";
 import { validateLearning } from "./learning";
@@ -143,8 +144,7 @@ export async function importBackup(
     const clipId = id(c.id);
     if (builtInIds.includes(clipId))
       throw new Error("Backup cannot replace a built-in clip.");
-    if (c.language !== "ja" && c.language !== "zh")
-      throw new Error("Invalid clip language.");
+    if (!isLanguage(c.language)) throw new Error("Invalid clip language.");
     return {
       id: clipId,
       language: c.language,
@@ -175,7 +175,7 @@ export async function importBackup(
     if (
       !known.has(id(a.clipId)) ||
       !finite(a.date, 0, Date.now() + 86400000) ||
-      !["ja", "zh"].includes(a.language)
+      !isLanguage(a.language)
     )
       throw new Error("Backup contains an invalid attempt.");
     const analysis = a.analysis;

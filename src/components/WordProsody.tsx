@@ -23,6 +23,14 @@ export default function WordProsody({
   cursor?: number;
   range?: VoiceRange;
 }) {
+  if (word.language === "fr") {
+    return (
+      <div className="word-prosody">
+        <span className="learning-kicker">French pronunciation</span>
+        <p>{word.pronunciation}</p>
+      </div>
+    );
+  }
   if (word.language === "ja") {
     const pattern = japaneseAccents[word.id];
     if (!pattern) {

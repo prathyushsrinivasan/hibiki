@@ -35,7 +35,7 @@ import type { PlaybackOptions } from "../usePlayback";
 import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
 import { wordExampleById } from "../wordExamples";
-import { languageName } from "../placement";
+import { languageName, searchText } from "../languages";
 import { SuzuCheer } from "./SuzuCheer";
 import suzuIcon from "../suzu-icon.png";
 
@@ -193,6 +193,7 @@ export default function LearningHub(p: Props) {
   const [onlyDue, setOnlyDue] = useState(false);
   const [expandedWord, setExpandedWord] = useState("");
   const [sentenceGraphWord, setSentenceGraphWord] = useState("");
+  const startingPack = p.state.onboarding?.paths?.[p.language]?.packId;
   const due = dueWords(p.state, p.language, p.now);
   const recommended = recommendedSet(p.state, p.language, p.now);
   const today = dailyLearning(p.state, p.language, p.now);
@@ -212,12 +213,14 @@ export default function LearningHub(p: Props) {
       const word = wordById.get(step.targetId);
       return !word || isWordAvailable(word);
     });
+  const query = searchText(search, p.language);
   const visibleWords = knownWords.filter(
     (word) =>
       (!onlyDue || due.some((w) => w.id === word.id)) &&
-      `${word.text} ${word.reading} ${word.meaning}`
-        .toLowerCase()
-        .includes(search.toLowerCase()),
+      searchText(
+        `${word.text} ${word.reading} ${word.meaning}`,
+        p.language,
+      ).includes(query),
   );
   return (
     <div className="learning-hub">
@@ -282,18 +285,20 @@ export default function LearningHub(p: Props) {
         </div>
         <p className="learning-muted">
           {languageName(p.language)} starting set:{" "}
-          {p.state.onboarding?.paths?.[p.language]
-            ? setById.get(p.state.onboarding.paths[p.language]!.packId)?.title
-            : "Bundled starter"}
-          . Reading support controls sentence hints; your starting level chooses
-          which new words come first. Reviews keep their saved schedule.
+          {startingPack ? setById.get(startingPack)?.title : "Bundled starter"}.
+          {p.language === "fr"
+            ? " Readings use the International Phonetic Alphabet (IPA)."
+            : " Reading support controls sentence hints. Your starting level chooses which new words come first."}{" "}
+          Reviews keep their saved schedule.
         </p>
         <button
           className="learning-link"
           disabled={p.saving}
           onClick={p.onConfigure}
         >
-          Change starting level or add a language
+          {p.language === "fr"
+            ? "Choose a learning language"
+            : "Change starting level or add a language"}
         </button>
       </details>
       {p.browse && p.state.active && (

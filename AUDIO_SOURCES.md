@@ -1,5 +1,28 @@
 # Audio-source research
 
+## French foundations
+
+The three beginner sets use 12 full word recordings and 12 distinct expressions
+from [Lingua Libre on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-fra).
+LoquaxFR recorded the words and ten expressions. WikiLucas00 recorded
+*Bonne chance !* and Mecanautes recorded *À quelle heure ?* Each file keeps
+its own terms (CC BY-SA 4.0, CC BY 4.0 or CC0). See
+[the recording ledger](source-audio/french-attribution.json) for individual
+source pages, speaker names, license links, original transcripts, file hashes
+and playback durations. The same credits and licenses are available on the
+cards. English glosses, punctuation, usage notes and broad IPA guides are
+editorial additions. Native listening and editorial review remain pending.
+
+To reproduce a playback file, check the source WAV against its original
+SHA-256 and convert the complete recording using FFmpeg 7.1 with
+`-ar 16000 -ac 1 -map_metadata -1 -bitexact`. Keep the resulting WAV under
+`public/audio/words/` for a word or `public/audio/` for an expression.
+The ledger uses the corresponding word or clip ID as its key.
+`src/french.json` defines the sets and their word and expression pairs.
+`src/word-audio.json` maps each word to its independent recording.
+`npm run check` verifies the playback hashes and compares each complete
+expression with itself using the app’s pitch and timing analysis.
+
 Reviewed November 24, 2026 against provider documentation. This is a documentation
 review, not a production integration or an availability/load test of each API.
 
@@ -46,7 +69,7 @@ sentence to one word. Duplicate sentence text (ignoring spacing/punctuation) and
 duplicate recording hashes are rejected even when clip IDs differ. The existing
 curriculum links remain as provenance; they are not fallback playback links.
 
-All 232 cards now have distinct complete human sentence examples. The former
+The original 232 cards have distinct complete human sentence examples. The former
 77 gaps are filled with 27 new Japanese and 50 new Mandarin recordings, excluded
 against the entire previous library by normalized sentence text and recording
 hashes. `content/missing-word-examples.json` is empty. Existing word IDs, isolated

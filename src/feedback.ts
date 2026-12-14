@@ -1,3 +1,4 @@
+import { isLanguage, type LearningLanguage } from "./languages.ts";
 import type { Word } from "./curriculum.ts";
 import type { Clip } from "./storage.ts";
 
@@ -11,7 +12,7 @@ export const issueCategories = {
 export type IssueCategory = keyof typeof issueCategories;
 export type IssueContext = {
   page: string;
-  language: "ja" | "zh";
+  language: LearningLanguage;
   appVersion: string;
   build: string;
   platform: "web" | "android";
@@ -138,7 +139,7 @@ export function validReport(
       "wordAudio",
     ]) ||
     !text(c.page, 100) ||
-    !["ja", "zh"].includes(c.language as string) ||
+    !isLanguage(c.language) ||
     !text(c.appVersion, 30) ||
     !text(c.build, 100) ||
     !["web", "android"].includes(c.platform as string) ||

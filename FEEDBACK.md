@@ -60,7 +60,8 @@ Hibiki repository. `ALLOWED_ORIGINS` in `services/feedback/wrangler.jsonc` inclu
 the Android origin `https://localhost` and local Vite origins. Add the exact HTTPS
 origin before deploying the web app elsewhere; do not use a wildcard. No hosted
 web deployment is performed by a GitHub push. Deploying the Worker is separate
-from building the app. Wrangler preserves deployed secrets during code deploys.
+from building the app. Version 1.3.0 adds French (`fr`) to the shared report
+validator. Deploy the matching Worker to accept reports from French cards. Wrangler preserves deployed secrets during code deploys.
 
 The app's public endpoint is in `src/feedbackClient.ts`. `VITE_FEEDBACK_URL` can
 override it; an explicitly empty value disables submission while retaining

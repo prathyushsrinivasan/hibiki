@@ -10,7 +10,7 @@ const result = (pitch: number, timing: number, pace = 1): Comparison => ({
   pace,
   error: 0,
 });
-const pool = (value: Comparison, language: "ja" | "zh" = "ja") =>
+const pool = (value: Comparison, language: "ja" | "zh" | "fr" = "ja") =>
   new Set(
     Array.from({ length: 200 }, (_, i) =>
       scoreComment(value, language, `take-${i}`),
@@ -50,6 +50,7 @@ test("all score ranges have varied comments, stable per take and appropriate lan
     scoreComment(value, "ja", "same-take"),
   );
   assert.ok([...pool(value)].some((text) => text.includes("Japanese")));
+  assert.ok([...pool(value, "fr")].some((text) => text.includes("French")));
   assert.ok([...pool(value, "zh")].some((text) => text.includes("Chinese")));
   assert.ok(
     [...pool(value, "zh")].every(

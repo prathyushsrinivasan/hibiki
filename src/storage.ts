@@ -1,10 +1,11 @@
+import { type LearningLanguage } from "./languages.ts";
 import type { Analysis, Comparison } from "./audio";
 import { emptyLearning, mergeLearning, validateLearning } from "./learning";
 import type { LearningState } from "./learning";
 export type Clip = {
   packId?: string;
   id: string;
-  language: "ja" | "zh";
+  language: LearningLanguage;
   text: string;
   reading: string;
   meaning: string;

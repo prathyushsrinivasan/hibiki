@@ -1,3 +1,8 @@
+import {
+  languageName,
+  languages,
+  type LearningLanguage,
+} from "../languages.ts";
 import { LoaderCircle, Play, Plus, Upload } from "lucide-react";
 import { encodeWav } from "../audio";
 import type { Clip } from "../storage";
@@ -17,10 +22,10 @@ type Props = {
   uploadDifficulty: NonNullable<Clip["difficulty"]>;
   trimStart: number;
   trimEnd: number;
-  language: "ja" | "zh";
+  language: LearningLanguage;
   openFile: (file: File | undefined) => Promise<void>;
   saveUpload: () => Promise<void>;
-  changeLanguage: (v: "ja" | "zh") => void;
+  changeLanguage: (v: LearningLanguage) => void;
   setUploadTitle: (v: string) => void;
   setUploadReading: (v: string) => void;
   setUploadMeaning: (v: string) => void;
@@ -163,10 +168,13 @@ export default function UploadDialog({
         <select
           value={language}
           disabled={uploadBusy}
-          onChange={(e) => changeLanguage(e.target.value as "ja" | "zh")}
+          onChange={(e) => changeLanguage(e.target.value as LearningLanguage)}
         >
-          <option value="ja">Japanese</option>
-          <option value="zh">Mandarin Chinese</option>
+          {languages.map((id) => (
+            <option key={id} value={id}>
+              {id === "zh" ? "Mandarin Chinese" : languageName(id)}
+            </option>
+          ))}
         </select>
       </label>
       <div className="trim-fields">
@@ -205,7 +213,11 @@ export default function UploadDialog({
         Phrase or title <span>optional</span>
         <input
           placeholder={
-            language === "ja" ? "e.g. おはようございます" : "e.g. 早上好"
+            language === "ja"
+              ? "e.g. おはようございます"
+              : language === "fr"
+                ? "e.g. Bonjour"
+                : "e.g. 早上好"
           }
           value={uploadTitle}
           onChange={(e) => setUploadTitle(e.target.value)}
@@ -215,7 +227,11 @@ export default function UploadDialog({
         <label>
           Reading <span>optional</span>
           <input
-            placeholder="Romanization or pinyin"
+            placeholder={
+              language === "fr"
+                ? "Pronunciation or IPA"
+                : "Romanization or pinyin"
+            }
             value={uploadReading}
             onChange={(e) => setUploadReading(e.target.value)}
           />

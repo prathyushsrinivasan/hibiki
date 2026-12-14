@@ -1,0 +1,362 @@
+[
+  {
+    "id": "fr-greetings",
+    "title": "Saying hello",
+    "subtitle": "Greet someone and check in",
+    "description": "Say hello, ask how a friend is doing and listen for a quick reply.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-bonjour",
+          "text": "bonjour",
+          "reading": "/bɔ̃.ʒuʁ/",
+          "meaning": "hello / good morning",
+          "partOfSpeech": "greeting",
+          "note": "Bonjour works throughout the day. Bien le bonjour sounds more playful or old-fashioned.",
+          "pronunciation": "The on in bonjour is a nasal vowel. For the j, use the sound in the middle of the English word “measure”."
+        },
+        "clip": {
+          "id": "fr-bonjour-context",
+          "language": "fr",
+          "text": "Bien le bonjour !",
+          "reading": "/bjɛ̃ lə bɔ̃.ʒuʁ/",
+          "meaning": "A very good day to you!",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-bonjour-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-bien_le_bonjour.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "Let air flow through your nose for /ɔ̃/ in bon. There is no separate n sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-comment",
+          "text": "comment",
+          "reading": "/kɔ.mɑ̃/",
+          "meaning": "how",
+          "partOfSpeech": "adverb",
+          "note": "Use this familiar question to check in with someone.",
+          "pronunciation": "Pronounce the double m as one sound. End on the nasal vowel /ɑ̃/ without saying the t."
+        },
+        "clip": {
+          "id": "fr-comment-context",
+          "language": "fr",
+          "text": "Comment ça va ?",
+          "reading": "/kɔ.mɑ̃ sa va/",
+          "meaning": "How’s it going?",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-comment-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-comment_%C3%A7a_va.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "The final t in comment is silent here. Move from the nasal vowel directly into the s sound of ça."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-ca",
+          "text": "ça",
+          "reading": "/sa/",
+          "meaning": "it / that",
+          "partOfSpeech": "pronoun",
+          "note": "As a reply, ça va means things are going well. With questioning intonation it can also mean “Are you OK?”",
+          "pronunciation": "The cedilla under the c makes it sound like s. Say ça in one beat."
+        },
+        "clip": {
+          "id": "fr-ca-context",
+          "language": "fr",
+          "text": "Ça va.",
+          "reading": "/sa va/",
+          "meaning": "I’m fine.",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-ca-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-%C3%A7a_va.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "The cedilla in ça makes the c sound like s. Keep the vowel in ça and va similar."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-tu",
+          "text": "tu",
+          "reading": "/ty/",
+          "meaning": "you (informal singular)",
+          "partOfSpeech": "pronoun",
+          "note": "Use tu with one friend, relative or child. For a more formal greeting, ask Comment allez-vous ?",
+          "pronunciation": "Start with the vowel in “see”, then round your lips without moving your tongue back. That gives you /y/."
+        },
+        "clip": {
+          "id": "fr-tu-context",
+          "language": "fr",
+          "text": "Comment vas-tu ?",
+          "reading": "/kɔ.mɑ̃ va.ty/",
+          "meaning": "How are you?",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-tu-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-comment_vas-tu.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "Round your lips for /y/ in tu while keeping your tongue forward. The s in vas is silent here."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-vous",
+          "text": "vous",
+          "reading": "/vu/",
+          "meaning": "you (formal or plural)",
+          "partOfSpeech": "pronoun",
+          "note": "Use vous when speaking politely to one person or addressing a group. With a friend you can ask Comment vas-tu ?",
+          "pronunciation": "Round your lips for the ou sound. The final s is silent when vous stands alone."
+        },
+        "clip": {
+          "id": "fr-vous-context",
+          "language": "fr",
+          "text": "Comment allez-vous ?",
+          "reading": "/kɔ.mɑ̃ ta.le.vu/",
+          "meaning": "How are you?",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-vous-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-comment_allez-vous.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "In this question the final t of comment links to allez. Listen for the /t/ just before the vowel."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-courtesy",
+    "title": "Everyday courtesy",
+    "subtitle": "Thank someone and respond",
+    "description": "Thank someone, respond to thanks and get someone’s attention politely.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-merci",
+          "text": "merci",
+          "reading": "/mɛʁ.si/",
+          "meaning": "thank you",
+          "partOfSpeech": "expression",
+          "note": "Add beaucoup after merci to make the thanks stronger.",
+          "pronunciation": "Give the c an s sound before i. Finish with a clear /i/ as in “see”."
+        },
+        "clip": {
+          "id": "fr-merci-context",
+          "language": "fr",
+          "text": "Merci beaucoup !",
+          "reading": "/mɛʁ.si bo.ku/",
+          "meaning": "Thank you very much!",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-merci-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-merci_beaucoup.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "Listen for the clear final /i/ in merci. The p at the end of beaucoup is silent."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-rien",
+          "text": "rien",
+          "reading": "/ʁjɛ̃/",
+          "meaning": "nothing",
+          "partOfSpeech": "pronoun",
+          "note": "De rien is a common reply to merci. It suggests the favor was no trouble.",
+          "pronunciation": "Keep rien to one syllable. Glide quickly from the French r through /j/ into a nasal vowel."
+        },
+        "clip": {
+          "id": "fr-rien-context",
+          "language": "fr",
+          "text": "De rien.",
+          "reading": "/də ʁjɛ̃/",
+          "meaning": "You’re welcome.",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-rien-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-de_rien.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "Say rien as a single syllable. Glide through /j/ into the nasal vowel."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-plaisir",
+          "text": "plaisir",
+          "reading": "/plɛ.ziʁ/",
+          "meaning": "pleasure",
+          "partOfSpeech": "noun · masculine",
+          "note": "Use this warm reply to accept a request or respond to thanks.",
+          "pronunciation": "The s between two vowels sounds like z. Let the final r sound."
+        },
+        "clip": {
+          "id": "fr-plaisir-context",
+          "language": "fr",
+          "text": "Avec plaisir !",
+          "reading": "/a.vɛk plɛ.ziʁ/",
+          "meaning": "With pleasure!",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-plaisir-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-avec_plaisir.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "Listen for /k/ at the end of avec and the /z/ sound in plaisir."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-moi",
+          "text": "moi",
+          "reading": "/mwa/",
+          "meaning": "me",
+          "partOfSpeech": "pronoun",
+          "note": "Say excusez-moi to get a stranger’s attention before asking a question.",
+          "pronunciation": "The letters oi sound like /wa/. Say the whole word in one beat."
+        },
+        "clip": {
+          "id": "fr-moi-context",
+          "language": "fr",
+          "text": "Excusez-moi.",
+          "reading": "/ɛks.ky.ze.mwa/",
+          "meaning": "Excuse me.",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-moi-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-excusez-moi.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "The letters oi make a single glide /wa/. Link the last syllable of excusez directly to moi."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-goodbyes",
+    "title": "Until next time",
+    "subtitle": "Make plans and say goodbye",
+    "description": "Wish someone luck, agree on a time and say when you’ll meet again.",
+    "cards": [
+      {
+        "word": {
+          "id": "fr-chance",
+          "text": "chance",
+          "reading": "/ʃɑ̃s/",
+          "meaning": "luck",
+          "partOfSpeech": "noun · feminine",
+          "note": "Wish someone luck before an exam, interview or game.",
+          "pronunciation": "Start with the sh sound in “shoe”. Let the nasal vowel lead into a clear final s sound."
+        },
+        "clip": {
+          "id": "fr-chance-context",
+          "language": "fr",
+          "text": "Bonne chance !",
+          "reading": "/bɔn ʃɑ̃s/",
+          "meaning": "Good luck!",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-chance-context.wav",
+          "author": "WikiLucas00 · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-WikiLucas00-bonne_chance.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "The n in bonne is pronounced. In chance the vowel is nasal, followed by an s sound."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-heure",
+          "text": "heure",
+          "reading": "/œʁ/",
+          "meaning": "hour / time",
+          "partOfSpeech": "noun · feminine",
+          "note": "Use this short question to agree on a time for a plan you’ve already discussed.",
+          "pronunciation": "The h is silent. Keep your lips rounded for the vowel and pronounce the final r."
+        },
+        "clip": {
+          "id": "fr-heure-context",
+          "language": "fr",
+          "text": "À quelle heure ?",
+          "reading": "/a kɛ.lœʁ/",
+          "meaning": "At what time?",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-heure-context.wav",
+          "author": "Mecanautes · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Mecanautes-%C3%A0_quelle_heure.wav",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "The h in heure is silent. Listen for the l of quelle flowing into the next vowel."
+        }
+      },
+      {
+        "word": {
+          "id": "fr-bientot",
+          "text": "bientôt",
+          "reading": "/bjɛ̃.to/",
+          "meaning": "soon",
+          "partOfSpeech": "adverb",
+          "note": "À bientôt leaves the next meeting open. Use à demain when it will be tomorrow.",
+          "pronunciation": "The first syllable ends in a nasal vowel. Pronounce the first t and leave the final t silent."
+        },
+        "clip": {
+          "id": "fr-bientot-context",
+          "language": "fr",
+          "text": "À bientôt !",
+          "reading": "/a bjɛ̃.to/",
+          "meaning": "See you soon!",
+          "category": "French foundations",
+          "difficulty": "Beginner",
+          "tags": ["sentence", "human-audio", "word-cards"],
+          "url": "/audio/fr-bientot-context.wav",
+          "author": "LoquaxFR · Lingua Libre",
+          "source": "https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-LoquaxFR-%C3%A0_bient%C3%B4t.wav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "note": "Complete Lingua Libre recording converted to mono 16 kHz PCM. English meaning and broad IPA by Hibiki.",
+          "annotation": "Glide into the nasal vowel in bien. Only the first t in bientôt is pronounced."
+        }
+      }
+    ]
+  }
+]

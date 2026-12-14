@@ -34,6 +34,12 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
+- Start French in airplane mode. Confirm setup goes straight to preferences.
+  Play an isolated word and the whole expression, reveal IPA, import or record
+  a take and rate a card. Verify the French journal filter, search for bientôt
+  with and without the accent, switch between all three languages and check
+  each paused lesson after restart and backup restore.
+
 - In 1.2.8, open Japanese Learn → Meet Suzu in airplane mode. Check that the
   opening laugh matches the card icon. Drag to guide the gaze when the eyes
   open. Tap for the cheer and watch the raised hind paw turn forward and
@@ -98,7 +104,7 @@ For the Android APK, also check:
   or learning history attached. Test a failed submission and draft recovery.
 
 1. Build/install using `ANDROID.md`. Launch for the first time in airplane mode;
-   both language libraries and bundled playback must work without visiting a site.
+   all three language libraries and bundled playback must work without visiting a site.
 2. Allow, deny, and permanently deny microphone permission. Verify the Settings
    check and Practice request access consistently, stop all microphone tracks,
    and recover after permission is enabled in Android Settings.

@@ -1,3 +1,4 @@
+import { setupLegacyLearning } from "./helpers";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
@@ -387,5 +388,125 @@ test("every starting level keeps downloads optional and explanations tucked away
     await expect(page.getByLabel(/Install .* from file/)).toBeVisible();
     await page.getByRole("button", { name: "Back", exact: true }).click();
     await page.getByRole("button", { name: "Back", exact: true }).click();
+  }
+});
+
+test("French starts offline without placement or downloads and saves a spoken review", async ({
+  page,
+  context,
+}, info) => {
+  test.slow();
+  await page.setViewportSize({ width: 320, height: 760 });
+  await chooseLanguage(page, "French");
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await expect(page.locator(".path-onboarding")).toContainText(
+    "French foundations",
+  );
+  await expect(page.locator(".stage-options, .pack-manager")).toHaveCount(0);
+  await button("Back").click();
+  await button("Continue with French").click();
+  if (info.project.name === "offline") {
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+  }
+  await button("Start learning French").click();
+  const title = page.locator(".card-word-front h2");
+  await expect(title).toHaveText("bonjour");
+  await expect(title).toHaveAttribute("lang", "fr");
+  await button("French pronunciation").click();
+  await expect(page.locator(".word-prosody")).toContainText("nasal vowel");
+  await button("Listen to word").click();
+  await expect(button("Stop word audio")).toBeVisible();
+  await button("Reveal sentence").click();
+  await expect(page.locator(".card-example-text")).toHaveText(
+    "Bien le bonjour !",
+  );
+  await expect(page.locator(".card-example-reading")).toContainText("ʒuʁ");
+  await button("Listen to native sentence").click();
+  await expect(button("Stop sentence audio")).toBeVisible();
+  await expect(button("Repeat sentence")).toBeEnabled();
+  await page
+    .getByLabel("Import a sentence recording")
+    .setInputFiles("public/audio/fr-bonjour-context.wav");
+  await expect(page.locator(".card-comparison")).toContainText("100");
+  await button("Show meaning").click();
+  await expect(page.locator(".card-back")).toContainText(
+    "A very good day to you!",
+  );
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(title).toHaveText("comment");
+  await page.reload();
+  await expect(title).toHaveText("comment");
+  const state = await savedLearning(page);
+  expect(state.onboarding.languages).toEqual(["fr"]);
+  expect(state.onboarding.paths.fr.packId).toBeUndefined();
+  expect(state.events).toHaveLength(2);
+  await button("Save and exit").click();
+  await button("Words").click();
+  await expect(page.locator(".word-set-card")).toHaveCount(3);
+  await expect(page.locator(".pack-manager")).toHaveCount(0);
+  await page.getByRole("button", { name: /All words/ }).click();
+  await page.getByLabel("Search your words").fill("bientot");
+  await expect(page.locator(".collection-word")).toHaveCount(1);
+  await expect(page.locator(".collection-word")).toContainText("bientôt");
+  await button("Audio library").click();
+  await expect(page.locator(".library-card")).toHaveCount(12);
+  await page.getByLabel("Search audio").fill("ca va");
+  await expect(page.locator(".library-card")).toHaveCount(2);
+  await page
+    .locator(".library-card")
+    .first()
+    .getByRole("button", { name: "Practice", exact: true })
+    .click();
+  await expect(page.locator(".language-notes")).toContainText(
+    "Pronunciation and rhythm",
+  );
+  await expect(page.locator(".phrase-card")).toContainText("Français");
+  await button("Progress").click();
+  await page.locator(".library-selects select").first().selectOption("fr");
+  await expect(page.locator(".history-row")).toContainText("Bien le bonjour !");
+});
+
+test("a two-language profile can add French and resume each language independently", async ({
+  page,
+}) => {
+  await setupLegacyLearning(page);
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  for (const language of ["Japanese", "Mandarin"]) {
+    await button(language).click();
+    await button("Start today’s session").click();
+    await button("Save and exit").click();
+  }
+  await button("Manage learning languages").click();
+  await page
+    .locator(".language-options")
+    .getByRole("button", { name: /French/ })
+    .click();
+  await button("Continue with French").click();
+  await button("Start learning French").click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("bonjour");
+  await page.reload();
+  await expect(page.locator(".card-word-front h2")).toHaveText("bonjour");
+  await expect(page.locator(".language-switch button")).toHaveCount(3);
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  for (const [lang, word] of [
+    ["Japanese", "こんにちは"],
+    ["Mandarin", "你"],
+    ["French", "bonjour"],
+  ]) {
+    await button(lang).click();
+    await button("Continue your session").click();
+    await expect(page.locator(".card-word-front h2")).toHaveText(word);
   }
 });

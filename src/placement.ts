@@ -11,13 +11,10 @@ export const learningStages = [
 ] as const;
 
 export type LearningPath = {
-  packId: string;
+  packId?: string;
   placement: "self" | "quiz";
   readingSupport: boolean;
 };
-export const languageName = (language: LearningLanguage) =>
-  language === "ja" ? "Japanese" : "Mandarin";
-
 // Five samples per stage; four correct to advance. Two misses make passing
 // impossible, so stop early. Recommend the first stage not yet passed.
 // This is a vocabulary routing check, not a calibrated proficiency exam.
@@ -45,7 +42,8 @@ export function placementQuestion(
   if (progress.done) return undefined;
   const pack = optionalPacks.find(
     (p) => p.id === `${language}-${learningStages[progress.stage][0]}`,
-  )!;
+  );
+  if (!pack) return undefined;
   const score = (index: number) => {
     let value = (seed + (index + 1) * 0x9e3779b9) >>> 0;
     value = Math.imul(value ^ (value >>> 16), 0x21f0aaad);

@@ -1,4 +1,9 @@
 import {
+  isLanguage,
+  languages as supportedLanguages,
+  legacyLanguages,
+} from "./languages.ts";
+import {
   expressionById,
   setById,
   wordById,
@@ -266,7 +271,7 @@ export function recommendedSet(
 ): WordSet {
   let sets = availableSets().filter((set) => set.language === language);
   const path = state.onboarding?.paths?.[language];
-  if (path) {
+  if (path?.packId) {
     const start = learningStages.findIndex(
       ([stage]) => path.packId === `${language}-${stage}`,
     );
@@ -505,9 +510,9 @@ export function validateLearning(value: unknown): LearningState {
     if (
       !Array.isArray(languages) ||
       !languages.length ||
-      languages.length > 2 ||
+      languages.length > supportedLanguages.length ||
       new Set(languages).size !== languages.length ||
-      languages.some((language) => !["ja", "zh"].includes(language))
+      languages.some((language) => !isLanguage(language))
     )
       return fail();
   }
@@ -517,15 +522,16 @@ export function validateLearning(value: unknown): LearningState {
       return fail();
     for (const [language, path] of Object.entries(paths)) {
       if (
-        !["ja", "zh"].includes(language) ||
+        !isLanguage(language) ||
         !path ||
-        !learningStages.some(
-          ([stage]) => path.packId === `${language}-${stage}`,
-        ) ||
+        (language === "fr"
+          ? path.packId !== undefined || path.placement !== "self"
+          : !learningStages.some(
+              ([stage]) => path.packId === `${language}-${stage}`,
+            )) ||
         !["self", "quiz"].includes(path.placement) ||
         typeof path.readingSupport !== "boolean" ||
-        (v.onboarding.languages &&
-          !v.onboarding.languages.includes(language as LearningLanguage))
+        (v.onboarding.languages && !v.onboarding.languages.includes(language))
       )
         return fail();
     }
@@ -634,7 +640,7 @@ export function validateLearning(value: unknown): LearningState {
       !v.paused ||
       typeof v.paused !== "object" ||
       Array.isArray(v.paused) ||
-      Object.keys(v.paused).some((key) => !["ja", "zh"].includes(key))
+      Object.keys(v.paused).some((key) => !isLanguage(key))
     )
       return fail();
     for (const [language, session] of Object.entries(v.paused)) {
@@ -706,10 +712,12 @@ export function mergeLearning(
     : incoming.active
       ? setById.get(incoming.active.setId)!.language
       : undefined;
-  const byLanguage = {
-    ja: reconcile(activeSession(current, "ja"), activeSession(incoming, "ja")),
-    zh: reconcile(activeSession(current, "zh"), activeSession(incoming, "zh")),
-  };
+  const byLanguage = Object.fromEntries(
+    supportedLanguages.map((id) => [
+      id,
+      reconcile(activeSession(current, id), activeSession(incoming, id)),
+    ]),
+  );
   const active = language ? byLanguage[language] : undefined;
   const paused = Object.fromEntries(
     Object.entries(byLanguage).filter(
@@ -727,8 +735,8 @@ export function mergeLearning(
               current.onboarding.languages || incoming.onboarding.languages
                 ? [
                     ...new Set([
-                      ...(current.onboarding.languages ?? ["ja", "zh"]),
-                      ...(incoming.onboarding.languages ?? ["ja", "zh"]),
+                      ...(current.onboarding.languages ?? legacyLanguages),
+                      ...(incoming.onboarding.languages ?? legacyLanguages),
                     ]),
                   ]
                 : undefined,

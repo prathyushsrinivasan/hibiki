@@ -1010,5 +1010,53 @@
   "zh-card-aishell3-ssb02670236": {
     "hash": "1882ec87355133a1",
     "duration": 2.50825
+  },
+  "fr-bonjour-context": {
+    "hash": "ff3880db14297f7a",
+    "duration": 1.2586875
+  },
+  "fr-comment-context": {
+    "hash": "715a9cde8054937b",
+    "duration": 0.83
+  },
+  "fr-ca-context": {
+    "hash": "c694eb7ad68f71c5",
+    "duration": 0.7553125
+  },
+  "fr-tu-context": {
+    "hash": "41c242b8138fd68d",
+    "duration": 1.0645625
+  },
+  "fr-vous-context": {
+    "hash": "f30d67fe44552237",
+    "duration": 1.088
+  },
+  "fr-merci-context": {
+    "hash": "4eafc3acb9907543",
+    "duration": 1.0566875
+  },
+  "fr-rien-context": {
+    "hash": "7a9f793a9de0312b",
+    "duration": 0.6646875
+  },
+  "fr-plaisir-context": {
+    "hash": "f4bdbdd5d9f1c198",
+    "duration": 1.2693125
+  },
+  "fr-moi-context": {
+    "hash": "cb6a9ddebf02131f",
+    "duration": 1.168
+  },
+  "fr-chance-context": {
+    "hash": "1d21535ebb415912",
+    "duration": 1.1386875
+  },
+  "fr-heure-context": {
+    "hash": "089f6a00003d7342",
+    "duration": 1.086
+  },
+  "fr-bientot-context": {
+    "hash": "f074456c95d6144f",
+    "duration": 0.8753125
   }
 }

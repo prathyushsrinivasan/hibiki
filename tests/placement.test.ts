@@ -40,6 +40,7 @@ test("placement stops at the first blocked stage and has a thirty-question ceili
     done: true,
   });
   assert.equal(placementQuestion("ja", [false, false]), undefined);
+  assert.equal(placementQuestion("fr", []), undefined);
   for (const language of ["ja", "zh"] as const) {
     const ids = new Set<string>();
     for (let index = 0; index < 30; index++) {

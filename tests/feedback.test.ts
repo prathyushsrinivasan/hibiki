@@ -349,3 +349,12 @@ test("GitHub rejections, invalid receipts and network failures never report succ
     assert.ok(!(await response.text()).includes("server-only-test-token"));
   }
 });
+
+test("French feedback accepts the new language while rejecting unknown codes", () => {
+  const value = report();
+  value.context.language = "fr";
+  assert.ok(validReport(value));
+  assert.ok(
+    !validReport({ ...value, context: { ...value.context, language: "xx" } }),
+  );
+});

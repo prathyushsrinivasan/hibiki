@@ -22,9 +22,9 @@ entries and 80 separate human recordings: 480 entries and 960 recordings in tota
 Complete intermediate/advanced examples
 can be longer; none is shortened to meet a beginner sentence length.
 
-The 232 bundled words remain available without downloading. Optional packs add
-423 distinct words (57 overlap bundled vocabulary), for 655 distinct words with
-every pack installed, without growing the bundled audio library.
+The 244 bundled words remain available without downloading. Optional packs add
+423 distinct words (57 overlap bundled vocabulary), for 667 distinct words with
+every pack installed. French uses only the bundled beginner sets and skips the installer.
 Overlaps share recall scheduling through an explicit alias map; existing events
 and word IDs are preserved. Optional sets retain their own words and examples.
 

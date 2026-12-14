@@ -58,6 +58,54 @@
   color: #744d3a;
   border-color: #ead2bd;
 }
+.app-shell[data-language="fr"] {
+  --card-accent: #35598a;
+  --card-tint: #eef4fc;
+  --card-border: #c5d6eb;
+}
+.app-shell[data-language="fr"] :is(.learning-hero, .brand-icon) {
+  background: #263f66;
+}
+.app-shell[data-language="fr"] .hero-word-stack {
+  background: #375682;
+  border-color: #7190bc;
+}
+.app-shell[data-language="fr"] .hero-copy .button {
+  background: #e6effd;
+  color: #263f66;
+}
+.app-shell[data-language="fr"]
+  :is(
+    .nav-item.selected,
+    .set-icon,
+    .onboarding-icon,
+    .learning-pill,
+    .word-preview span
+  ) {
+  background: var(--card-tint);
+  color: #263f66;
+  border-color: var(--card-border);
+}
+.app-shell[data-language="fr"]
+  :is(
+    .learning-link,
+    .mobile-nav .active,
+    .learning-kicker,
+    .learning-tabs button[aria-current]
+  ) {
+  color: #304e79;
+}
+.app-shell[data-language="fr"] .learning-hero .learning-kicker {
+  color: #e6effd;
+}
+.app-shell[data-language="fr"] .button.primary {
+  background: #304e79;
+  color: white;
+}
+.app-shell[data-language="fr"] .card-word-front h2 {
+  font-size: clamp(30px, 8vw, 54px);
+  overflow-wrap: anywhere;
+}
 .word-study-card {
   border-top: 4px solid var(--card-accent);
 }

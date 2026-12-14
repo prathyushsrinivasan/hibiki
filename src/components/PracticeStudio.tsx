@@ -1,3 +1,4 @@
+import { nativeName, type LearningLanguage } from "../languages.ts";
 import {
   ArrowDownToLine,
   AudioLines,
@@ -28,7 +29,7 @@ const shortDate = (n: number) =>
 type Props = {
   busy: boolean;
   selected: Clip;
-  language: "ja" | "zh";
+  language: LearningLanguage;
   loading: boolean;
   reference: Analysis | null;
   setModal: (v: "help" | null) => void;
@@ -131,7 +132,7 @@ export default function PracticeStudio({
               <span className="clip-number">
                 {selected?.blob || selected?.local
                   ? "YOUR AUDIO"
-                  : `${language === "ja" ? "日本語" : "普通话"} · HUMAN RECORDING`}
+                  : `${language === "zh" ? "普通话" : nativeName[language]} · HUMAN RECORDING`}
               </span>
             </div>
             <div className="phrase-content">
@@ -158,7 +159,7 @@ export default function PracticeStudio({
                 {loading
                   ? "Preparing audio…"
                   : reference
-                    ? `${fmt(reference.duration)} · ${language === "ja" ? "Pitch & intonation" : "Tone & intonation"}`
+                    ? `${fmt(reference.duration)} · ${language === "zh" ? "Tone & intonation" : language === "fr" ? "Rhythm & intonation" : "Pitch & intonation"}`
                     : "Audio unavailable"}
               </span>
             </div>

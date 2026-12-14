@@ -1,5 +1,12 @@
 # Done and remaining
 
+December 14, version 1.3.0 (Android versionCode 13) adds French foundations.
+Three bundled beginner sets cover 12 words with separate human word and
+expression recordings. Setup skips levels, placement and downloads for French.
+The existing profile and backup formats support all three paused sessions.
+Japanese and Mandarin optional packs are unchanged. Native listening review
+and physical Android acceptance remain pending.
+
 December 13, version 1.2.8 (Android versionCode 12) redraws
 [Suzu](art/suzu/README.md) with warm brown outlines, uneven tufts and
 a tilted laugh. The Learn icon and Rive Design pose match the first

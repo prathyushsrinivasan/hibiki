@@ -1,3 +1,4 @@
+import { languageName, languages } from "../languages";
 import { ChartNoAxesCombined, Download, Play, Trash2 } from "lucide-react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { Attempt } from "../storage";
@@ -110,9 +111,12 @@ function ProgressView(p: Props) {
               setLimit(30);
             }}
           >
-            <option value="all">Both languages</option>
-            <option value="ja">Japanese</option>
-            <option value="zh">Mandarin</option>
+            <option value="all">All languages</option>
+            {languages.map((id) => (
+              <option key={id} value={id}>
+                {languageName(id)}
+              </option>
+            ))}
           </select>
         </label>
         <label>
@@ -157,7 +161,11 @@ function ProgressView(p: Props) {
               {historyRows.map((a) => (
                 <div className="history-row" key={a.id}>
                   <span className="history-lang">
-                    {a.language === "ja" ? "日" : "中"}
+                    {a.language === "ja"
+                      ? "日"
+                      : a.language === "fr"
+                        ? "FR"
+                        : "中"}
                   </span>
                   <div>
                     <button

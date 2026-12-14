@@ -203,7 +203,7 @@ test("pitch diagrams preserve mora count and distinguish a final drop from heiba
         accentLevels(pattern.morae, pattern.drop, true).length,
         pattern.morae.length + 1,
       );
-    } else {
+    } else if (word.language === "zh") {
       assert.equal(
         mandarinTones[word.id].tones.length,
         mandarinTones[word.id].syllables.length,
@@ -368,4 +368,44 @@ test("the daily session uses only the remaining goal and keeps languages indepen
   assert.equal(dailyLearning(state, "zh", morning).practiced, 0);
   const chinese = startDailyLesson(state, "zh", morning + 1000, "chinese");
   assert.equal(chinese.active!.steps.length, 3);
+});
+
+test("French setup and reviews merge with both legacy sessions without inventing a pack", () => {
+  let legacy = startDailyLesson(emptyLearning(), "ja", now, "japanese");
+  legacy.onboarding = { level: "some", dailyWords: 3 };
+  legacy = startDailyLesson(legacy, "zh", now, "mandarin");
+  let french = startDailyLesson(emptyLearning(), "fr", now, "french");
+  french.onboarding = {
+    level: "starting",
+    dailyWords: 3,
+    languages: ["fr"],
+    paths: { fr: { placement: "self", readingSupport: true } },
+  };
+  french = advanceLesson(french, "again", now, false, "again");
+  const merged = mergeLearning(
+    legacy,
+    validateLearning(JSON.parse(JSON.stringify(french))),
+  );
+  assert.deepEqual(merged.onboarding?.languages, ["ja", "zh", "fr"]);
+  assert.equal(activeSession(merged, "fr")?.index, 1);
+  assert.equal(activeSession(merged, "ja")?.id, "japanese");
+  assert.equal(activeSession(merged, "zh")?.id, "mandarin");
+  assert.equal(dueWords(merged, "fr", now + 600000)[0].id, "fr-bonjour");
+  assert.equal(dueWords(merged, "zh", now + 600000).length, 0);
+  const path = merged.onboarding!.paths!.fr!;
+  for (const bad of [
+    { packId: "fr-advanced-1" },
+    { placement: "quiz" },
+    { readingSupport: "true" },
+  ]) {
+    assert.throws(() =>
+      validateLearning({
+        ...merged,
+        onboarding: {
+          ...merged.onboarding,
+          paths: { fr: { ...path, ...bad } },
+        },
+      }),
+    );
+  }
 });

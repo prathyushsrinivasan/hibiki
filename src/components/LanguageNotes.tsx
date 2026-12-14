@@ -74,7 +74,9 @@ export default function LanguageNotes({
       <summary>
         {clip.language === "ja"
           ? "Pitch accent and rhythm"
-          : "Tones in this phrase"}
+          : clip.language === "fr"
+            ? "Pronunciation and rhythm"
+            : "Tones in this phrase"}
       </summary>
       <p>{clip.annotation || note?.text}</p>
       {!!patterns.length && (
@@ -185,6 +187,11 @@ export default function LanguageNotes({
             Explore OJAD’s accent dictionary
           </a>
           .
+        </p>
+      ) : clip.language === "fr" ? (
+        <p>
+          Follow the rhythm of the whole phrase. The IPA reading is a guide, and
+          the speaker may join sounds or leave out a vowel.
         </p>
       ) : (
         <p>
