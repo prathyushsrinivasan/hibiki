@@ -1,5 +1,22 @@
 # Done and remaining
 
+Version 1.5.1 (Android versionCode 17) adds a white cat in a beret, red
+scarf and striped dress to French setup, Learn, Progress and lesson summaries.
+The pose on Learn follows the same distinct French words as the daily stars.
+
+| Daily goal | Beret tip | Baguette walk | Seated with a heart | Lounging |
+| --- | --- | --- | --- | --- |
+| 3 words | 0 | 1 | 2 | 3 or more |
+| 5 words | 0 | 1–2 | 3–4 | 5 or more |
+| 8 words | 0 | 1–3 | 4–7 | 8 or more |
+
+Tap the cat on Learn or open `/#french-cat` to preview all four poses.
+Changing the preview leaves the word count and lesson untouched. The
+[drawing](../src/components/FrenchCat.tsx) works offline. Reduced motion
+starts the preview paused and keeps the heart still on the summary.
+Japanese and Mandarin retain their existing artwork and interactions.
+Physical-device review is pending.
+
 Version 1.5.0 (Android versionCode 16) brings the festival cat and a new
 layout to setup, Learn, Words, lesson cards and Progress. Learn previews
 the next words and shows a star for each step toward the daily goal.

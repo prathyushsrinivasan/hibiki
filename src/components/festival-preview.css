@@ -65,9 +65,14 @@ dialog.modal.festival-dialog {
   touch-action: pinch-zoom;
 }
 
-.festival-stage:focus-visible {
-  outline-offset: -6px;
-  border-radius: 24px;
+/* The hit area overlaps the heading on short screens. Ring the cue instead. */
+.app-shell .festival-stage:focus-visible {
+  outline: none;
+}
+.festival-stage:focus-visible .festival-cue {
+  outline: 3px solid #122487;
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .festival-pose {
@@ -94,6 +99,45 @@ dialog.modal.festival-dialog {
 .festival-stage[data-paused="true"][data-jumping="true"] .festival-pose {
   transform: translateY(-9%) rotate(-9deg);
 }
+.festival-stage[data-paused="false"]
+  [data-pose="greeting"]
+  :is(.beret, .salute-arm) {
+  transform-origin: 230px 235px;
+  animation: beret-tip 950ms ease-in-out;
+}
+.festival-stage[data-paused="false"] .scarf-ends {
+  transform-origin: 193px 293px;
+  animation: flutter 950ms ease-in-out;
+}
+.festival-stage[data-paused="false"] .cat-heart {
+  animation: heart-pop 950ms ease-out;
+}
+.festival-stage[data-paused="false"] .curled-tail {
+  transform-origin: 386px 350px;
+  animation: flutter 950ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The preview starts paused. Play is an explicit opt-in. */
+  .festival-stage[data-paused="false"]
+    .french-cat
+    :is(.beret, .salute-arm, .scarf-ends, .cat-heart, .curled-tail) {
+    animation-duration: 950ms !important;
+  }
+}
+@keyframes beret-tip {
+  35%,
+  55% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes flutter {
+  30% {
+    transform: rotate(-9deg);
+  }
+  68% {
+    transform: rotate(5deg);
+  }
+}
 @keyframes tail-swing {
   from {
     transform: rotate(-8deg);
@@ -104,6 +148,7 @@ dialog.modal.festival-dialog {
 }
 
 .festival-cue {
+  padding-inline: 6px;
   flex-shrink: 0;
   display: flex;
   align-items: center;

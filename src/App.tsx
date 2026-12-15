@@ -42,6 +42,7 @@ import {
   packNotificationSource,
 } from "./packStore";
 import Dialog from "./components/Dialog";
+import { dailyFrenchPose } from "./components/FrenchCat";
 import OfflineStatus from "./components/OfflineStatus";
 import { usePreference } from "./preferences";
 import type { Attempt, Clip } from "./storage";
@@ -220,12 +221,16 @@ export default function App() {
   const [issueBusy, setIssueBusy] = useState(false);
   const [reportContext, setReportContext] = useState<IssueContext | null>(null);
   const [modal, setModal] = useState<
-    "upload" | "help" | "settings" | "issue" | "festival" | null
-  >(() => (["#suzu", "#festival"].includes(location.hash) ? "festival" : null));
-  const previewingCat = modal === "festival";
+    "upload" | "help" | "settings" | "issue" | "festival" | "french-cat" | null
+  >(() => {
+    if (location.hash === "#french-cat") return "french-cat";
+    return ["#suzu", "#festival"].includes(location.hash) ? "festival" : null;
+  });
+  const previewingCat = modal === "festival" || modal === "french-cat";
+  const route = previewingCat ? modal : view;
   useEffect(() => {
-    history.replaceState(null, "", previewingCat ? "#festival" : `#${view}`);
-  }, [view, previewingCat]);
+    history.replaceState(null, "", `#${route}`);
+  }, [route]);
   const [file, setFile] = useState<File | null>(null),
     [uploadBuffer, setUploadBuffer] = useState<AudioBuffer | null>(null),
     [uploadBusy, setUploadBusy] = useState(false),
@@ -1366,7 +1371,9 @@ export default function App() {
                     onSpeed={setSpeed}
                     onStop={stopAudio}
                     browse={view === "words"}
-                    onMeetCat={() => setModal("festival")}
+                    onMeetCat={() =>
+                      setModal(language === "fr" ? "french-cat" : "festival")
+                    }
                     onBrowse={() => setView("words")}
                     onAudio={() => setView("library")}
                     state={visibleLearning}
@@ -1628,8 +1635,22 @@ export default function App() {
             }}
           >
             {previewingCat ? (
-              <Suspense fallback={<h2 id="modal-title">Festival cat</h2>}>
-                <FestivalPreview />
+              <Suspense
+                fallback={
+                  <h2 id="modal-title">
+                    {modal === "french-cat" ? "French cat" : "Festival cat"}
+                  </h2>
+                }
+              >
+                <FestivalPreview
+                  frenchPose={
+                    modal === "french-cat"
+                      ? dailyFrenchPose(
+                          dailyLearning(learning.state, "fr", learningNow),
+                        )
+                      : undefined
+                  }
+                />
               </Suspense>
             ) : modal === "issue" && reportContext ? (
               <ReportIssue

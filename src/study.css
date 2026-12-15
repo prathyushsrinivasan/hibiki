@@ -486,7 +486,7 @@
 .path-onboarding .calico {
   --burst: #ff6258;
 }
-.path-onboarding .onboarding-icon svg:not(.calico) {
+.path-onboarding .onboarding-icon svg:not(.cat-art) {
   fill: #b6e981;
 }
 .app-shell .path-onboarding h1 {

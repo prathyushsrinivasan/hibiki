@@ -503,7 +503,7 @@
 .goal-stars:has(:nth-child(6)) svg {
   width: 18%;
 }
-.session-overview > .calico,
+.session-overview > .cat-art,
 .cat-open {
   width: 56%;
   margin-left: -4%;
@@ -513,15 +513,19 @@
 .cat-open {
   border-radius: 45%;
 }
-.cat-open:hover {
+.cat-open:hover:has(.calico) {
   transform: rotate(3deg);
 }
-.session-overview .calico {
+.cat-open:has(.french-cat) {
+  margin-left: 1%;
+  width: 51%;
+}
+.session-overview .cat-art {
   object-fit: contain;
   scale: 1.09;
   transform-origin: 35% 50%;
 }
-.calico {
+.cat-art {
   display: block;
   width: 100%;
   height: auto;
@@ -679,11 +683,11 @@
   .daily-complete .daily-goal h2 {
     font-size: min(10cqw, 5.4svh);
   }
-  .session-overview > .calico,
+  .session-overview > .cat-art,
   .cat-open {
     max-height: 31svh;
   }
-  .session-overview .calico {
+  .session-overview .cat-art {
     max-height: 31svh;
   }
   .next-card .session-preview {
@@ -707,9 +711,9 @@
   .next-card .session-preview {
     padding: 16px 0;
   }
-  .session-overview > .calico,
+  .session-overview > .cat-art,
   .cat-open,
-  .session-overview .calico {
+  .session-overview .cat-art {
     max-height: 28svh;
   }
   .app-shell .browse-link {
@@ -780,7 +784,7 @@
   font-size: 21cqw;
   text-align: left;
 }
-.review-ticket .calico {
+.review-ticket .cat-art {
   width: 48%;
   filter: drop-shadow(2px 0 white) drop-shadow(-2px 0 white)
     drop-shadow(0 2px white) drop-shadow(0 -2px white);
@@ -1081,7 +1085,7 @@
   margin: 0;
 }
 .score-stat svg,
-.review-ticket .calico {
+.review-ticket .cat-art {
   flex-shrink: 0;
 }
 .score-stat strong {

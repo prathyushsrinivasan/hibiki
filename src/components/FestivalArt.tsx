@@ -1,5 +1,15 @@
 import { useId } from "react";
+import type { LearningLanguage } from "../languages";
 import cat from "../festival-cat.png";
+import FrenchCat from "./FrenchCat";
+
+export function CatPortrait({ language }: { language: LearningLanguage }) {
+  return language === "fr" ? (
+    <FrenchCat pose="portrait" />
+  ) : (
+    <Calico portrait />
+  );
+}
 
 // One transparent illustration for every size. Clip in source coordinates so
 // the ticket and setup show the same face, stripes and headband as Learn.
@@ -14,7 +24,11 @@ export function Calico({
   const drawing = <image href={cat} width="1216" height="1293" />;
   if (portrait)
     return (
-      <svg aria-hidden="true" className="calico" viewBox="90 15 1045 655">
+      <svg
+        aria-hidden="true"
+        className="cat-art calico"
+        viewBox="90 15 1045 655"
+      >
         <clipPath id={id}>
           <path d="M318 323Q267 269 323 212L354 24H868L1125 119V404H878Q880 437 862 471C797 608 671 661 534 629C365 590 248 469 318 323Z" />
         </clipPath>
@@ -36,12 +50,18 @@ export function Calico({
     );
   if (!animated)
     return (
-      <img className="calico" src={cat} alt="" width="1216" height="1293" />
+      <img
+        className="cat-art calico"
+        src={cat}
+        alt=""
+        width="1216"
+        height="1293"
+      />
     );
   // Separate the tail at the hip so it can swing independently of the jump.
   const tail = "M712 963 Q778 962 809 864 L869 747 H1020 V1005 L744 1072 H698Z";
   return (
-    <svg aria-hidden="true" className="calico" viewBox="0 0 1216 1293">
+    <svg aria-hidden="true" className="cat-art calico" viewBox="0 0 1216 1293">
       <clipPath id={id}>
         <path d={tail} />
       </clipPath>

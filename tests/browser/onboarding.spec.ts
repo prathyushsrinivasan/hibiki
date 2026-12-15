@@ -390,6 +390,80 @@ test("every starting level keeps downloads optional and explanations tucked away
   }
 });
 
+test("the French cat follows today's words and previews all four poses independently", async ({
+  page,
+  context,
+}, info) => {
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  await expect(page.locator(".path-onboarding")).toBeVisible();
+  if (info.project.name === "offline") {
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+    await page.reload();
+  }
+  await page.getByRole("button", { name: /^French/ }).click();
+  await expect(page.locator(".onboarding-icon .french-cat")).toBeVisible();
+  await button("Continue with French").click();
+  await readyForPack(page);
+  await button("Use bundled starter for now").click();
+  const cat = button("Meet the French cat");
+  const drawing = cat.locator(".french-cat");
+  for (const pose of ["greeting", "baguette", "thanks"]) {
+    await button("Save and exit").click();
+    await expect(drawing).toHaveAttribute("data-pose", pose);
+    await expect(drawing).toBeInViewport();
+    await button("Continue your session").click();
+    await button("Show meaning").click();
+    await page.getByRole("button", { name: /^Good/ }).click();
+  }
+  const heart = page.locator(".lesson-summary .cat-heart");
+  await expect(heart).toHaveCSS("animation-name", "heart-pop");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(heart).toHaveCSS("animation-name", "none");
+  await button("Back to learning").click();
+  await expect(drawing).toHaveAttribute("data-pose", "lounge");
+  await cat.click();
+  const dialog = page.getByRole("dialog", { name: "French cat" });
+  const preview = dialog.locator(".french-cat");
+  await expect(preview).toHaveAttribute("data-pose", "lounge");
+  await expect(dialog.locator(".curled-tail")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  for (const pose of ["greeting", "baguette", "thanks", "lounge"]) {
+    await button("Tap to switch poses").press("Enter");
+    await expect(preview).toHaveAttribute("data-pose", pose);
+  }
+  await button("Play animation").click();
+  await button("Tap to switch poses").click();
+  await expect(dialog.locator(".beret")).toHaveCSS(
+    "animation-name",
+    "beret-tip",
+  );
+  await button("Close dialog").click();
+  await expect(drawing).toHaveAttribute("data-pose", "lounge");
+
+  // The same three words cross halfway for five, but not for eight.
+  await page.locator(".learning-preferences summary").click();
+  for (const [goal, pose] of [
+    ["5", "thanks"],
+    ["8", "baguette"],
+  ]) {
+    await page.getByLabel("Daily word goal").selectOption(goal);
+    await button("Save learning preferences").click();
+    await expect(drawing).toHaveAttribute("data-pose", pose);
+  }
+  await button("Progress").click();
+  await expect(page.locator(".review-ticket .french-cat")).toBeVisible();
+  await page.clock.setFixedTime(new Date(Date.now() + 86400000));
+  await page.reload();
+  await button("Learn").click();
+  await expect(drawing).toHaveAttribute("data-pose", "greeting");
+});
+
 test("French supports placement and an offline start and saves a spoken review", async ({
   page,
   context,
@@ -577,6 +651,9 @@ test("a two-language profile can add French and resume each language independent
     await page
       .getByRole("combobox", { name: "Practice language" })
       .selectOption({ label: lang });
+    await expect(page.locator(".session-overview .french-cat")).toHaveCount(
+      lang === "French" ? 1 : 0,
+    );
     await button("Continue your session").click();
     await expect(page.locator(".card-word-front h2")).toHaveText(word);
   }

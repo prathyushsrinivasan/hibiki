@@ -1,6 +1,6 @@
 import { languages, languageName, nativeName } from "../languages";
 import { useEffect, useRef, useState } from "react";
-import { Calico } from "./FestivalArt";
+import { CatPortrait } from "./FestivalArt";
 import { ArrowLeft, ArrowRight, Sprout, Check } from "lucide-react";
 import type { LearningLanguage } from "../curriculum";
 import type { LearningState } from "../learning";
@@ -115,7 +115,11 @@ export default function Onboarding({
       aria-label="Set up your learning path"
     >
       <span className="onboarding-icon" aria-hidden="true">
-        {step === "language" ? <Calico portrait /> : <Sprout size={38} />}
+        {step === "language" ? (
+          <CatPortrait language={language} />
+        ) : (
+          <Sprout size={38} />
+        )}
       </span>
       <h1
         ref={heading}

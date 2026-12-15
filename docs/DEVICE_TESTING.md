@@ -34,6 +34,14 @@ physical microphone behavior.
 
 For the Android APK, also check:
 
+- In 1.5.1, select French in airplane mode. Check the beret and mustache
+  on the setup and Progress portraits. With a three-word goal, return to
+  Learn after each new word. Look for the beret tip, baguette, heart and
+  lounging cat in order. Tap to preview all four, rotate the phone and
+  close with Back. Check the count and lesson are intact. With reduced
+  motion enabled, check that the preview opens paused and the summary
+  heart stays still. Switch languages and check the original artwork.
+
 - Start French in airplane mode. Choose a level or take the vocabulary check,
   then skip the download. Verify 17 sets in Words. With network access,
   install a French level and check it again after an offline restart.

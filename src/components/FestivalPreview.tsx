@@ -1,13 +1,24 @@
 import { Hand, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Calico } from "./FestivalArt";
+import FrenchCat, {
+  frenchPoses,
+  poseDescription,
+  type FrenchPose,
+} from "./FrenchCat";
 import "./festival-preview.css";
 
-export default function FestivalPreview() {
+export default function FestivalPreview({
+  frenchPose,
+}: {
+  frenchPose?: FrenchPose;
+}) {
   const [paused, setPaused] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [jumping, setJumping] = useState(false);
+  const [selected, setSelected] = useState<FrenchPose>();
+  const pose = selected ?? frenchPose;
   function pause(value: boolean) {
     setPaused(value);
     setJumping(false);
@@ -34,14 +45,25 @@ export default function FestivalPreview() {
         )}
       </button>
       <div className="festival">
-        <h2 id="modal-title">Festival cat</h2>
+        <h2 id="modal-title">{pose ? "French cat" : "Festival cat"}</h2>
+        {pose && (
+          <span className="sr-only" aria-live="polite">
+            {poseDescription[pose]}
+          </span>
+        )}
         <button
           type="button"
           className="festival-stage"
           data-paused={paused}
           data-jumping={jumping}
-          onClick={() => setJumping(paused ? !jumping : true)}
+          onClick={() => {
+            if (pose) {
+              const next = (frenchPoses.indexOf(pose) + 1) % frenchPoses.length;
+              setSelected(frenchPoses[next]);
+            } else setJumping(paused ? !jumping : true);
+          }}
           onPointerMove={(event) => {
+            if (pose) return;
             const target = event.currentTarget;
             const rect = target.getBoundingClientRect();
             const tilt = 14 * ((event.clientX - rect.left) / rect.width - 0.5);
@@ -60,11 +82,13 @@ export default function FestivalPreview() {
               if (event.animationName === "festival-jump") setJumping(false);
             }}
           >
-            <Calico animated />
+            {pose ? <FrenchCat pose={pose} /> : <Calico animated />}
           </span>
           <span className="festival-cue">
             <Hand size={18} aria-hidden="true" />
-            {paused ? "Tap to switch poses" : "Tap for a festival cheer"}
+            {paused || pose
+              ? "Tap to switch poses"
+              : "Tap for a festival cheer"}
           </span>
         </button>
       </div>

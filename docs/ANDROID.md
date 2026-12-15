@@ -1,5 +1,11 @@
 # Hibiki for Android
 
+Version 1.5.1 (Android versionCode 17) includes the French cat and its
+four [daily poses](STATUS.md) in the offline app. Tap the cat on French
+Learn to preview each pose. No extra download or storage migration is
+needed. The app ID and signing configuration are unchanged.
+Physical-device acceptance remains pending.
+
 Version 1.5.0 (Android versionCode 16) bundles the festival cat and Fredoka
 font for offline use. The Japanese preview and summary use the same artwork
 as Learn. The APK no longer loads the Rive runtime. The app ID, signing
