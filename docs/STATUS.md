@@ -1,5 +1,18 @@
 # Done and remaining
 
+Version 1.5.0 (Android versionCode 16) brings the festival cat and a new
+layout to setup, Learn, Words, lesson cards and Progress. Learn previews
+the next words and shows a star for each step toward the daily goal.
+Progress counts distinct words by local calendar day, Monday through Sunday,
+for the selected language. Journal filters and backup controls remain
+available below the chart. The Japanese preview opens from Learn or
+`/#festival`. Older `/#suzu` links still work.
+
+On native pitch graphs, a coral highlight follows playback along the measured
+contour. The marker tracks time along the bottom during gaps (#22). Starting
+level choices use short descriptions without repeating the level and pack
+size (#23). No storage migration is needed. Physical-device review is pending.
+
 Version 1.4.0 (Android versionCode 15) replaces French IPA with approximate
 English sound guides and adds 112 bundled words in 14 themed sets. Six
 optional levels add 240 more words. French uses the shared placement check

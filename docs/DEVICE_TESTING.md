@@ -42,16 +42,17 @@ For the Android APK, also check:
   with and without the accent, switch between all three languages and check
   each paused lesson after restart and backup restore.
 
-- In 1.2.8, open Japanese Learn → Meet Suzu in airplane mode. Check that the
-  opening laugh matches the card icon. Drag to guide the gaze when the eyes
-  open. Tap for the cheer and watch the raised hind paw turn forward and
-  land in both portrait and landscape. Pause, switch still
-  poses and resume. Try the system reduced-motion setting. Background and reopen
-  the app, then press Back. Confirm the same session is available and the
-  preview is absent on Mandarin Learn. Finish a Japanese session and check
-  that Suzu appears without scenery, cheers once and rests. With reduced
-  motion enabled the summary should hold the raised-paw pose. Finish a
-  Mandarin session and confirm its usual check mark remains.
+- In 1.5.0, open Japanese Learn in airplane mode. Tap the festival cat, drag
+  to tilt and tap for a cheer. Pause, switch still poses and resume. Repeat
+  with reduced motion and rotate the phone. Close with Android Back. Finish a
+  session and check the cat cheers once or stays still with reduced motion.
+  Confirm the next words, stars and weekly totals reflect your practice.
+  Change languages and confirm each language keeps its own counts.
+- On a narrow device, verify the language selector, learning preferences,
+  Words and word packs remain reachable. Play a sentence at reduced speed,
+  seek on the graph and check the highlight follows the measured pitch.
+  Confirm Try speaking asks for microphone access only on request. Open
+  Progress, filter the journal and play and stop a recording.
 
 - In version 1.2.5, open setup on a phone with a cutout/status bar and confirm
   the report flag is comfortably tappable. All three practice preferences should

@@ -56,9 +56,8 @@ const edition = (pack: (typeof catalogue.packs)[number]) =>
     : pack;
 const language = async (page: Page, name: string) =>
   page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name, exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: name });
 
 test("the cleaner Intermediate 1 sentence and corrected month reading work offline with stable reviews", async ({
   page,
@@ -128,7 +127,7 @@ test("the cleaner Intermediate 1 sentence and corrected month reading work offli
     "ドイツでの生活はどう？",
   );
   await expect(
-    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    page.getByRole("button", { name: "Try speaking", exact: true }),
   ).toBeEnabled();
   await page
     .getByLabel("Import a sentence recording", { exact: true })
@@ -366,7 +365,7 @@ test("all optional packs install without growing the bundled library, survive of
     (file) => file.id === source.entries[0].clip.id,
   )!;
   await expect(
-    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    page.getByRole("button", { name: "Try speaking", exact: true }),
   ).toBeEnabled();
   await page
     .getByLabel("Import a sentence recording", { exact: true })

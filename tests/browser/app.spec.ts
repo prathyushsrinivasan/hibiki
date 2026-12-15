@@ -166,12 +166,8 @@ test("both languages include progressive sentences and replayable exchanges", as
   });
   for (const language of ["ja", "zh"]) {
     await page
-      .getByRole("group", { name: "Practice language", exact: true })
-      .getByRole("button", {
-        name: language === "ja" ? "Japanese" : "Mandarin",
-        exact: true,
-      })
-      .click();
+      .getByRole("combobox", { name: "Practice language", exact: true })
+      .selectOption({ label: language === "ja" ? "Japanese" : "Mandarin" });
     await ready(page);
     await openLibrary(page);
     await page.getByLabel("Search audio", { exact: true }).fill("exchange");
@@ -242,6 +238,8 @@ test("history audio URLs are released on stop and navigation", async ({
   await page.evaluate(() => {
     const create = URL.createObjectURL.bind(URL),
       revoke = URL.revokeObjectURL.bind(URL);
+    // Hold the take open until the explicit stop, even on slow devices.
+    HTMLMediaElement.prototype.play = async function () {};
     (window as any).audioUrls = [];
     (window as any).revokedUrls = [];
     URL.createObjectURL = (blob) => {
@@ -259,7 +257,7 @@ test("history audio URLs are released on stop and navigation", async ({
   await expect
     .poll(() => page.evaluate(() => (window as any).audioUrls.length))
     .toBe(1);
-  await page.getByRole("button", { name: /^Play attempt/ }).click();
+  await page.getByRole("button", { name: /^Stop attempt/ }).click();
   await expect
     .poll(() =>
       page.evaluate(() =>
@@ -474,7 +472,7 @@ test("failed writes stay visibly unsaved, retry saves without duplicating", asyn
   await importAttempt(page);
   await expect(page.getByRole("alert")).toContainText("unsaved");
   await page.getByRole("button", { name: "Progress", exact: true }).click();
-  await expect(page.locator(".history-panel .aside-title")).toContainText(
+  await expect(page.locator(".journal-footer")).toContainText(
     "0 saved recordings",
   );
   await expect(page.locator(".history-row")).toContainText("Unsaved");
@@ -501,8 +499,8 @@ test("failed writes stay visibly unsaved, retry saves without duplicating", asyn
   await expect(page.locator(".history-row")).toContainText("Unsaved");
   await page.evaluate(() => (window as any).restorePut());
   await page.getByRole("button", { name: "Retry save", exact: true }).click();
-  await expect(page.locator(".history-panel .aside-title")).toContainText(
-    "1 saved recordings",
+  await expect(page.locator(".journal-footer")).toContainText(
+    "1 saved recording",
   );
   await expect(page.locator(".history-row")).toHaveCount(1);
   await expect(page.getByRole("alert")).toHaveCount(0);
@@ -706,9 +704,8 @@ test("advanced chart settings persist without a second review queue", async ({
   await expect(page.getByLabel("Absolute Hz", { exact: true })).toBeChecked();
   await expect(page.locator(".review-session")).toHaveCount(0);
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Mandarin", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Mandarin" });
   await ready(page);
 });
 test("dialog focus stays inside, returns on Escape, and views have no serious accessibility violations", async ({

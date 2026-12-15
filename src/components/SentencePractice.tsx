@@ -185,7 +185,7 @@ export default function SentencePractice(p: Props) {
                   ? "Comparing…"
                   : attempt
                     ? "Repeat again"
-                    : "Repeat sentence"}
+                    : "Try speaking"}
         </button>
         <label
           className="button secondary file-button"

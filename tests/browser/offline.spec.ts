@@ -28,9 +28,8 @@ test("production shell, worker, lazy screens, local fonts and audio work offline
   await page.reload();
   await expect(page.locator(".record-card .record-button")).toBeEnabled();
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Mandarin", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Mandarin" });
   await expect(page.locator(".record-card .record-button")).toBeEnabled();
   await openLibrary(page);
   await expect(page.locator(".library-card").first()).toBeVisible();
@@ -135,7 +134,7 @@ test("guided word learning, audio, and saved lesson position work offline", asyn
   ).toBeVisible();
   await expect(page.locator(".sentence-practice")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    page.getByRole("button", { name: "Try speaking", exact: true }),
   ).toBeEnabled();
   await page
     .getByLabel("Import a sentence recording")
@@ -159,12 +158,8 @@ test("both frequency expansions play their bundled full native sentences offline
   await page.reload();
   for (const language of ["ja", "zh"]) {
     await page
-      .getByRole("group", { name: "Practice language", exact: true })
-      .getByRole("button", {
-        name: language === "ja" ? "Japanese" : "Mandarin",
-        exact: true,
-      })
-      .click();
+      .getByRole("combobox", { name: "Practice language", exact: true })
+      .selectOption({ label: language === "ja" ? "Japanese" : "Mandarin" });
     await page.getByRole("button", { name: "Words", exact: true }).click();
     await page
       .getByRole("button", { name: "Study Frequent words 1–10", exact: true })

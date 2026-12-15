@@ -1,9 +1,18 @@
-import { languageName, languages } from "../languages";
-import { ChartNoAxesCombined, Download, Play, Trash2 } from "lucide-react";
+import { isLanguage, languageName, languages } from "../languages";
+import {
+  ChartNoAxesCombined,
+  ChevronDown,
+  Download,
+  SlidersHorizontal,
+  Play,
+  Square,
+  Trash2,
+} from "lucide-react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { Attempt } from "../storage";
 import { attemptPage } from "../storage";
 type Props = {
+  playing: string;
   attempts: Attempt[];
   onPlay: (a: Attempt) => void;
   onOpen: (a: Attempt) => void;
@@ -14,6 +23,8 @@ type Props = {
   onSettings: () => void;
 };
 function ProgressView(p: Props) {
+  const [expandedId, setExpandedId] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [language, setLanguage] = useState("all"),
     [phrase, setPhrase] = useState("all"),
     [limit, setLimit] = useState(30);
@@ -100,56 +111,80 @@ function ProgressView(p: Props) {
   ];
   return (
     <>
-      <div className="library-selects">
-        <label>
-          Language
-          <select
-            value={language}
-            onChange={(e) => {
-              setLanguage(e.target.value);
-              setPhrase("all");
-              setLimit(30);
-            }}
-          >
-            <option value="all">All languages</option>
-            {languages.map((id) => (
-              <option key={id} value={id}>
-                {languageName(id)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Phrase
-          <select
-            value={phrase}
-            onChange={(e) => {
-              setPhrase(e.target.value);
-              setLimit(30);
-            }}
-          >
-            <option value="all">All phrases</option>
-            {phrases.map(([id, text]) => (
-              <option key={id} value={id}>
-                {text}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button className="button secondary" onClick={p.onSettings}>
-          Backup and settings
-        </button>
-      </div>
-      {pageError && <p role="status">{pageError}</p>}
       <section className="history-panel">
         <div className="aside-title">
-          <h3>Your practice journal</h3>
-          <span>{saved.length} saved recordings</span>
+          <h2>Practice journal</h2>
+
+          <button
+            className="icon-button"
+            aria-label="Journal filters"
+            title="Journal filters"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            <SlidersHorizontal size={20} />
+          </button>
         </div>
+        {filtersOpen && (
+          <div className="library-selects">
+            <label>
+              Language
+              <select
+                value={language}
+                onChange={(e) => {
+                  setLanguage(e.target.value);
+                  setPhrase("all");
+                  setLimit(30);
+                }}
+              >
+                <option value="all">All languages</option>
+                {languages.map((id) => (
+                  <option key={id} value={id}>
+                    {languageName(id)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Phrase
+              <select
+                value={phrase}
+                onChange={(e) => {
+                  setPhrase(e.target.value);
+                  setLimit(30);
+                }}
+              >
+                <option value="all">All phrases</option>
+                {phrases.map(([id, text]) => (
+                  <option key={id} value={id}>
+                    {text}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
+        {!filtersOpen && (language !== "all" || phrase !== "all") && (
+          <button
+            className="learning-link"
+            onClick={() => {
+              setLanguage("all");
+              setPhrase("all");
+            }}
+          >
+            Clear journal filters
+          </button>
+        )}
+        {pageError && <p role="status">{pageError}</p>}
+
         {!attempts.length ? (
           <div className="empty-state">
             <ChartNoAxesCombined size={36} />
-            <h3>No recordings yet.</h3>
+            <h3>
+              {p.attempts.length
+                ? "No matching recordings."
+                : "No recordings yet."}
+            </h3>
             <p>Record a phrase to start your practice journal.</p>
             <button className="button primary" onClick={p.onStart}>
               Start learning
@@ -160,22 +195,36 @@ function ProgressView(p: Props) {
             <div className="history-list">
               {historyRows.map((a) => (
                 <div className="history-row" key={a.id}>
-                  <span className="history-lang">
-                    {a.language === "ja"
-                      ? "日"
-                      : a.language === "fr"
-                        ? "FR"
-                        : "中"}
-                  </span>
-                  <div>
+                  <button
+                    className="history-play"
+                    aria-label={`${p.playing === a.id ? "Stop" : "Play"} attempt for ${a.clipText}`}
+                    onClick={() => p.onPlay(a)}
+                  >
+                    {p.playing === a.id ? (
+                      <Square fill="currentColor" size={18} />
+                    ) : (
+                      <Play fill="currentColor" size={20} />
+                    )}
+                  </button>
+                  <div className="history-info">
                     <button
                       className="history-open"
                       onClick={() => p.onOpen(a)}
                     >
                       {a.clipText}
                     </button>
-                    <small>
+                    <small
+                      className={
+                        a.saved === false || expandedId === a.id
+                          ? undefined
+                          : "sr-only"
+                      }
+                    >
                       {a.saved === false ? "Unsaved · " : ""}
+                      {isLanguage(a.language)
+                        ? languageName(a.language)
+                        : a.language}{" "}
+                      ·{" "}
                       {new Date(a.date).toLocaleString(undefined, {
                         month: "short",
                         day: "numeric",
@@ -193,33 +242,49 @@ function ProgressView(p: Props) {
                       </button>
                     )}
                   </div>
-                  <span className="history-score">
-                    {a.result?.overall ?? "—"}
-                    <small>% match</small>
-                  </span>
-                  <div className="history-actions">
-                    <button
-                      className="icon-button"
-                      aria-label={`Play attempt for ${a.clipText}`}
-                      onClick={() => p.onPlay(a)}
-                    >
-                      <Play size={17} />
-                    </button>
-                    <button
-                      className="icon-button"
-                      aria-label={`Download attempt for ${a.clipText}`}
-                      onClick={() => p.onDownload(a)}
-                    >
-                      <Download size={17} />
-                    </button>
-                    <button
-                      className="icon-button delete-button"
-                      aria-label={`Delete attempt for ${a.clipText}`}
-                      onClick={() => p.onDelete(a.id)}
-                    >
-                      <Trash2 size={17} />
-                    </button>
-                  </div>
+                  <button
+                    className="journal-wave"
+                    aria-label={`Recording details for ${a.clipText}`}
+                    aria-expanded={expandedId === a.id}
+                    onClick={() =>
+                      setExpandedId(expandedId === a.id ? "" : a.id)
+                    }
+                    data-playing={p.playing === a.id}
+                  >
+                    {[6, 12, 19, 28, 15, 23, 9, 14, 20, 11, 6].map(
+                      (height, i) => (
+                        <i
+                          key={i}
+                          style={{ height, animationDelay: i * 0.08 + "s" }}
+                        />
+                      ),
+                    )}
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </button>
+                  {expandedId === a.id && (
+                    <div className="history-details">
+                      <span className="history-score">
+                        {a.result?.overall ?? "—"}
+                        <small>% match</small>
+                      </span>
+                      <div className="history-actions">
+                        <button
+                          className="icon-button"
+                          aria-label={`Download attempt for ${a.clipText}`}
+                          onClick={() => p.onDownload(a)}
+                        >
+                          <Download size={17} />
+                        </button>
+                        <button
+                          className="icon-button delete-button"
+                          aria-label={`Delete attempt for ${a.clipText}`}
+                          onClick={() => p.onDelete(a.id)}
+                        >
+                          <Trash2 size={17} />
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -235,6 +300,14 @@ function ProgressView(p: Props) {
           </>
         )}
       </section>
+      <div className="journal-footer">
+        <span>
+          {saved.length} saved {saved.length === 1 ? "recording" : "recordings"}
+        </span>
+        <button className="button secondary" onClick={p.onSettings}>
+          Backup and settings
+        </button>
+      </div>
       <p className="source-note">
         Recordings stay on this device. Export a backup to keep your collection
         or move it to another device.

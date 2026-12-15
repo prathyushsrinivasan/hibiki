@@ -119,7 +119,7 @@ test("language-first setup downloads the chosen level and starts it with consist
   });
   await chooseLanguage(page, "Mandarin");
   await expect(
-    page.getByRole("group", { name: "Practice language" }),
+    page.getByRole("combobox", { name: "Practice language" }),
   ).toHaveCount(0);
   await expect(page.locator(".path-onboarding")).not.toContainText(
     "MAKE YOURSELF AT HOME",
@@ -317,9 +317,8 @@ test("adding a second language retains the first path and paused lesson", async 
   expect(state.onboarding.paths.ja.packId).toBe("ja-beginner-1");
   expect(state.paused!.zh).toBeTruthy();
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Mandarin", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Mandarin" });
   await page
     .getByRole("button", { name: "Continue your session", exact: true })
     .click();
@@ -433,7 +432,7 @@ test("French supports placement and an offline start and saves a spoken review",
   );
   await button("Listen to native sentence").click();
   await expect(button("Stop sentence audio")).toBeVisible();
-  await expect(button("Repeat sentence")).toBeEnabled();
+  await expect(button("Try speaking")).toBeEnabled();
   await page
     .getByLabel("Import a sentence recording")
     .setInputFiles("public/audio/fr-bonjour-context.wav");
@@ -472,6 +471,7 @@ test("French supports placement and an offline start and saves a spoken review",
   );
   await expect(page.locator(".phrase-card")).toContainText("Français");
   await button("Progress").click();
+  await button("Journal filters").click();
   await page.locator(".library-selects select").first().selectOption("fr");
   await expect(page.locator(".history-row")).toContainText("Bien le bonjour !");
 });
@@ -542,7 +542,9 @@ test("a two-language profile can add French and resume each language independent
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   for (const language of ["Japanese", "Mandarin"]) {
-    await button(language).click();
+    await page
+      .getByRole("combobox", { name: "Practice language" })
+      .selectOption({ label: language });
     await button("Start today’s session").click();
     await button("Save and exit").click();
   }
@@ -557,7 +559,7 @@ test("a two-language profile can add French and resume each language independent
   await expect(page.locator(".card-word-front h2")).toHaveText("bonjour");
   await page.reload();
   await expect(page.locator(".card-word-front h2")).toHaveText("bonjour");
-  await expect(page.locator(".language-switch button")).toHaveCount(3);
+  await expect(page.locator(".language-control option")).toHaveCount(3);
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.evaluate(() => new Promise(requestAnimationFrame));
@@ -572,7 +574,9 @@ test("a two-language profile can add French and resume each language independent
     ["Mandarin", "你"],
     ["French", "bonjour"],
   ]) {
-    await button(lang).click();
+    await page
+      .getByRole("combobox", { name: "Practice language" })
+      .selectOption({ label: lang });
     await button("Continue your session").click();
     await expect(page.locator(".card-word-front h2")).toHaveText(word);
   }

@@ -211,23 +211,57 @@ export function ratingDelay(
       : `${Math.ceil(delay / DAY)} ${Math.ceil(delay / DAY) === 1 ? "day" : "days"}`;
 }
 
+// Calendar dates keep day boundaries local across daylight-saving changes.
+function practiceCounts(
+  state: LearningState,
+  language: LearningLanguage,
+  dates: Date[],
+) {
+  const days = new Map(
+    dates.map((date) => [date.toDateString(), new Set<string>()]),
+  );
+  for (const event of state.events) {
+    if (
+      event.targetType === "word" &&
+      event.outcome !== "skipped" &&
+      setById.get(event.setId)?.language === language
+    )
+      days
+        .get(new Date(event.date).toDateString())
+        ?.add(canonicalWordId(event.targetId));
+  }
+  return dates.map((date) => ({
+    date,
+    count: days.get(date.toDateString())!.size,
+  }));
+}
+
+export function weekPractice(
+  state: LearningState,
+  language: LearningLanguage,
+  now = Date.now(),
+) {
+  const monday = new Date(now);
+  monday.setHours(12, 0, 0, 0);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  return practiceCounts(
+    state,
+    language,
+    Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(monday);
+      date.setDate(date.getDate() + index);
+      return date;
+    }),
+  );
+}
+
 export function dailyLearning(
   state: LearningState,
   language: LearningLanguage,
   now = Date.now(),
 ) {
   const goal = state.onboarding?.dailyWords ?? 3;
-  const practiced = new Set(
-    state.events
-      .filter(
-        (event) =>
-          event.targetType === "word" &&
-          event.outcome !== "skipped" &&
-          setById.get(event.setId)?.language === language &&
-          new Date(event.date).toDateString() === new Date(now).toDateString(),
-      )
-      .map((event) => canonicalWordId(event.targetId)),
-  ).size;
+  const practiced = practiceCounts(state, language, [new Date(now)])[0].count;
   const nextReviewAt = availableWords()
     .filter((word) => word.language === language)
     .map((word) => wordMemory(state.events, word.id))

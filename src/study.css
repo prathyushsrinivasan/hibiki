@@ -1,0 +1,790 @@
+/* The lesson toolbar and flip card share the same width. */
+.lesson.anki-session {
+  max-width: 580px;
+  scroll-margin-top: 18px;
+}
+.lesson .word-study-card {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-family: var(--display);
+}
+.lesson-toolbar {
+  position: relative;
+  margin-bottom: clamp(15px, 3svh, 28px);
+}
+.lesson-toolbar > button,
+.word-study-card .session-options summary,
+.sentence-listen {
+  height: clamp(48px, 13vw, 58px);
+  aspect-ratio: 1;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: var(--edge);
+  background: white;
+  box-shadow: var(--lift);
+  border-radius: 50%;
+}
+.lesson-toolbar svg,
+.sentence-listen svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 3;
+}
+.card-counter {
+  flex: 1;
+  max-width: 57%;
+  text-align: center;
+  font: 600 19px/1.15 var(--display);
+}
+.session-meter {
+  display: flex;
+  border: var(--edge);
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  height: 22px;
+  margin: 6px 0;
+}
+.session-meter i {
+  flex: 1;
+}
+.session-meter i + i {
+  border-left: 2.5px solid var(--ink);
+}
+.session-meter i[data-filled="true"] {
+  background: var(--blue);
+}
+.word-study-card .session-options {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.word-study-card .session-options summary {
+  display: grid;
+}
+.word-study-card .session-options summary::-webkit-details-marker,
+.sentence-section summary::-webkit-details-marker {
+  display: none;
+}
+.session-options[open] summary {
+  background: var(--yellow);
+}
+.option-sheet {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  z-index: 3;
+  background: white;
+  border: var(--edge);
+  border-radius: 18px;
+  box-shadow: var(--lift);
+  width: min(100%, 340px);
+  padding: 16px;
+  font: 500 16px/1.4 var(--display);
+}
+.option-sheet input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.card-face {
+  background: white;
+  border: var(--edge);
+  border-radius: 24px;
+  box-shadow:
+    8px 9px 0 -2px #1944ff,
+    8px 9px var(--ink);
+  margin-right: 8px;
+  padding: clamp(14px, 2.2svh, 24px) clamp(12px, 3.7vw, 24px);
+  container-type: inline-size;
+}
+.word-study-card .card-word-front {
+  margin: 0;
+  padding: 4px 0 16px;
+  background: none;
+  border: none;
+  text-align: center;
+}
+.card-face .card-word-front h2 {
+  font: 700 min(29cqw, 116px)/1.14 var(--display);
+  letter-spacing: -0.025em;
+  -webkit-text-stroke: 0.022em;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.card-face .card-word-front[data-length="medium"] h2 {
+  font-size: min(16cqw, 80px);
+}
+.card-face .card-word-front[data-length="long"] h2 {
+  font-size: min(11cqw, 58px);
+}
+.card-face .card-word-front h2[lang="fr"] {
+  font-size: min(15cqw, 80px);
+}
+.card-face .card-word-front[data-length="long"] h2[lang="fr"] {
+  font-size: min(11.5cqw, 65px);
+}
+.card-word-front .card-block-header {
+  justify-content: center;
+  gap: 14px;
+}
+.word-reading {
+  font: 600 clamp(20px, 8cqw, 32px)/1.2 var(--display);
+  overflow-wrap: anywhere;
+}
+.card-icon-button {
+  color: var(--ink);
+}
+.card-icon-button svg {
+  stroke-width: 2.6;
+}
+.word-listen,
+.sentence-listen,
+.word-listen:hover,
+.history-play {
+  background: var(--yellow);
+  border: var(--edge);
+  box-shadow: var(--lift);
+}
+.word-listen {
+  width: clamp(60px, 21cqw, 90px);
+  height: clamp(46px, 14cqw, 56px);
+  border-radius: 24px;
+}
+.word-listen svg,
+.sentence-listen svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+.card-icon-button:not(.word-listen):is(:hover, [aria-expanded="true"]) {
+  background: #f2ebff;
+  color: var(--blue);
+  border-color: transparent;
+}
+.card-practice-step,
+.word-study-card .card-back {
+  margin: 0;
+  border-top: 3px dashed var(--ink);
+  padding: 10px 0 0;
+}
+.word-study-card .card-native-example {
+  margin: 0;
+}
+.card-face .card-native-example .card-block-label {
+  color: var(--ink);
+  font: 600 18px var(--display);
+}
+.card-face .card-sentence-content {
+  min-height: 0;
+  padding: 2px 0 6px;
+  text-align: center;
+}
+.card-sentence-hidden {
+  font: 500 17px/1.32 var(--display);
+  color: var(--muted);
+  padding: 6px 12px;
+}
+.card-face .card-example-text,
+.card-face .card-recall-sentence {
+  font: 700 clamp(22px, 8cqw, 36px)/1.35 var(--display);
+  letter-spacing: 0;
+  -webkit-text-stroke: 0.015em;
+  text-wrap: balance;
+}
+.card-face .card-example-text[data-short] {
+  font-size: min(11.5cqw, 44px);
+}
+.card-face .card-example-text[data-short] + .card-example-reading {
+  font-size: min(7cqw, 26px);
+}
+.card-face .card-example-reading {
+  color: var(--ink);
+  font: 450 clamp(17px, 5.8cqw, 23px)/1.35 var(--display);
+  overflow-wrap: anywhere;
+}
+.card-face .sentence-playback-controls {
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px 6px;
+}
+.sentence-listen {
+  width: clamp(52px, 17cqw, 66px);
+  height: auto;
+}
+.card-practice-step .sentence-speed {
+  order: 2;
+}
+.card-practice-step .sentence-section {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.card-practice-step .sentence-section[open] {
+  order: 3;
+  flex: 1 0 100%;
+}
+.card-practice-step .sentence-section summary,
+.card-face .sentence-speed select {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: white;
+  min-width: 68px;
+  padding: 6px 10px;
+  font: 600 20px var(--display);
+  border: var(--edge);
+  border-radius: 30px;
+  box-shadow: 3px 4px #8097ff;
+}
+.card-practice-step .sentence-section summary {
+  width: 78px;
+}
+.card-practice-step .sentence-section[open] summary {
+  margin: 5px auto 12px;
+  background: var(--yellow);
+}
+.card-practice-step .sentence-section summary svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.5;
+}
+.card-face .sentence-section-options {
+  font-size: 16px;
+}
+.card-face .sentence-section-options .button {
+  font-size: 15px;
+}
+.card-face .card-prosody {
+  padding: 0;
+  margin: 0;
+  border: none;
+  order: -1;
+}
+.native-pitch-contour .pitch-chart {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.native-pitch-contour .pitch-plot {
+  background: radial-gradient(circle, #be9ffb 1.6px, transparent 2px)
+    center/18px 18px;
+}
+.native-pitch-contour .pitch-plot svg {
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  background: transparent;
+  display: block;
+}
+.native-pitch-contour .pitch-plot line {
+  stroke: transparent;
+}
+.native-pitch-contour .pitch-plot text {
+  font: 500 21px var(--display);
+  fill: var(--ink);
+  stroke: white;
+  stroke-width: 5;
+  paint-order: stroke;
+}
+.native-pitch-contour .reference-key {
+  border-color: var(--blue);
+}
+.native-pitch-contour .pitch-seek {
+  min-height: 24px;
+  margin-bottom: 0;
+  accent-color: var(--blue);
+}
+.card-face .native-pitch-contour > strong,
+.card-face .pitch-legend {
+  display: none;
+}
+.native-pitch-contour .pitch-explanation summary {
+  min-height: 32px;
+  text-align: center;
+  font-size: 14px;
+}
+.word-study-card .card-speaking {
+  margin-top: 24px;
+}
+.word-study-card .inline-record-controls {
+  grid-template-columns: minmax(0, 1fr) 56px;
+  gap: 12px;
+}
+.word-study-card .inline-record-controls .button {
+  background: white;
+  color: var(--ink);
+  border: var(--edge);
+  min-height: 54px;
+  font-size: clamp(20px, 5vw, 25px);
+  box-shadow: 2px 3px var(--ink);
+}
+.inline-record-controls svg {
+  height: 25px;
+  width: 25px;
+}
+.word-study-card .inline-record-controls .stop-button {
+  background: #ad1f42;
+  color: white;
+}
+.word-study-card .card-reveal {
+  margin: 16px 0 0;
+}
+.word-study-card .card-reveal .primary {
+  min-height: clamp(56px, 8svh, 72px);
+  font-size: clamp(24px, 6.9vw, 30px);
+  border: var(--edge);
+  border-radius: 18px;
+}
+.card-face .card-word-meaning,
+.card-face .card-sentence-meaning {
+  font: 550 21px/1.3 var(--display);
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+.card-face .card-rating-question {
+  font-size: 20px;
+}
+.card-face .anki-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.card-face .anki-rating {
+  min-width: 0;
+  padding: 10px 2px;
+  align-items: center;
+  color: var(--ink);
+  font-family: var(--display);
+}
+.card-face .anki-rating strong {
+  font: 600 clamp(15px, 5cqw, 19px) var(--display);
+  color: var(--ink);
+}
+.card-face .anki-rating small {
+  color: var(--ink);
+  font-size: 12px;
+  white-space: normal;
+}
+.app-shell .card-face .rating-again {
+  background: #ff9b8d;
+}
+.app-shell .card-face .rating-hard {
+  background: #ffe558;
+}
+.app-shell .card-face .rating-good {
+  background: #b3ea96;
+}
+.app-shell .card-face .rating-easy {
+  background: #b5caff;
+}
+.word-study-card .lesson-credits {
+  border: 0;
+  font: 400 15px/1.5 var(--display);
+  margin-top: 18px;
+  color: var(--ink);
+}
+.lesson-credits summary {
+  min-height: 44px;
+  text-align: center;
+  align-content: center;
+  cursor: pointer;
+}
+.word-study-card.is-revealed .card-word-front h2 {
+  font-size: clamp(30px, 13cqw, 65px);
+}
+.word-study-card .card-comparison {
+  background: white;
+  border: var(--edge);
+  border-radius: 18px;
+  padding: 12px;
+}
+.card-comparison .comparison-score strong {
+  color: var(--blue);
+}
+@media (min-width: 761px) {
+  .app-shell[data-view="lesson"] .topbar {
+    margin-bottom: 22px;
+  }
+  .app-shell[data-view="lesson"] .lesson-toolbar {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .card-face .anki-ratings {
+    gap: 5px;
+  }
+  .card-practice-step .sentence-section summary {
+    width: 60px;
+  }
+  .word-reading {
+    font-size: 19px;
+  }
+}
+
+.card-face .card-native-example .card-block-header {
+  min-height: 44px;
+}
+.card-face .card-native-example:has(.card-example-text) .card-block-header {
+  margin: 0;
+}
+.card-face .native-pitch-contour .pitch-plot svg {
+  min-width: 0;
+}
+.card-face .card-word-front .word-part {
+  margin-top: 9px;
+}
+.word-study-card .lesson-credits summary {
+  margin: auto;
+  display: block;
+  text-align: center;
+}
+.card-face .card-back .sentence-playback-controls {
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.card-face .card-back .sentence-section:not([open]) {
+  flex: 0 0 auto;
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .card-face .card-word-front {
+    padding-top: 0;
+    padding-bottom: 10px;
+  }
+  .card-face .card-word-front[data-length="short"] h2 {
+    font-size: 22cqw;
+  }
+  .word-study-card .card-speaking {
+    margin-top: 18px;
+  }
+}
+/* First use, word sets, library, studio and dialogs */
+.app-shell .path-onboarding {
+  max-width: 680px;
+}
+.app-shell .path-onboarding .onboarding-icon {
+  margin-bottom: 18px;
+  background: white;
+  border: var(--edge);
+  box-shadow: var(--lift);
+  border-radius: 50%;
+  color: var(--ink);
+}
+.app-shell .path-onboarding[data-step="language"] .onboarding-icon {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  width: clamp(132px, 36vw, 195px);
+  height: auto;
+}
+.path-onboarding .calico {
+  --burst: #ff6258;
+}
+.path-onboarding .onboarding-icon svg:not(.calico) {
+  fill: #b6e981;
+}
+.app-shell .path-onboarding h1 {
+  font: 700 clamp(33px, 6vw, 48px)/1.04 var(--display);
+  text-align: center;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.app-shell .path-onboarding h1.sr-only {
+  margin: 0;
+}
+.app-shell .path-onboarding > p {
+  font: 500 18px/1.5 var(--display);
+  color: var(--ink);
+}
+.app-shell .path-onboarding .button {
+  width: 100%;
+  font-size: 20px;
+  border: var(--edge);
+  min-height: 56px;
+  margin: 18px 0 0;
+}
+.app-shell .path-onboarding legend {
+  font: 650 24px var(--display);
+}
+.app-shell .path-onboarding .setup-options button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border: 2.5px solid var(--ink);
+}
+.path-onboarding .setup-options button strong {
+  font: 600 18px/1.15 var(--display);
+  margin: 0;
+}
+.path-onboarding .stage-options button span {
+  color: inherit;
+}
+.path-onboarding .language-options button span {
+  margin: 0;
+  font-size: 16px;
+  color: inherit;
+}
+.app-shell .path-onboarding .setup-options button[aria-pressed="true"],
+.app-shell .goal-options button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  box-shadow: 3px 4px var(--blue);
+}
+.app-shell .path-onboarding .stage-options button:last-child {
+  grid-column: 1/-1;
+  background: #e7d5ff;
+}
+.path-onboarding .goal-options button {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+}
+.path-onboarding .setup-toggles {
+  gap: 4px;
+}
+.path-onboarding .setup-toggles label {
+  font: 500 16px/1.25 var(--display);
+}
+.app-shell .path-onboarding .pack-manager {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.app-shell .path-onboarding .pack-card {
+  padding: 20px;
+}
+.app-shell .path-onboarding .pack-card h3 {
+  font-size: 30px;
+}
+.app-shell
+  :is(
+    .word-set-card,
+    .collection-word,
+    .lesson-summary,
+    .pack-card,
+    .library-grid,
+    .phrase-card,
+    .audio-card,
+    .comparison-card,
+    .record-card,
+    .result-card,
+    .resume-notice
+  ) {
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 3px 4px var(--ink);
+  color: var(--ink);
+}
+.app-shell .word-set-card h3 {
+  font: 650 24px/1.1 var(--display);
+}
+.app-shell .word-preview span,
+.app-shell .learning-pill,
+.app-shell .tag,
+.app-shell .set-icon {
+  background: #f1e9ff;
+  border-color: #d6baff;
+  color: var(--ink);
+}
+.app-shell .set-icon {
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+}
+.app-shell .word-set-card:nth-child(even) .set-icon {
+  background: var(--lilac);
+}
+.app-shell .word-set-grid {
+  gap: 20px;
+}
+.app-shell .word-set-card .learning-link,
+.app-shell .collection-word-toggle strong {
+  color: var(--blue);
+}
+.app-shell .collection-word {
+  margin-bottom: 14px;
+}
+.app-shell .collection-word-toggle {
+  border: none;
+  background: none;
+}
+.app-shell .learning-tabs {
+  border: 0;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.app-shell .learning-tabs button {
+  font-size: 18px;
+  color: var(--ink);
+  justify-content: center;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+}
+.app-shell .learning-tabs button[aria-current] {
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+.app-shell .learning-tabs span {
+  background: white;
+  color: var(--ink);
+  font-size: 13px;
+}
+.app-shell .pack-manager {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.app-shell .pack-manager > summary {
+  font: 600 20px var(--display);
+  margin-bottom: 14px;
+}
+.app-shell .pack-grid {
+  gap: 16px;
+}
+.app-shell .pack-card h3 {
+  font-size: 21px;
+}
+.app-shell .lesson-summary {
+  padding: clamp(18px, 5vw, 40px);
+  border: var(--edge);
+  margin: 5vh auto;
+  box-shadow: var(--lift);
+}
+.app-shell .lesson-summary h2 {
+  font: 700 clamp(28px, 7vw, 44px)/1 var(--display);
+}
+.app-shell .lesson-summary p {
+  color: var(--ink);
+}
+.app-shell .lesson-summary .summary-checks > div {
+  background: #eee4ff;
+  border: 0;
+}
+.app-shell :is(.step-number, .modal-illustration, .round-play) {
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.app-shell .studio-grid .record-card .record-button {
+  background: var(--blue);
+  color: white;
+}
+.app-shell .studio-grid .record-card .stop-button {
+  background: #b12343;
+}
+.app-shell dialog.modal {
+  color: var(--ink);
+  background: #fffefa;
+}
+.app-shell dialog.modal h2 {
+  font: 650 30px/1.18 var(--display);
+}
+.app-shell .modal .modal-close {
+  border-radius: 50%;
+  box-shadow: none;
+}
+.app-shell
+  :is(
+    .form-field input,
+    .form-field select,
+    .library-selects select,
+    .issue-report textarea,
+    .learning-preferences select,
+    .word-search label,
+    .search-box
+  ) {
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+}
+@media (min-width: 761px) {
+  .app-shell dialog.modal {
+    border: var(--edge);
+    border-radius: 24px;
+    box-shadow: var(--lift);
+  }
+}
+@media (max-width: 760px) {
+  .path-onboarding .setup-options button strong {
+    font-size: 17px;
+  }
+  .app-shell .path-onboarding .language-options button {
+    padding: 16px 20px;
+  }
+  .app-shell .word-set-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .studio-grid .phrase-content {
+    padding: 14px;
+  }
+}
+
+/* The plot itself accepts a swipe. Keep the slider available to keyboards. */
+.card-face .native-pitch-contour .pitch-seek:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  margin: 0;
+}
+.card-face .native-pitch-contour .pitch-explanation {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+.card-face .native-pitch-contour .pitch-explanation summary {
+  min-height: 36px;
+  font-weight: 500;
+}
+.card-face
+  .card-native-example:has(.card-example-text)
+  .card-block-header
+  .card-block-label {
+  font-size: 16px;
+}
+.card-face .card-practice-step {
+  padding-top: 3px;
+}
+@media (max-width: 760px) {
+  .app-shell[data-view="lesson"] .main-shell {
+    padding-top: 16px;
+  }
+  .lesson-toolbar {
+    margin-bottom: 16px;
+  }
+  .card-face .card-example-text {
+    font-size: clamp(21px, 7.5cqw, 32px);
+  }
+  .card-face .card-example-reading {
+    font-size: clamp(17px, 5.6cqw, 22px);
+    line-height: 1.22;
+  }
+  .card-face .sentence-playback-controls {
+    row-gap: 5px;
+  }
+  .word-study-card .card-speaking {
+    margin-top: 22px;
+  }
+  .word-study-card .card-reveal {
+    margin-top: 13px;
+  }
+}
+
+.app-shell .aside-title svg {
+  color: var(--ink);
+}
+.app-shell .language-notes summary,
+.app-shell .source-note,
+.app-shell .history-panel small {
+  color: var(--muted);
+}

@@ -1,4 +1,4 @@
-dialog.modal.suzu-dialog {
+dialog.modal.festival-dialog {
   --space: calc(
     var(--dialog-height, 100dvh) - env(safe-area-inset-top) -
       env(safe-area-inset-bottom)
@@ -6,38 +6,38 @@ dialog.modal.suzu-dialog {
   width: min(540px, 100%, (var(--space) - 52px) * 0.75);
   padding: 0;
   border-radius: 28px;
-  color: #193e33;
+  color: var(--ink);
 }
 
-.suzu {
+.festival {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
 }
 
-.suzu-dialog .icon-button {
+.festival-dialog .icon-button {
   position: absolute;
   top: 16px;
   z-index: 2;
-  color: #345644;
-  background: #eff4e9;
-  border: 1px solid #dbe5d4;
+  color: var(--ink);
+  background: var(--yellow);
+  border: var(--edge);
   border-radius: 50%;
 }
 
-.suzu-dialog .modal-close {
+.festival-dialog .modal-close {
   right: 16px;
 }
 
-.suzu-dialog .suzu-play {
+.festival-dialog .festival-play {
   left: 16px;
 }
 
-.suzu-dialog .icon-button:hover {
-  background: #dbe8d2;
+.festival-dialog .icon-button:hover {
+  background: var(--lilac);
 }
 
-.suzu-dialog h2 {
+.festival-dialog h2 {
   position: absolute;
   top: 5%;
   width: 100%;
@@ -46,20 +46,12 @@ dialog.modal.suzu-dialog {
   text-align: center;
   pointer-events: none;
   font-size: clamp(25px, min(8.5vw, 4.7dvh), 38px);
-  font-weight: 800;
+  font-family: var(--display);
+  font-weight: 700;
   line-height: 1.15;
 }
 
-.suzu-dialog h2 span {
-  display: block;
-  color: #ae4832;
-  font-size: 14px;
-  margin-top: 5px;
-  letter-spacing: 0.26em;
-  text-indent: 0.26em;
-}
-
-.suzu-stage {
+.festival-stage {
   position: absolute;
   inset: 10% 0 0;
   width: 100%;
@@ -73,19 +65,45 @@ dialog.modal.suzu-dialog {
   touch-action: pinch-zoom;
 }
 
-.suzu-stage:focus-visible {
+.festival-stage:focus-visible {
   outline-offset: -6px;
   border-radius: 24px;
 }
 
-.suzu-stage canvas {
-  flex-shrink: 0;
-  width: 100%;
-  height: 88.889%;
+.festival-pose {
+  display: grid;
+  place-items: center;
+  width: 80%;
+  height: 88%;
   pointer-events: none;
 }
+.festival-stage[data-paused="false"] .calico {
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 150ms ease;
+}
+.festival-stage[data-paused="false"] .cat-tail {
+  transform-origin: 710px 995px;
+  animation: tail-swing 1.6s ease-in-out infinite alternate;
+  animation-duration: 1.6s !important;
+  animation-iteration-count: infinite !important;
+}
+.festival-stage[data-jumping="true"][data-paused="false"] .festival-pose {
+  animation: festival-jump 850ms ease-in-out;
+  animation-duration: 850ms !important;
+}
+.festival-stage[data-paused="true"][data-jumping="true"] .festival-pose {
+  transform: translateY(-9%) rotate(-9deg);
+}
+@keyframes tail-swing {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
 
-.suzu-cue {
+.festival-cue {
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -96,44 +114,41 @@ dialog.modal.suzu-dialog {
   height: 8%;
 }
 
-.suzu-cue svg {
-  color: #ae4832;
+.festival-cue svg {
+  color: var(--ink);
   transform: rotate(-20deg);
 }
 
 @media (max-width: 760px) {
-  dialog.modal.suzu-dialog {
+  dialog.modal.festival-dialog {
     width: 100%;
     padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
     margin: 0;
     border-radius: 0;
   }
-  dialog.modal.suzu-dialog[open] {
+  dialog.modal.festival-dialog[open] {
     display: grid;
     place-items: center;
     grid-template-columns: min(100%, var(--space) * 0.75);
     justify-content: center;
   }
-  dialog.modal.suzu-dialog .icon-button {
+  dialog.modal.festival-dialog .icon-button {
     top: calc(12px + env(safe-area-inset-top));
   }
 }
 
 @media (max-aspect-ratio: 2/3) and (max-width: 760px) {
-  .suzu-dialog h2 {
+  .festival-dialog h2 {
     top: clamp(-14%, 5% - (var(--space) - 133.333vw) * 0.24, 4%);
     font-size: clamp(30px, 10vw, 44px);
   }
-  .suzu-cue {
+  .festival-cue {
     margin-top: min(5dvh, (var(--space) - 133.333vw) * 0.15);
   }
 }
 
 @media (max-height: 490px), (max-width: 360px) {
-  .suzu-cue {
+  .festival-cue {
     font-size: 13px;
-  }
-  .suzu-dialog h2 span {
-    font-size: 11px;
   }
 }

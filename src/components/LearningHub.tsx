@@ -1,5 +1,10 @@
 import {
   ArrowRight,
+  CalendarDays,
+  Download,
+  Headphones,
+  Bell,
+  Star,
   BookOpen,
   Check,
   ChevronDown,
@@ -23,7 +28,7 @@ import {
   dueWords,
   dailyLearning,
   learningEvidence,
-  recommendedSet,
+  weekPractice,
   startDailyLesson,
   wordMemory,
 } from "../learning";
@@ -36,13 +41,12 @@ import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
 import { wordExampleById } from "../wordExamples";
 import { languageName, searchText } from "../languages";
-import { SuzuCheer } from "./SuzuCheer";
-import suzuIcon from "../suzu-icon.png";
+import { Books, Calico } from "./FestivalArt";
 
 type Props = {
   browse?: boolean;
   onBrowse: () => void;
-  onMeetSuzu: () => void;
+  onMeetCat: () => void;
   onAudio: () => void;
   state: LearningState;
   language: LearningLanguage;
@@ -74,45 +78,101 @@ type Props = {
 export function LearningEvidence({
   state,
   language,
-}: Pick<Props, "state" | "language">) {
+  now,
+}: Pick<Props, "state" | "language" | "now">) {
   const evidence = learningEvidence(state, language);
+  const days = weekPractice(state, language, now);
+  const peak = Math.max(...days.map((day) => day.count));
+  const best = peak > 0 ? days.findIndex((day) => day.count === peak) : -1;
+  const due = dueWords(state, language, now).length;
   return (
     <section className="learning-evidence" aria-label="Learning evidence">
-      <h2>Your learning</h2>
-      <div className="evidence-grid">
-        {[
-          [evidence.encountered, "Words reviewed"],
-          [dueWords(state, language).length, "Due for review"],
-          [evidence.sessions, "Sessions completed"],
-        ].map(([count, label]) => (
-          <div key={label}>
-            <strong>{count}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
-      </div>
-      {state.sessions.some((session) =>
-        session.setId.startsWith(language + "-"),
-      ) && (
-        <div className="recent-sessions">
-          <h3>Recent sessions</h3>
-          <ul>
-            {state.sessions
-              .filter((session) => session.setId.startsWith(language + "-"))
-              .slice(-5)
-              .reverse()
-              .map((session) => (
-                <li key={session.id}>
-                  <span>{setById.get(session.setId)?.title}</span>
-                  <time dateTime={new Date(session.finishedAt).toISOString()}>
-                    {new Date(session.finishedAt).toLocaleDateString()}
-                  </time>
-                </li>
-              ))}
-          </ul>
+      <div className="scoreboard">
+        <div className="review-ticket">
+          <span>
+            <strong>{evidence.encountered}</strong>Words reviewed
+          </span>
+          <Calico portrait />
         </div>
-      )}
+        <div className="score-stat">
+          <span>
+            <strong data-large={evidence.sessions >= 1000 || undefined}>
+              {evidence.sessions}
+            </strong>
+            Sessions
+          </span>
+          <CalendarDays />
+        </div>
+        <div className="score-stat">
+          <span>
+            <strong data-large={due >= 1000 || undefined}>{due}</strong>Due
+          </span>
+          <Bell />
+        </div>
+      </div>
+      <div className="week">
+        <h2>This week</h2>
+        <ol aria-label="Words practiced each day">
+          {days.map(({ date, count }, index) => {
+            const day = date.toLocaleDateString("en", { weekday: "long" });
+            return (
+              <li
+                key={day}
+                aria-current={
+                  date.toDateString() === new Date(now).toDateString()
+                    ? "date"
+                    : undefined
+                }
+                title={day + " · " + count + " words"}
+              >
+                <span className="sr-only">
+                  {day}, {count} words practiced
+                </span>
+                <div
+                  aria-hidden="true"
+                  className="day-bar"
+                  style={{
+                    height:
+                      (count ? Math.max(10, (count / peak) * 76) : 0) + "%",
+                  }}
+                >
+                  {index === best && <Star fill="var(--yellow)" />}
+                  {count > 0 && <b>{count}</b>}
+                </div>
+                <span aria-hidden="true">{day[0]}</span>
+              </li>
+            );
+          })}
+        </ol>
+        {!peak && <p>Practice a word to start your week.</p>}
+      </div>
     </section>
+  );
+}
+
+export function RecentSessions({
+  state,
+  language,
+}: Pick<Props, "state" | "language">) {
+  const sessions = state.sessions
+    .filter((session) => session.setId.startsWith(language + "-"))
+    .slice(-5)
+    .reverse();
+  if (!sessions.length) return null;
+  return (
+    <details className="recent-sessions">
+      <summary>Recent sessions</summary>
+      <ul>
+        {sessions.map((session) => (
+          <li key={session.id}>
+            <span>{setById.get(session.setId)?.title}</span>
+            <time dateTime={new Date(session.finishedAt).toISOString()}>
+              {new Date(session.finishedAt).toLocaleDateString()}
+            </time>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -195,13 +255,21 @@ export default function LearningHub(p: Props) {
   const [sentenceGraphWord, setSentenceGraphWord] = useState("");
   const startingPack = p.state.onboarding?.paths?.[p.language]?.packId;
   const due = dueWords(p.state, p.language, p.now);
-  const recommended = recommendedSet(p.state, p.language, p.now);
   const today = dailyLearning(p.state, p.language, p.now);
   const preview =
     p.state.active ??
     (!today.complete || due.length > 0
       ? startDailyLesson(p.state, p.language, p.now, "preview").active
       : undefined);
+  const upcoming =
+    preview?.steps
+      .slice(preview.index, preview.index + 3)
+      .map(({ targetId }) => wordById.get(targetId))
+      .filter((word) => word !== undefined) ?? [];
+  const previewLength = upcoming.reduce(
+    (total, word) => total + Array.from(word.text).length,
+    0,
+  );
   const ownSets = availableSets().filter((set) => set.language === p.language);
   const downloadedSets = ownSets.filter((set) => set.packId);
   const knownWords = availableWords().filter(
@@ -242,9 +310,151 @@ export default function LearningHub(p: Props) {
         </nav>
       )}
       {p.browse && (
-        <button className="button secondary" onClick={p.onAudio}>
-          Audio library
-        </button>
+        <div className="word-tools">
+          <button className="button secondary" onClick={p.onAudio}>
+            <Headphones size={18} />
+            Audio library
+          </button>
+          <button
+            className="button secondary"
+            onClick={() => {
+              const details =
+                document.querySelector<HTMLDetailsElement>(
+                  "#downloads details",
+                );
+              if (details) {
+                details.open = true;
+                details
+                  .querySelector("summary")
+                  ?.focus({ preventScroll: true });
+                details.scrollIntoView({ block: "start" });
+              }
+            }}
+          >
+            <Download size={18} />
+            Word packs
+          </button>
+        </div>
+      )}
+      {p.browse && p.state.active && (
+        <div className="resume-notice">
+          <span>
+            <strong>You have a lesson in progress.</strong> Your place is saved,
+            including any words due for review.
+          </span>
+          <button
+            className="button secondary"
+            disabled={p.saving}
+            onClick={p.onResume}
+          >
+            Resume lesson <ArrowRight size={16} />
+          </button>
+          <button
+            className="learning-link"
+            disabled={p.saving}
+            onClick={p.onEnd}
+          >
+            End session
+          </button>
+        </div>
+      )}
+      {tab === "today" && (
+        <section
+          className={`today-session${today.complete ? " daily-complete" : ""}`}
+          aria-label="Today’s learning"
+        >
+          <div className="session-overview">
+            <div className="daily-goal">
+              <h2>
+                {today.complete ? "Daily goal complete." : "Let’s practice!"}
+              </h2>
+              <p>
+                {today.practiced} of {today.goal} words
+                <span className="sr-only"> practiced today</span>
+              </p>
+              <div className="goal-stars" aria-hidden="true">
+                {Array.from({ length: today.goal }, (_, i) => (
+                  <Star
+                    key={i}
+                    fill={i < today.practiced ? "var(--blue)" : "white"}
+                  />
+                ))}
+              </div>
+            </div>
+            {p.language === "ja" ? (
+              <button
+                type="button"
+                className="cat-open"
+                aria-label="Meet the festival cat"
+                title="Meet the festival cat"
+                aria-haspopup="dialog"
+                onClick={p.onMeetCat}
+              >
+                <Calico />
+              </button>
+            ) : (
+              <Calico />
+            )}
+          </div>
+          <div className="next-stack">
+            <div className="next-card">
+              <div className="next-heading">
+                <strong>{preview ? "Up next" : "All caught up!"}</strong>
+                <span>{due.length} due</span>
+              </div>
+              {preview && (
+                <div
+                  className="session-preview"
+                  data-size={
+                    previewLength <= 7
+                      ? "short"
+                      : previewLength > 10
+                        ? "long"
+                        : "medium"
+                  }
+                  lang={p.language}
+                  aria-label="Words in your next session"
+                >
+                  {upcoming.map((word) => (
+                    <span key={word.id}>{word.text}</span>
+                  ))}
+                </div>
+              )}
+              {today.complete && !preview && (
+                <p className="daily-completion-note">
+                  {today.nextReviewAt && today.nextReviewAt - p.now < 3600000
+                    ? `Your next review is in ${Math.max(1, Math.ceil((today.nextReviewAt - p.now) / 60000))} minutes.`
+                    : "Come back tomorrow for a fresh start."}
+                </p>
+              )}
+              {preview && (
+                <button
+                  className="button primary"
+                  disabled={p.saving || !canResume}
+                  onClick={() =>
+                    p.state.active ? p.onResume() : p.onStartToday()
+                  }
+                >
+                  {p.state.active ? (
+                    <>
+                      Continue<span className="sr-only"> your session</span>
+                    </>
+                  ) : today.complete ? (
+                    `Review ${due.length} ${due.length === 1 ? "word" : "words"}`
+                  ) : (
+                    <>
+                      Start<span className="sr-only"> today’s session</span>
+                    </>
+                  )}
+                  <ArrowRight />
+                </button>
+              )}
+            </div>
+          </div>
+          <button className="browse-link" onClick={p.onBrowse}>
+            <Books /> Browse words <ArrowRight />
+          </button>
+        </section>
       )}
       <details className="learning-preferences">
         <summary>
@@ -300,116 +510,7 @@ export default function LearningHub(p: Props) {
           Change starting level or add a language
         </button>
       </details>
-      {p.browse && p.state.active && (
-        <div className="resume-notice">
-          <span>
-            <strong>You have a lesson in progress.</strong> Your place is saved,
-            including any words due for review.
-          </span>
-          <button
-            className="button secondary"
-            disabled={p.saving}
-            onClick={p.onResume}
-          >
-            Resume lesson <ArrowRight size={16} />
-          </button>
-          <button
-            className="learning-link"
-            disabled={p.saving}
-            onClick={p.onEnd}
-          >
-            End session
-          </button>
-        </div>
-      )}
-      {tab === "today" && (
-        <section
-          className={`today-session${today.complete ? " daily-complete" : ""}`}
-          aria-label="Today’s learning"
-        >
-          <div className="session-overview">
-            {p.language === "ja" && (
-              <button
-                type="button"
-                className="suzu-open"
-                aria-haspopup="dialog"
-                onClick={p.onMeetSuzu}
-              >
-                <img src={suzuIcon} width={120} height={128} alt="" />
-                Meet Suzu
-              </button>
-            )}
-            {today.complete && (
-              <span className="learning-kicker">
-                <Check size={18} /> TODAY’S GOAL REACHED
-              </span>
-            )}
-            <h2>
-              {p.state.active
-                ? "Continue your session"
-                : today.complete
-                  ? "Daily goal complete."
-                  : due.length
-                    ? "Ready to review"
-                    : recommended.title}
-            </h2>
-            <p>
-              {today.practiced} of {today.goal} words practiced today
-              {!today.complete && <> · {due.length} due for review</>}
-            </p>
-            {today.complete && (
-              <p className="daily-completion-note">
-                {due.length
-                  ? "Your goal is done. You can revisit the words that are ready when you like."
-                  : today.nextReviewAt && today.nextReviewAt - p.now < 3600000
-                    ? `You’re done for today. Your next review is in ${Math.max(1, Math.ceil((today.nextReviewAt - p.now) / 60000))} minutes.`
-                    : "You’re done for today. Come back tomorrow for a fresh start."}
-              </p>
-            )}
-            {preview && (
-              <>
-                <div
-                  className="session-preview"
-                  lang={p.language}
-                  aria-label="Words in your next session"
-                >
-                  {preview.steps
-                    .slice(preview.index)
-                    .map((step) => step.targetId)
-                    .slice(0, p.state.onboarding?.dailyWords ?? 3)
-                    .map((id) => (
-                      <span key={id}>{wordById.get(id)?.text}</span>
-                    ))}
-                </div>
-                <p className="session-flow">
-                  Listen → Try saying it → Remember
-                </p>
-              </>
-            )}
-          </div>
-          <div className="today-actions">
-            {(p.state.active || !today.complete || due.length > 0) && (
-              <button
-                className="button primary"
-                disabled={p.saving || !canResume}
-                onClick={() =>
-                  p.state.active ? p.onResume() : p.onStartToday()
-                }
-              >
-                {p.state.active
-                  ? "Continue your session"
-                  : today.complete
-                    ? `Review ${due.length} ${due.length === 1 ? "word" : "words"}`
-                    : "Start today’s session"}
-                <ArrowRight size={17} />
-              </button>
-            )}
-            <button className="button secondary" onClick={p.onBrowse}>
-              Browse words
-            </button>
-          </div>
-        </section>
-      )}
+
       {tab === "today" && downloadedSets.length > 0 && (
         <section aria-label="Downloaded sets">
           <div className="learning-section-heading">
@@ -629,7 +730,9 @@ export function LessonSummary({
   return (
     <section className="lesson-summary">
       {set.language === "ja" ? (
-        <SuzuCheer />
+        <div className="cat-cheer">
+          <Calico animated />
+        </div>
       ) : (
         <span className="onboarding-icon">
           <Check size={32} />

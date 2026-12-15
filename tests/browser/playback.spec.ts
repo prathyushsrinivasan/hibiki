@@ -4,9 +4,8 @@ import { setupLegacyLearning } from "./helpers";
 async function startCard(page: Page, language = "Japanese") {
   await setupLegacyLearning(page);
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: language, exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: language });
   await page
     .getByRole("button", { name: "Start today’s session", exact: true })
     .click();
@@ -65,7 +64,7 @@ for (const [language, file] of [
   }, testInfo) => {
     await startCard(page, language);
     await expect(
-      page.getByRole("button", { name: "Repeat sentence", exact: true }),
+      page.getByRole("button", { name: "Try speaking", exact: true }),
     ).toBeEnabled();
     if (testInfo.project.name === "offline") {
       await page.evaluate(() => navigator.serviceWorker.ready);
@@ -529,4 +528,43 @@ test("unavailable Blob playback falls back once to the original sentence with it
   await expect(
     page.getByRole("button", { name: "Play section", exact: true }),
   ).toBeVisible();
+});
+
+test("home stars, next words and weekly totals follow the selected language on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setupLegacyLearning(page);
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await expect(page.locator(".goal-stars svg")).toHaveCount(3);
+  await expect(button("Browse words")).toBeInViewport({ ratio: 1 });
+  await button("Start today’s session").click();
+  await expect(
+    page.getByRole("progressbar", { name: "Session progress" }),
+  ).toHaveAttribute("aria-valuenow", "1");
+  await button("Show meaning").click();
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(
+    page.getByRole("progressbar", { name: "Session progress" }),
+  ).toHaveAttribute("aria-valuenow", "2");
+  await button("Save and exit").click();
+  await expect(page.locator('.goal-stars svg[fill="var(--blue)"]')).toHaveCount(
+    1,
+  );
+  await expect(page.locator(".session-preview")).toContainText("ありがとう");
+  await button("Progress").click();
+  await expect(page.locator(".review-ticket strong")).toHaveText("1");
+  await expect(page.locator(".week li")).toHaveCount(7);
+  await expect(page.locator('.week [aria-current="date"] b')).toHaveText("1");
+  await page
+    .getByRole("combobox", { name: "Practice language" })
+    .selectOption("zh");
+  await expect(page.locator(".review-ticket strong")).toHaveText("0");
+  await expect(page.locator(".week .day-bar b")).toHaveCount(0);
+  await button("Journal filters").click();
+  await expect(page.locator(".library-selects select")).toHaveCount(2);
+  await button("Words").click();
+  await button("Word packs").click();
+  await expect(page.locator(".pack-manager>summary")).toBeInViewport();
 });

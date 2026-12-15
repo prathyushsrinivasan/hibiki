@@ -84,7 +84,7 @@ export default function NativePitchContour({
           absolute={false}
           cursor={cursor}
           showCursor
-          cursorColor="#9b4b83"
+          cursorColor="#ff524c"
           referenceLabel={label}
           onSeek={onSeek}
           selection={selection}

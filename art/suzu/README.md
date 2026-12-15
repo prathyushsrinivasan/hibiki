@@ -12,18 +12,15 @@ and one hind paw kicks forward. The sole appears above the hem from frame
 18 through 37. Both foot drawings use hold keys so only one is visible
 at a time.
 
-## In Hibiki
+## Archived artwork
 
-Choose **Meet Suzu** beside today's Japanese session or run `npm run dev`
-and open `http://localhost:5173/#suzu`. Tap or press Enter for a silent
-“Wasshoi!” jump. Move a pointer or drag to guide the eyes. Pause to compare
-the two poses. Escape, Android Back and the close button dismiss the preview.
+Hibiki 1.5.0 uses the [festival cat](../../src/festival-cat.png) from the
+UI mockup. The app renders its full pose and portrait in
+[FestivalArt](../../src/components/FestivalArt.tsx) and opens an interactive
+preview at `/#festival`. Old `/#suzu` links open this same preview.
 
-Japanese summaries play the cheer once and stop drawing after the landing.
-Reduced motion holds a still cheer and starts the interactive preview paused.
-The Learn card uses a transparent 240 × 256 render of the first idle frame in
-`src/suzu-icon.png`. The same still backs up the summary if Rive fails to load.
-Neither screen needs a network connection.
+The original Suzu model and icon are preserved here for standalone use.
+They are excluded from the app bundle.
 
 ## Reuse the model
 
@@ -32,23 +29,15 @@ idles until a click on the cat or a **Cheer** trigger, then plays **Wasshoi**
 and returns to **Idle**. Forward pointer events to the state machine when
 using the low-level API.
 
-[Hibiki's player](../../src/suzu.ts) instead mixes the four timelines
-directly with [Rive Canvas Lite](https://rive.app/docs/runtimes/web/low-level-api-usage).
-This gives the app precise control over pausing, gaze and the summary pose.
-Vite bundles the matching WASM and model. The web service worker precaches
-them and Capacitor packages them directly. Closing the preview or leaving
-the summary releases the artboard, renderer and animation instances.
-
 ## Edit and build
 
-Normal app builds use the checked-in binary. To edit Suzu, install the pinned
+To edit Suzu, install the pinned
 [local scene writer](https://www.npmjs.com/package/rive-mcp-server/v/0.13.1)
 in this directory only. From the repository root with Node 24, run
 
 ```sh
 npm install --prefix art/suzu --no-save --ignore-scripts rive-mcp-server@0.13.1
 node art/suzu/suzu.mjs
-npx playwright test suzu.spec.ts
 ```
 
 Keep the source and regenerated binary together. The writer runs locally
@@ -76,5 +65,4 @@ preview images outside source control.
   60 fps. Check frames 10 (crouch), 27 (apex), 46 (landing) and 80 (settling).
   **Look x** and **Look y** are one-second timelines sampled by position.
 - `project.mjs` exports the same layers and keyframes to RML. If timing
-  changes, update the transitions in both exports and the player in
-  `src/suzu.ts`.
+  changes, update the transitions in both exports.

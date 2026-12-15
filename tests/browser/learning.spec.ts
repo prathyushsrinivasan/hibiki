@@ -22,7 +22,7 @@ async function compareAndReveal(
 ) {
   await expect(page.locator(".sentence-practice")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    page.getByRole("button", { name: "Try speaking", exact: true }),
   ).toBeEnabled();
   await page
     .getByLabel("Import a sentence recording", { exact: true })
@@ -114,9 +114,8 @@ test("Mandarin replacement examples play in cards and vocabulary while reviews s
 }) => {
   await setup(page);
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Mandarin", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Mandarin" });
   await page
     .getByRole("button", { name: "Start today’s session", exact: true })
     .click();
@@ -169,9 +168,8 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Mandarin", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Mandarin" });
   await expect(
     page.getByRole("button", { name: "Continue your session", exact: true }),
   ).toHaveCount(0);
@@ -191,9 +189,8 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Japanese", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Japanese" });
   await page
     .getByRole("button", { name: "Continue your session", exact: true })
     .click();
@@ -202,16 +199,13 @@ test("Japanese and Chinese keep separate paused cards and starter sets stay avai
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Mandarin", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Mandarin" });
   await page.reload();
   await expect(page.locator(".card-word-front h2")).toHaveText("好");
   await expect(
-    page
-      .getByRole("group", { name: "Practice language", exact: true })
-      .getByRole("button", { name: "Mandarin", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("combobox", { name: "Practice language", exact: true }),
+  ).toHaveValue("zh");
 });
 test("failed card saves retain the revealed answer and retry without duplicate evidence", async ({
   page,
@@ -246,12 +240,10 @@ test("real recording cancellation releases the microphone and leaves the meaning
   page,
 }) => {
   await start(page);
-  await page
-    .getByRole("button", { name: "Repeat sentence", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Try speaking", exact: true }).click();
   await page.getByRole("button", { name: /^Cancel ·/ }).click();
   await expect(
-    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    page.getByRole("button", { name: "Try speaking", exact: true }),
   ).toBeEnabled();
   await expect(
     page.getByRole("button", { name: "Show meaning", exact: true }),
@@ -312,9 +304,8 @@ test("language treatments and prosody cards fit phones and pass accessibility ch
     .locator(".today-session .primary")
     .evaluate((e) => getComputedStyle(e).backgroundColor);
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Mandarin", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Mandarin" });
   const chinese = await page
     .locator(".today-session .primary")
     .evaluate((e) => getComputedStyle(e).backgroundColor);
@@ -355,7 +346,7 @@ test("a compact card can be reviewed without requesting the microphone", async (
   await expect(page.locator(".mobile-nav button")).toHaveCount(3);
   await expect(page.locator(".sentence-practice")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    page.getByRole("button", { name: "Try speaking", exact: true }),
   ).toBeInViewport();
   await expect(
     page.getByRole("button", { name: "Show meaning", exact: true }),
@@ -444,12 +435,8 @@ test("each frequency expansion has playable native context and no fabricated iso
   await setup(page);
   for (const language of ["ja", "zh"]) {
     await page
-      .getByRole("group", { name: "Practice language", exact: true })
-      .getByRole("button", {
-        name: language === "ja" ? "Japanese" : "Mandarin",
-        exact: true,
-      })
-      .click();
+      .getByRole("combobox", { name: "Practice language", exact: true })
+      .selectOption({ label: language === "ja" ? "Japanese" : "Mandarin" });
     await page.getByRole("button", { name: "Words", exact: true }).click();
     await page
       .getByRole("button", { name: "Study Frequent words 1–10", exact: true })
@@ -535,9 +522,8 @@ test("sentence pitch follows playback and resets for both languages", async ({
   await setup(page);
   for (const language of ["Japanese", "Mandarin"]) {
     await page
-      .getByRole("group", { name: "Practice language", exact: true })
-      .getByRole("button", { name: language, exact: true })
-      .click();
+      .getByRole("combobox", { name: "Practice language", exact: true })
+      .selectOption({ label: language });
     await page
       .getByRole("button", { name: "Start today’s session", exact: true })
       .click();
@@ -565,14 +551,16 @@ test("sentence pitch follows playback and resets for both languages", async ({
       .click();
     await expect(contour).toBeVisible();
     await expect(page.locator(".word-prosody")).toHaveCount(0);
-    await expect(playhead).toHaveAttribute("stroke", "#9b4b83");
+    await expect(playhead).toHaveAttribute("fill", "#ff524c");
+    await expect(contour.locator("line.pitch-playhead")).toHaveCount(0);
+    await expect(contour.locator("path")).toHaveAttribute("stroke", /^url\(#/);
     await expect
-      .poll(async () => Number(await playhead.getAttribute("x1")))
+      .poll(async () => Number(await playhead.getAttribute("cx")))
       .toBeGreaterThan(110);
     await page
       .getByRole("button", { name: "Stop sentence audio", exact: true })
       .click();
-    await expect(playhead).toHaveAttribute("x1", "100");
+    await expect(playhead).toHaveAttribute("cx", "100");
     await page
       .getByRole("button", { name: "Pitch / tone pattern", exact: true })
       .click();
@@ -580,7 +568,7 @@ test("sentence pitch follows playback and resets for both languages", async ({
       .getByRole("button", { name: "Listen to native sentence", exact: true })
       .click();
     await expect
-      .poll(async () => Number(await playhead.getAttribute("x1")))
+      .poll(async () => Number(await playhead.getAttribute("cx")))
       .toBeGreaterThan(110);
     await expect(
       page.getByRole("button", {
@@ -588,7 +576,7 @@ test("sentence pitch follows playback and resets for both languages", async ({
         exact: true,
       }),
     ).toBeVisible();
-    await expect(playhead).toHaveAttribute("x1", "100");
+    await expect(playhead).toHaveAttribute("cx", "100");
     await expect(contour).toBeHidden();
     await page
       .getByRole("button", { name: "Pitch / tone pattern", exact: true })
@@ -679,7 +667,7 @@ test("quiet and clipped imports give actionable recording quality feedback", asy
     return data;
   };
   await expect(
-    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    page.getByRole("button", { name: "Try speaking", exact: true }),
   ).toBeEnabled();
   await page
     .getByLabel("Import a sentence recording", { exact: true })

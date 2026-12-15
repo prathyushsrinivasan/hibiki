@@ -7,83 +7,19 @@
 @import "./compact.css";
 @import "./lesson-flow.css";
 @import "./feedback.css";
+@import "./festival.css";
+@import "./study.css";
 
-.session-overview:has(.suzu-open) {
-  flex: 1;
-}
-.suzu-open {
-  display: grid;
-  justify-items: center;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 14px;
-  color: #3e634e;
-  font-weight: 750;
-  font-size: 13px;
-}
-.suzu-open:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.suzu-cheer {
+.cat-cheer {
   float: right;
   margin: -18px 0 4px 16px;
   width: clamp(100px, 26vw, 156px);
   aspect-ratio: 15 / 16;
 }
-.suzu-cheer canvas,
-.suzu-cheer img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.suzu-cheer + .learning-kicker {
+.cat-cheer + .learning-kicker {
   display: flex;
 }
-@media (min-width: 761px) {
-  .session-overview:has(.suzu-open) {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 24px;
-  }
-  .suzu-open {
-    grid-row: 1 / span 6;
-    align-self: center;
-  }
-  .today-session:has(.suzu-open) .today-actions {
-    flex-direction: column;
-  }
-}
-@media (min-width: 761px) and (max-width: 1040px) {
-  .today-session:has(.suzu-open),
-  .today-session:has(.suzu-open) .today-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
-@media (max-width: 760px) {
-  .suzu-open {
-    float: right;
-    margin: -12px 0 12px 10px;
-    font-size: 12px;
-  }
-  .suzu-open img {
-    width: clamp(84px, 24vw, 116px);
-    height: auto;
-  }
-  .session-overview:has(.suzu-open) {
-    width: 100%;
-  }
-  .suzu-open ~ h2 {
-    line-height: 1.2;
-    font-size: 22px;
-  }
-  .session-overview .session-preview {
-    clear: both;
-  }
-}
-.suzu-cheer ~ .summary-checks {
+.cat-cheer ~ .summary-checks {
   clear: both;
 }
 
@@ -138,5 +74,28 @@ html[data-native] .mobile-record-bar {
   }
   dialog.modal .modal-close {
     top: calc(12px + env(safe-area-inset-top));
+  }
+}
+
+@keyframes festival-jump {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: translateY(3%) rotate(3deg);
+    animation-timing-function: ease-out;
+  }
+  49% {
+    transform: translateY(-10%) rotate(-9deg);
+    animation-timing-function: ease-in;
+  }
+  84% {
+    transform: translateY(2%) rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-cheer .calico {
+    animation: festival-jump 850ms ease-in-out;
   }
 }

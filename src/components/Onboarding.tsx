@@ -1,6 +1,7 @@
 import { languages, languageName, nativeName } from "../languages";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Sprout } from "lucide-react";
+import { Calico } from "./FestivalArt";
+import { ArrowLeft, ArrowRight, Sprout, Check } from "lucide-react";
 import type { LearningLanguage } from "../curriculum";
 import type { LearningState } from "../learning";
 import type { LearningPath } from "../placement";
@@ -110,10 +111,11 @@ export default function Onboarding({
   return (
     <section
       className="learning-onboarding path-onboarding"
+      data-step={step}
       aria-label="Set up your learning path"
     >
       <span className="onboarding-icon" aria-hidden="true">
-        <Sprout size={30} />
+        {step === "language" ? <Calico portrait /> : <Sprout size={38} />}
       </span>
       <h1
         ref={heading}
@@ -177,7 +179,8 @@ export default function Onboarding({
                     ][index]
                   }
                 </strong>
-                <span>Start at {label} · 40 words</span>
+                <span className="sr-only">{label}</span>
+                {stage === index && placement === "self" && <Check size={22} />}
               </button>
             ))}
             <button
@@ -188,14 +191,19 @@ export default function Onboarding({
               }}
             >
               <strong>Not sure — check my vocabulary</strong>
-              <span>Up to 30 questions, starting with Beginner 1.</span>
+              <span>Up to 30 questions</span>
             </button>
           </div>
           <button
             className="button primary"
             onClick={() => setStep("preferences")}
           >
-            Continue with {learningStages[stage][1]} <ArrowRight size={18} />
+            Continue
+            <span className="sr-only">
+              {" "}
+              with {learningStages[stage][1]}
+            </span>{" "}
+            <ArrowRight size={18} />
           </button>
         </>
       )}

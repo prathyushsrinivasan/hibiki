@@ -23,23 +23,24 @@ export default function Guide({
         <li>
           <strong>Listen a few times.</strong>
           <p>
-            Use slow playback to notice the melody, then return to 1× before
-            matching the pace.
+            On a word card, follow the coral dot along the blue pitch line. Slow
+            the audio down, then return to 1× to match the pace.
           </p>
         </li>
         <li>
           <strong>Record the same phrase.</strong>
           <p>
-            Use headphones and a quiet room. Follow the speaker’s pace and pitch
-            movement.
+            Choose Try speaking to practice with your microphone. Use headphones
+            and a quiet room.
           </p>
         </li>
         <li>
           <strong>Compare, then repeat.</strong>
           <p>
-            Green is the original; orange is your voice. Gaps represent unvoiced
-            speech or uncertain pitch. Relative pitch centers each voice on its
-            median; Absolute Hz shows the actual frequency.
+            In the comparison, green shows the original and orange shows your
+            voice. Gaps represent unvoiced speech or uncertain pitch. Relative
+            pitch centers each voice on its median. Absolute Hz shows the actual
+            frequency.
           </p>
         </li>
       </ol>

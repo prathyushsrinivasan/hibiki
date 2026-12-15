@@ -1,4 +1,4 @@
-import { memo, useMemo, useRef, useState } from "react";
+import { memo, useId, useMemo, useRef, useState } from "react";
 import type { Analysis, PitchPoint } from "../audio";
 import { median, semitones } from "../audio";
 type Props = {
@@ -91,6 +91,27 @@ function PitchChart({
   const seekDuration = normalized
     ? (cursorDuration ?? reference?.duration ?? 2)
     : maxTime;
+  const highlight = useId();
+  const time = preview ?? cursor;
+  const position = Math.min(1, time / seekDuration);
+  const playhead = left + position * plot;
+  // Interpolate only between voiced frames. During a gap the marker
+  // follows the time axis instead of implying a pitch measurement.
+  const next =
+    showCursor && reference
+      ? reference.points.findIndex((point) => point.t >= time)
+      : -1;
+  let pitchY = 179;
+  if (reference && next > 0) {
+    const before = r[next - 1],
+      after = r[next];
+    if (before != null && after != null) {
+      const start = reference.points[next - 1].t;
+      const fraction = (time - start) / (reference.points[next].t - start || 1);
+      pitchY =
+        175 - ((before + fraction * (after - before) - lo) / (hi - lo)) * 140;
+    }
+  }
   function pointerTime(node: SVGSVGElement, clientX: number) {
     const rect = node.getBoundingClientRect();
     return (
@@ -155,7 +176,7 @@ function PitchChart({
         )}
         {showCursor && (
           <span>
-            <i className="pitch-key" style={{ background: cursorColor }} />
+            <i className="pitch-key" style={{ borderColor: cursorColor }} />
             Playback position
           </span>
         )}
@@ -164,7 +185,7 @@ function PitchChart({
         <svg
           viewBox={`0 0 ${width} 225`}
           role="img"
-          aria-label={`Pitch ${normalized ? "at normalized phrase positions" : "over elapsed time"}. Green: ${referenceLabel}. Orange: your voice. Dotted blue: past attempt. Gaps indicate unvoiced or undetected pitch.`}
+          aria-label={`Pitch ${normalized ? "at normalized phrase positions" : "over elapsed time"}. ${showCursor ? "Blue" : "Green"}: ${referenceLabel}. Orange: your voice. Dotted blue: past attempt. Gaps indicate unvoiced or undetected pitch.`}
           style={
             onSeek ? { touchAction: "pan-y", cursor: "pointer" } : undefined
           }
@@ -209,6 +230,27 @@ function PitchChart({
             if (!gesture.current?.horizontal) cancelSeek();
           }}
         >
+          {showCursor && (
+            <defs>
+              <linearGradient
+                id={highlight}
+                gradientUnits="userSpaceOnUse"
+                x1={left}
+                x2={right}
+              >
+                <stop
+                  offset={Math.max(0, position - 0.18)}
+                  stopColor="#143eff"
+                />
+                <stop
+                  offset={Math.max(0, position - 0.08)}
+                  stopColor={cursorColor}
+                />
+                <stop offset={position} stopColor={cursorColor} />
+                <stop offset={position} stopColor="#143eff" />
+              </linearGradient>
+            </defs>
+          )}
           {selection && (
             <rect
               x={left + (selection.start / selectionDuration) * plot}
@@ -246,8 +288,10 @@ function PitchChart({
             <path
               d={path(reference.points, r, reference.duration)}
               fill="none"
-              stroke="#35704e"
-              strokeWidth="3"
+              stroke={showCursor ? `url(#${highlight})` : "#35704e"}
+              strokeWidth={showCursor ? 8 : 3}
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           )}
           {baseline && (
@@ -277,37 +321,30 @@ function PitchChart({
               strokeWidth="3"
             />
           )}
-          {(showCursor || cursor > 0 || preview !== null) && (
-            <line
+          {showCursor ? (
+            <circle
               className="pitch-playhead"
               aria-label="Playback position"
-              x1={
-                left +
-                Math.min(
-                  1,
-                  (preview ?? cursor) /
-                    (normalized
-                      ? (cursorDuration ?? reference?.duration ?? 2)
-                      : maxTime),
-                ) *
-                  plot
-              }
-              x2={
-                left +
-                Math.min(
-                  1,
-                  (preview ?? cursor) /
-                    (normalized
-                      ? (cursorDuration ?? reference?.duration ?? 2)
-                      : maxTime),
-                ) *
-                  plot
-              }
-              y1="25"
-              y2="183"
-              stroke={cursorColor}
-              strokeWidth="2.5"
+              cx={playhead}
+              cy={pitchY}
+              r={12}
+              fill={cursorColor}
+              stroke="white"
+              strokeWidth={3}
             />
+          ) : (
+            (cursor > 0 || preview !== null) && (
+              <line
+                className="pitch-playhead"
+                aria-label="Playback position"
+                x1={playhead}
+                x2={playhead}
+                y1="25"
+                y2="183"
+                stroke={cursorColor}
+                strokeWidth="2.5"
+              />
+            )
           )}
         </svg>
         {selection && reference && (

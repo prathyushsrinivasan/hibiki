@@ -1,20 +1,12 @@
 import { test, expect, type Page } from "@playwright/test";
 import { setupLegacyLearning } from "./helpers";
 
-async function pose(page: Page, selector = ".suzu-stage canvas") {
-  return page.locator(selector).evaluate((node: HTMLCanvasElement) => {
-    const context = node.getContext("2d")!;
-    const alpha = (x: number, y: number) =>
-      context.getImageData(
-        (node.width * x) / 600,
-        (node.height * y) / 640,
-        1,
-        1,
-      ).data[3];
-    // No scenery or floor shadow. The right foot clears this row at the apex.
-    if (alpha(10, 10) || alpha(300, 580)) return "background";
-    if (alpha(300, 320) < 200) return "empty";
-    return alpha(350, 551) > 200 ? "standing" : "jumping";
+async function pose(page: Page) {
+  return page.locator(".festival-pose").evaluate((node) => {
+    const stage = node.parentElement!.getBoundingClientRect();
+    const bounds = node.getBoundingClientRect();
+    const center = (bounds.top + bounds.bottom) / 2 - stage.top;
+    return center < 0.4 * stage.height ? "jumping" : "resting";
   });
 }
 
@@ -35,22 +27,39 @@ test("Japanese preview plays, pauses and closes without changing the lesson", as
   page.on("pageerror", (e) => errors.push(e.message));
   await openLearn(page, testInfo.project.name === "offline");
 
-  const open = page.getByRole("button", { name: "Meet Suzu" });
+  const open = page.getByRole("button", { name: "Meet the festival cat" });
   await expect(
-    page.locator(".today-session").getByRole("button", { name: "Meet Suzu" }),
+    page
+      .locator(".today-session")
+      .getByRole("button", { name: "Meet the festival cat" }),
   ).toBeVisible();
   const session = page.getByLabel("Words in your next session");
   const words = await session.innerText();
   await open.click();
-  const dialog = page.getByRole("dialog", { name: /Suzu/ });
+  const dialog = page.getByRole("dialog", { name: /Festival cat/ });
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(".suzu")).toHaveCSS("background-image", "none");
+  await expect(dialog.locator(".festival")).toHaveCSS(
+    "background-image",
+    "none",
+  );
   const tap = dialog.getByRole("button", { name: /festival cheer/ });
   await expect(tap).toBeEnabled();
-  await expect.poll(() => pose(page)).toBe("standing");
+  await expect.poll(() => pose(page)).toBe("resting");
+  // A phone can finish most of the jump before the input command returns.
+  // Hold the animation at its apex to check the actual rendered position.
+  const drawing = dialog.locator(".festival-pose");
+  await drawing.evaluate((node) => {
+    node.addEventListener("animationstart", (event) => {
+      if (event.target !== node) return;
+      const jump = node.getAnimations()[0];
+      jump.pause();
+      jump.currentTime = Number(jump.effect!.getTiming().duration) * 0.49;
+    });
+  });
   await tap.click();
-  await expect.poll(() => pose(page), { intervals: [50] }).toBe("jumping");
-  await expect.poll(() => pose(page)).toBe("standing");
+  await expect.poll(() => pose(page)).toBe("jumping");
+  await drawing.evaluate((node) => node.getAnimations()[0].play());
+  await expect.poll(() => pose(page)).toBe("resting");
   await dialog.getByLabel("Pause animation").click();
   await expect(dialog.getByLabel("Play animation")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -59,7 +68,9 @@ test("Japanese preview plays, pauses and closes without changing the lesson", as
   await open.click();
   await expect(tap).toBeEnabled();
   await dialog.getByLabel("Close dialog").click();
-  await page.getByRole("button", { name: "Mandarin", exact: true }).click();
+  await page
+    .getByRole("combobox", { name: "Practice language" })
+    .selectOption({ label: "Mandarin" });
   await expect(open).toHaveCount(0);
   expect(errors).toEqual([]);
 });
@@ -76,13 +87,18 @@ test("Japanese summaries celebrate inline and respect reduced motion", async ({
       .click();
     await page.getByRole("button", { name: /^Good/ }).click();
   }
-  const summary = ".lesson-summary canvas";
-  await expect.poll(() => pose(page, summary)).toBe("jumping");
+  const summary = ".lesson-summary .calico";
+  const drawing = page.locator(summary);
+  await expect(drawing).toBeVisible();
+  await expect(drawing).toHaveCSS("animation-name", "none");
+  await expect(drawing.locator("image").first()).toHaveAttribute(
+    "href",
+    /festival-cat.*\.png/,
+  );
   await page.setViewportSize({ width: 320, height: 640 });
-  await expect(page.locator(summary)).toBeInViewport();
-  await expect.poll(() => pose(page, summary)).toBe("jumping");
+  await expect(drawing).toBeInViewport();
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect.poll(() => pose(page, summary)).toBe("standing");
+  await expect(drawing).toHaveCSS("animation-name", "festival-jump");
   await page
     .getByRole("button", { name: "Back to learning", exact: true })
     .click();
@@ -100,13 +116,13 @@ test("direct preview works before setup and reduced motion switches still poses"
   await page.goto("/#suzu");
   const tap = page.getByRole("button", { name: /switch poses/ });
   await expect(tap).toBeEnabled();
-  await expect.poll(() => pose(page)).toBe("standing");
+  await expect.poll(() => pose(page)).toBe("resting");
   await tap.press("Enter");
   await expect.poll(() => pose(page)).toBe("jumping");
   await tap.click();
-  await expect.poll(() => pose(page)).toBe("standing");
+  await expect.poll(() => pose(page)).toBe("resting");
   await page.setViewportSize({ width: 640, height: 320 });
-  await expect(page.getByText("Tap Suzu to switch poses")).toBeInViewport();
+  await expect(page.getByText("Tap to switch poses")).toBeInViewport();
   await page.getByLabel("Play animation").click();
   await expect(page.getByLabel("Pause animation")).toBeVisible();
   await page.getByRole("button", { name: "Close dialog" }).click();

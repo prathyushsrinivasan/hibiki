@@ -7,11 +7,11 @@ import {
 } from "./languages.ts";
 import {
   ArrowRight,
-  AudioLines,
-  ChartNoAxesCombined,
+  ChartNoAxesColumnIncreasing,
+  ChevronDown,
   CircleHelp,
   Flag,
-  Library,
+  BookCopy,
   Sprout,
   Mic,
   Pause,
@@ -82,6 +82,7 @@ import type { LearningEvent } from "./learning";
 import type { Setup } from "./components/Onboarding";
 import LearningHub, {
   LearningEvidence,
+  RecentSessions,
   LessonSummary,
 } from "./components/LearningHub";
 
@@ -96,7 +97,7 @@ const Guide = lazy(() => import("./components/Guide"));
 const PackManager = lazy(() => import("./components/PackManager"));
 const Onboarding = lazy(() => import("./components/Onboarding"));
 const ReportIssue = lazy(() => import("./components/ReportIssue"));
-const SuzuPreview = lazy(() => import("./components/SuzuPreview"));
+const FestivalPreview = lazy(() => import("./components/FestivalPreview"));
 
 const bundledAssets: Record<string, { hash: string; duration: number }> =
   audioManifest;
@@ -219,12 +220,12 @@ export default function App() {
   const [issueBusy, setIssueBusy] = useState(false);
   const [reportContext, setReportContext] = useState<IssueContext | null>(null);
   const [modal, setModal] = useState<
-    "upload" | "help" | "settings" | "issue" | "suzu" | null
-  >(() => (location.hash === "#suzu" ? "suzu" : null));
-  const previewingSuzu = modal === "suzu";
+    "upload" | "help" | "settings" | "issue" | "festival" | null
+  >(() => (["#suzu", "#festival"].includes(location.hash) ? "festival" : null));
+  const previewingCat = modal === "festival";
   useEffect(() => {
-    history.replaceState(null, "", previewingSuzu ? "#suzu" : `#${view}`);
-  }, [view, previewingSuzu]);
+    history.replaceState(null, "", previewingCat ? "#festival" : `#${view}`);
+  }, [view, previewingCat]);
   const [file, setFile] = useState<File | null>(null),
     [uploadBuffer, setUploadBuffer] = useState<AudioBuffer | null>(null),
     [uploadBusy, setUploadBusy] = useState(false),
@@ -980,17 +981,31 @@ export default function App() {
   }
   const navItems = [
     { id: "learn" as const, label: "Learn", icon: Sprout },
-    { id: "words" as const, label: "Words", icon: Library },
+    { id: "words" as const, label: "Words", icon: BookCopy },
     {
       id: "progress" as const,
       label: "Progress",
-      icon: ChartNoAxesCombined,
+      icon: ChartNoAxesColumnIncreasing,
     },
   ];
   const activeView =
     view === "library" ? "words" : view === "practice" ? "learn" : view;
   const onboardingActive =
     view === "learn" && (!learning.state.onboarding || setupOpen);
+  const studying =
+    view === "learn" &&
+    !onboardingActive &&
+    !summaryId &&
+    !!languageSession &&
+    lessonOpen &&
+    sessionAvailable;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view, studying, onboardingActive, summaryId, language]);
+  function manageLanguages() {
+    setView("learn");
+    setSetupOpen(true);
+  }
   function openIssue(
     options: { wordId?: string; page?: string; clip?: Clip } = {},
   ) {
@@ -1055,6 +1070,7 @@ export default function App() {
       <div
         className={`app-shell${onboardingActive ? " onboarding-shell" : ""}`}
         data-language={language}
+        data-view={studying ? "lesson" : view}
         onClickCapture={(event) => {
           if (!modal) {
             const node = (event.target as Element).closest<HTMLElement>(
@@ -1064,39 +1080,6 @@ export default function App() {
           }
         }}
       >
-        <aside className="sidebar">
-          <a
-            className="brand"
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              if (!busy) {
-                setView("learn");
-                setLessonOpen(false);
-              }
-            }}
-          >
-            <span className="brand-icon">
-              <AudioLines size={26} />
-            </span>
-            hibiki<span className="brand-dot">.</span>
-          </a>
-          <nav>
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                disabled={busy || learning.saving}
-                aria-current={activeView === item.id ? "page" : undefined}
-                className={`nav-item ${activeView === item.id ? "selected" : ""}`}
-                onClick={() => setView(item.id)}
-              >
-                <item.icon size={20} />
-                {item.label}
-                {activeView === item.id && <span className="nav-dot" />}
-              </button>
-            ))}
-          </nav>
-        </aside>
         <div className="main-shell">
           {onboardingActive && (
             <button
@@ -1109,103 +1092,117 @@ export default function App() {
               <Flag size={20} />
             </button>
           )}
-          <header className="topbar">
-            <a
-              className="mobile-brand"
-              href="#learn"
-              onClick={(event) => {
-                event.preventDefault();
-                if (!busy) {
-                  setView("learn");
-                  setLessonOpen(false);
-                }
-              }}
-            >
-              hibiki.
-            </a>
-            <div className="topbar-right">
-              <div className="topbar-support">
+          {!onboardingActive && (
+            <header className="topbar">
+              <a
+                className="brand"
+                href="#learn"
+                onClick={(event) => {
+                  event.preventDefault();
+                  if (!busy) {
+                    setView("learn");
+                    setLessonOpen(false);
+                  }
+                }}
+              >
+                hibiki.
+              </a>
+              {(view === "progress" || view === "words") && (
+                <h1>{view === "progress" ? "Progress" : "Words"}</h1>
+              )}
+              <nav className="desktop-nav" aria-label="Main navigation">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    disabled={busy || learning.saving}
+                    aria-current={activeView === item.id ? "page" : undefined}
+                    onClick={() => setView(item.id)}
+                  >
+                    <item.icon size={24} />
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+              <div className="app-tools">
+                <div className="topbar-support">
+                  <button
+                    className="icon-button"
+                    aria-label="Report an issue"
+                    title="Report an issue"
+                    disabled={busy || learning.saving}
+                    onClick={() => openIssue()}
+                  >
+                    <Flag size={20} />
+                  </button>
+                  <button
+                    className="help-button topbar-help"
+                    aria-label="Help and sources"
+                    disabled={busy || learning.saving}
+                    onClick={() => setModal("help")}
+                  >
+                    <CircleHelp size={18} />
+                    <span>Help and sources</span>
+                  </button>
+                </div>
                 <button
                   className="icon-button"
-                  aria-label="Report an issue"
-                  title="Report an issue"
+                  aria-label="Practice settings"
                   disabled={busy || learning.saving}
-                  onClick={() => openIssue()}
+                  onClick={() => setModal("settings")}
                 >
-                  <Flag size={20} />
+                  <Settings2 size={20} />
                 </button>
-                <button
-                  className="help-button topbar-help"
-                  aria-label="Help and sources"
-                  disabled={busy || learning.saving}
-                  onClick={() => setModal("help")}
-                >
-                  <CircleHelp size={18} />
-                  <span>Help and sources</span>
-                </button>
+                {learning.state.onboarding &&
+                  enabledLanguages.length === 2 &&
+                  !studying && (
+                    <button
+                      className="icon-button"
+                      title="Add language"
+                      aria-label="Manage learning languages"
+                      disabled={busy || learning.saving}
+                      onClick={manageLanguages}
+                    >
+                      <Plus size={20} />
+                    </button>
+                  )}
               </div>
-              <button
-                className="icon-button"
-                aria-label="Practice settings"
-                disabled={busy || learning.saving}
-                onClick={() => setModal("settings")}
-              >
-                <Settings2 size={20} />
-              </button>
-              {(learning.state.onboarding || view !== "learn") &&
-                enabledLanguages.length > 1 && (
-                  <div
-                    className="language-switch"
-                    role="group"
+              {enabledLanguages.length > 1 ? (
+                <div className="language-control">
+                  <select
                     aria-label="Practice language"
+                    value={language}
+                    disabled={busy || learning.saving}
+                    onChange={(event) => {
+                      const id = event.target.value;
+                      if (isLanguage(id)) changeLanguage(id);
+                    }}
                   >
                     {languages
                       .filter((id) => enabledLanguages.includes(id))
                       .map((id) => (
-                        <button
-                          key={id}
-                          type="button"
-                          aria-pressed={language === id}
-                          disabled={busy || learning.saving}
-                          onClick={() => changeLanguage(id)}
-                        >
+                        <option key={id} value={id}>
                           {languageName(id)}
-                        </button>
+                        </option>
                       ))}
-                  </div>
-                )}
-              {learning.state.onboarding &&
-                enabledLanguages.length < languages.length &&
-                !(
-                  view === "learn" &&
-                  languageSession &&
-                  lessonOpen &&
-                  sessionAvailable &&
-                  !summaryId
-                ) && (
+                  </select>
+                  <ChevronDown aria-hidden="true" size={21} />
+                </div>
+              ) : (
+                !studying && (
                   <button
-                    className={
-                      enabledLanguages.length === 1
-                        ? "button secondary"
-                        : "icon-button"
-                    }
-                    disabled={busy || learning.saving}
-                    onClick={() => {
-                      setView("learn");
-                      setSetupOpen(true);
-                    }}
-                    aria-label="Manage learning languages"
+                    className="language-control"
                     title="Add language"
+                    aria-label="Manage learning languages"
+                    disabled={busy || learning.saving}
+                    onClick={manageLanguages}
                   >
-                    {enabledLanguages.length === 1 ? (
-                      `${languageName(language)} · Add language`
-                    ) : (
-                      <Plus size={18} />
-                    )}
+                    {languageName(language)}
+                    <ChevronDown size={21} />
                   </button>
-                )}
-            </div>
-          </header>
+                )
+              )}
+            </header>
+          )}
           <OfflineStatus busy={busy} />
           <main
             className={
@@ -1216,30 +1213,14 @@ export default function App() {
                   : undefined
             }
           >
-            {view === "learn" && (
-              <div className="learn-ambience" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </div>
+            {view === "learn" && !onboardingActive && (
+              <h1 className="sr-only">{studying ? "Word card" : "Learn"}</h1>
             )}
-            {!onboardingActive && (
-              <div
-                className={`page-heading ${view === "learn" && languageSession && lessonOpen ? "lesson-page-heading" : ""}`}
-              >
-                <div>
-                  <h1>
-                    {view === "learn"
-                      ? "Learn"
-                      : view === "words"
-                        ? "Words"
-                        : view === "practice"
-                          ? "Speaking practice"
-                          : view === "library"
-                            ? "Audio library"
-                            : "Progress"}
-                  </h1>
-                </div>
+            {(view === "practice" || view === "library") && (
+              <div className="page-heading">
+                <h1>
+                  {view === "practice" ? "Speaking practice" : "Audio library"}
+                </h1>
                 {view === "practice" && (
                   <button
                     className="button secondary"
@@ -1370,13 +1351,6 @@ export default function App() {
                 />
               ) : (
                 <>
-                  {view === "words" && (
-                    <PackManager
-                      language={language}
-                      state={learning.state}
-                      disabled={busy || learning.saving}
-                    />
-                  )}
                   {!sessionAvailable && (
                     <p role="status" className="resume-notice">
                       Install or update the vocabulary pack in Words to continue
@@ -1392,7 +1366,7 @@ export default function App() {
                     onSpeed={setSpeed}
                     onStop={stopAudio}
                     browse={view === "words"}
-                    onMeetSuzu={() => setModal("suzu")}
+                    onMeetCat={() => setModal("festival")}
                     onBrowse={() => setView("words")}
                     onAudio={() => setView("library")}
                     state={visibleLearning}
@@ -1408,6 +1382,7 @@ export default function App() {
                         .commit((state) => activateSession(state, language))
                         .then((saved) => {
                           if (saved) {
+                            setView("learn");
                             setLessonOpen(true);
                             setSummaryId("");
                           }
@@ -1447,6 +1422,15 @@ export default function App() {
                       if (!busy) startPlayback(url, `word:${id}`);
                     }}
                   />
+                  {view === "words" && (
+                    <div id="downloads">
+                      <PackManager
+                        language={language}
+                        state={learning.state}
+                        disabled={busy || learning.saving}
+                      />
+                    </div>
+                  )}
                 </>
               ))}
             {view === "practice" && languageSession && (
@@ -1538,11 +1522,13 @@ export default function App() {
               <>
                 {learning.ready && (
                   <LearningEvidence
+                    now={learningNow}
                     state={learning.state}
                     language={language}
                   />
                 )}
                 <ProgressView
+                  playing={playing}
                   attempts={attempts}
                   onPlay={(a) => void playBlob(getAttemptBlob(a), a.id)}
                   onOpen={openAttempt}
@@ -1556,6 +1542,9 @@ export default function App() {
                   onStart={() => setView("learn")}
                   onSettings={() => setModal("settings")}
                 />
+                {learning.ready && (
+                  <RecentSessions state={learning.state} language={language} />
+                )}
               </>
             )}
           </main>
@@ -1610,18 +1599,18 @@ export default function App() {
               className={activeView === item.id ? "active" : ""}
               onClick={() => setView(item.id)}
             >
-              <item.icon size={21} />
+              <item.icon size={29} />
               <span>{item.label}</span>
             </button>
           ))}
         </nav>
         {modal && (
           <Dialog
-            className={previewingSuzu ? "suzu-dialog" : undefined}
+            className={previewingCat ? "festival-dialog" : undefined}
             returnFocus={modalOpener.current}
             busy={uploadBusy || issueBusy}
             onReport={
-              modal === "issue" || previewingSuzu
+              modal === "issue" || previewingCat
                 ? undefined
                 : () =>
                     openIssue({
@@ -1638,9 +1627,9 @@ export default function App() {
               setModal(null);
             }}
           >
-            {previewingSuzu ? (
-              <Suspense fallback={<h2 id="modal-title">Suzu</h2>}>
-                <SuzuPreview />
+            {previewingCat ? (
+              <Suspense fallback={<h2 id="modal-title">Festival cat</h2>}>
+                <FestivalPreview />
               </Suspense>
             ) : modal === "issue" && reportContext ? (
               <ReportIssue

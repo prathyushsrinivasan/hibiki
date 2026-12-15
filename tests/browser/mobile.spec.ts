@@ -20,6 +20,19 @@ test("WebKit phone layout keeps controls visible and supports imports, history a
   await page.getByRole("button", { name: "Progress", exact: true }).click();
   await expect(page.locator(".history-row")).toHaveCount(1);
   expect(
+    (await page.locator(".history-open").boundingBox())!.width,
+  ).toBeGreaterThan(135);
+  const details = page.getByRole("button", { name: /Recording details for/ });
+  await details.click();
+  await expect(
+    page.getByRole("button", { name: /Download attempt for/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /Delete attempt for/ }),
+  ).toBeVisible();
+  await details.click();
+  await expect(page.locator(".history-details")).toHaveCount(0);
+  expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
@@ -71,7 +84,7 @@ test("guided learning supports a phone session, pausing, and resuming across lan
   }
   await expect(page.locator(".sentence-practice")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Repeat sentence", exact: true }),
+    page.getByRole("button", { name: "Try speaking", exact: true }),
   ).toBeEnabled();
   await page
     .getByLabel("Import a sentence recording")
@@ -83,26 +96,22 @@ test("guided learning supports a phone session, pausing, and resuming across lan
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Mandarin", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Mandarin" });
   await page
     .getByRole("button", { name: "Start today’s session", exact: true })
     .click();
   await expect(
-    page
-      .getByRole("group", { name: "Practice language", exact: true })
-      .getByRole("button", { name: "Mandarin", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("combobox", { name: "Practice language", exact: true }),
+  ).toHaveValue("zh");
   await expect(page.locator(".card-word-front h2")).toHaveText("你");
   await expect(page.getByRole("alert")).toHaveCount(0);
   await page
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page
-    .getByRole("group", { name: "Practice language", exact: true })
-    .getByRole("button", { name: "Japanese", exact: true })
-    .click();
+    .getByRole("combobox", { name: "Practice language", exact: true })
+    .selectOption({ label: "Japanese" });
   await page
     .getByRole("button", { name: "Continue your session", exact: true })
     .click();

@@ -1,5 +1,12 @@
 # Hibiki for Android
 
+Version 1.5.0 (Android versionCode 16) bundles the festival cat and Fredoka
+font for offline use. The Japanese preview and summary use the same artwork
+as Learn. The APK no longer loads the Rive runtime. The app ID, signing
+configuration, progress, installed packs and recordings are unchanged.
+The Progress tab keeps backup controls below the practice journal.
+Physical-device acceptance remains pending.
+
 Version 1.4.0 (Android versionCode 15) includes French sound guides, a
 level picker, a vocabulary check and 17 bundled French sets. The six
 additional French packs download on request and stay outside the APK.

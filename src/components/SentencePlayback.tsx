@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Play, Square } from "lucide-react";
+import { Play, Square, Repeat2, Volume2 } from "lucide-react";
 import type { Clip } from "../storage";
 import type { PlaybackOptions } from "../usePlayback";
 import type { VoiceRange } from "../analysisClient";
@@ -31,6 +31,7 @@ export default function SentencePlayback({
   onShowGraph,
   sectionState,
   graphId,
+  showPlayer = false,
   scrollOnPlay = false,
 }: {
   clip: Clip;
@@ -47,6 +48,7 @@ export default function SentencePlayback({
   onShowGraph?: () => void;
   sectionState?: ReturnType<typeof useSentenceSection>;
   graphId?: string;
+  showPlayer?: boolean;
   scrollOnPlay?: boolean;
 }) {
   const graphRef = useRef<HTMLElement>(null);
@@ -112,8 +114,25 @@ export default function SentencePlayback({
   }
   return (
     <div className="sentence-playback-controls">
+      {showPlayer && (
+        <button
+          className="sentence-listen"
+          aria-label={
+            playing ? "Stop sentence audio" : "Listen to native sentence"
+          }
+          title={playing ? "Stop sentence audio" : "Listen to native sentence"}
+          disabled={disabled}
+          onClick={() => (playing ? onStop() : onPlay({}))}
+        >
+          {playing ? (
+            <Square fill="currentColor" />
+          ) : (
+            <Volume2 fill="currentColor" />
+          )}
+        </button>
+      )}
       <label className="sentence-speed">
-        Speed
+        <span className={showPlayer ? "sr-only" : undefined}>Speed</span>
         <select
           aria-label="Sentence playback speed"
           value={speed}
@@ -137,12 +156,16 @@ export default function SentencePlayback({
         }}
       >
         <summary
+          title="Choose a section"
           aria-disabled={disabled}
           onClick={(event) => {
             if (disabled) event.preventDefault();
           }}
         >
-          Choose a section
+          {showPlayer && <Repeat2 />}
+          <span className={showPlayer ? "sr-only" : undefined}>
+            Choose a section
+          </span>
         </summary>
         {duration > 0 && (
           <div className="sentence-section-options">

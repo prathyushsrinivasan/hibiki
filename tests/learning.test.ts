@@ -15,6 +15,7 @@ import {
   advanceLesson,
   dueWords,
   dailyLearning,
+  weekPractice,
   emptyLearning,
   endLesson,
   learningEvidence,
@@ -409,4 +410,33 @@ test("French setup and reviews merge with both legacy sessions without inventing
       }),
     );
   }
+});
+
+test("practice week counts distinct words per local date, starting Monday across a year boundary", () => {
+  const monday = new Date(2026, 11, 28, 0, 1).getTime();
+  const sunday = new Date(2027, 0, 3, 23, 59).getTime();
+  const state = {
+    ...emptyLearning(),
+    events: [
+      event(monday - 120000),
+      event(monday),
+      event(monday + 60000, "again"),
+      { ...event(monday + 120000), targetId: "ja-hello" },
+      {
+        ...event(monday + 600000),
+        outcome: "skipped" as const,
+        targetId: "ja-water",
+      },
+      event(sunday),
+      event(sunday + 120000),
+    ],
+  };
+  const days = weekPractice(state, "ja", sunday);
+  assert.deepEqual(
+    days.map((day) => day.count),
+    [2, 0, 0, 0, 0, 0, 1],
+  );
+  assert.equal(days[0].date.getDay(), 1);
+  assert.equal(days[6].date.getDay(), 0);
+  assert.ok(weekPractice(state, "zh", monday).every((day) => day.count === 0));
 });

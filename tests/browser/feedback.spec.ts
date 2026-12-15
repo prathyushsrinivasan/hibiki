@@ -40,9 +40,8 @@ async function startCard(page: Page, language: "ja" | "zh" = "ja") {
   await setupLegacyLearning(page);
   if (language === "zh")
     await page
-      .getByRole("group", { name: "Practice language", exact: true })
-      .getByRole("button", { name: "Mandarin", exact: true })
-      .click();
+      .getByRole("combobox", { name: "Practice language", exact: true })
+      .selectOption({ label: "Mandarin" });
   await page
     .getByRole("button", { name: "Start today’s session", exact: true })
     .click();
