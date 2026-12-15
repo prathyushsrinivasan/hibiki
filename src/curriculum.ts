@@ -489,7 +489,10 @@ export const availableSets = () => [
     return {
       ...set,
       wordIds,
-      description: `${wordIds.length} words with separate human word and complete sentence recordings.`,
+      description:
+        wordIds.length === set.wordIds.length
+          ? set.description
+          : `${wordIds.length} words with separate human word and complete sentence recordings.`,
       expressionIds: set.expressionIds.filter((id) =>
         expressionById
           .get(id)!

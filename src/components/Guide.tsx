@@ -4,7 +4,11 @@ import { isNative } from "../native";
 export default function Guide({
   nativeClips,
   onClose,
+  onTour,
+  hasCard,
 }: {
+  onTour: () => void;
+  hasCard: boolean;
   nativeClips: Clip[];
   onClose: () => void;
 }) {
@@ -15,6 +19,9 @@ export default function Guide({
       </span>
       <div className="eyebrow">A SMALL GUIDE</div>
       <h2 id="modal-title">Listen. Echo. Notice.</h2>
+      <button className="button secondary" onClick={onTour}>
+        {hasCard ? "Replay card tour" : "Show tour on my next card"}
+      </button>
       <p>
         Shadowing is a listening practice. Start with one short phrase and make
         its rhythm familiar.

@@ -1,0 +1,170 @@
+{
+  "id": "ja-gen-z",
+  "version": "1.0.0",
+  "title": "Gen Z & slang",
+  "description": "Hear friends react, tease and disagree. Explore four recent expressions in the reading notes.",
+  "language": "ja",
+  "level": "theme",
+  "entries": [
+    {
+      "word": {
+        "id": "ja-theme-maji",
+        "language": "ja",
+        "text": "マジで",
+        "reading": "maji de",
+        "meaning": "seriously / for real",
+        "note": "A surprised reaction between friends. Use 本当ですか with someone you don’t know well.",
+        "packId": "ja-gen-z",
+        "clipId": "ja-theme-maji-sentence",
+        "exampleClipId": "ja-theme-maji-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-maji-sentence",
+        "language": "ja",
+        "text": "それ、マジで言ってる？",
+        "reading": "sore, maji de itteru?",
+        "meaning": "Are you serious about that?",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/886088",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "bunbuku",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 1.72,
+        "revision": "8d11c14bd52e3fc9251c624d658bb022af9999d9735571f9367a354fcf47a839",
+        "difficulty": "Intermediate",
+        "note": "A surprised reaction between friends. Use 本当ですか with someone you don’t know well."
+      },
+      "provenance": {
+        "audioId": 46573,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/46573",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "d3366308b67bc288388064c72ebe55cfd6e3137ff2784c4668cabcf4fd9de4c5",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    },
+    {
+      "word": {
+        "id": "ja-theme-meccha",
+        "language": "ja",
+        "text": "めっちゃ",
+        "reading": "meccha",
+        "meaning": "super / really",
+        "note": "A casual way to turn up the intensity. Here it modifies 恥ずかしい, meaning embarrassed.",
+        "packId": "ja-gen-z",
+        "clipId": "ja-theme-meccha-sentence",
+        "exampleClipId": "ja-theme-meccha-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-meccha-sentence",
+        "language": "ja",
+        "text": "めっちゃ恥ずかしい。",
+        "reading": "meccha hazukashii.",
+        "meaning": "I’m so embarrassed.",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/3452297",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "tomo",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 1.65,
+        "revision": "62026b5ec143720fabee37c667fa07224e4ec1bc80a213742e457a3e790ea978",
+        "difficulty": "Intermediate",
+        "note": "A casual way to turn up the intensity. Here it modifies 恥ずかしい, meaning embarrassed."
+      },
+      "provenance": {
+        "audioId": 214227,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/214227",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "a8aab686c1275243d741f12023e943b37c583be040389a94cc883ac1752afa7d",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    },
+    {
+      "word": {
+        "id": "ja-theme-yabai",
+        "language": "ja",
+        "text": "やばい",
+        "reading": "yabai",
+        "meaning": "oh no / this is bad",
+        "note": "Here it signals trouble. In other casual conversations the same word can express excitement or admiration.",
+        "packId": "ja-gen-z",
+        "clipId": "ja-theme-yabai-sentence",
+        "exampleClipId": "ja-theme-yabai-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-yabai-sentence",
+        "language": "ja",
+        "text": "やばい、お金使いすぎた。",
+        "reading": "yabai, okane tsukaisugita.",
+        "meaning": "Oh no, I spent too much money.",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/3591790",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "tommy_san",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 2.52988,
+        "revision": "01ba49b8df42d00e39689a6ebac804556c03028884584380e4d7c367bff82e0e",
+        "difficulty": "Intermediate",
+        "note": "Here it signals trouble. In other casual conversations the same word can express excitement or admiration."
+      },
+      "provenance": {
+        "audioId": 218666,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/218666",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "9cefa51f5eb5bac83205432a5a905e04a158ba7bf89af8f2b6b87a778861d8cc",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    },
+    {
+      "word": {
+        "id": "ja-theme-jan",
+        "language": "ja",
+        "text": "じゃん",
+        "reading": "jan",
+        "meaning": "you know / didn’t I?",
+        "note": "At the end of a sentence, じゃん nudges the listener to agree. It can sound defensive here.",
+        "packId": "ja-gen-z",
+        "clipId": "ja-theme-jan-sentence",
+        "exampleClipId": "ja-theme-jan-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-jan-sentence",
+        "language": "ja",
+        "text": "ごめんって言ったじゃん。",
+        "reading": "gomen tte itta jan.",
+        "meaning": "I already said sorry, didn’t I?",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/4717937",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "riumutu",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 1.87987,
+        "revision": "10187a5380c1e71e51582df9c91a4624455063999fb7803dd14db0254641a192",
+        "difficulty": "Intermediate",
+        "note": "At the end of a sentence, じゃん nudges the listener to agree. It can sound defensive here."
+      },
+      "provenance": {
+        "audioId": 269073,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/269073",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "ded9aa5ebb5af87c2362276a30445395969536520eb5b7580d6c2b5a9b334742",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    }
+  ]
+}

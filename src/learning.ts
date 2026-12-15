@@ -288,13 +288,20 @@ export function startDailyLesson(
     throw new Error(
       "Your daily goal is complete. Come back when a review is ready.",
     );
+  const set = recommendedSet(state, language, now);
+  const limit = progress.complete ? progress.goal : progress.remaining;
+  // End a short set at its last new card instead of padding it with cards
+  // just studied. Explicit set practice and scheduled reviews keep their limits.
+  const unseen = reviewOnly
+    ? 0
+    : set.wordIds.filter((id) => !wordMemory(state.events, id).seen).length;
   return startLesson(
     state,
-    recommendedSet(state, language, now).id,
+    set.id,
     now,
     sessionId,
     reviewOnly,
-    progress.complete ? progress.goal : progress.remaining,
+    unseen ? Math.min(limit, unseen) : limit,
   );
 }
 
@@ -312,11 +319,12 @@ export function recommendedSet(
     const route = learningStages
       .slice(start)
       .map(([stage]) => `${language}-${stage}`);
-    // Downloaded levels lead the route; the bundled cards remain an offline
-    // fallback. Canonical identities keep overlapping words' existing reviews.
+    // Placement selects the first optional level after the whole core.
+    // Keep the catalogue's teaching order and the original bundled card IDs.
     sets = [
-      ...route.flatMap((id) => sets.filter((set) => set.id === id)),
       ...sets.filter((set) => !set.packId),
+      ...route.flatMap((id) => sets.filter((set) => set.id === id)),
+      ...sets.filter((set) => set.packId && !route.includes(set.id)),
     ];
   }
   const due = dueWords(state, language, now);

@@ -8,6 +8,14 @@ Longer intermediate/advanced examples are preserved in full.
 This repository contains content only. Hibiki application source is maintained
 separately and is not published here.
 
+## Japanese collections
+
+Hibiki 1.6.0 adds Gen Z & slang (four phrases) and Anime dialogue (six).
+Open Japanese Words → Word packs to download them. Each card plays a complete
+human sentence. The two WAV packs and `theme-catalogue.json` are pinned to
+`themes-v1.0.0`. See `ja-gen-z.json` and `ja-anime.json` for credits and hashes.
+The four recent slang reading notes in the app are text only.
+
 ## Use
 
 In Hibiki, open Words → Optional vocabulary packs and download a level. It becomes

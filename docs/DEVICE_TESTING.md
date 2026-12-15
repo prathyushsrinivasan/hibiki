@@ -9,6 +9,16 @@ physical microphone behavior.
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
+For 1.6.0, install a clean profile, select and download an advanced level,
+and verify the first core word appears with the cat tour. Check the highlighted
+controls in both orientations, play both audio examples, use Back and Skip,
+then replay from Help. Check that the preview saves no ratings, never requests
+the microphone and does not recur after restarting or adding a language.
+On upgrade, resume a paused lesson. In Japanese Words, install both themed
+packs, read the four text notes, restart in airplane mode and practise a
+recorded phrase from each set. Check ratings and reviews after removal and
+reinstallation.
+
 1. Open the HTTPS build, allow the microphone, and run the input check. Confirm
    that normal speech moves the meter and excessive gain shows clipping advice.
 2. Listen, cancel during permission/countdown, record again, and stop. Verify

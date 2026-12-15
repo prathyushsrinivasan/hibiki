@@ -1,0 +1,250 @@
+{
+  "id": "ja-anime",
+  "version": "1.0.0",
+  "title": "Anime dialogue",
+  "description": "Practise everyday lines for a secret, a showdown and a reunion. Each scene uses an independent human recording.",
+  "language": "ja",
+  "level": "theme",
+  "entries": [
+    {
+      "word": {
+        "id": "ja-theme-shizukani",
+        "language": "ja",
+        "text": "静かに",
+        "reading": "shizuka ni",
+        "meaning": "quiet!",
+        "note": "Stealth scene. A short, sharp request for silence. Add してください to sound more polite.",
+        "packId": "ja-anime",
+        "clipId": "ja-theme-shizukani-sentence",
+        "exampleClipId": "ja-theme-shizukani-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-shizukani-sentence",
+        "language": "ja",
+        "text": "静かに！",
+        "reading": "shizuka ni!",
+        "meaning": "Keep it down!",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/142537",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "bunbuku",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 1.42,
+        "revision": "a4f4b66ba7a4dcec5a2eca0e1cdd91eaa5f755b53fbfa82610a361f75e3a0b82",
+        "difficulty": "Intermediate",
+        "note": "Stealth scene. A short, sharp request for silence. Add してください to sound more polite."
+      },
+      "provenance": {
+        "audioId": 12550,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/12550",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "cb8566763b5cc4c1ce0151da68224073afbb4473665d9db13fe71bf435bcece0",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    },
+    {
+      "word": {
+        "id": "ja-theme-honki",
+        "language": "ja",
+        "text": "本気で",
+        "reading": "honki de",
+        "meaning": "in earnest / seriously",
+        "note": "A rival makes a bold promise. The question can signal doubt or genuine surprise.",
+        "packId": "ja-anime",
+        "clipId": "ja-theme-honki-sentence",
+        "exampleClipId": "ja-theme-honki-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-honki-sentence",
+        "language": "ja",
+        "text": "それ本気で言ってる？",
+        "reading": "sore honki de itteru?",
+        "meaning": "Do you really mean that?",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/3718521",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "tommy_san",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 2.42988,
+        "revision": "20d5457302d21c3a8be03dc0ee7002e23020b27de0fdc6542fee30f3bf1c6ac1",
+        "difficulty": "Intermediate",
+        "note": "A rival makes a bold promise. The question can signal doubt or genuine surprise."
+      },
+      "provenance": {
+        "audioId": 222285,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/222285",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "c46ae00d94c81f4a08c287bd73864917f12c75b7ad720df9b8d24912679142d5",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    },
+    {
+      "word": {
+        "id": "ja-theme-shinjite",
+        "language": "ja",
+        "text": "信じて",
+        "reading": "shinjite",
+        "meaning": "believe me",
+        "note": "Two friends fall out. The ending くれないの asks why the other person won’t do something for the speaker.",
+        "packId": "ja-anime",
+        "clipId": "ja-theme-shinjite-sentence",
+        "exampleClipId": "ja-theme-shinjite-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-shinjite-sentence",
+        "language": "ja",
+        "text": "どうして信じてくれないの？",
+        "reading": "doushite shinjite kurenai no?",
+        "meaning": "Why won’t you believe me?",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/2533641",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "tommy_san",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 2.3,
+        "revision": "7487116b19bdda55c56e6f5451888d5f562a55e92f3e20c005b75b94e8a2197d",
+        "difficulty": "Intermediate",
+        "note": "Two friends fall out. The ending くれないの asks why the other person won’t do something for the speaker."
+      },
+      "provenance": {
+        "audioId": 140632,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/140632",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "1f625e7356836c49207453ac806ae85fdf89b1946fff6e2b0f33ccc4625463b8",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    },
+    {
+      "word": {
+        "id": "ja-theme-ayamaranaide",
+        "language": "ja",
+        "text": "謝らないで",
+        "reading": "ayamaranaide",
+        "meaning": "don’t apologise",
+        "note": "A quiet reconciliation. The negative form with で asks someone to stop or avoid doing something.",
+        "packId": "ja-anime",
+        "clipId": "ja-theme-ayamaranaide-sentence",
+        "exampleClipId": "ja-theme-ayamaranaide-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-ayamaranaide-sentence",
+        "language": "ja",
+        "text": "謝らないで。",
+        "reading": "ayamaranaide.",
+        "meaning": "You don’t need to apologise.",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/1490026",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "marshmallowcat",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 1.77988,
+        "revision": "9050a6447ae29a1e29bfa0250dc348065de457d4d27466dea30d1b19597b4277",
+        "difficulty": "Intermediate",
+        "note": "A quiet reconciliation. The negative form with で asks someone to stop or avoid doing something."
+      },
+      "provenance": {
+        "audioId": 73221,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/73221",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "fad0f08a1cd6139cb91e017f63f640a0809250c57cc614f847b549fbbc9c237c",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    },
+    {
+      "word": {
+        "id": "ja-theme-genkidashite",
+        "language": "ja",
+        "text": "元気出して",
+        "reading": "genki dashite",
+        "meaning": "cheer up",
+        "note": "A teammate offers encouragement after a loss. The particle を is often dropped in conversation.",
+        "packId": "ja-anime",
+        "clipId": "ja-theme-genkidashite-sentence",
+        "exampleClipId": "ja-theme-genkidashite-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-genkidashite-sentence",
+        "language": "ja",
+        "text": "元気出して。",
+        "reading": "genki dashite.",
+        "meaning": "Keep your chin up.",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/175025",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "mookeee",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 1.67,
+        "revision": "ce2d8e63cd2086f35f6992a35f9ed869e39bfd9911d0e464b86664af99a6089c",
+        "difficulty": "Intermediate",
+        "note": "A teammate offers encouragement after a loss. The particle を is often dropped in conversation."
+      },
+      "provenance": {
+        "audioId": 12578,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/12578",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "22b90817ce48ea27297b9804da710527c1b5319391a63370f304461062a29ab7",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    },
+    {
+      "word": {
+        "id": "ja-theme-murishinaide",
+        "language": "ja",
+        "text": "無理しないで",
+        "reading": "muri shinaide",
+        "meaning": "don’t overdo it",
+        "note": "A farewell before the next challenge. The final ね softens the request.",
+        "packId": "ja-anime",
+        "clipId": "ja-theme-murishinaide-sentence",
+        "exampleClipId": "ja-theme-murishinaide-sentence"
+      },
+      "clip": {
+        "id": "ja-theme-murishinaide-sentence",
+        "language": "ja",
+        "text": "無理しないでね。",
+        "reading": "muri shinaide ne.",
+        "meaning": "Don’t push yourself too hard, okay?",
+        "category": "sentences",
+        "author": "yomi",
+        "source": "https://tatoeba.org/en/sentences/show/80886",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "textAuthor": "bunbuku",
+        "textLicense": "CC BY 2.0 FR",
+        "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+        "duration": 1.82,
+        "revision": "cdbf5beef7282a80e14c86e7617b944b02efae35c4ac1fad63878203c8ba8652",
+        "difficulty": "Intermediate",
+        "note": "A farewell before the next challenge. The final ね softens the request."
+      },
+      "provenance": {
+        "audioId": 12208,
+        "downloadUrl": "https://tatoeba.org/en/audio/download/12208",
+        "speaker": "https://tatoeba.org/user/profile/yomi",
+        "originalSha256": "5b109721d404d2138bce42a02988eea37a2b37b5f2171e7774490b53e6f61c8d",
+        "processing": "Full human sentence converted with FFmpeg 7.1 to 24 kHz mono 16-bit PCM WAV",
+        "translation": "Hibiki. Reading and translation pending native review."
+      }
+    }
+  ]
+}

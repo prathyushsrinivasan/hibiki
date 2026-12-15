@@ -124,6 +124,7 @@ export default function App() {
   const learning = useLearning();
   const [packsReady, setPacksReady] = useState(false);
   const [lessonOpen, setLessonOpen] = useState(true);
+  const [cardTour, setCardTour] = useState(false);
   const [summaryId, setSummaryId] = useState("");
   const [setupOpen, setSetupOpen] = useState(false);
   const [learningNow, setLearningNow] = useState(Date.now);
@@ -625,6 +626,7 @@ export default function App() {
     }
   }
   async function completeSetup(setup: Setup) {
+    const firstSetup = !learning.state.onboarding;
     const saved = await learning.commit((state) => {
       const languages = state.onboarding
         ? (state.onboarding.languages ?? legacyLanguages)
@@ -663,6 +665,8 @@ export default function App() {
       } catch {
         /* Learning state is already saved; optional display preferences may be unavailable. */
       }
+      // The saved profile marks first use, even across reloads and languages.
+      if (firstSetup) setCardTour(true);
       changeLanguage(setup.language);
       setSetupOpen(false);
       setLessonOpen(true);
@@ -1319,6 +1323,8 @@ export default function App() {
                 lessonOpen &&
                 sessionAvailable ? (
                 <Lesson
+                  tour={cardTour}
+                  onCloseTour={() => setCardTour(false)}
                   state={visibleLearning}
                   clips={clips}
                   saving={learning.saving}
@@ -1707,6 +1713,17 @@ export default function App() {
               />
             ) : (
               <Guide
+                onTour={() => {
+                  stopAudio();
+                  setModal(null);
+                  setCardTour(true);
+                  if (languageSession && sessionAvailable) {
+                    setSummaryId("");
+                    setView("learn");
+                    setLessonOpen(true);
+                  }
+                }}
+                hasCard={!!languageSession && sessionAvailable}
                 nativeClips={[...nativeClips, ...installedClips]}
                 onClose={() => {
                   stopAudio();

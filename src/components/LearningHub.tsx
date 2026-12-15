@@ -501,8 +501,8 @@ export default function LearningHub(p: Props) {
         <p className="learning-muted">
           {languageName(p.language)} starting set:{" "}
           {startingPack ? setById.get(startingPack)?.title : "Bundled starter"}.{" "}
-          Reading support controls sentence hints, and your starting level
-          chooses which new words come first.
+          Reading support controls sentence hints. Daily lessons introduce all
+          core words in order, then start optional packs at your chosen level.
           {p.language === "fr" &&
             " French sound guides use English spelling as a rough guide."}{" "}
           Reviews keep their saved schedule.

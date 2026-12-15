@@ -4,6 +4,7 @@ import {
   optionalPacks,
   installedPackIds,
   packBaseUrl,
+  themeBaseUrl,
   packEdition,
 } from "../optionalContent";
 import type { OptionalPack } from "../optionalContent";
@@ -18,6 +19,7 @@ import { downloadPack } from "../packArchive";
 import { storageMessage } from "../storage";
 import { wordById, type LearningLanguage } from "../curriculum";
 import type { LearningState } from "../learning";
+import TrendNotes from "./TrendNotes";
 import "../packs.css";
 
 const size = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MB`;
@@ -89,7 +91,8 @@ export default function PackManager({
         ? await file.arrayBuffer()
         : await downloadPack(
             pack,
-            import.meta.env.VITE_PACK_BASE_URL || packBaseUrl,
+            import.meta.env.VITE_PACK_BASE_URL ||
+              (pack.level === "theme" ? themeBaseUrl : packBaseUrl),
             abort.signal,
             setReceived,
           );
@@ -206,21 +209,36 @@ export default function PackManager({
             const locked = disabled || !!operation || aac === null;
             return (
               <article
-                className="pack-card"
+                className={
+                  pack.level === "theme" ? "pack-card theme-pack" : "pack-card"
+                }
                 key={pack.id}
                 aria-label={`${pack.title} pack`}
               >
+                {pack.level === "theme" && (
+                  <span className="theme-label">Japanese collection</span>
+                )}
                 <h3>{pack.title}</h3>
                 <p>
-                  {onlyPackId ? "Optional download" : `${pack.wordCount} words`}{" "}
+                  {onlyPackId
+                    ? "Optional download"
+                    : pack.level === "theme"
+                      ? `${pack.wordCount} recorded phrases`
+                      : `${pack.wordCount} words`}{" "}
                   · {size(edition.bytes)}
                 </p>
                 {!onlyPackId && (
                   <p className="learning-muted">
-                    Separate word audio and complete sentences, up to{" "}
-                    {Math.ceil(pack.longestSentence)} seconds.
+                    {pack.description ??
+                      `Separate word audio and complete sentences, up to ${Math.ceil(pack.longestSentence)} seconds.`}
                   </p>
                 )}
+                {pack.level === "theme" && (
+                  <p lang="ja" className="theme-sample">
+                    {pack.entries[0].clip.text}
+                  </p>
+                )}
+                {pack.id === "ja-gen-z" && <TrendNotes />}
                 {installed && (
                   <strong className="pack-installed">
                     Available offline{updating ? " · Update available" : ""}

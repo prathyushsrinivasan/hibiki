@@ -1,0 +1,38 @@
+[
+  {
+    "text": "メロい",
+    "reading": "meroi",
+    "meaning": "so charming that you feel smitten",
+    "register": "Casual admiration, often about a favourite performer or someone's expression or gesture.",
+    "example": "あの笑顔、メロい。",
+    "exampleReading": "ano egao, meroi.",
+    "exampleMeaning": "That smile has me smitten."
+  },
+  {
+    "text": "ドパガキ",
+    "reading": "dopagaki",
+    "meaning": "slang label for someone hooked on rapid, stimulating content",
+    "register": "This label can sound insulting. Use it about yourself with friends and avoid calling other people this.",
+    "example": "また動画を見ちゃった。私、ドパガキかも。",
+    "exampleReading": "mata douga o michatta. watashi, dopagaki kamo.",
+    "exampleMeaning": "I watched another video again. Maybe I'm hooked on those quick hits of entertainment."
+  },
+  {
+    "text": "フレネミー",
+    "reading": "furenemii",
+    "meaning": "a friend who undermines you",
+    "register": "This is criticism, even when used jokingly.",
+    "example": "友達のふりして悪口を言うなんて、フレネミーじゃん。",
+    "exampleReading": "tomodachi no furi shite waruguchi o iu nante, furenemii jan.",
+    "exampleMeaning": "Pretending to be a friend while talking behind my back? What a frenemy."
+  },
+  {
+    "text": "ビジュ",
+    "reading": "biju",
+    "meaning": "someone's looks or visual styling",
+    "register": "Casual shortening of ビジュアル, especially in fandom and appearance-related conversation.",
+    "example": "この写真のビジュ、好き。",
+    "exampleReading": "kono shashin no biju, suki.",
+    "exampleMeaning": "I love how they look in this photo."
+  }
+]

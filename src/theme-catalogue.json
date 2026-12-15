@@ -1,0 +1,429 @@
+{
+  "baseUrl": "https://raw.githubusercontent.com/prathyushsrinivasan/hibiki-content/themes-v1.0.0/",
+  "packs": [
+    {
+      "id": "ja-gen-z",
+      "title": "Gen Z & slang",
+      "description": "Hear friends react, tease and disagree. Explore four recent expressions in the reading notes.",
+      "language": "ja",
+      "level": "theme",
+      "version": "1.0.0",
+      "filename": "ja-gen-z-1.0.0-wav.hibikipack",
+      "bytes": 374926,
+      "sha256": "ead1ab307573498cdcdb2faca7d2b640fcbb897960785e4b5f1f32141e17f9b6",
+      "wordCount": 4,
+      "longestSentence": 2.52988,
+      "files": [
+        {
+          "id": "ja-theme-maji-sentence",
+          "offset": 0,
+          "bytes": 82758,
+          "sha256": "8d11c14bd52e3fc9251c624d658bb022af9999d9735571f9367a354fcf47a839",
+          "type": "audio/wav"
+        },
+        {
+          "id": "ja-theme-meccha-sentence",
+          "offset": 82758,
+          "bytes": 79396,
+          "sha256": "62026b5ec143720fabee37c667fa07224e4ec1bc80a213742e457a3e790ea978",
+          "type": "audio/wav"
+        },
+        {
+          "id": "ja-theme-yabai-sentence",
+          "offset": 162154,
+          "bytes": 121636,
+          "sha256": "01ba49b8df42d00e39689a6ebac804556c03028884584380e4d7c367bff82e0e",
+          "type": "audio/wav"
+        },
+        {
+          "id": "ja-theme-jan-sentence",
+          "offset": 283790,
+          "bytes": 90436,
+          "sha256": "10187a5380c1e71e51582df9c91a4624455063999fb7803dd14db0254641a192",
+          "type": "audio/wav"
+        }
+      ],
+      "entries": [
+        {
+          "word": {
+            "id": "ja-theme-maji",
+            "language": "ja",
+            "text": "マジで",
+            "reading": "maji de",
+            "meaning": "seriously / for real",
+            "note": "A surprised reaction between friends. Use 本当ですか with someone you don’t know well.",
+            "packId": "ja-gen-z",
+            "clipId": "ja-theme-maji-sentence",
+            "exampleClipId": "ja-theme-maji-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-maji-sentence",
+            "language": "ja",
+            "text": "それ、マジで言ってる？",
+            "reading": "sore, maji de itteru?",
+            "meaning": "Are you serious about that?",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/886088",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "bunbuku",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 1.72,
+            "revision": "8d11c14bd52e3fc9251c624d658bb022af9999d9735571f9367a354fcf47a839",
+            "difficulty": "Intermediate",
+            "note": "A surprised reaction between friends. Use 本当ですか with someone you don’t know well."
+          }
+        },
+        {
+          "word": {
+            "id": "ja-theme-meccha",
+            "language": "ja",
+            "text": "めっちゃ",
+            "reading": "meccha",
+            "meaning": "super / really",
+            "note": "A casual way to turn up the intensity. Here it modifies 恥ずかしい, meaning embarrassed.",
+            "packId": "ja-gen-z",
+            "clipId": "ja-theme-meccha-sentence",
+            "exampleClipId": "ja-theme-meccha-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-meccha-sentence",
+            "language": "ja",
+            "text": "めっちゃ恥ずかしい。",
+            "reading": "meccha hazukashii.",
+            "meaning": "I’m so embarrassed.",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/3452297",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "tomo",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 1.65,
+            "revision": "62026b5ec143720fabee37c667fa07224e4ec1bc80a213742e457a3e790ea978",
+            "difficulty": "Intermediate",
+            "note": "A casual way to turn up the intensity. Here it modifies 恥ずかしい, meaning embarrassed."
+          }
+        },
+        {
+          "word": {
+            "id": "ja-theme-yabai",
+            "language": "ja",
+            "text": "やばい",
+            "reading": "yabai",
+            "meaning": "oh no / this is bad",
+            "note": "Here it signals trouble. In other casual conversations the same word can express excitement or admiration.",
+            "packId": "ja-gen-z",
+            "clipId": "ja-theme-yabai-sentence",
+            "exampleClipId": "ja-theme-yabai-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-yabai-sentence",
+            "language": "ja",
+            "text": "やばい、お金使いすぎた。",
+            "reading": "yabai, okane tsukaisugita.",
+            "meaning": "Oh no, I spent too much money.",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/3591790",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "tommy_san",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 2.52988,
+            "revision": "01ba49b8df42d00e39689a6ebac804556c03028884584380e4d7c367bff82e0e",
+            "difficulty": "Intermediate",
+            "note": "Here it signals trouble. In other casual conversations the same word can express excitement or admiration."
+          }
+        },
+        {
+          "word": {
+            "id": "ja-theme-jan",
+            "language": "ja",
+            "text": "じゃん",
+            "reading": "jan",
+            "meaning": "you know / didn’t I?",
+            "note": "At the end of a sentence, じゃん nudges the listener to agree. It can sound defensive here.",
+            "packId": "ja-gen-z",
+            "clipId": "ja-theme-jan-sentence",
+            "exampleClipId": "ja-theme-jan-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-jan-sentence",
+            "language": "ja",
+            "text": "ごめんって言ったじゃん。",
+            "reading": "gomen tte itta jan.",
+            "meaning": "I already said sorry, didn’t I?",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/4717937",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "riumutu",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 1.87987,
+            "revision": "10187a5380c1e71e51582df9c91a4624455063999fb7803dd14db0254641a192",
+            "difficulty": "Intermediate",
+            "note": "At the end of a sentence, じゃん nudges the listener to agree. It can sound defensive here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ja-anime",
+      "title": "Anime dialogue",
+      "description": "Practise everyday lines for a secret, a showdown and a reunion. Each scene uses an independent human recording.",
+      "language": "ja",
+      "level": "theme",
+      "version": "1.0.0",
+      "filename": "ja-anime-1.0.0-wav.hibikipack",
+      "bytes": 550325,
+      "sha256": "69cddf573e26ad4c46a8ef311e6ec7d81ee9bdbe4d005a632a5aaf214ce0d55c",
+      "wordCount": 6,
+      "longestSentence": 2.42988,
+      "files": [
+        {
+          "id": "ja-theme-shizukani-sentence",
+          "offset": 0,
+          "bytes": 68338,
+          "sha256": "a4f4b66ba7a4dcec5a2eca0e1cdd91eaa5f755b53fbfa82610a361f75e3a0b82",
+          "type": "audio/wav"
+        },
+        {
+          "id": "ja-theme-honki-sentence",
+          "offset": 68338,
+          "bytes": 116830,
+          "sha256": "20d5457302d21c3a8be03dc0ee7002e23020b27de0fdc6542fee30f3bf1c6ac1",
+          "type": "audio/wav"
+        },
+        {
+          "id": "ja-theme-shinjite-sentence",
+          "offset": 185168,
+          "bytes": 110604,
+          "sha256": "7487116b19bdda55c56e6f5451888d5f562a55e92f3e20c005b75b94e8a2197d",
+          "type": "audio/wav"
+        },
+        {
+          "id": "ja-theme-ayamaranaide-sentence",
+          "offset": 295772,
+          "bytes": 85618,
+          "sha256": "9050a6447ae29a1e29bfa0250dc348065de457d4d27466dea30d1b19597b4277",
+          "type": "audio/wav"
+        },
+        {
+          "id": "ja-theme-genkidashite-sentence",
+          "offset": 381390,
+          "bytes": 80344,
+          "sha256": "ce2d8e63cd2086f35f6992a35f9ed869e39bfd9911d0e464b86664af99a6089c",
+          "type": "audio/wav"
+        },
+        {
+          "id": "ja-theme-murishinaide-sentence",
+          "offset": 461734,
+          "bytes": 87544,
+          "sha256": "cdbf5beef7282a80e14c86e7617b944b02efae35c4ac1fad63878203c8ba8652",
+          "type": "audio/wav"
+        }
+      ],
+      "entries": [
+        {
+          "word": {
+            "id": "ja-theme-shizukani",
+            "language": "ja",
+            "text": "静かに",
+            "reading": "shizuka ni",
+            "meaning": "quiet!",
+            "note": "Stealth scene. A short, sharp request for silence. Add してください to sound more polite.",
+            "packId": "ja-anime",
+            "clipId": "ja-theme-shizukani-sentence",
+            "exampleClipId": "ja-theme-shizukani-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-shizukani-sentence",
+            "language": "ja",
+            "text": "静かに！",
+            "reading": "shizuka ni!",
+            "meaning": "Keep it down!",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/142537",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "bunbuku",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 1.42,
+            "revision": "a4f4b66ba7a4dcec5a2eca0e1cdd91eaa5f755b53fbfa82610a361f75e3a0b82",
+            "difficulty": "Intermediate",
+            "note": "Stealth scene. A short, sharp request for silence. Add してください to sound more polite."
+          }
+        },
+        {
+          "word": {
+            "id": "ja-theme-honki",
+            "language": "ja",
+            "text": "本気で",
+            "reading": "honki de",
+            "meaning": "in earnest / seriously",
+            "note": "A rival makes a bold promise. The question can signal doubt or genuine surprise.",
+            "packId": "ja-anime",
+            "clipId": "ja-theme-honki-sentence",
+            "exampleClipId": "ja-theme-honki-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-honki-sentence",
+            "language": "ja",
+            "text": "それ本気で言ってる？",
+            "reading": "sore honki de itteru?",
+            "meaning": "Do you really mean that?",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/3718521",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "tommy_san",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 2.42988,
+            "revision": "20d5457302d21c3a8be03dc0ee7002e23020b27de0fdc6542fee30f3bf1c6ac1",
+            "difficulty": "Intermediate",
+            "note": "A rival makes a bold promise. The question can signal doubt or genuine surprise."
+          }
+        },
+        {
+          "word": {
+            "id": "ja-theme-shinjite",
+            "language": "ja",
+            "text": "信じて",
+            "reading": "shinjite",
+            "meaning": "believe me",
+            "note": "Two friends fall out. The ending くれないの asks why the other person won’t do something for the speaker.",
+            "packId": "ja-anime",
+            "clipId": "ja-theme-shinjite-sentence",
+            "exampleClipId": "ja-theme-shinjite-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-shinjite-sentence",
+            "language": "ja",
+            "text": "どうして信じてくれないの？",
+            "reading": "doushite shinjite kurenai no?",
+            "meaning": "Why won’t you believe me?",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/2533641",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "tommy_san",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 2.3,
+            "revision": "7487116b19bdda55c56e6f5451888d5f562a55e92f3e20c005b75b94e8a2197d",
+            "difficulty": "Intermediate",
+            "note": "Two friends fall out. The ending くれないの asks why the other person won’t do something for the speaker."
+          }
+        },
+        {
+          "word": {
+            "id": "ja-theme-ayamaranaide",
+            "language": "ja",
+            "text": "謝らないで",
+            "reading": "ayamaranaide",
+            "meaning": "don’t apologise",
+            "note": "A quiet reconciliation. The negative form with で asks someone to stop or avoid doing something.",
+            "packId": "ja-anime",
+            "clipId": "ja-theme-ayamaranaide-sentence",
+            "exampleClipId": "ja-theme-ayamaranaide-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-ayamaranaide-sentence",
+            "language": "ja",
+            "text": "謝らないで。",
+            "reading": "ayamaranaide.",
+            "meaning": "You don’t need to apologise.",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/1490026",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "marshmallowcat",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 1.77988,
+            "revision": "9050a6447ae29a1e29bfa0250dc348065de457d4d27466dea30d1b19597b4277",
+            "difficulty": "Intermediate",
+            "note": "A quiet reconciliation. The negative form with で asks someone to stop or avoid doing something."
+          }
+        },
+        {
+          "word": {
+            "id": "ja-theme-genkidashite",
+            "language": "ja",
+            "text": "元気出して",
+            "reading": "genki dashite",
+            "meaning": "cheer up",
+            "note": "A teammate offers encouragement after a loss. The particle を is often dropped in conversation.",
+            "packId": "ja-anime",
+            "clipId": "ja-theme-genkidashite-sentence",
+            "exampleClipId": "ja-theme-genkidashite-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-genkidashite-sentence",
+            "language": "ja",
+            "text": "元気出して。",
+            "reading": "genki dashite.",
+            "meaning": "Keep your chin up.",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/175025",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "mookeee",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 1.67,
+            "revision": "ce2d8e63cd2086f35f6992a35f9ed869e39bfd9911d0e464b86664af99a6089c",
+            "difficulty": "Intermediate",
+            "note": "A teammate offers encouragement after a loss. The particle を is often dropped in conversation."
+          }
+        },
+        {
+          "word": {
+            "id": "ja-theme-murishinaide",
+            "language": "ja",
+            "text": "無理しないで",
+            "reading": "muri shinaide",
+            "meaning": "don’t overdo it",
+            "note": "A farewell before the next challenge. The final ね softens the request.",
+            "packId": "ja-anime",
+            "clipId": "ja-theme-murishinaide-sentence",
+            "exampleClipId": "ja-theme-murishinaide-sentence"
+          },
+          "clip": {
+            "id": "ja-theme-murishinaide-sentence",
+            "language": "ja",
+            "text": "無理しないでね。",
+            "reading": "muri shinaide ne.",
+            "meaning": "Don’t push yourself too hard, okay?",
+            "category": "sentences",
+            "author": "yomi",
+            "source": "https://tatoeba.org/en/sentences/show/80886",
+            "license": "CC BY-NC 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+            "textAuthor": "bunbuku",
+            "textLicense": "CC BY 2.0 FR",
+            "textLicenseUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+            "duration": 1.82,
+            "revision": "cdbf5beef7282a80e14c86e7617b944b02efae35c4ac1fad63878203c8ba8652",
+            "difficulty": "Intermediate",
+            "note": "A farewell before the next challenge. The final ね softens the request."
+          }
+        }
+      ]
+    }
+  ]
+}

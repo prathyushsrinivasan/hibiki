@@ -220,7 +220,7 @@ export default function Onboarding({
           <p className="learning-muted">
             Choose the meaning. Four correct answers out of five unlock the next
             stage; two misses stop the check. This suggests a vocabulary
-            starting point for your lessons.
+            starting point after the core words.
           </p>
           <div className="placement-word" lang={language}>
             {question.word.text}
@@ -315,6 +315,9 @@ export default function Onboarding({
       )}
       {step === "download" && (
         <>
+          <p className="learning-muted">
+            Core words come first. Study optional packs anytime in Words.
+          </p>
           <PackManager
             key={packId}
             language={language}

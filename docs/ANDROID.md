@@ -1,5 +1,11 @@
 # Hibiki for Android
 
+Version 1.6.0 (versionCode 18) adds a first-card tour, ordered core lessons
+and [optional Japanese collections](OPTIONAL_PACKS.md). The two collections
+use full human sentence recordings. Their WAV packs stay outside the APK.
+Existing saved lessons, reviews, recordings, downloads, app ID and signing
+configuration are unchanged. Physical-device acceptance remains pending.
+
 Version 1.5.1 (Android versionCode 17) includes the French cat and its
 four [daily poses](STATUS.md) in the offline app. Tap the cat on French
 Learn to preview each pose. No extra download or storage migration is

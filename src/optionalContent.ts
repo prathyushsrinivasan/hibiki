@@ -1,3 +1,4 @@
+import themeCatalogue from "./theme-catalogue.json" with { type: "json" };
 import catalogue from "./optional-pack-catalogue.json" with { type: "json" };
 import type {
   Word,
@@ -31,6 +32,7 @@ export type OptionalPack = {
   language: LearningLanguage;
   level: string;
   title: string;
+  description?: string;
   filename: string;
   bytes: number;
   sha256: string;
@@ -43,9 +45,13 @@ export type OptionalPack = {
     sha256: string;
     files: PackFile[];
   };
-  entries: { word: Word; clip: Clip; wordAudio: Omit<WordAudio, "url"> }[];
+  entries: { word: Word; clip: Clip; wordAudio?: Omit<WordAudio, "url"> }[];
 };
-export const optionalPacks = catalogue.packs as OptionalPack[];
+export const optionalPacks = [
+  ...catalogue.packs,
+  ...themeCatalogue.packs,
+] as OptionalPack[];
+export const themeBaseUrl = themeCatalogue.baseUrl;
 export const packBaseUrl = catalogue.baseUrl;
 export const packEdition = (pack: OptionalPack, wav: boolean): OptionalPack =>
   wav && pack.compatibility
@@ -71,7 +77,9 @@ export const optionalSets: WordSet[] = optionalPacks.map((pack) => ({
   language: pack.language,
   title: pack.title,
   subtitle: "Downloaded vocabulary pack",
-  description: `${pack.wordCount} words with separate human word and complete sentence recordings.`,
+  description:
+    pack.description ??
+    `${pack.wordCount} words with separate human word and complete sentence recordings.`,
   wordIds: pack.entries.map((e) => e.word.id),
   expressionIds: pack.entries.map((e) => `${e.word.id}-context`),
   packId: pack.id,
@@ -91,12 +99,15 @@ export function activatePack(pack: OptionalPack, audio: Map<string, Blob>) {
     for (const entry of pack.entries) {
       const word = audio.get(`${entry.word.id}-word`),
         sentence = audio.get(entry.clip.id);
-      if (!word || !sentence)
+      if (!sentence || (pack.level !== "theme" && (!word || !entry.wordAudio)))
         throw new Error("Pack audio is incomplete. Reinstall this pack.");
-      const wordUrl = URL.createObjectURL(word),
-        sentenceUrl = URL.createObjectURL(sentence);
-      created.push(wordUrl, sentenceUrl);
-      wordAudio[entry.word.id] = { ...entry.wordAudio, url: wordUrl };
+      if (word && entry.wordAudio) {
+        const wordUrl = URL.createObjectURL(word);
+        created.push(wordUrl);
+        wordAudio[entry.word.id] = { ...entry.wordAudio, url: wordUrl };
+      }
+      const sentenceUrl = URL.createObjectURL(sentence);
+      created.push(sentenceUrl);
       clips.push({
         ...entry.clip,
         reading:

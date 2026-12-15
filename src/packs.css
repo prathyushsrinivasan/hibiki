@@ -70,3 +70,56 @@
   display: grid;
   gap: 8px;
 }
+
+.pack-card.theme-pack {
+  background: #fff9e4;
+  border: 2px solid #080e31;
+  border-radius: 20px;
+  box-shadow: 3px 4px #080e31;
+}
+.theme-pack .theme-label {
+  color: #873538;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.theme-pack .theme-sample {
+  font-size: 20px;
+  font-weight: 700;
+}
+.theme-pack .trend-notes {
+  background: white;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+.theme-pack .trend-notes summary {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.theme-pack .trend-notes summary::before {
+  content: "+";
+}
+.theme-pack .trend-notes[open] > summary::before,
+.theme-pack .trend-notes details[open] > summary::before {
+  content: "−";
+}
+.trend-notes details {
+  border-top: 1px solid #d5cfbf;
+}
+.trend-notes small {
+  display: block;
+  margin-bottom: 8px;
+}
+.trend-notes p {
+  font-size: 15px;
+  padding-bottom: 10px;
+}
+.trend-notes p[lang] {
+  font-weight: 700;
+  padding-bottom: 0;
+}
+.trend-notes a {
+  color: #2647a6;
+  text-decoration: underline;
+}

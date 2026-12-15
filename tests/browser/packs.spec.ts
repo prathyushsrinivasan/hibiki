@@ -44,7 +44,8 @@ async function showMeaning(page: Page) {
 async function openPacks(page: Page) {
   await setupLegacyLearning(page);
   await page.getByRole("button", { name: "Words", exact: true }).click();
-  await expect(page.locator(".pack-card")).toHaveCount(6);
+  await expect(page.locator(".pack-card:not(.theme-pack)")).toHaveCount(6);
+  await expect(page.locator(".theme-pack")).toHaveCount(2);
   await expect(
     page.locator(".pack-card > p").filter({ hasText: /^40 words/ }),
   ).toHaveCount(6);
@@ -682,4 +683,57 @@ test("pack changes keep the installing screen mounted and refresh downloaded set
   await other.getByRole("button", { name: "Learn", exact: true }).click();
   await expect(downloaded).toHaveCount(0);
   await other.close();
+});
+
+test("Japanese collections play human phrases offline and distinguish the reading notes", async ({
+  page,
+  context,
+}, info) => {
+  test.slow();
+  await page.setViewportSize({ width: 360, height: 780 });
+  await openPacks(page);
+  await page.route("**/themes-v1.0.0/*.hibikipack", (route) =>
+    route.fulfill({
+      path: packFile(new URL(route.request().url()).pathname.split("/").pop()!),
+    }),
+  );
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  const notes = page.locator(".trend-notes");
+  await notes.locator("summary").first().click();
+  await notes.getByText("メロい", { exact: true }).click();
+  await expect(notes).toContainText("That smile has me smitten");
+  await expect(notes).toContainText("Text only");
+  for (const title of ["Gen Z & slang", "Anime dialogue"]) {
+    await button("Download " + title).click();
+    await expect(button("Study " + title)).toBeEnabled();
+  }
+  if (info.project.name === "offline") {
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+  }
+  await page.reload();
+  await button("Words").click();
+  await button("Study Gen Z & slang").click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("マジで");
+  await expect(button("Listen to word")).toHaveCount(0);
+  await button("Reveal sentence").click();
+  await expect(page.locator(".card-example-text")).toHaveText(
+    "それ、マジで言ってる？",
+  );
+  if (await page.evaluate(() => typeof AudioContext !== "undefined")) {
+    await button("Listen to native sentence").click();
+    await expect(button("Stop sentence audio")).toBeVisible();
+  }
+  await showMeaning(page);
+  await expect(page.locator(".lesson-credits")).toContainText("CC BY-NC 4.0");
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("めっちゃ");
+  await button("Save and exit").click();
+  await button("Words").click();
+  await button("End session").click();
+  await button("Study Anime dialogue").click();
+  await expect(page.locator(".card-word-front h2")).toHaveText("静かに");
+  await button("Reveal sentence").click();
+  await expect(page.locator(".card-example-text")).toHaveText("静かに！");
 });

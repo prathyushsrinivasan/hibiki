@@ -17,6 +17,7 @@ import { ratingDelay } from "../learning";
 import type { Attempt, Clip } from "../storage";
 import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
+import CardTour, { tourSteps } from "./CardTour";
 import SentencePractice from "./SentencePractice";
 import WordProsody from "./WordProsody";
 import { usePreference } from "../preferences";
@@ -32,6 +33,8 @@ export type CardAudio = {
   kind: string;
 };
 type Props = {
+  tour: boolean;
+  onCloseTour: () => void;
   state: LearningState;
   clips: Clip[];
   saving: boolean;
@@ -66,7 +69,7 @@ export default function Lesson(p: Props) {
   const lessonRef = useRef<HTMLElement>(null);
   useEffect(() => {
     lessonRef.current?.scrollIntoView({ block: "start" });
-  }, [session.id, session.index]);
+  }, [session.id, session.index, p.tour]);
   return (
     <section
       ref={lessonRef}
@@ -88,13 +91,17 @@ function WordCard(p: Props) {
   );
   const audio = wordAudioFor(word.id);
   const sentenceSection = useSentenceSection(clip?.duration);
-  const [revealed, setRevealed] = useState(false),
+  const [showAnswer, setRevealed] = useState(false),
     [attempt, setAttempt] = useState<Attempt | null>(null);
   const [practiceOpen, setPracticeOpen] = usePreference(
     "session-speaking",
     true,
     (v): v is boolean => typeof v === "boolean",
   );
+  const [tourIndex, setTourIndex] = useState(0);
+  const steps = tourSteps(!!audio, !!clip, practiceOpen);
+  const tourStep = p.tour ? steps[tourIndex] : undefined;
+  const revealed = tourStep ? tourStep.id === "rate" : showAnswer;
   const [autoProsody, setAutoProsody] = usePreference(
     "session-prosody",
     true,
@@ -116,6 +123,7 @@ function WordCard(p: Props) {
     p.playing === `word:${word.id}` ||
     (clip && p.playing === `lesson:${clip.id}`);
   useEffect(() => {
+    if (p.tour) return;
     if (cardPlaying && autoProsody) {
       autoOpened.current = true;
       setProsodyOpen(true);
@@ -123,7 +131,7 @@ function WordCard(p: Props) {
       autoOpened.current = false;
       setProsodyOpen(false);
     }
-  }, [cardPlaying, autoProsody, prosodyTarget]);
+  }, [cardPlaying, autoProsody, prosodyTarget, p.tour]);
   const [recordingBusy, setRecordingBusy] = useState(false),
     [showReading, setShowReading] = useState(
       p.state.onboarding?.paths?.[word.language]?.readingSupport ??
@@ -138,11 +146,11 @@ function WordCard(p: Props) {
     return p.onStop;
   }, [p.onStop]);
   useEffect(() => {
-    if (revealed) {
+    if (revealed && !p.tour) {
       meaningRef.current?.focus({ preventScroll: true });
       cardRef.current?.closest(".lesson")?.scrollIntoView({ block: "start" });
     }
-  }, [revealed]);
+  }, [revealed, p.tour]);
   return (
     <article
       ref={cardRef}
@@ -375,7 +383,7 @@ function WordCard(p: Props) {
                 </div>
               </section>
               <SentencePlayback
-                scrollOnPlay
+                scrollOnPlay={!p.tour}
                 showPlayer
                 clip={clip}
                 sectionState={sentenceSection}
@@ -383,7 +391,11 @@ function WordCard(p: Props) {
                 range={p.range}
                 cursor={p.cursor}
                 onSeek={p.onSeek}
-                graphOpen={prosodyOpen && prosodyTarget === "sentence"}
+                graphOpen={
+                  tourStep
+                    ? tourStep.id === "pitch"
+                    : prosodyOpen && prosodyTarget === "sentence"
+                }
                 onShowGraph={() => setProsodyTarget("sentence")}
                 speed={p.speed}
                 onSpeed={p.onSpeed}
@@ -565,6 +577,31 @@ function WordCard(p: Props) {
         </div>
       )}
 
+      {tourStep && (
+        <CardTour
+          step={tourStep}
+          index={tourIndex}
+          count={steps.length}
+          language={word.language}
+          playing={!!cardPlaying}
+          onPlay={() => {
+            if (cardPlaying) p.onStop();
+            else if (tourStep.id === "word" && audio)
+              p.onWordListen(audio.url, word.id);
+            else if (clip) p.onListen(clip.id);
+          }}
+          onMove={(next) => {
+            p.onStop();
+            if (next === null || next === steps.length) {
+              setTourIndex(0);
+              p.onCloseTour();
+              (showAnswer ? meaningRef : titleRef).current?.focus({
+                preventScroll: true,
+              });
+            } else setTourIndex(next);
+          }}
+        />
+      )}
       <details className="lesson-credits">
         <summary>Audio sources and credits</summary>
         {word.curated && (
@@ -587,7 +624,7 @@ function WordCard(p: Props) {
             </a>
           </p>
         )}
-        {word.packId && word.language !== "fr" && (
+        {word.packId && word.dictionarySource && word.language !== "fr" && (
           <p>
             Word reading and meaning:{" "}
             <a href={word.dictionarySource} target="_blank" rel="noreferrer">
@@ -598,6 +635,12 @@ function WordCard(p: Props) {
             </a>
             . Teaching level and reading aid have not had native editorial
             review.
+          </p>
+        )}
+        {word.packId && !audio && (
+          <p>
+            Full sentence recording by {clip?.author}. Hibiki supplied the
+            reading, translation and usage note. Native review is pending.
           </p>
         )}
         {audio && (

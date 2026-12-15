@@ -1,5 +1,22 @@
 # Done and remaining
 
+Version 1.6.0 (Android versionCode 18) addresses three learner requests.
+
+- [#24](https://github.com/prathyushsrinivasan/hibiki/issues/24) Daily lessons
+  introduce core words in set order across Japanese, Mandarin and French.
+  Due reviews still take priority. After the core, the chosen optional level
+  and later installed levels lead, followed by remaining downloads. A short
+  set ends at its last new card. Manual practice and paused lessons stay intact.
+- [#25](https://github.com/prathyushsrinivasan/hibiki/issues/25) On first
+  setup, the cat guides a skippable tour on the real card. The tour lets you
+  play recordings and preview the rating buttons without recording or saving a
+  rating. Replay it from Help and sources. Existing profiles can opt in there.
+- [#21](https://github.com/prathyushsrinivasan/hibiki/issues/21) Japanese
+  Words → Word packs now offers Gen Z & slang and Anime dialogue. Ten recorded
+  phrases work offline after download. Four additional [reading notes](../src/trend-notes.json)
+  cover recent slang. They have no audio. Native review, separate recordings
+  for those four expressions and physical Android testing remain pending.
+
 Version 1.5.1 (Android versionCode 17) adds a white cat in a beret, red
 scarf and striped dress to French setup, Learn, Progress and lesson summaries.
 The pose on Learn follows the same distinct French words as the daily stars.

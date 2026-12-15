@@ -1,5 +1,25 @@
 # Optional vocabulary packs
 
+## Japanese collections in 1.6.0
+
+In Japanese **Words → Word packs**, choose **Gen Z & slang** for four
+conversational expressions or **Anime dialogue** for six lines with scene
+notes. The latter uses independently recorded dialogue. Each card plays
+one full human sentence and supports pitch, optional speaking, recall and
+reviews. Use **Study set** in Word sets after installation. Both small WAV
+archives work offline. The four Gen Z reading notes can also be opened before
+downloading. These recent terms have written examples only.
+
+[themes-v1.0.0](https://github.com/prathyushsrinivasan/hibiki-content/tree/themes-v1.0.0)
+pins the two downloads and the separate theme catalogue. Their source metadata
+and full WAVs live under `content/themed-packs/`. Run `npm run packs:build`
+to reproduce both archives alongside the regular levels. Theme packs use
+one WAV per entry, while level packs still require both recordings per entry.
+The installer verifies each archive and each recording against the matching
+catalogue. The APK and offline web shell exclude downloaded media.
+
+## Level packs
+
 December 10 reading correction: the app fixes the generated numeric-month aid
 in 決める (8月 → hachigatsu) and 検証する (2月 → nigatsu), including metadata
 retained by older installations. Verified archive bytes, hashes, versions, and
@@ -34,8 +54,10 @@ and word IDs are preserved. Optional sets retain their own words and examples.
 ## Starting-pack setup
 
 Setup presents the selected pack's name, size, and **Optional download** label.
-Download installs the pack and automatically opens learning; **Use bundled
-starter for now** skips it while keeping the selected route. Explanations and
+Download installs the pack and automatically opens learning. **Use bundled
+starter for now** skips it while keeping the selected route. Daily lessons
+honour due reviews and introduce core words in order before moving to installed
+levels, starting at the selected level. Use Words to study any installed set. Explanations and
 manual installation are under **Pack details**. In Words, installed packs hide
 **Install from file**; **Update from file** is available when an update is needed.
 Download failures and cancellation leave existing installed audio and reviews

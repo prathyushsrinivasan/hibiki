@@ -1,5 +1,24 @@
 # Audio-source research
 
+## Japanese themed phrases
+
+The ten full sentences in [Gen Z & slang](../content/themed-packs/ja-gen-z.json)
+and [Anime dialogue](../content/themed-packs/ja-anime.json) are read by
+[yomi on Tatoeba](https://tatoeba.org/en/audio/of/yomi) under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+Each entry credits the Japanese sentence contributor under
+[CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/)
+and records original and converted hashes. Hibiki supplied readings, translations
+and register or scene notes. Each complete source was converted with FFmpeg
+7.1 to 24 kHz mono 16-bit PCM WAV. No recordings were taken from anime.
+The speaker profile does not list native languages. Native listening and
+editorial review remain pending.
+
+The separate reading notes draw on [Simeji’s 2026 survey](https://simeji.me/blog/details/16125)
+and [Sanseido’s 2025 discussion of ビジュ](https://dictionary.sanseido-publ.co.jp/shingo/2026/archive/2025/Preference02.html).
+The [recording brief](../content/themed-packs/ja-gen-z-plan.json) remains
+open for licensed human recordings of those terms and examples.
+
 ## French foundations
 
 The three original beginner sets use 12 full word recordings and 12 distinct expressions

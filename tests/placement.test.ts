@@ -1,4 +1,5 @@
 import test from "node:test";
+import { wordSets } from "../src/curriculum.ts";
 import assert from "node:assert/strict";
 import {
   placementProgress,
@@ -66,7 +67,7 @@ test("placement stops at the first blocked stage and has a thirty-question ceili
   );
 });
 
-test("paths change new-word order, preserve due reviews, and fall back offline", () => {
+test("placement keeps the core first and preserves due reviews", () => {
   const pack = optionalPacks.find((p) => p.id === "ja-intermediate-1")!;
   const state = emptyLearning();
   state.onboarding = {
@@ -80,10 +81,9 @@ test("paths change new-word order, preserve due reviews, and fall back offline",
   assert.equal(recommendedSet(state, "ja").packId, undefined);
   installedPackIds.add(pack.id);
   try {
-    assert.equal(recommendedSet(state, "ja").id, pack.id);
     const session = startDailyLesson(state, "ja", 1000, "placed");
-    assert.equal(session.active!.setId, pack.id);
-    assert.equal(session.active!.steps[0].targetId, pack.entries[0].word.id);
+    assert.equal(session.active!.setId, "ja-small-connections");
+    assert.equal(session.active!.steps[0].targetId, "ja-hello");
     assert.equal(
       state.events.length,
       0,
@@ -161,3 +161,74 @@ test("path data survives validation and backup merge without losing the other la
       }),
     );
 });
+
+for (const language of ["ja", "zh", "fr"] as const) {
+  test(
+    language +
+      " introduces every core word in order before the selected optional level",
+    () => {
+      const packs = optionalPacks.filter((p) => p.language === language);
+      const pack = packs.find((p) => p.id.endsWith("intermediate-1"))!;
+      const core = wordSets.filter((set) => set.language === language);
+      const ids = [...new Set(core.flatMap((set) => set.wordIds))];
+      const state = emptyLearning();
+      state.onboarding = {
+        level: "some",
+        dailyWords: 3,
+        languages: [language],
+        paths: {
+          [language]: {
+            packId: pack.id,
+            placement: "self",
+            readingSupport: false,
+          },
+        },
+      };
+      const now = new Date(2026, 11, 16, 12).getTime();
+      const yesterday = now - 86400000;
+      packs.forEach((p) => installedPackIds.add(p.id));
+      try {
+        const first = advanceLesson(
+          startDailyLesson(state, language, yesterday, "first"),
+          "correct",
+          yesterday,
+          false,
+          "easy",
+        ).events[0];
+        for (const [i, id] of ids.entries()) {
+          const session = startDailyLesson(
+            state,
+            language,
+            now,
+            "core",
+          ).active!;
+          assert.equal(session.steps[0].targetId, id);
+          assert.deepEqual(
+            session.steps.map((step) => step.targetId),
+            ids.slice(i, i + session.steps.length),
+          );
+          assert.equal(
+            session.setId,
+            core.find((set) => set.wordIds.includes(id))!.id,
+          );
+          state.events.push({
+            ...first,
+            id: "learned-" + i,
+            targetId: id,
+            setId: session.setId,
+          });
+        }
+        const next = startDailyLesson(state, language, now, "optional").active!;
+        assert.equal(next.setId, pack.id);
+        assert.equal(
+          next.steps[0].targetId,
+          pack.entries.find(
+            (entry) => !ids.includes(canonicalWordId(entry.word.id)),
+          )!.word.id,
+        );
+      } finally {
+        packs.forEach((p) => installedPackIds.delete(p.id));
+      }
+    },
+  );
+}

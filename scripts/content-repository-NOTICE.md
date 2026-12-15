@@ -5,6 +5,16 @@ original URL, licence, licence URL, preparation changes, and source/prepared
 hashes. Sentence text, English translation, and dictionary data have separate
 credits. The app displays word/sentence and dictionary credits on its cards.
 
+## Japanese collections
+
+The ten Japanese recordings are by [yomi](https://tatoeba.org/en/audio/of/yomi)
+under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+The complete recordings were converted to mono PCM WAV. The Japanese text
+is credited individually in `ja-gen-z.json` and `ja-anime.json` under
+[CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/).
+Hibiki prepared the translations, reading aids and usage notes.
+Native listening and editorial review remain pending.
+
 ## French
 
 French word recordings are by Vion Nicolas © 2006, Shtooka Project,

@@ -33,8 +33,9 @@ import { bundledClips } from "../src/bundledAudio.ts";
 import { wordExampleById } from "../src/wordExamples.ts";
 
 test("all eighteen optional archives verify every recording and keep full longer examples", async () => {
-  assert.equal(optionalPacks.length, 18);
-  for (const pack of optionalPacks) {
+  const levels = optionalPacks.filter((p) => p.level !== "theme");
+  assert.equal(levels.length, 18);
+  for (const pack of levels) {
     const buffer = readFileSync(
       new URL(`../artifacts/optional-packs/${pack.filename}`, import.meta.url),
     );
@@ -48,7 +49,7 @@ test("all eighteen optional archives verify every recording and keep full longer
         entry.clip.text &&
           entry.clip.reading &&
           entry.clip.meaning &&
-          entry.wordAudio.licenseUrl,
+          entry.wordAudio?.licenseUrl,
       );
       assert.ok(entry.clip.duration! < 60);
       assert.ok(audio.get(entry.clip.id)!.size > 100);
@@ -236,7 +237,9 @@ test("the expansion preserves original entries, recordings, and aliases except t
     aliases: Record<string, string>;
   };
   assert.equal(Object.keys(baseline.packs).length, 12);
-  for (const pack of optionalPacks.filter((p) => p.language !== "fr")) {
+  for (const pack of optionalPacks.filter(
+    (p) => p.language !== "fr" && p.level !== "theme",
+  )) {
     const previous = baseline.packs[pack.id];
     assert.equal(previous.length, 20);
     assert.deepEqual(
@@ -296,5 +299,60 @@ test("pack downloads enforce bounds, cancellation, HTTPS, and anonymous requests
     );
   } finally {
     globalThis.fetch = fetchOriginal;
+  }
+});
+
+test("Japanese theme packs verify complete WAV phrases and preserve ratings after removal", async () => {
+  const themes = optionalPacks.filter((p) => p.level === "theme");
+  assert.deepEqual(
+    themes.map((p) => p.id),
+    ["ja-gen-z", "ja-anime"],
+  );
+  for (const pack of themes) {
+    const bytes = Uint8Array.from(
+      readFileSync(
+        new URL(
+          `../artifacts/optional-packs/${pack.filename}`,
+          import.meta.url,
+        ),
+      ),
+    ).buffer;
+    const audio = await unpack(bytes, pack);
+    assert.equal(audio.size, pack.entries.length);
+    assert.equal(pack.wordCount, pack.id === "ja-gen-z" ? 4 : 6);
+    for (const { word, clip } of pack.entries) {
+      assert.equal(audio.get(clip.id)?.type, "audio/wav");
+      assert.ok(
+        clip.text.includes(word.text) &&
+          clip.reading &&
+          clip.meaning &&
+          word.note,
+      );
+      assert.equal(clip.author, "yomi");
+      assert.equal(clip.license, "CC BY-NC 4.0");
+      assert.equal(clip.textLicense, "CC BY 2.0 FR");
+      assert.ok(clip.textAuthor);
+    }
+    try {
+      activatePack(pack, audio);
+      const session = startLesson(emptyLearning(), pack.id);
+      const entry = pack.entries[0];
+      assert.equal(optionalWordAudio[entry.word.id], undefined);
+      assert.equal(session.active!.steps[0].targetId, entry.word.id);
+      const rated = advanceLesson(
+        session,
+        "correct",
+        Date.now(),
+        false,
+        "good",
+      );
+      deactivatePack(pack);
+      assert.equal(isWordAvailable(entry.word), false);
+      assert.equal(validateLearning(rated).events[0].targetId, entry.word.id);
+    } finally {
+      deactivatePack(pack);
+    }
+    new Uint8Array(bytes)[bytes.byteLength - 1] ^= 1;
+    await assert.rejects(unpack(bytes, pack), /verification failed/);
   }
 });

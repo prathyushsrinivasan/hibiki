@@ -1,0 +1,118 @@
+dialog.card-tour {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  max-height: none;
+  max-width: none;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.card-tour::backdrop {
+  background: transparent;
+}
+.tour-ring {
+  position: absolute;
+  border-radius: 18px;
+  border: 3px solid #ffe449;
+  box-shadow:
+    0 0 18px #ffe449c9,
+    0 0 0 200vmax rgb(5 10 37 / 72%);
+}
+.card-tour .tour-ring button {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.tour-panel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(365px, calc(100% - 28px));
+  padding: 16px;
+  color: #080e31;
+  background: #fffdf3;
+  border: 3px solid;
+  border-radius: 22px;
+  box-shadow: 3px 4px #080e31;
+  max-height: calc(100% - 32px);
+  overflow: auto;
+}
+.tour-intro {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.tour-intro .cat-art {
+  width: 100%;
+  height: auto;
+}
+.tour-intro small {
+  font-size: 13px;
+  font-weight: 700;
+}
+.card-tour .tour-intro h2 {
+  margin: 2px 0 0;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.card-tour .tour-intro p {
+  grid-column: 1/-1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.tour-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 6px;
+}
+.card-tour .tour-actions button {
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  border: none;
+  font-weight: 700;
+  padding: 6px 10px;
+  font-size: 15px;
+  border-radius: 16px;
+}
+.tour-actions button:first-child {
+  margin-right: auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.card-tour .tour-actions .tour-next {
+  padding-inline: 17px;
+  background: #ffe449;
+  border: 2px solid;
+  box-shadow: 2px 2px #080e31;
+}
+@media (max-height: 480px) {
+  .tour-panel {
+    width: min(610px, calc(100% - 32px));
+    padding: 8px 12px;
+  }
+  .tour-intro {
+    grid-template-columns: 36px 1fr;
+    gap: 4px;
+  }
+  .tour-intro small,
+  .card-tour .tour-intro h2 {
+    display: inline;
+    font-size: 16px;
+    margin-right: 8px;
+  }
+  .tour-actions {
+    margin-top: 4px;
+  }
+}

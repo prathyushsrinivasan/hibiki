@@ -60,7 +60,7 @@ export async function unpack(
   }
   if (
     12 + length + offset !== bytes.byteLength ||
-    audio.size !== pack.wordCount * 2
+    audio.size !== pack.wordCount * (pack.level === "theme" ? 1 : 2)
   )
     throw new Error("Pack audio is incomplete.");
   return audio;
