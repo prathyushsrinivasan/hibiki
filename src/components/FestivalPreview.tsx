@@ -1,31 +1,25 @@
 import { Hand, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Calico } from "./FestivalArt";
-import FrenchCat, {
-  frenchPoses,
+import { CatArt } from "./FestivalArt";
+import {
+  catPoses,
+  isJapanesePose,
   poseDescription,
-  type FrenchPose,
-} from "./FrenchCat";
+  type CatPose,
+} from "./catPoses";
 import "./festival-preview.css";
 
-export default function FestivalPreview({
-  frenchPose,
-}: {
-  frenchPose?: FrenchPose;
-}) {
+export default function FestivalPreview({ dailyPose }: { dailyPose: CatPose }) {
   const [paused, setPaused] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const [jumping, setJumping] = useState(false);
-  const [selected, setSelected] = useState<FrenchPose>();
-  const pose = selected ?? frenchPose;
-  function pause(value: boolean) {
-    setPaused(value);
-    setJumping(false);
-  }
+  const [selected, setSelected] = useState<CatPose>();
+  const pose = selected ?? dailyPose;
+  const japanese = isJapanesePose(pose);
+  const poses: readonly CatPose[] = japanese ? catPoses.ja : catPoses.fr;
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => pause(motion.matches);
+    const update = () => setPaused(motion.matches);
     motion.addEventListener("change", update);
     return () => motion.removeEventListener("change", update);
   }, []);
@@ -36,7 +30,7 @@ export default function FestivalPreview({
         type="button"
         className="festival-play icon-button"
         aria-label={paused ? "Play animation" : "Pause animation"}
-        onClick={() => pause(!paused)}
+        onClick={() => setPaused(!paused)}
       >
         {paused ? (
           <Play size={18} fill="currentColor" />
@@ -45,25 +39,19 @@ export default function FestivalPreview({
         )}
       </button>
       <div className="festival">
-        <h2 id="modal-title">{pose ? "French cat" : "Festival cat"}</h2>
-        {pose && (
-          <span className="sr-only" aria-live="polite">
-            {poseDescription[pose]}
-          </span>
-        )}
+        <h2 id="modal-title">{japanese ? "Festival cat" : "French cat"}</h2>
+        <span className="sr-only" aria-live="polite">
+          {poseDescription[pose]}
+        </span>
         <button
           type="button"
           className="festival-stage"
           data-paused={paused}
-          data-jumping={jumping}
-          onClick={() => {
-            if (pose) {
-              const next = (frenchPoses.indexOf(pose) + 1) % frenchPoses.length;
-              setSelected(frenchPoses[next]);
-            } else setJumping(paused ? !jumping : true);
-          }}
+          onClick={() =>
+            setSelected(poses[(poses.indexOf(pose) + 1) % poses.length])
+          }
           onPointerMove={(event) => {
-            if (pose) return;
+            if (!japanese || paused) return;
             const target = event.currentTarget;
             const rect = target.getBoundingClientRect();
             const tilt = 14 * ((event.clientX - rect.left) / rect.width - 0.5);
@@ -76,19 +64,12 @@ export default function FestivalPreview({
             event.currentTarget.style.removeProperty("--tilt")
           }
         >
-          <span
-            className="festival-pose"
-            onAnimationEnd={(event) => {
-              if (event.animationName === "festival-jump") setJumping(false);
-            }}
-          >
-            {pose ? <FrenchCat pose={pose} /> : <Calico animated />}
+          <span className="festival-pose">
+            <CatArt pose={pose} />
           </span>
           <span className="festival-cue">
             <Hand size={18} aria-hidden="true" />
-            {paused || pose
-              ? "Tap to switch poses"
-              : "Tap for a festival cheer"}
+            Tap to switch poses
           </span>
         </button>
       </div>

@@ -1,9 +1,12 @@
 import { useId } from "react";
 import type { LearningLanguage } from "../languages";
 import cat from "../festival-cat.png";
+import sheet from "../festival-poses.webp";
+import { isJapanesePose, type CatPose, type JapanesePose } from "./catPoses";
 import FrenchCat from "./FrenchCat";
 
 export function CatPortrait({ language }: { language: LearningLanguage }) {
+  if (language === "ja") return <JapaneseCat pose="bow" />;
   return language === "fr" ? (
     <FrenchCat pose="portrait" />
   ) : (
@@ -11,15 +14,61 @@ export function CatPortrait({ language }: { language: LearningLanguage }) {
   );
 }
 
-// One transparent illustration for every size. Clip in source coordinates so
-// the ticket and setup show the same face, stripes and headband as Learn.
-export function Calico({
-  portrait = false,
-  animated = false,
-}: {
-  portrait?: boolean;
-  animated?: boolean;
-}) {
+// Crop in sheet coordinates. Only the accent rays (or the end of the ink
+// stroke) move, so the cat stays grounded when the pose is introduced.
+const frames = {
+  bow: {
+    x: 40,
+    y: 6,
+    size: 560,
+    accent: "M223 24H390V110L351 119H251L223 110Z",
+  },
+  calligraphy: { x: 662, y: 33, size: 560, accent: "M966 510H1160V588H966Z" },
+  star: {
+    x: 1,
+    y: 609,
+    size: 590,
+    accent: "M12 953H115V1026L87 1039H59V1055H12Z",
+  },
+  taiko: { x: 631, y: 600, size: 600, accent: "M1044 813H1190V903H1044Z" },
+};
+
+export function CatArt({ pose }: { pose: CatPose }) {
+  return isJapanesePose(pose) ? (
+    <JapaneseCat pose={pose} />
+  ) : (
+    <FrenchCat pose={pose} />
+  );
+}
+
+function JapaneseCat({ pose }: { pose: JapanesePose }) {
+  const id = useId();
+  const { x, y, size, accent } = frames[pose];
+  const box = `M${x} ${y}h${size}v${size}H${x}Z`;
+  const drawing = <image href={sheet} width="1254" height="1254" />;
+  return (
+    <svg
+      aria-hidden="true"
+      className="cat-art japanese-cat"
+      data-pose={pose}
+      viewBox={`${x} ${y} ${size} ${size}`}
+    >
+      <clipPath id={id}>
+        <path clipRule="evenodd" d={box + accent} />
+      </clipPath>
+      <clipPath id={id + "-accent"}>
+        <path d={accent} />
+      </clipPath>
+      <g clipPath={`url(#${id})`}>{drawing}</g>
+      <g className="cat-accent" key={pose}>
+        <g clipPath={`url(#${id}-accent)`}>{drawing}</g>
+      </g>
+    </svg>
+  );
+}
+
+// Mandarin retains the original calico and its matching portrait.
+export function Calico({ portrait = false }: { portrait?: boolean }) {
   const id = useId();
   const drawing = <image href={cat} width="1216" height="1293" />;
   if (portrait)
@@ -48,37 +97,14 @@ export function Calico({
         />
       </svg>
     );
-  if (!animated)
-    return (
-      <img
-        className="cat-art calico"
-        src={cat}
-        alt=""
-        width="1216"
-        height="1293"
-      />
-    );
-  // Separate the tail at the hip so it can swing independently of the jump.
-  const tail = "M712 963 Q778 962 809 864 L869 747 H1020 V1005 L744 1072 H698Z";
   return (
-    <svg aria-hidden="true" className="cat-art calico" viewBox="0 0 1216 1293">
-      <clipPath id={id}>
-        <path d={tail} />
-      </clipPath>
-      <clipPath id={id + "-body"}>
-        <path clipRule="evenodd" d={`M0 0H1216V1293H0Z ${tail}`} />
-      </clipPath>
-      <g className="cat-tail">
-        <g clipPath={`url(#${id})`}>{drawing}</g>
-      </g>
-      <g clipPath={`url(#${id}-body)`}>{drawing}</g>
-      <path
-        d="M710 973L706 1060"
-        stroke="#060d2c"
-        strokeWidth="20"
-        strokeLinecap="round"
-      />
-    </svg>
+    <img
+      className="cat-art calico"
+      src={cat}
+      alt=""
+      width="1216"
+      height="1293"
+    />
   );
 }
 

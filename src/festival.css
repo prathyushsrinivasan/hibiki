@@ -513,8 +513,10 @@
 .cat-open {
   border-radius: 45%;
 }
-.cat-open:hover:has(.calico) {
-  transform: rotate(3deg);
+@media (prefers-reduced-motion: no-preference) {
+  .cat-open:hover:has(.japanese-cat) {
+    transform: rotate(3deg);
+  }
 }
 .cat-open:has(.french-cat) {
   margin-left: 1%;
@@ -788,6 +790,9 @@
   width: 48%;
   filter: drop-shadow(2px 0 white) drop-shadow(-2px 0 white)
     drop-shadow(0 2px white) drop-shadow(0 -2px white);
+}
+.review-ticket .japanese-cat {
+  width: 38%;
 }
 .review-ticket::after,
 .review-ticket::before {

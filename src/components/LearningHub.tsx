@@ -41,8 +41,9 @@ import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
 import { wordExampleById } from "../wordExamples";
 import { languageName, searchText } from "../languages";
-import { Books, Calico, CatPortrait } from "./FestivalArt";
-import FrenchCat, { dailyFrenchPose, poseDescription } from "./FrenchCat";
+import { Books, Calico, CatArt, CatPortrait } from "./FestivalArt";
+import FrenchCat from "./FrenchCat";
+import { dailyCatPose, poseDescription } from "./catPoses";
 
 type Props = {
   browse?: boolean;
@@ -93,7 +94,13 @@ export function LearningEvidence({
           <span>
             <strong>{evidence.encountered}</strong>Words reviewed
           </span>
-          <CatPortrait language={language} />
+          {language === "ja" ? (
+            <CatArt
+              pose={dailyCatPose(language, dailyLearning(state, language, now))}
+            />
+          ) : (
+            <CatPortrait language={language} />
+          )}
         </div>
         <div className="score-stat">
           <span>
@@ -259,7 +266,8 @@ export default function LearningHub(p: Props) {
   const startingPack = p.state.onboarding?.paths?.[p.language]?.packId;
   const due = dueWords(p.state, p.language, p.now);
   const today = dailyLearning(p.state, p.language, p.now);
-  const frenchPose = p.language === "fr" ? dailyFrenchPose(today) : undefined;
+  const pose =
+    p.language === "zh" ? undefined : dailyCatPose(p.language, today);
   const preview =
     p.state.active ??
     (!today.complete || due.length > 0
@@ -385,19 +393,19 @@ export default function LearningHub(p: Props) {
                 ))}
               </div>
             </div>
-            {p.language === "zh" ? (
+            {!pose ? (
               <Calico />
             ) : (
               <button
                 type="button"
                 className="cat-open"
                 aria-label={catLabel}
-                aria-description={frenchPose && poseDescription[frenchPose]}
+                aria-description={poseDescription[pose]}
                 title={catLabel}
                 aria-haspopup="dialog"
                 onClick={p.onMeetCat}
               >
-                {frenchPose ? <FrenchCat pose={frenchPose} /> : <Calico />}
+                <CatArt pose={pose} />
               </button>
             )}
           </div>
@@ -739,7 +747,7 @@ export function LessonSummary({
           {set.language === "fr" ? (
             <FrenchCat pose="thanks" />
           ) : (
-            <Calico animated />
+            <CatArt pose={dailyCatPose("ja", today)} />
           )}
         </div>
       ) : (

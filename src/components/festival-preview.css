@@ -82,22 +82,9 @@ dialog.modal.festival-dialog {
   height: 88%;
   pointer-events: none;
 }
-.festival-stage[data-paused="false"] .calico {
+.festival-stage[data-paused="false"] .japanese-cat {
   transform: rotate(var(--tilt, 0deg));
   transition: transform 150ms ease;
-}
-.festival-stage[data-paused="false"] .cat-tail {
-  transform-origin: 710px 995px;
-  animation: tail-swing 1.6s ease-in-out infinite alternate;
-  animation-duration: 1.6s !important;
-  animation-iteration-count: infinite !important;
-}
-.festival-stage[data-jumping="true"][data-paused="false"] .festival-pose {
-  animation: festival-jump 850ms ease-in-out;
-  animation-duration: 850ms !important;
-}
-.festival-stage[data-paused="true"][data-jumping="true"] .festival-pose {
-  transform: translateY(-9%) rotate(-9deg);
 }
 .festival-stage[data-paused="false"]
   [data-pose="greeting"]
@@ -118,6 +105,7 @@ dialog.modal.festival-dialog {
 }
 @media (prefers-reduced-motion: reduce) {
   /* The preview starts paused. Play is an explicit opt-in. */
+  .festival-stage[data-paused="false"] .cat-accent,
   .festival-stage[data-paused="false"]
     .french-cat
     :is(.beret, .salute-arm, .scarf-ends, .cat-heart, .curled-tail) {
@@ -136,14 +124,6 @@ dialog.modal.festival-dialog {
   }
   68% {
     transform: rotate(5deg);
-  }
-}
-@keyframes tail-swing {
-  from {
-    transform: rotate(-8deg);
-  }
-  to {
-    transform: rotate(9deg);
   }
 }
 

@@ -142,6 +142,8 @@ test("guided word learning, audio, and saved lesson position work offline", asyn
   await expect(page.locator(".card-comparison")).toContainText("100");
   await page.getByRole("button", { name: "Show meaning", exact: true }).click();
   await page.getByRole("button", { name: /^Good/ }).click();
+  // The next card appears after the IndexedDB rating transaction commits.
+  await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
   await page.reload();
   await expect(page.locator(".card-word-front h2")).toHaveText("ありがとう");
   await expect(page.getByRole("alert")).toHaveCount(0);

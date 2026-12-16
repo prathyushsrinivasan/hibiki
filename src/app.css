@@ -81,22 +81,48 @@ html[data-native] .mobile-record-bar {
   }
 }
 
-@keyframes festival-jump {
+/* The rays flash twice on the drumbeat. The brush leaves a trail of ink. */
+.japanese-cat {
+  --accent: festival-rays;
+}
+.japanese-cat[data-pose="taiko"] {
+  --accent: drum-beat;
+}
+.japanese-cat[data-pose="calligraphy"] {
+  --accent: ink-stroke;
+}
+@keyframes festival-rays {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+}
+@keyframes drum-beat {
   0%,
-  100% {
-    transform: none;
+  46% {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  14% {
-    transform: translateY(3%) rotate(3deg);
-    animation-timing-function: ease-out;
+  24%,
+  70% {
+    opacity: 1;
+    transform: translateY(-12px);
   }
-  49% {
-    transform: translateY(-10%) rotate(-9deg);
-    animation-timing-function: ease-in;
+}
+@keyframes ink-stroke {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  84% {
-    transform: translateY(2%) rotate(2deg);
+  to {
+    clip-path: inset(0 0 0 0);
   }
+}
+.festival-stage[data-paused="false"] .cat-accent {
+  animation: var(--accent) 950ms ease-out;
 }
 @keyframes heart-pop {
   0% {
@@ -114,7 +140,7 @@ html[data-native] .mobile-record-bar {
   .cat-cheer .cat-heart {
     animation: heart-pop 550ms ease-out;
   }
-  .cat-cheer .calico {
-    animation: festival-jump 850ms ease-in-out;
+  .cat-cheer .cat-accent {
+    animation: var(--accent) 950ms ease-out;
   }
 }

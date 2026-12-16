@@ -1,33 +1,7 @@
+import type { FrenchPose } from "./catPoses";
+
 const ink = "#080f32";
 const red = "#ff2438";
-
-export const frenchPoses = [
-  "greeting",
-  "baguette",
-  "thanks",
-  "lounge",
-] as const;
-export type FrenchPose = (typeof frenchPoses)[number];
-
-export const poseDescription = {
-  greeting: "The cat winks and tips its beret.",
-  baguette: "The cat strolls by with a baguette.",
-  thanks: "The cat sits with a little red heart overhead.",
-  lounge: "The cat rests its chin on one paw.",
-};
-
-export function dailyFrenchPose({
-  practiced,
-  goal,
-}: {
-  practiced: number;
-  goal: number;
-}): FrenchPose {
-  if (practiced === 0) return "greeting";
-  if (practiced < goal / 2) return "baguette";
-  if (practiced < goal) return "thanks";
-  return "lounge";
-}
 
 type Pose = FrenchPose | "portrait";
 

@@ -1,5 +1,22 @@
 # Done and remaining
 
+Version 1.6.1 (Android versionCode 19) gives the Japanese festival cat
+four poses. Learn, Progress and the lesson summary use the same count
+of distinct Japanese words as today's stars. Setup and the first card
+tour start with a bow.
+
+| Daily goal | Bow | Calligraphy | Reach for a star | Play the taiko |
+| --- | --- | --- | --- | --- |
+| 3 words | 0 | 1 | 2 | 3 or more |
+| 5 words | 0 | 1–2 | 3–4 | 5 or more |
+| 8 words | 0 | 1–3 | 4–7 | 8 or more |
+
+Tap the cat on Learn or open `/#festival` (also `/#suzu`). Tap or press
+Enter to cycle through the poses. Reopening the preview returns to
+today's pose. Previewing is independent of practice and works offline.
+Reduced motion starts the preview paused and keeps the summary still.
+French and Mandarin retain their artwork. Physical-device review is pending.
+
 Version 1.6.0 (Android versionCode 18) addresses three learner requests.
 
 - [#24](https://github.com/prathyushsrinivasan/hibiki/issues/24) Daily lessons

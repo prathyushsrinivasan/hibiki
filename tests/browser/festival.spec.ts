@@ -1,15 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { setupLegacyLearning } from "./helpers";
 
-async function pose(page: Page) {
-  return page.locator(".festival-pose").evaluate((node) => {
-    const stage = node.parentElement!.getBoundingClientRect();
-    const bounds = node.getBoundingClientRect();
-    const center = (bounds.top + bounds.bottom) / 2 - stage.top;
-    return center < 0.4 * stage.height ? "jumping" : "resting";
-  });
-}
-
 async function openLearn(page: Page, offline: boolean) {
   await setupLegacyLearning(page);
   if (offline) {
@@ -42,63 +33,79 @@ test("Japanese preview plays, pauses and closes without changing the lesson", as
     "background-image",
     "none",
   );
-  const tap = dialog.getByRole("button", { name: /festival cheer/ });
-  await expect(tap).toBeEnabled();
-  await expect.poll(() => pose(page)).toBe("resting");
-  // A phone can finish most of the jump before the input command returns.
-  // Hold the animation at its apex to check the actual rendered position.
-  const drawing = dialog.locator(".festival-pose");
-  await drawing.evaluate((node) => {
-    node.addEventListener("animationstart", (event) => {
-      if (event.target !== node) return;
-      const jump = node.getAnimations()[0];
-      jump.pause();
-      jump.currentTime = Number(jump.effect!.getTiming().duration) * 0.49;
-    });
-  });
+  const tap = dialog.getByRole("button", { name: "Tap to switch poses" });
+  const preview = dialog.locator(".japanese-cat");
+  await expect(preview).toHaveAttribute("data-pose", "bow");
+  await expect(preview.locator(".cat-accent")).toHaveCSS(
+    "animation-name",
+    "festival-rays",
+  );
   await tap.click();
-  await expect.poll(() => pose(page)).toBe("jumping");
-  await drawing.evaluate((node) => node.getAnimations()[0].play());
-  await expect.poll(() => pose(page)).toBe("resting");
+  await expect(preview).toHaveAttribute("data-pose", "calligraphy");
+  await expect(preview.locator(".cat-accent")).toHaveCSS(
+    "animation-name",
+    "ink-stroke",
+  );
+  await expect(dialog.locator("[aria-live]")).toHaveText(/calligraphy/);
   await dialog.getByLabel("Pause animation").click();
+  await expect(preview.locator(".cat-accent")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await tap.press("Enter");
+  await expect(preview).toHaveAttribute("data-pose", "star");
   await expect(dialog.getByLabel("Play animation")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(session).toHaveText(words, { useInnerText: true });
   await open.click();
-  await expect(tap).toBeEnabled();
+  await expect(preview).toHaveAttribute("data-pose", "bow");
   await dialog.getByLabel("Close dialog").click();
   await page
     .getByRole("combobox", { name: "Practice language" })
     .selectOption({ label: "Mandarin" });
   await expect(open).toHaveCount(0);
+  await expect(page.locator(".session-overview img.calico")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test("Japanese summaries celebrate inline and respect reduced motion", async ({
+test("Japanese poses follow daily stars on Learn, summary and Progress", async ({
   page,
 }, testInfo) => {
   await openLearn(page, testInfo.project.name === "offline");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.locator(".today-session .primary").click();
-  for (let i = 0; i < 3; i++) {
+  const cat = page.getByRole("button", { name: "Meet the festival cat" });
+  const pose = cat.locator(".japanese-cat");
+  for (const name of ["bow", "calligraphy", "star"]) {
+    await page.getByRole("button", { name: "Save and exit" }).click();
+    await expect(pose).toHaveAttribute("data-pose", name);
+    await expect(pose).toBeInViewport();
+    await page.getByRole("button", { name: "Continue your session" }).click();
     await page
       .getByRole("button", { name: "Show meaning", exact: true })
       .click();
     await page.getByRole("button", { name: /^Good/ }).click();
   }
-  const summary = ".lesson-summary .calico";
+  const summary = ".lesson-summary .japanese-cat";
   const drawing = page.locator(summary);
   await expect(drawing).toBeVisible();
-  await expect(drawing).toHaveCSS("animation-name", "none");
+  await expect(drawing).toHaveAttribute("data-pose", "taiko");
+  await expect(drawing.locator(".cat-accent")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
   await expect(drawing.locator("image").first()).toHaveAttribute(
     "href",
-    /festival-cat.*\.png/,
+    /festival-poses.*\.webp/,
   );
   await page.setViewportSize({ width: 320, height: 640 });
   await expect(drawing).toBeInViewport();
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(drawing).toHaveCSS("animation-name", "festival-jump");
+  await expect(drawing.locator(".cat-accent")).toHaveCSS(
+    "animation-name",
+    "drum-beat",
+  );
   await page
     .getByRole("button", { name: "Back to learning", exact: true })
     .click();
@@ -106,6 +113,24 @@ test("Japanese summaries celebrate inline and respect reduced motion", async ({
   await expect(page.locator(".today-session")).toContainText(
     "3 of 3 words practiced today",
   );
+  await expect(pose).toHaveAttribute("data-pose", "taiko");
+  await cat.click();
+  const preview = page.locator(".festival-stage .japanese-cat");
+  await expect(preview).toHaveAttribute("data-pose", "taiko");
+  await page.getByRole("button", { name: "Tap to switch poses" }).click();
+  await expect(preview).toHaveAttribute("data-pose", "bow");
+  await page.getByLabel("Close dialog").click();
+  await expect(pose).toHaveAttribute("data-pose", "taiko");
+
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
+  await expect(page.locator(".review-ticket .japanese-cat")).toHaveAttribute(
+    "data-pose",
+    "taiko",
+  );
+  await page.clock.setFixedTime(new Date(Date.now() + 86400000));
+  await page.reload();
+  await page.getByRole("button", { name: "Learn", exact: true }).click();
+  await expect(pose).toHaveAttribute("data-pose", "bow");
 });
 
 test("direct preview works before setup and reduced motion switches still poses", async ({
@@ -116,15 +141,23 @@ test("direct preview works before setup and reduced motion switches still poses"
   await page.goto("/#suzu");
   const tap = page.getByRole("button", { name: /switch poses/ });
   await expect(tap).toBeEnabled();
-  await expect.poll(() => pose(page)).toBe("resting");
-  await tap.press("Enter");
-  await expect.poll(() => pose(page)).toBe("jumping");
-  await tap.click();
-  await expect.poll(() => pose(page)).toBe("resting");
+  const preview = tap.locator(".japanese-cat");
+  for (const name of ["bow", "calligraphy", "star", "taiko"]) {
+    await expect(preview).toHaveAttribute("data-pose", name);
+    await expect(preview.locator(".cat-accent")).toHaveCSS(
+      "animation-name",
+      "none",
+    );
+    await tap.press("Enter");
+  }
+  await expect(preview).toHaveAttribute("data-pose", "bow");
   await page.setViewportSize({ width: 640, height: 320 });
   await expect(page.getByText("Tap to switch poses")).toBeInViewport();
   await page.getByLabel("Play animation").click();
   await expect(page.getByLabel("Pause animation")).toBeVisible();
   await page.getByRole("button", { name: "Close dialog" }).click();
-  await expect(page.locator(".path-onboarding")).toBeVisible();
+  await expect(page.locator(".path-onboarding .japanese-cat")).toHaveAttribute(
+    "data-pose",
+    "bow",
+  );
 });

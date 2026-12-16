@@ -1,5 +1,10 @@
 # Hibiki for Android
 
+Version 1.6.1 (versionCode 19) bundles the four [Japanese cat poses](STATUS.md)
+for offline use. Tap the cat on Japanese Learn to preview all four. The app
+ID, signing configuration and saved data are unchanged. Physical-device
+acceptance remains pending.
+
 Version 1.6.0 (versionCode 18) adds a first-card tour, ordered core lessons
 and [optional Japanese collections](OPTIONAL_PACKS.md). The two collections
 use full human sentence recordings. Their WAV packs stay outside the APK.

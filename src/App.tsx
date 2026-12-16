@@ -42,7 +42,7 @@ import {
   packNotificationSource,
 } from "./packStore";
 import Dialog from "./components/Dialog";
-import { dailyFrenchPose } from "./components/FrenchCat";
+import { dailyCatPose } from "./components/catPoses";
 import OfflineStatus from "./components/OfflineStatus";
 import { usePreference } from "./preferences";
 import type { Attempt, Clip } from "./storage";
@@ -228,6 +228,7 @@ export default function App() {
     return ["#suzu", "#festival"].includes(location.hash) ? "festival" : null;
   });
   const previewingCat = modal === "festival" || modal === "french-cat";
+  const catLanguage = modal === "french-cat" ? "fr" : "ja";
   const route = previewingCat ? modal : view;
   useEffect(() => {
     history.replaceState(null, "", `#${route}`);
@@ -1649,13 +1650,10 @@ export default function App() {
                 }
               >
                 <FestivalPreview
-                  frenchPose={
-                    modal === "french-cat"
-                      ? dailyFrenchPose(
-                          dailyLearning(learning.state, "fr", learningNow),
-                        )
-                      : undefined
-                  }
+                  dailyPose={dailyCatPose(
+                    catLanguage,
+                    dailyLearning(learning.state, catLanguage, learningNow),
+                  )}
                 />
               </Suspense>
             ) : modal === "issue" && reportContext ? (

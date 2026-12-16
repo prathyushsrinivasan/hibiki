@@ -44,6 +44,15 @@ reinstallation.
 
 For the Android APK, also check:
 
+- In 1.6.1, open Japanese Learn in airplane mode with a three-word goal.
+  Return after each new word and check the bow, brush, star and drum in
+  order. Check the matching cat on Progress and the drum on the completed
+  goal summary. Tap the cat on Learn, cycle through four poses, tilt it,
+  rotate the phone and close with Back. Reopen and verify today's pose,
+  stars and session are intact. With reduced motion, the preview should
+  start paused and the summary should stay still. Switch to French and
+  Mandarin to check their original artwork.
+
 - In 1.5.1, select French in airplane mode. Check the beret and mustache
   on the setup and Progress portraits. With a three-word goal, return to
   Learn after each new word. Look for the beret tip, baguette, heart and
