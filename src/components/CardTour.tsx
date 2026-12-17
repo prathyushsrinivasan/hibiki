@@ -116,7 +116,19 @@ export default function CardTour({
       const height = box.offsetHeight;
       // Reserve space on the roomier side. A rotation or the pitch graph
       // finishing its layout can change which side fits.
-      let rect = target.getBoundingClientRect();
+      const offset = node.getBoundingClientRect().top;
+      function targetRect() {
+        const { top, bottom, height, left, right } =
+          target.getBoundingClientRect();
+        return {
+          top: top - offset,
+          bottom: bottom - offset,
+          height,
+          left,
+          right,
+        };
+      }
+      let rect = targetRect();
       const reserve = height + 2 * margin;
       const above = rect.top > h - rect.bottom;
       const minTop = above ? reserve : margin;
@@ -124,7 +136,7 @@ export default function CardTour({
       const top = Math.max(minTop, Math.min(rect.top, maxBottom - rect.height));
       if (Math.abs(rect.top - top) > 1) {
         window.scrollBy({ top: rect.top - top, behavior: "instant" });
-        rect = target.getBoundingClientRect();
+        rect = targetRect();
       }
       const hintAbove = rect.top > h - rect.bottom;
       const boxTop = hintAbove

@@ -14,20 +14,17 @@ import {
   SlidersHorizontal,
   Volume2,
 } from "lucide-react";
-import { useEffect, useState } from "react";
-import {
-  expressionById,
-  wordById,
-  setById,
-  availableSets,
-  availableWords,
-} from "../curriculum";
+import { lazy, useEffect, useState } from "react";
+import { expressionById, wordById, setById } from "../curriculum";
 import { isWordAvailable, canonicalWordId } from "../optionalContent";
 import type { LearningLanguage, WordSet } from "../curriculum";
 import {
   dueWords,
   dailyLearning,
+  hasPausedStarter,
   learningEvidence,
+  learningSets,
+  learningWords,
   weekPractice,
   startDailyLesson,
   wordMemory,
@@ -44,6 +41,8 @@ import { languageName, searchText } from "../languages";
 import { Books, Calico, CatArt, CatPortrait } from "./FestivalArt";
 import FrenchCat from "./FrenchCat";
 import { dailyCatPose, poseDescription } from "./catPoses";
+
+const PackManager = lazy(() => import("./PackManager"));
 
 type Props = {
   browse?: boolean;
@@ -264,6 +263,7 @@ export default function LearningHub(p: Props) {
   const [expandedWord, setExpandedWord] = useState("");
   const [sentenceGraphWord, setSentenceGraphWord] = useState("");
   const startingPack = p.state.onboarding?.paths?.[p.language]?.packId;
+  const pausedStarter = hasPausedStarter(p.state, p.language);
   const due = dueWords(p.state, p.language, p.now);
   const today = dailyLearning(p.state, p.language, p.now);
   const pose =
@@ -282,11 +282,9 @@ export default function LearningHub(p: Props) {
     (total, word) => total + Array.from(word.text).length,
     0,
   );
-  const ownSets = availableSets().filter((set) => set.language === p.language);
+  const ownSets = learningSets(p.state, p.language);
   const downloadedSets = ownSets.filter((set) => set.packId);
-  const knownWords = availableWords().filter(
-    (word) => word.language === p.language,
-  );
+  const knownWords = learningWords(p.state, p.language);
   const canResume =
     !p.state.active ||
     p.state.active.steps.slice(p.state.active.index).every((step) => {
@@ -348,15 +346,23 @@ export default function LearningHub(p: Props) {
           </button>
         </div>
       )}
-      {p.browse && p.state.active && (
+      {(p.browse || pausedStarter) && p.state.active && (
         <div className="resume-notice">
-          <span>
-            <strong>You have a lesson in progress.</strong> Your place is saved,
-            including any words due for review.
-          </span>
+          {pausedStarter ? (
+            <span>
+              <strong>Your Beginner 1 lesson is paused.</strong> Finish it or
+              end the session to start {setById.get(startingPack!)?.title}. Your
+              ratings are saved.
+            </span>
+          ) : (
+            <span>
+              <strong>You have a lesson in progress.</strong> Your place is
+              saved, including any words due for review.
+            </span>
+          )}
           <button
             className="button secondary"
-            disabled={p.saving}
+            disabled={p.saving || !canResume}
             onClick={p.onResume}
           >
             Resume lesson <ArrowRight size={16} />
@@ -370,7 +376,7 @@ export default function LearningHub(p: Props) {
           </button>
         </div>
       )}
-      {tab === "today" && (
+      {tab === "today" && !pausedStarter && (
         <section
           className={`today-session${today.complete ? " daily-complete" : ""}`}
           aria-label="Today’s learning"
@@ -409,61 +415,70 @@ export default function LearningHub(p: Props) {
               </button>
             )}
           </div>
-          <div className="next-stack">
-            <div className="next-card">
-              <div className="next-heading">
-                <strong>{preview ? "Up next" : "All caught up!"}</strong>
-                <span>{due.length} due</span>
-              </div>
-              {preview && (
-                <div
-                  className="session-preview"
-                  data-size={
-                    previewLength <= 7
-                      ? "short"
-                      : previewLength > 10
-                        ? "long"
-                        : "medium"
-                  }
-                  lang={p.language}
-                  aria-label="Words in your next session"
-                >
-                  {upcoming.map((word) => (
-                    <span key={word.id}>{word.text}</span>
-                  ))}
+          {!preview && !today.complete && startingPack ? (
+            <PackManager
+              language={p.language}
+              state={p.state}
+              disabled={p.saving}
+              onlyPackId={startingPack}
+            />
+          ) : (
+            <div className="next-stack">
+              <div className="next-card">
+                <div className="next-heading">
+                  <strong>{preview ? "Up next" : "All caught up!"}</strong>
+                  <span>{due.length} due</span>
                 </div>
-              )}
-              {today.complete && !preview && (
-                <p className="daily-completion-note">
-                  {today.nextReviewAt && today.nextReviewAt - p.now < 3600000
-                    ? `Your next review is in ${Math.max(1, Math.ceil((today.nextReviewAt - p.now) / 60000))} minutes.`
-                    : "Come back tomorrow for a fresh start."}
-                </p>
-              )}
-              {preview && (
-                <button
-                  className="button primary"
-                  disabled={p.saving || !canResume}
-                  onClick={() =>
-                    p.state.active ? p.onResume() : p.onStartToday()
-                  }
-                >
-                  {p.state.active ? (
-                    <>
-                      Continue<span className="sr-only"> your session</span>
-                    </>
-                  ) : today.complete ? (
-                    `Review ${due.length} ${due.length === 1 ? "word" : "words"}`
-                  ) : (
-                    <>
-                      Start<span className="sr-only"> today’s session</span>
-                    </>
-                  )}
-                  <ArrowRight />
-                </button>
-              )}
+                {preview && (
+                  <div
+                    className="session-preview"
+                    data-size={
+                      previewLength <= 7
+                        ? "short"
+                        : previewLength > 10
+                          ? "long"
+                          : "medium"
+                    }
+                    lang={p.language}
+                    aria-label="Words in your next session"
+                  >
+                    {upcoming.map((word) => (
+                      <span key={word.id}>{word.text}</span>
+                    ))}
+                  </div>
+                )}
+                {today.complete && !preview && (
+                  <p className="daily-completion-note">
+                    {today.nextReviewAt && today.nextReviewAt - p.now < 3600000
+                      ? `Your next review is in ${Math.max(1, Math.ceil((today.nextReviewAt - p.now) / 60000))} minutes.`
+                      : "Come back tomorrow for a fresh start."}
+                  </p>
+                )}
+                {preview && (
+                  <button
+                    className="button primary"
+                    disabled={p.saving || !canResume}
+                    onClick={() =>
+                      p.state.active ? p.onResume() : p.onStartToday()
+                    }
+                  >
+                    {p.state.active ? (
+                      <>
+                        Continue<span className="sr-only"> your session</span>
+                      </>
+                    ) : today.complete ? (
+                      `Review ${due.length} ${due.length === 1 ? "word" : "words"}`
+                    ) : (
+                      <>
+                        Start<span className="sr-only"> today’s session</span>
+                      </>
+                    )}
+                    <ArrowRight />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          )}
           <button className="browse-link" onClick={p.onBrowse}>
             <Books /> Browse words <ArrowRight />
           </button>
@@ -508,9 +523,9 @@ export default function LearningHub(p: Props) {
         </div>
         <p className="learning-muted">
           {languageName(p.language)} starting set:{" "}
-          {startingPack ? setById.get(startingPack)?.title : "Bundled starter"}.{" "}
-          Reading support controls sentence hints. Daily lessons introduce all
-          core words in order, then start optional packs at your chosen level.
+          {startingPack ? setById.get(startingPack)?.title : "Beginner 1"}.{" "}
+          Reading support controls sentence hints. Only Beginner 1 includes the
+          bundled starter. Other levels start with the selected pack.
           {p.language === "fr" &&
             " French sound guides use English spelling as a rough guide."}{" "}
           Reviews keep their saved schedule.
@@ -545,6 +560,9 @@ export default function LearningHub(p: Props) {
             </div>
             <Layers3 size={26} />
           </div>
+          {!ownSets.length && (
+            <p>Choose a word pack below to start studying.</p>
+          )}
           <div className="word-set-grid">
             {ownSets.map((set) => (
               <SetCard key={set.id} set={set} {...p} />
@@ -589,7 +607,7 @@ export default function LearningHub(p: Props) {
               <p>
                 {knownWords.length
                   ? "Try another search or show all words."
-                  : "Start a session to build your collection of words and expressions."}
+                  : "Choose a word pack below to start studying."}
               </p>
             </div>
           )}

@@ -180,7 +180,7 @@ test("review sessions only contain due words in the chosen language", () => {
   assert.equal(dueWords(state, "ja", now).length, 0);
   assert.equal(dueWords(state, "ja", now + 2 * DAY).length, 1);
   assert.equal(dueWords(state, "zh", now + 2 * DAY).length, 0);
-  const set = recommendedSet(state, "ja", now + 2 * DAY);
+  const set = recommendedSet(state, "ja", now + 2 * DAY)!;
   const review = startLesson(
     state,
     set.id,

@@ -599,7 +599,7 @@ test("session defaults can be disabled and preferences survive reload", async ({
   await setupLegacyLearning(page, "some");
   await page.locator(".learning-preferences > summary").click();
   await expect(page.locator(".learning-preferences")).toContainText(
-    "Daily lessons introduce all core words in order",
+    "Only Beginner 1 includes the bundled starter",
   );
   await page
     .getByRole("button", { name: "Start today’s session", exact: true })

@@ -1,5 +1,12 @@
 # Hibiki for Android
 
+Version 1.6.2 (versionCode 20) keeps controls below the notification area.
+Capacitor supplies system insets in CSS pixels. The app uses the larger of
+that top inset and the browser safe area, then paints a fixed strip in the
+[current page color](COLORS.md). Older WebViews that reserve space natively
+report zero to the page. See [device checks](DEVICE_TESTING.md) for the
+remaining physical tests.
+
 Version 1.6.1 (versionCode 19) bundles the four [Japanese cat poses](STATUS.md)
 for offline use. Tap the cat on Japanese Learn to preview all four. The app
 ID, signing configuration and saved data are unchanged. Physical-device

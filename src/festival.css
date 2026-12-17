@@ -672,7 +672,7 @@
     padding: 0 2px;
     gap: clamp(14px, 2.1svh, 23px);
     min-height: calc(
-      100svh - clamp(168px, 23svh, 210px) - env(safe-area-inset-top) -
+      100svh - clamp(168px, 23svh, 210px) - var(--safe-top) -
         env(safe-area-inset-bottom)
     );
   }

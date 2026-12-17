@@ -219,8 +219,7 @@ export default function Onboarding({
           </p>
           <p className="learning-muted">
             Choose the meaning. Four correct answers out of five unlock the next
-            stage; two misses stop the check. This suggests a vocabulary
-            starting point after the core words.
+            stage. Two misses stop the check and suggest a starting level.
           </p>
           <div className="placement-word" lang={language}>
             {question.word.text}
@@ -316,7 +315,9 @@ export default function Onboarding({
       {step === "download" && (
         <>
           <p className="learning-muted">
-            Core words come first. Study optional packs anytime in Words.
+            {stage === 0
+              ? "Beginner 1 starts with the bundled words, then continues with this pack."
+              : "Download this pack to study at your chosen level. You can also install it later."}
           </p>
           <PackManager
             key={packId}
@@ -346,7 +347,7 @@ export default function Onboarding({
               disabled={locked}
               onClick={() => void finish()}
             >
-              Use bundled starter for now
+              {stage === 0 ? "Use bundled starter for now" : "Download later"}
             </button>
           )}
         </>

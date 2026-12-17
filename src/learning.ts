@@ -165,13 +165,47 @@ export function wordMemory(events: LearningEvent[], wordId: string) {
   };
 }
 
+// Profiles saved before placement have the same offline start as Beginner 1.
+function includesStarter(state: LearningState, language: LearningLanguage) {
+  const pack = state.onboarding?.paths?.[language]?.packId;
+  return !pack || pack === `${language}-beginner-1`;
+}
+
+export function hasPausedStarter(
+  state: LearningState,
+  language: LearningLanguage,
+) {
+  const session = activeSession(state, language);
+  return (
+    !!session &&
+    !includesStarter(state, language) &&
+    !setById.get(session.setId)?.packId
+  );
+}
+
+export function learningWords(
+  state: LearningState,
+  language: LearningLanguage,
+) {
+  const starter = includesStarter(state, language);
+  return availableWords().filter(
+    (word) => word.language === language && (starter || word.packId),
+  );
+}
+
+export function learningSets(state: LearningState, language: LearningLanguage) {
+  const starter = includesStarter(state, language);
+  return availableSets().filter(
+    (set) => set.language === language && (starter || set.packId),
+  );
+}
+
 export function dueWords(
   state: LearningState,
   language: LearningLanguage,
   now = Date.now(),
 ) {
-  return availableWords()
-    .filter((word) => word.language === language)
+  return learningWords(state, language)
     .map((word) => ({ word, memory: wordMemory(state.events, word.id) }))
     .filter(({ memory }) => memory.seen && memory.due <= now)
     .sort(
@@ -262,8 +296,7 @@ export function dailyLearning(
 ) {
   const goal = state.onboarding?.dailyWords ?? 3;
   const practiced = practiceCounts(state, language, [new Date(now)])[0].count;
-  const nextReviewAt = availableWords()
-    .filter((word) => word.language === language)
+  const nextReviewAt = learningWords(state, language)
     .map((word) => wordMemory(state.events, word.id))
     .filter((memory) => memory.seen && memory.due > now)
     .reduce((next, memory) => Math.min(next, memory.due), Infinity);
@@ -289,6 +322,8 @@ export function startDailyLesson(
       "Your daily goal is complete. Come back when a review is ready.",
     );
   const set = recommendedSet(state, language, now);
+  // A skipped or removed download leaves the chosen path ready for installation.
+  if (!set) return state;
   const limit = progress.complete ? progress.goal : progress.remaining;
   // End a short set at its last new card instead of padding it with cards
   // just studied. Explicit set practice and scheduled reviews keep their limits.
@@ -309,8 +344,8 @@ export function recommendedSet(
   state: LearningState,
   language: LearningLanguage,
   now = Date.now(),
-): WordSet {
-  let sets = availableSets().filter((set) => set.language === language);
+): WordSet | undefined {
+  let sets = learningSets(state, language);
   const path = state.onboarding?.paths?.[language];
   if (path?.packId) {
     const start = learningStages.findIndex(
@@ -319,8 +354,6 @@ export function recommendedSet(
     const route = learningStages
       .slice(start)
       .map(([stage]) => `${language}-${stage}`);
-    // Placement selects the first optional level after the whole core.
-    // Keep the catalogue's teaching order and the original bundled card IDs.
     sets = [
       ...sets.filter((set) => !set.packId),
       ...route.flatMap((id) => sets.filter((set) => set.id === id)),
@@ -328,8 +361,17 @@ export function recommendedSet(
     ];
   }
   const due = dueWords(state, language, now);
+  const review = sets.find((set) =>
+    due.some((word) => set.wordIds.includes(word.id)),
+  );
+  if (review) return review;
+  if (
+    path?.packId &&
+    !includesStarter(state, language) &&
+    !sets.some((set) => set.id === path.packId)
+  )
+    return undefined;
   return (
-    sets.find((set) => due.some((word) => set.wordIds.includes(word.id))) ??
     sets.find((set) =>
       set.wordIds.some((id) => !wordMemory(state.events, id).seen),
     ) ??
@@ -356,6 +398,8 @@ export function startLesson(
 ): LearningState {
   const set = setById.get(setId);
   if (!set) throw new Error("This word set is unavailable.");
+  if (!set.packId && !includesStarter(state, set.language))
+    throw new Error("Choose Beginner 1 to study the bundled starter.");
   if (!isSetAvailable(set))
     throw new Error(
       "Install this vocabulary pack before starting its lessons.",

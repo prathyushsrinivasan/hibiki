@@ -1,5 +1,13 @@
 # Done and remaining
 
+Version 1.6.2 (Android versionCode 20) limits bundled vocabulary to
+Beginner 1 in all three languages. Older profiles without a level keep
+the offline starter. Higher levels use installed vocabulary in daily
+lessons, reviews, Word sets and All words. A missing starting pack can
+be installed from Learn. Previously saved sessions and history are intact.
+The status area follows the [page colors](COLORS.md) while scrolling.
+Physical Android testing is pending.
+
 Version 1.6.1 (Android versionCode 19) gives the Japanese festival cat
 four poses. Learn, Progress and the lesson summary use the same count
 of distinct Japanese words as today's stars. Setup and the first card

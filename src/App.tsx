@@ -73,6 +73,7 @@ import {
   activeSession,
   advanceLesson,
   endLesson,
+  hasPausedStarter,
   dailyLearning,
   dueWords,
   startDailyLesson,
@@ -123,7 +124,7 @@ export default function App() {
   );
   const learning = useLearning();
   const [packsReady, setPacksReady] = useState(false);
-  const [lessonOpen, setLessonOpen] = useState(true);
+  const [openOverride, setLessonOpen] = useState<boolean>();
   const [cardTour, setCardTour] = useState(false);
   const [summaryId, setSummaryId] = useState("");
   const [setupOpen, setSetupOpen] = useState(false);
@@ -147,6 +148,9 @@ export default function App() {
   const enabledLanguages: readonly LearningLanguage[] =
     learning.state.onboarding?.languages ?? legacyLanguages;
   const languageSession = activeSession(learning.state, language);
+  // A starter saved before a level change or upgrade needs an explicit resume.
+  const lessonOpen =
+    openOverride ?? !hasPausedStarter(learning.state, language);
   const sessionAvailable =
     !languageSession ||
     languageSession.steps.slice(languageSession.index).every((step) => {
@@ -670,7 +674,7 @@ export default function App() {
       if (firstSetup) setCardTour(true);
       changeLanguage(setup.language);
       setSetupOpen(false);
-      setLessonOpen(true);
+      setLessonOpen(undefined);
       setView("learn");
     }
     return saved;

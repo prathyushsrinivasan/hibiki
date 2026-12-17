@@ -9,8 +9,13 @@ physical microphone behavior.
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
-For 1.6.0, install a clean profile, select and download an advanced level,
-and verify the first core word appears with the cat tour. Check the highlighted
+For 1.6.2, check the setup flag, language selector, Help and lesson controls
+on a phone with a display cutout. Scroll Learn, Words and a long card. The
+area behind the notification icons should stay yellow, pale lilac and purple,
+respectively. Rotate, open a report, show the keyboard and check Close.
+
+On a clean profile, select and download an advanced level,
+and verify the first word from that pack appears with the cat tour. Check the highlighted
 controls in both orientations, play both audio examples, use Back and Skip,
 then replay from Help. Check that the preview saves no ratings, never requests
 the microphone and does not recur after restarting or adding a language.
@@ -61,8 +66,9 @@ For the Android APK, also check:
   motion enabled, check that the preview opens paused and the summary
   heart stays still. Switch languages and check the original artwork.
 
-- Start French in airplane mode. Choose a level or take the vocabulary check,
-  then skip the download. Verify 17 sets in Words. With network access,
+- Start French in airplane mode. Choose Beginner 1 and skip the download.
+  Verify 17 sets in Words. End the session and switch to a higher level.
+  Choose Download later and verify the bundled sets disappear. With network access,
   install a French level and check it again after an offline restart.
   Play an isolated word and the whole expression, reveal the sound guide, import or record
   a take and rate a card. Verify the French journal filter, search for bientôt

@@ -1,6 +1,56 @@
 import { test, expect, type Page } from "@playwright/test";
 import { setupLegacyLearning } from "./helpers";
 
+test("the status area keeps the page color and clears controls across scrolling and rotation", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await setupLegacyLearning(page);
+  const shell = page.locator(".app-shell");
+  const inset = async (px: number) =>
+    page.evaluate((size) => {
+      document.documentElement.style.setProperty(
+        "--safe-area-inset-top",
+        size + "px",
+      );
+    }, px);
+  async function checkBar(px: number) {
+    const bar = await shell.evaluate((node) => {
+      const style = getComputedStyle(node, "::before");
+      return [
+        style.position,
+        style.top,
+        style.height,
+        style.backgroundColor,
+        getComputedStyle(node).backgroundColor,
+      ];
+    });
+    expect(bar).toEqual(["fixed", "0px", px + "px", bar[4], bar[4]]);
+    expect(bar[4]).not.toBe("rgb(255, 255, 255)");
+  }
+  const help = page.getByRole("button", { name: "Help and sources" });
+  await inset(48);
+  await checkBar(48);
+  expect((await help.boundingBox())!.y).toBeGreaterThanOrEqual(48);
+  await help.click();
+  const close = page.getByRole("button", { name: "Close dialog" });
+  await expect(close).toBeVisible();
+  expect((await close.boundingBox())!.y).toBeGreaterThanOrEqual(48);
+  await close.click();
+  await page.getByRole("button", { name: "Words", exact: true }).click();
+  await expect(page.locator(".word-set-card").first()).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 350));
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(200);
+  await checkBar(48);
+  await page.setViewportSize({ width: 700, height: 390 });
+  await inset(24);
+  await checkBar(24);
+  await inset(0);
+  await checkBar(0);
+});
+
 async function openLearn(page: Page, offline: boolean) {
   await setupLegacyLearning(page);
   if (offline) {

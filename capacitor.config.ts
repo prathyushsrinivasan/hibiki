@@ -4,11 +4,15 @@ const config: CapacitorConfig = {
   appId: "app.hibiki.studio",
   appName: "Hibiki",
   webDir: "dist",
-  backgroundColor: "#f8f9f5",
+  backgroundColor: "#ffe964",
   server: { androidScheme: "https" },
   android: { allowMixedContent: false },
   plugins: {
-    SystemBars: { insetsHandling: "native", style: "LIGHT" },
+    SystemBars: {
+      insetsHandling: "css",
+      initialViewportFitValueHint: "cover",
+      style: "LIGHT",
+    },
   },
 };
 

@@ -8,6 +8,9 @@ import {
 } from "../src/placement.ts";
 import {
   emptyLearning,
+  dueWords,
+  learningSets,
+  learningWords,
   validateLearning,
   recommendedSet,
   mergeLearning,
@@ -67,7 +70,7 @@ test("placement stops at the first blocked stage and has a thirty-question ceili
   );
 });
 
-test("placement keeps the core first and preserves due reviews", () => {
+test("changing levels hides starter reviews without losing their schedule", () => {
   const pack = optionalPacks.find((p) => p.id === "ja-intermediate-1")!;
   const state = emptyLearning();
   state.onboarding = {
@@ -78,12 +81,13 @@ test("placement keeps the core first and preserves due reviews", () => {
       ja: { packId: pack.id, placement: "self", readingSupport: false },
     },
   };
-  assert.equal(recommendedSet(state, "ja").packId, undefined);
+  assert.equal(recommendedSet(state, "ja"), undefined);
+  assert.equal(startDailyLesson(state, "ja").active, undefined);
   installedPackIds.add(pack.id);
   try {
     const session = startDailyLesson(state, "ja", 1000, "placed");
-    assert.equal(session.active!.setId, "ja-small-connections");
-    assert.equal(session.active!.steps[0].targetId, "ja-hello");
+    assert.equal(session.active!.setId, pack.id);
+    assert.equal(session.active!.steps[0].targetId, pack.entries[0].word.id);
     assert.equal(
       state.events.length,
       0,
@@ -96,17 +100,20 @@ test("placement keeps the core first and preserves due reviews", () => {
       false,
       "again",
     );
+    const now = 1000 + 11 * 60000;
+    state.events = bundled.events;
+    assert.deepEqual(dueWords(state, "ja", now), []);
+    const rated = advanceLesson(session, "again", 1000, false, "again");
     const next = startDailyLesson(
-      { ...state, events: bundled.events },
+      { ...state, events: [...state.events, ...rated.events] },
       "ja",
-      1000 + 11 * 60000,
+      now,
       "review",
     );
-    assert.equal(
-      canonicalWordId(next.active!.steps[0].targetId),
-      canonicalWordId(bundled.events[0].targetId),
-    );
+    assert.equal(next.active!.steps[0].targetId, pack.entries[0].word.id);
     assert.equal(next.active!.steps[0].review, true);
+    state.onboarding.paths!.ja!.packId = "ja-beginner-1";
+    assert.equal(dueWords(state, "ja", now)[0].id, "ja-hello");
   } finally {
     installedPackIds.delete(pack.id);
   }
@@ -164,11 +171,47 @@ test("path data survives validation and backup merge without losing the other la
 
 for (const language of ["ja", "zh", "fr"] as const) {
   test(
-    language +
-      " introduces every core word in order before the selected optional level",
+    language + " skips bundled vocabulary at every level above Beginner 1",
     () => {
       const packs = optionalPacks.filter((p) => p.language === language);
-      const pack = packs.find((p) => p.id.endsWith("intermediate-1"))!;
+      packs.forEach((p) => installedPackIds.add(p.id));
+      try {
+        for (const [stage] of learningStages.slice(1)) {
+          const pack = packs.find((p) => p.id === `${language}-${stage}`)!;
+          const state = emptyLearning();
+          state.onboarding = {
+            level: "starting",
+            dailyWords: 3,
+            paths: {
+              [language]: {
+                packId: pack.id,
+                placement: "quiz",
+                readingSupport: true,
+              },
+            },
+          };
+          assert.ok(learningSets(state, language).every((set) => set.packId));
+          assert.ok(
+            learningWords(state, language).every((word) => word.packId),
+          );
+          const lesson = startDailyLesson(state, language).active!;
+          assert.equal(lesson.setId, pack.id);
+          assert.deepEqual(
+            lesson.steps.map((s) => s.targetId),
+            pack.entries.slice(0, 3).map((e) => e.word.id),
+          );
+        }
+      } finally {
+        packs.forEach((p) => installedPackIds.delete(p.id));
+      }
+    },
+  );
+  test(
+    language +
+      " Beginner 1 introduces every core word in order before the optional level",
+    () => {
+      const packs = optionalPacks.filter((p) => p.language === language);
+      const pack = packs.find((p) => p.id.endsWith("beginner-1"))!;
       const core = wordSets.filter((set) => set.language === language);
       const ids = [...new Set(core.flatMap((set) => set.wordIds))];
       const state = emptyLearning();

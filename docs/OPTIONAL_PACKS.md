@@ -42,7 +42,7 @@ contains 40 entries and 80 separate human recordings. That makes 720
 entries and 1,440 recordings. Complete intermediate and advanced examples
 can be longer.
 
-The 356 bundled words remain available without downloading. Optional packs
+The 356 bundled words are available in Beginner 1 without downloading. Optional packs
 add 663 distinct words (57 overlap bundled vocabulary), for 1,019 distinct
 words with every pack installed. French adds 240 distinct words on top of
 124 bundled words. The `packs-v1.2.0` snapshot adds the six French packs
@@ -54,10 +54,20 @@ and word IDs are preserved. Optional sets retain their own words and examples.
 ## Starting-pack setup
 
 Setup presents the selected pack's name, size, and **Optional download** label.
-Download installs the pack and automatically opens learning. **Use bundled
-starter for now** skips it while keeping the selected route. Daily lessons
-honour due reviews and introduce core words in order before moving to installed
-levels, starting at the selected level. Use Words to study any installed set. Explanations and
+Downloading the pack opens learning. In Beginner 1, **Use bundled starter
+for now** starts offline. Beginner 1 introduces the bundled words in order
+before moving on to the downloaded levels. Older profiles with no selected
+level keep this behavior.
+
+From Beginner 2 through Advanced 2, **Download later** saves the level.
+Learn offers the missing pack when there is no session or review waiting.
+After installation, new words start at the chosen level. Words lists
+installed sets and excludes the bundled starter. Reviews for bundled-only
+words return when you switch back to Beginner 1. Words shared with an
+installed pack keep their review schedule. A previously paused lesson can
+still be finished, or choose **Words → End session** to leave it.
+
+Use Words to study any installed set. Explanations and
 manual installation are under **Pack details**. In Words, installed packs hide
 **Install from file**; **Update from file** is available when an update is needed.
 Download failures and cancellation leave existing installed audio and reviews

@@ -105,7 +105,7 @@ async function savedLearning(page: Page) {
   });
 }
 
-test("setup saves the chosen level while starting on core Mandarin with consistent playback controls", async ({
+test("setup starts on Mandarin Beginner 2 with consistent playback controls", async ({
   page,
 }) => {
   const pack = catalogue.packs.find((pack) => pack.id === "zh-beginner-2")!;
@@ -148,7 +148,9 @@ test("setup saves the chosen level while starting on core Mandarin with consiste
     "1 of 5",
   );
   await page.getByRole("button", { name: "Skip tour" }).click();
-  await expect(page.locator(".card-word-front h2")).toHaveText("你");
+  await expect(page.locator(".card-word-front h2")).toHaveText(
+    pack.entries[0].word.text,
+  );
   await expect(page.locator(".sentence-practice")).toHaveCount(0);
   await expect(page.locator(".card-sentence-hidden")).toContainText(
     "Listen first",
@@ -188,10 +190,12 @@ test("setup saves the chosen level while starting on core Mandarin with consiste
   const state = await savedLearning(page);
   expect(state.onboarding.languages).toEqual(["zh"]);
   expect(state.onboarding.paths.zh.packId).toBe(pack.id);
-  expect(state.active.setId).toBe("zh-first-connections");
+  expect(state.active.setId).toBe(pack.id);
   expect(state.events).toEqual([]);
   await page.reload();
-  await expect(page.locator(".card-word-front h2")).toHaveText("你");
+  await expect(page.locator(".card-word-front h2")).toHaveText(
+    pack.entries[0].word.text,
+  );
   await expect(
     page.getByRole("button", {
       name: "Manage learning languages",
@@ -218,7 +222,7 @@ test("setup saves the chosen level while starting on core Mandarin with consiste
   ).toHaveCount(0);
 });
 
-test("quiz advances after four of five, stops at a block, and offers an offline starter", async ({
+test("quiz placement survives a failed download and offline restart without falling back to Beginner 1", async ({
   page,
   context,
 }) => {
@@ -263,7 +267,9 @@ test("quiz advances after four of five, stops at a block, and offers an offline 
     })
     .click();
   await page.route("**/*.hibikipack", (route) => route.abort());
-  await page.getByRole("button", { name: /^Download/ }).click();
+  await page
+    .getByRole("button", { name: "Download Beginner 2", exact: true })
+    .click();
   await expect(page.locator(".pack-error")).toBeVisible();
   if (test.info().project.name === "offline") {
     await page.evaluate(() => navigator.serviceWorker.ready);
@@ -271,16 +277,67 @@ test("quiz advances after four of five, stops at a block, and offers an offline 
     await context.setOffline(true);
   }
   await page
-    .getByRole("button", { name: "Use bundled starter for now", exact: true })
+    .getByRole("button", { name: "Download later", exact: true })
     .click();
-  await expect(page.locator(".card-word-front h2")).toHaveText("こんにちは");
+  await expect(page.locator(".today-session")).toContainText(
+    "Download Beginner 2",
+  );
+  await expect(page.locator(".session-preview")).toHaveCount(0);
   expect((await savedLearning(page)).onboarding.paths.ja).toMatchObject({
     packId: "ja-beginner-2",
     placement: "quiz",
     readingSupport: false,
   });
   await page.reload();
+  await expect(page.locator(".today-session")).toContainText(
+    "Download Beginner 2",
+  );
+  await page.getByRole("button", { name: "Words", exact: true }).click();
+  await expect(page.locator(".word-set-card")).toHaveCount(0);
+  await page.getByRole("button", { name: /All words/ }).click();
+  await expect(page.locator(".collection-word")).toHaveCount(0);
+  await context.setOffline(false);
+  await page.unroute("**/*.hibikipack");
+  await page.route("**/*.hibikipack", (route) =>
+    route.fulfill({
+      path:
+        "artifacts/optional-packs/" +
+        new URL(route.request().url()).pathname.split("/").pop(),
+    }),
+  );
+  await page.getByRole("button", { name: "Learn", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Download Beginner 2", exact: true })
+    .click();
+  await expect(page.locator(".session-preview")).toContainText("友達");
+});
+
+test("changing levels keeps the saved starter out of the new preview until explicitly resumed", async ({
+  page,
+}) => {
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await chooseLanguage(page);
+  await readyForPack(page);
+  await button("Use bundled starter for now").click();
+  await button("Skip tour").click();
+  await button("Save and exit").click();
+  const saved = await savedLearning(page);
+  await button("Manage learning languages").click();
+  await button("Continue with Japanese").click();
+  await page.getByRole("button", { name: /I want a challenge/ }).click();
+  await readyForPack(page);
+  await button("Download later").click();
+  await expect(page.locator(".resume-notice")).toContainText("Advanced 2");
+  await page.reload();
+  await expect(button("Resume lesson")).toBeVisible();
+  await expect(page.locator(".session-preview, .lesson")).toHaveCount(0);
+  await button("Resume lesson").click();
   await expect(page.locator(".card-word-front h2")).toHaveText("こんにちは");
+  expect((await savedLearning(page)).active).toEqual(saved.active);
+  await button("Save and exit").click();
+  await button("End session").click();
+  await expect(button("Download Advanced 2")).toBeVisible();
 });
 
 test("adding a second language retains the first path and paused lesson", async ({
@@ -357,15 +414,18 @@ test("setup supports narrow screens, keyboard focus, and accessible controls", a
 test("every starting level keeps downloads optional and explanations tucked away", async ({
   page,
 }) => {
+  test.slow(); // Six complete setup paths and 18 viewport changes on mobile WebKit.
   await chooseLanguage(page);
   for (let stage = 0; stage < 6; stage++) {
     await page.locator(".stage-options > button").nth(stage).click();
     await readyForPack(page);
-    await expect(page.getByRole("button", { name: /^Download/ })).toBeEnabled();
+    await expect(
+      page.locator(".pack-card").getByRole("button", { name: /^Download/ }),
+    ).toBeEnabled();
     await expect(page.locator(".pack-card")).toContainText("Optional download");
     await expect(
       page.getByRole("button", {
-        name: "Use bundled starter for now",
+        name: stage === 0 ? "Use bundled starter for now" : "Download later",
         exact: true,
       }),
     ).toBeVisible();
@@ -553,7 +613,7 @@ test("French supports placement and an offline start and saves a spoken review",
   await expect(page.locator(".history-row")).toContainText("Bien le bonjour !");
 });
 
-test("French Advanced 2 starts with core words and can be studied manually offline", async ({
+test("French Advanced 2 starts with its own words and can be studied manually offline", async ({
   page,
   context,
 }, info) => {
@@ -572,12 +632,18 @@ test("French Advanced 2 starts with core words and can be studied manually offli
     .click();
   const front = page.locator(".card-word-front");
   await page.getByRole("button", { name: "Skip tour" }).click();
-  await expect(front).toContainText("bonjour");
+  await expect(front).toContainText("améliorer");
   await page
     .getByRole("button", { name: "Save and exit", exact: true })
     .click();
   await page.getByRole("button", { name: "Words", exact: true }).click();
   await page.getByRole("button", { name: "End session", exact: true }).click();
+  await expect(page.locator(".word-set-card")).toHaveCount(1);
+  await page.getByRole("button", { name: /All words/ }).click();
+  await expect(page.locator(".collection-word")).toHaveCount(
+    pack.entries.length,
+  );
+  await page.getByRole("button", { name: "Word sets", exact: true }).click();
   await page
     .getByRole("button", { name: "Study Advanced 2", exact: true })
     .click();
@@ -687,6 +753,9 @@ test("first card tour highlights real controls, previews ratings and replays wit
   }
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
+  await page.evaluate(() =>
+    document.documentElement.style.setProperty("--safe-area-inset-top", "32px"),
+  );
   await button("Use bundled starter for now").click();
   const tour = page.getByRole("dialog", { name: "Card tour" });
   await expect(tour.locator(".french-cat")).toBeVisible();
@@ -712,7 +781,8 @@ test("first card tour highlights real controls, previews ratings and replays wit
           return (
             spot.width > 20 &&
             spot.height > 20 &&
-            spot.top >= 0 &&
+            spot.top >= 32 &&
+            box.top >= 32 &&
             spot.bottom <= innerHeight &&
             (box.top >= spot.bottom || box.bottom <= spot.top) &&
             box.left >= 0 &&

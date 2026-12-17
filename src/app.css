@@ -37,11 +37,35 @@
   margin-left: 0;
 }
 
+:root {
+  /* Capacitor supplies CSS pixels on edge-to-edge Android WebViews.
+     The browser may expose the same cutout through env(). Count it once. */
+  --safe-top: max(
+    env(safe-area-inset-top, 0px),
+    var(--safe-area-inset-top, 0px)
+  );
+  scroll-padding-top: var(--safe-top);
+}
+
+.app-shell {
+  padding-top: var(--safe-top);
+}
+
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--safe-top);
+  background: var(--canvas);
+  pointer-events: none;
+  z-index: 60;
+}
+
 main.onboarding-page {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: calc(100svh - env(safe-area-inset-top));
+  min-height: calc(100svh - var(--safe-top));
   max-width: none;
   padding: clamp(24px, 6vh, 64px) clamp(20px, 5vw, 64px);
 }
@@ -50,8 +74,11 @@ main.onboarding-page {
   border-radius: 0;
 }
 
-html[data-native] body {
-  padding-top: env(safe-area-inset-top);
+html[data-native] {
+  overscroll-behavior-y: none;
+}
+
+html[data-native] .app-shell {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
@@ -65,19 +92,19 @@ html[data-native] .mobile-record-bar {
 @media (max-width: 760px) {
   dialog.modal {
     position: fixed;
-    inset: var(--dialog-top, 0px) 0 auto;
+    inset: calc(var(--dialog-top, 0px) + var(--safe-top)) 0 auto;
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;
-    height: var(--dialog-height, 100dvh);
-    max-height: var(--dialog-height, 100dvh);
+    height: calc(var(--dialog-height, 100dvh) - var(--safe-top));
+    max-height: calc(var(--dialog-height, 100dvh) - var(--safe-top));
     margin: 0;
     border-radius: 0;
-    padding-top: calc(35px + env(safe-area-inset-top));
+    padding-top: 35px;
     padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }
   dialog.modal .modal-close {
-    top: calc(12px + env(safe-area-inset-top));
+    top: 12px;
   }
 }
 
