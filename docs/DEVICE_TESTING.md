@@ -9,6 +9,16 @@ physical microphone behavior.
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
+For 1.7.0, study こんにちは in Japanese and tap **Show meaning**. Play the
+sentence, open the first YouTube clip and check that the sentence stops.
+Start the player. Check the scene boundaries against the [clip list](DIALOGUE.md)
+and confirm that the alternate version has no on-screen dialogue text.
+Rotate the phone. Try Android Back, switching apps and losing connectivity.
+Check that audio stops and the same card remains ready to rate. In airplane
+mode, play the bundled example and rate it. Reconnect and try a clip on
+ありがとう. Test the time link in the YouTube app or browser if embedding fails.
+Record region and any player error along with the device details.
+
 For 1.6.3, tap the cat on French and Japanese Learn in airplane mode.
 Cycle through each set of four poses with motion on and paused. Check
 that the raised paw follows the beret, the resting paw supports the chin,

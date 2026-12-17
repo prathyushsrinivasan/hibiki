@@ -1,5 +1,10 @@
 # Done and remaining
 
+Version 1.7.0 (Android versionCode 22) adds optional [YouTube dialogue](DIALOGUE.md)
+to selected Japanese word cards after **Show meaning**. Lessons and reviews
+share the same clips. Video requires a connection. Ratings, saved progress,
+recordings and installed packs work as before. Physical Android testing is pending.
+
 Version 1.6.3 (Android versionCode 21) cleans up all four poses for
 each cat. The [French cat](../src/components/FrenchCat.tsx) has clearer
 paws, scarf folds and tail outlines. The [Japanese festival cat](../src/components/JapaneseCat.tsx)

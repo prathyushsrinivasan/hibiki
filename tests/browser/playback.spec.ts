@@ -12,6 +12,56 @@ async function startCard(page: Page, language = "Japanese") {
   await expect(page.locator(".word-study-card")).toBeVisible();
 }
 
+test("Japanese dialogue loads one timed player on request and releases it on close, background or offline", async ({
+  page,
+  context,
+}) => {
+  const requests: string[] = [];
+  await page.route("https://www.youtube-nocookie.com/**", (route) => {
+    requests.push(route.request().url());
+    return route.fulfill({ contentType: "text/html", body: "Player" });
+  });
+  await startCard(page);
+  await page.getByRole("button", { name: "Show meaning" }).click();
+  const scene = page.getByRole("button", { name: /Yuki runs into Kenji/ });
+  await expect(scene).toBeVisible();
+  expect(requests).toEqual([]);
+  const frame = page.locator("iframe");
+  await expect(frame).toHaveCount(0);
+  await scene.click();
+  await expect.poll(() => requests.length).toBe(1);
+  const url = new URL(requests[0]);
+  expect(url.pathname).toBe("/embed/cDsiokUind4");
+  expect(url.searchParams.get("start")).toBe("318");
+  expect(url.searchParams.get("end")).toBe("349");
+  await expect(
+    page.getByRole("link", { name: "Open on YouTube" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.youtube.com/watch?v=cDsiokUind4&t=318s",
+  );
+  await page.getByRole("button", { name: "Close dialog" }).click();
+  await expect(frame).toHaveCount(0);
+  await page.getByRole("button", { name: /Same scene without text/ }).click();
+  await expect(frame).toHaveAttribute("src", /start=443&end=463/);
+  await page.evaluate(() =>
+    window.dispatchEvent(new Event("hibiki-background")),
+  );
+  await expect(frame).toHaveCount(0);
+  await scene.click();
+  await expect(frame).toBeVisible();
+  await context.setOffline(true);
+  await expect(frame).toHaveCount(0);
+  await expect(scene).toBeDisabled();
+  await page.getByRole("button", { name: /^Good/ }).click();
+  await page.getByRole("button", { name: "Show meaning" }).click();
+  const next = page.getByRole("button", { name: /Friends and strangers/ });
+  await expect(next).toBeDisabled();
+  await context.setOffline(false);
+  await expect(next).toBeEnabled();
+  await expect(frame).toHaveCount(0);
+});
+
 test("scroll and cancelled touch gestures on the graph never start playback", async ({
   page,
 }) => {

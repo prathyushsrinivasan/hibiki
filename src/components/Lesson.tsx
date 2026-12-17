@@ -17,6 +17,8 @@ import { ratingDelay } from "../learning";
 import type { Attempt, Clip } from "../storage";
 import type { VoiceRange } from "../analysisClient";
 import { wordAudioFor } from "../wordAudio";
+import { dialogueFor } from "../dialogue";
+import DialogueClips from "./DialogueClips";
 import CardTour, { tourSteps } from "./CardTour";
 import SentencePractice from "./SentencePractice";
 import WordProsody from "./WordProsody";
@@ -90,6 +92,7 @@ function WordCard(p: Props) {
     (e) => e.clipId === clip?.id && e.wordIds.includes(word.id),
   );
   const audio = wordAudioFor(word.id);
+  const dialogues = dialogueFor(word);
   const sentenceSection = useSentenceSection(clip?.duration);
   const [showAnswer, setRevealed] = useState(false),
     [attempt, setAttempt] = useState<Attempt | null>(null);
@@ -497,6 +500,13 @@ function WordCard(p: Props) {
                 <summary>Usage note</summary>
                 <p className="lesson-note">{word.note}</p>
               </details>
+            )}
+            {!p.tour && dialogues.length > 0 && (
+              <DialogueClips
+                clips={dialogues}
+                disabled={p.saving || recordingBusy}
+                onStop={p.onStop}
+              />
             )}
             <h3 className="card-rating-question">How well did you remember?</h3>
             <div className="anki-ratings">

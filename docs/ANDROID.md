@@ -1,5 +1,10 @@
 # Hibiki for Android
 
+Version 1.7.0 (versionCode 22) adds [Japanese dialogue clips](DIALOGUE.md)
+to selected cards. A tap opens the YouTube player. Android Back closes it.
+The APK contains the clip index only. The signing identity, package ID,
+WebView origin and saved data are unchanged. Physical-device review is pending.
+
 Version 1.6.3 (versionCode 21) bundles all eight French and Japanese cat
 poses as inline SVG. Both previews work in airplane mode. See the
 [phone checklist](DEVICE_TESTING.md) for the remaining visual checks.

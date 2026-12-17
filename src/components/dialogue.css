@@ -1,0 +1,40 @@
+.dialogue-clips {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+.dialogue-clips > button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--ink);
+  background: #f2ebff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  font: 550 16px/1.25 var(--display);
+}
+.dialogue-clips > button:hover:not(:disabled) {
+  background: var(--yellow);
+}
+.dialogue-clips > button svg {
+  fill: currentColor;
+}
+.dialogue-clips small {
+  font-variant-numeric: tabular-nums;
+}
+.dialogue-player h2 {
+  padding-right: 44px;
+}
+.dialogue-player iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  margin: 14px 0 4px;
+  border: 0;
+  background: black;
+}
