@@ -1,5 +1,12 @@
 # Done and remaining
 
+Version 1.6.3 (Android versionCode 21) cleans up all four poses for
+each cat. The [French cat](../src/components/FrenchCat.tsx) has clearer
+paws, scarf folds and tail outlines. The [Japanese festival cat](../src/components/JapaneseCat.tsx)
+now uses inline SVG with a shared face and headband. The rays and ink
+stroke animate independently of the cat. Daily goals, saved progress
+and the Mandarin artwork are unchanged. Physical Android review is pending.
+
 Version 1.6.2 (Android versionCode 20) limits bundled vocabulary to
 Beginner 1 in all three languages. Older profiles without a level keep
 the offline starter. Higher levels use installed vocabulary in daily

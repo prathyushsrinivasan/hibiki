@@ -1,8 +1,8 @@
 import { useId } from "react";
 import type { LearningLanguage } from "../languages";
 import cat from "../festival-cat.png";
-import sheet from "../festival-poses.webp";
-import { isJapanesePose, type CatPose, type JapanesePose } from "./catPoses";
+import JapaneseCat from "./JapaneseCat";
+import { isJapanesePose, type CatPose } from "./catPoses";
 import FrenchCat from "./FrenchCat";
 
 export function CatPortrait({ language }: { language: LearningLanguage }) {
@@ -14,56 +14,11 @@ export function CatPortrait({ language }: { language: LearningLanguage }) {
   );
 }
 
-// Crop in sheet coordinates. Only the accent rays (or the end of the ink
-// stroke) move, so the cat stays grounded when the pose is introduced.
-const frames = {
-  bow: {
-    x: 40,
-    y: 6,
-    size: 560,
-    accent: "M223 24H390V110L351 119H251L223 110Z",
-  },
-  calligraphy: { x: 662, y: 33, size: 560, accent: "M966 510H1160V588H966Z" },
-  star: {
-    x: 1,
-    y: 609,
-    size: 590,
-    accent: "M12 953H115V1026L87 1039H59V1055H12Z",
-  },
-  taiko: { x: 631, y: 600, size: 600, accent: "M1044 813H1190V903H1044Z" },
-};
-
 export function CatArt({ pose }: { pose: CatPose }) {
   return isJapanesePose(pose) ? (
     <JapaneseCat pose={pose} />
   ) : (
     <FrenchCat pose={pose} />
-  );
-}
-
-function JapaneseCat({ pose }: { pose: JapanesePose }) {
-  const id = useId();
-  const { x, y, size, accent } = frames[pose];
-  const box = `M${x} ${y}h${size}v${size}H${x}Z`;
-  const drawing = <image href={sheet} width="1254" height="1254" />;
-  return (
-    <svg
-      aria-hidden="true"
-      className="cat-art japanese-cat"
-      data-pose={pose}
-      viewBox={`${x} ${y} ${size} ${size}`}
-    >
-      <clipPath id={id}>
-        <path clipRule="evenodd" d={box + accent} />
-      </clipPath>
-      <clipPath id={id + "-accent"}>
-        <path d={accent} />
-      </clipPath>
-      <g clipPath={`url(#${id})`}>{drawing}</g>
-      <g className="cat-accent" key={pose}>
-        <g clipPath={`url(#${id}-accent)`}>{drawing}</g>
-      </g>
-    </svg>
   );
 }
 

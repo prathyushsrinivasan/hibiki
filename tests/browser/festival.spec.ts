@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { setupLegacyLearning } from "./helpers";
+import { expectCatInFrame, setupLegacyLearning } from "./helpers";
 
 test("the status area keeps the page color and clears controls across scrolling and rotation", async ({
   page,
@@ -145,10 +145,7 @@ test("Japanese poses follow daily stars on Learn, summary and Progress", async (
     "animation-name",
     "none",
   );
-  await expect(drawing.locator("image").first()).toHaveAttribute(
-    "href",
-    /festival-poses.*\.webp/,
-  );
+  await expect(drawing.locator(".cat-accent")).toBeVisible();
   await page.setViewportSize({ width: 320, height: 640 });
   await expect(drawing).toBeInViewport();
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -194,6 +191,7 @@ test("direct preview works before setup and reduced motion switches still poses"
   const preview = tap.locator(".japanese-cat");
   for (const name of ["bow", "calligraphy", "star", "taiko"]) {
     await expect(preview).toHaveAttribute("data-pose", name);
+    await expectCatInFrame(preview);
     await expect(preview.locator(".cat-accent")).toHaveCSS(
       "animation-name",
       "none",

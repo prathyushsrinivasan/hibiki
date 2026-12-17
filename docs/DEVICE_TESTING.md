@@ -9,6 +9,12 @@ physical microphone behavior.
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
+For 1.6.3, tap the cat on French and Japanese Learn in airplane mode.
+Cycle through each set of four poses with motion on and paused. Check
+that the raised paw follows the beret, the resting paw supports the chin,
+and the baguette, brush and drumsticks sit in the paws. Check the ears,
+tails, star, ink and drum edges in portrait and landscape.
+
 For 1.6.2, check the setup flag, language selector, Help and lesson controls
 on a phone with a display cutout. Scroll Learn, Words and a long card. The
 area behind the notification icons should stay yellow, pale lilac and purple,

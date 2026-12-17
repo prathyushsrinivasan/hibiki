@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 export const frequencyPack = JSON.parse(
   readFileSync(
@@ -7,6 +7,23 @@ export const frequencyPack = JSON.parse(
   ),
 ) as typeof import("../../src/frequency-pack.json");
 export const clipFile = "public/audio/ja-hello.wav";
+
+export async function expectCatInFrame(cat: Locator) {
+  const margins = await cat.evaluate((svg: SVGSVGElement) => {
+    const frame = svg.viewBox.baseVal;
+    const art = svg.getBBox();
+    const left = art.x - frame.x;
+    const top = art.y - frame.y;
+    return [
+      left,
+      top,
+      frame.width - left - art.width,
+      frame.height - top - art.height,
+    ];
+  });
+  expect(Math.min(...margins)).toBeGreaterThanOrEqual(0);
+}
+
 // Existing card/pack regressions start from the supported pre-path profile.
 // Fresh-user setup and downloads are exercised separately in onboarding.spec.ts.
 export async function setupLegacyLearning(

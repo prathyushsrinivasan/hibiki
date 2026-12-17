@@ -1,5 +1,9 @@
 # Hibiki for Android
 
+Version 1.6.3 (versionCode 21) bundles all eight French and Japanese cat
+poses as inline SVG. Both previews work in airplane mode. See the
+[phone checklist](DEVICE_TESTING.md) for the remaining visual checks.
+
 Version 1.6.2 (versionCode 20) keeps controls below the notification area.
 Capacitor supplies system insets in CSS pixels. The app uses the larger of
 that top inset and the browser safe area, then paints a fixed strip in the

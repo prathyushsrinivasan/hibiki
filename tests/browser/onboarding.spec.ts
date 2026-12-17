@@ -1,4 +1,4 @@
-import { setupLegacyLearning } from "./helpers";
+import { expectCatInFrame, setupLegacyLearning } from "./helpers";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
@@ -498,6 +498,7 @@ test("the French cat follows today's words and previews all four poses independe
   for (const pose of ["greeting", "baguette", "thanks", "lounge"]) {
     await button("Tap to switch poses").press("Enter");
     await expect(preview).toHaveAttribute("data-pose", pose);
+    await expectCatInFrame(preview);
   }
   await button("Play animation").click();
   await button("Tap to switch poses").click();
