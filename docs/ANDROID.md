@@ -1,5 +1,8 @@
 # Hibiki for Android
 
+Version 1.7.1 (versionCode 23) follows the mobile WebKit alignment test fix.
+Use the 1.7.0 device checklist for this build.
+
 Version 1.7.0 (versionCode 22) adds [Japanese dialogue clips](DIALOGUE.md)
 to selected cards. A tap opens the YouTube player. Android Back closes it.
 The APK contains the clip index only. The signing identity, package ID,

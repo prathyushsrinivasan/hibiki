@@ -180,18 +180,27 @@ test("report and Help stay together when phone headers wrap", async ({
       () =>
         new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
     );
-    const flag = await page
-      .getByRole("button", { name: "Report an issue", exact: true })
-      .boundingBox();
-    const help = await page
-      .getByRole("button", { name: "Help and sources", exact: true })
-      .boundingBox();
-    expect(flag).toBeTruthy();
-    expect(help).toBeTruthy();
+    // The card can reflow as the font loads. Measure both controls in
+    // the same layout pass so a shared vertical shift is not a mismatch.
+    const report = page.getByRole("button", {
+      name: "Report an issue",
+      exact: true,
+    });
+    const guide = page.getByRole("button", {
+      name: "Help and sources",
+      exact: true,
+    });
+    await expect(report).toBeVisible();
+    await expect(guide).toBeVisible();
+    const [flag, help] = await report
+      .or(guide)
+      .evaluateAll((buttons) =>
+        buttons.map((button) => button.getBoundingClientRect().toJSON()),
+      );
     expect(
-      Math.abs(flag!.y + flag!.height / 2 - (help!.y + help!.height / 2)),
+      Math.abs(flag.y + flag.height / 2 - (help.y + help.height / 2)),
     ).toBeLessThan(2);
-    expect(help!.x - flag!.x - flag!.width).toBeLessThan(10);
+    expect(help.x - flag.x - flag.width).toBeLessThan(10);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

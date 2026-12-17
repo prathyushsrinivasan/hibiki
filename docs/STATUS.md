@@ -1,5 +1,9 @@
 # Done and remaining
 
+Version 1.7.1 (Android versionCode 23) measures Report and Help together
+in the browser test so a card resizing between measurements cannot produce
+a false alignment failure. The dialogue catalogue and interface are unchanged.
+
 Version 1.7.0 (Android versionCode 22) adds optional [YouTube dialogue](DIALOGUE.md)
 to selected Japanese word cards after **Show meaning**. Lessons and reviews
 share the same clips. Video requires a connection. Ratings, saved progress,
