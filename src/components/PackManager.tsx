@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, Trash2, Upload } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Download,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import {
   optionalPacks,
   installedPackIds,
@@ -29,12 +35,14 @@ export default function PackManager({
   disabled,
   onlyPackId,
   onInstalled,
+  onStudy,
 }: {
   language: LearningLanguage;
   state: LearningState;
   disabled: boolean;
   onlyPackId?: string;
   onInstalled?: () => void;
+  onStudy?: (id: string) => void;
 }) {
   const [operation, setOperation] = useState("");
   const [received, setReceived] = useState(0);
@@ -42,6 +50,7 @@ export default function PackManager({
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [removing, setRemoving] = useState("");
+  const [preview, setPreview] = useState("");
   const [aac, setAAC] = useState<boolean | null>(null);
   const controller = useRef<AbortController | null>(null);
   const mounted = useRef(true);
@@ -105,7 +114,7 @@ export default function PackManager({
         setStatus(
           onlyPackId
             ? `${pack.title} is available offline. Continue when you’re ready.`
-            : `${pack.title} is available offline. Open it below in Word sets.`,
+            : `${pack.title} is available offline. Choose Study set to begin.`,
         );
     } catch (error) {
       if (mounted.current) {
@@ -218,13 +227,50 @@ export default function PackManager({
                 {pack.level === "theme" && (
                   <span className="theme-label">Japanese collection</span>
                 )}
-                <h3>{pack.title}</h3>
+                <h3>
+                  {onStudy ? (
+                    <button
+                      className="set-title"
+                      disabled={disabled || !!operation}
+                      aria-expanded={
+                        installed ? undefined : preview === pack.id
+                      }
+                      onClick={() =>
+                        installed
+                          ? onStudy(pack.id)
+                          : setPreview(preview === pack.id ? "" : pack.id)
+                      }
+                    >
+                      {pack.title}{" "}
+                      {installed ? (
+                        <ArrowRight size={18} />
+                      ) : (
+                        <ChevronDown size={18} />
+                      )}
+                    </button>
+                  ) : (
+                    pack.title
+                  )}
+                </h3>
+                {!installed && preview === pack.id && (
+                  <div className="pack-preview">
+                    <p lang={language}>
+                      {pack.entries
+                        .slice(0, 5)
+                        .map(({ word }) => word.text)
+                        .join(" · ")}
+                    </p>
+                    <p>Download this pack to study with audio.</p>
+                  </div>
+                )}
                 <p>
-                  {onlyPackId
+                  {onlyPackId && onInstalled
                     ? "Optional download"
-                    : pack.level === "theme"
-                      ? `${pack.wordCount} recorded phrases`
-                      : `${pack.wordCount} words`}{" "}
+                    : onlyPackId
+                      ? "Download to study this level"
+                      : pack.level === "theme"
+                        ? `${pack.wordCount} phrases with sentence audio`
+                        : `${pack.wordCount} words`}{" "}
                   · {size(edition.bytes)}
                 </p>
                 {!onlyPackId && (
@@ -243,6 +289,16 @@ export default function PackManager({
                   <strong className="pack-installed">
                     Available offline{updating ? " · Update available" : ""}
                   </strong>
+                )}
+                {installed && onStudy && (
+                  <button
+                    className="button primary"
+                    aria-label={`Study set ${pack.title}`}
+                    disabled={disabled || !!operation}
+                    onClick={() => onStudy(pack.id)}
+                  >
+                    Study set <ArrowRight size={18} />
+                  </button>
                 )}
                 {(!installed || updating) && (
                   <button
@@ -290,8 +346,9 @@ export default function PackManager({
                       <>
                         <p>
                           {pack.wordCount} words with word and sentence audio.
-                          Works offline after download. Skip now and download
-                          later in Words; your starting point is kept.
+                          Works offline after download.
+                          {onInstalled &&
+                            " You can skip this step and download later in Words."}
                         </p>
                         <p className="learning-muted">
                           Preview content; native listening and editorial review

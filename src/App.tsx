@@ -96,7 +96,6 @@ const Settings = lazy(() => import("./components/Settings"));
 const PracticeStudio = lazy(() => import("./components/PracticeStudio"));
 const UploadDialog = lazy(() => import("./components/UploadDialog"));
 const Guide = lazy(() => import("./components/Guide"));
-const PackManager = lazy(() => import("./components/PackManager"));
 const Onboarding = lazy(() => import("./components/Onboarding"));
 const ReportIssue = lazy(() => import("./components/ReportIssue"));
 const FestivalPreview = lazy(() => import("./components/FestivalPreview"));
@@ -946,7 +945,34 @@ export default function App() {
         fallbackUrl: clip.url,
       });
   }
-  async function beginLesson(setId?: string) {
+  async function changeLevel(packId: string) {
+    const saved = await learning.commit((state) => {
+      const profile = state.onboarding!;
+      return {
+        ...endLesson(state, language),
+        onboarding: {
+          ...profile,
+          paths: {
+            ...profile.paths,
+            [language]: {
+              packId,
+              placement: "self",
+              readingSupport:
+                profile.paths?.[language]?.readingSupport ??
+                profile.level === "starting",
+            },
+          },
+        },
+      };
+    });
+    if (saved) {
+      stopAudio();
+      setSummaryId("");
+      setLessonOpen(false);
+      setView("learn");
+    }
+  }
+  async function beginLesson(setId?: string, replace = false) {
     if (!learning.state.onboarding) {
       setView("learn");
       setSetupOpen(true);
@@ -961,7 +987,7 @@ export default function App() {
         },
       };
       return setId
-        ? startLesson(current, setId)
+        ? startLesson(replace ? endLesson(current, language) : current, setId)
         : startDailyLesson(current, language);
     });
     if (saved) {
@@ -1389,11 +1415,12 @@ export default function App() {
                     onAudio={() => setView("library")}
                     state={visibleLearning}
                     language={language}
-                    saving={learning.saving}
+                    saving={busy || learning.saving}
                     clips={clips}
                     onReportWord={(wordId) => openIssue({ wordId })}
                     now={learningNow}
-                    onStart={(id) => void beginLesson(id)}
+                    onStart={(id, replace) => void beginLesson(id, replace)}
+                    onChangeLevel={(id) => void changeLevel(id)}
                     onStartToday={() => void beginLesson()}
                     onResume={() => {
                       void learning
@@ -1440,15 +1467,6 @@ export default function App() {
                       if (!busy) startPlayback(url, `word:${id}`);
                     }}
                   />
-                  {view === "words" && (
-                    <div id="downloads">
-                      <PackManager
-                        language={language}
-                        state={learning.state}
-                        disabled={busy || learning.saving}
-                      />
-                    </div>
-                  )}
                 </>
               ))}
             {view === "practice" && languageSession && (

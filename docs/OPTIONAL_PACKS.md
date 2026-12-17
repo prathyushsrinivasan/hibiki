@@ -1,12 +1,30 @@
 # Optional vocabulary packs
 
-## Japanese collections in 1.6.0
+## Change your level or study one set
+
+On Learn or Words, tap **Change level** beside the current level. Choose
+the new level for this language, download it if needed and tap **Use
+Beginner 2** (or the level you chose). Beginner 1 is ready offline.
+The daily goal and reading preferences stay the same. Due reviews still
+come first. Cancelling keeps the previous level and any completed download.
+
+To practise one set without changing your level, open **Browse words**.
+Tap an installed set's title or **Study set**. In **Word packs**, a title
+shows sample words before download. After download, you can study directly
+from the same pack. Manual practice includes reviews from that set only.
+
+Opening the same paused set resumes it. To start another set, confirm
+**Switch and study**. Switching sets or confirming a level change ends
+the current lesson in that language. Ratings and recordings stay saved.
+Cancel to keep your place.
+
+## Japanese collections
 
 In Japanese **Words → Word packs**, choose **Gen Z & slang** for four
 conversational expressions or **Anime dialogue** for six lines with scene
 notes. The latter uses independently recorded dialogue. Each card plays
 one full human sentence and supports pitch, optional speaking, recall and
-reviews. Use **Study set** in Word sets after installation. Both small WAV
+reviews. These cards have sentence audio only. Both small WAV
 archives work offline. The four Gen Z reading notes can also be opened before
 downloading. These recent terms have written examples only.
 

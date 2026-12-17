@@ -315,6 +315,21 @@ test("new ten-word sets advance to unseen words and respect one word goal includ
   assert.ok(state.active!.steps.every((step) => step.review));
 });
 
+test("manual set study leaves other sets' due reviews for the daily lesson", () => {
+  const state = { ...emptyLearning(), events: [event(now)] };
+  const later = now + 2 * DAY;
+  const set = wordSets.find((set) => set.id === "ja-frequency-01")!;
+  const lesson = startLesson(state, set.id, later, "manual");
+  assert.deepEqual(
+    lesson.active!.steps.map((step) => step.targetId),
+    set.wordIds.slice(0, 3),
+  );
+  const daily = startDailyLesson(endLesson(lesson, "ja"), "ja", later, "daily");
+  assert.deepEqual(daily.active!.steps, [
+    { kind: "card", targetId: "ja-thanks", review: true },
+  ]);
+});
+
 test("finishing the daily goal with Again ratings stops new words and offers only due reviews", () => {
   const morning = new Date(2026, 10, 26, 9).getTime();
   let state = startDailyLesson(emptyLearning(), "ja", morning, "daily-goal");

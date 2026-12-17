@@ -409,19 +409,26 @@ export function startLesson(
     throw new Error(
       "Finish or end your current lesson in this language before starting another.",
     );
-  const due = dueWords(state, set.language, now).slice(0, wordLimit);
-  const steps: LessonStep[] = due.map((word) => ({
+  // Daily reviews span sets. Manual practice uses the selected set's own
+  // recordings, even when a starter word and a download share recall history.
+  const available = set.wordIds.filter((id) =>
+    isWordAvailable(wordById.get(id)!),
+  );
+  const due = reviewOnly
+    ? dueWords(state, set.language, now).map((word) => word.id)
+    : available
+        .map((id) => ({ id, memory: wordMemory(state.events, id) }))
+        .filter(({ memory }) => memory.seen && memory.due <= now)
+        .sort((a, b) => a.memory.due - b.memory.due)
+        .map(({ id }) => id);
+  const steps: LessonStep[] = due.slice(0, wordLimit).map((id) => ({
     kind: "card",
-    targetId: word.id,
+    targetId: id,
     review: true,
   }));
   if (!reviewOnly) {
-    const selectedWords = set.wordIds
-      .filter(
-        (id) =>
-          isWordAvailable(wordById.get(id)!) &&
-          !due.some((word) => canonicalWordId(word.id) === canonicalWordId(id)),
-      )
+    const selectedWords = available
+      .filter((id) => !due.includes(id))
       .sort(
         (a, b) =>
           Number(wordMemory(state.events, a).seen) -

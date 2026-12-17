@@ -16,7 +16,13 @@ import {
 } from "lucide-react";
 import { lazy, useEffect, useState } from "react";
 import { expressionById, wordById, setById } from "../curriculum";
-import { isWordAvailable, canonicalWordId } from "../optionalContent";
+import {
+  isWordAvailable,
+  canonicalWordId,
+  installedPackIds,
+} from "../optionalContent";
+import { learningStages } from "../placement";
+import Dialog from "./Dialog";
 import type { LearningLanguage, WordSet } from "../curriculum";
 import {
   dueWords,
@@ -60,7 +66,8 @@ type Props = {
   onSpeed: (speed: number) => void;
   onStop: () => void;
   onSeek: (time: number) => void;
-  onStart: (id: string) => void;
+  onStart: (id: string, replace?: boolean) => void;
+  onChangeLevel: (id: string) => void;
   onStartToday: () => void;
   onResume: () => void;
   onEnd: () => void;
@@ -214,7 +221,15 @@ function SetCard({
           )}
         </span>
       </div>
-      <h3>{set.title}</h3>
+      <h3>
+        <button
+          className="set-title"
+          disabled={saving}
+          onClick={() => onStart(set.id)}
+        >
+          {set.title} <ArrowRight size={20} />
+        </button>
+      </h3>
       <p>{set.description}</p>
       <div className="word-preview" lang={set.language}>
         {set.wordIds.map((id) => (
@@ -224,11 +239,11 @@ function SetCard({
       <div className="set-card-footer">
         <span>
           {set.wordIds.length} words · {exampleCount} sentence{" "}
-          {exampleCount === 1 ? "example" : "examples"}
+          {exampleCount === 1 ? "recording" : "recordings"}
         </span>
         <button
           className="learning-link"
-          disabled={saving || !!state.active}
+          disabled={saving}
           onClick={() => onStart(set.id)}
           aria-label={`Study ${set.title}`}
         >
@@ -236,6 +251,98 @@ function SetCard({
         </button>
       </div>
     </article>
+  );
+}
+
+type Choice = { kind: "level" | "set"; id: string };
+
+function StudyChoice({
+  choice,
+  currentLevel,
+  language,
+  state,
+  saving,
+  onClose,
+  onConfirm,
+}: Pick<Props, "language" | "state" | "saving"> & {
+  choice: Choice;
+  currentLevel: string;
+  onClose: () => void;
+  onConfirm: (id: string) => void;
+}) {
+  const [selected, setSelected] = useState(choice.id);
+  const changingLevel = choice.kind === "level";
+  const title = setById.get(selected)?.title;
+  const ready = (id: string) =>
+    id === `${language}-beginner-1` || installedPackIds.has(id);
+  const changed = !changingLevel || selected !== currentLevel;
+  return (
+    <Dialog className="study-choice" busy={saving} onClose={onClose}>
+      <h2 id="modal-title">
+        {changingLevel
+          ? `Change ${languageName(language)} level`
+          : `Study ${title}?`}
+      </h2>
+      {changingLevel && (
+        <>
+          <p>Choose where new words start. Due reviews still come first.</p>
+          <div className="level-options">
+            {learningStages.map(([stage, label]) => {
+              const id = `${language}-${stage}`;
+              return (
+                <button
+                  key={id}
+                  aria-pressed={selected === id}
+                  disabled={saving}
+                  onClick={() => setSelected(id)}
+                >
+                  <strong>{label}</strong>
+                  <span>
+                    {id === currentLevel
+                      ? "Current level"
+                      : ready(id)
+                        ? "Ready offline"
+                        : "Download needed"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+      {changingLevel && !ready(selected) ? (
+        <PackManager
+          key={selected}
+          language={language}
+          state={state}
+          disabled={saving}
+          onlyPackId={selected}
+        />
+      ) : (
+        changed && (
+          <>
+            {state.active && (
+              <p>
+                Switching ends your current lesson in{" "}
+                <strong>{setById.get(state.active.setId)?.title}</strong>. Your
+                ratings and recordings stay saved.
+              </p>
+            )}
+            <button
+              className="button primary"
+              disabled={saving}
+              onClick={() => onConfirm(selected)}
+            >
+              {changingLevel ? `Use ${title}` : "Switch and study"}{" "}
+              <ArrowRight size={18} />
+            </button>
+          </>
+        )
+      )}
+      <button className="learning-link" disabled={saving} onClick={onClose}>
+        {changed ? "Cancel" : "Done"}
+      </button>
+    </Dialog>
   );
 }
 
@@ -263,6 +370,24 @@ export default function LearningHub(p: Props) {
   const [expandedWord, setExpandedWord] = useState("");
   const [sentenceGraphWord, setSentenceGraphWord] = useState("");
   const startingPack = p.state.onboarding?.paths?.[p.language]?.packId;
+  const currentLevel = startingPack ?? `${p.language}-beginner-1`;
+  const [choice, setChoice] = useState<Choice | null>(null);
+  const levelControl = p.state.onboarding && (
+    <button
+      className="level-control"
+      aria-haspopup="dialog"
+      disabled={p.saving}
+      onClick={() => {
+        p.onStop();
+        setChoice({ kind: "level", id: currentLevel });
+      }}
+    >
+      <strong>{setById.get(currentLevel)?.title}</strong>
+      <span>
+        Change level <ChevronDown size={18} />
+      </span>
+    </button>
+  );
   const pausedStarter = hasPausedStarter(p.state, p.language);
   const due = dueWords(p.state, p.language, p.now);
   const today = dailyLearning(p.state, p.language, p.now);
@@ -291,6 +416,20 @@ export default function LearningHub(p: Props) {
       const word = wordById.get(step.targetId);
       return !word || isWordAvailable(word);
     });
+  function study(id: string) {
+    const session = p.state.active;
+    if (!session) return p.onStart(id);
+    if (
+      session.setId === id &&
+      canResume &&
+      session.steps
+        .slice(session.index)
+        .every(({ targetId }) => setById.get(id)?.wordIds.includes(targetId))
+    )
+      return p.onResume();
+    p.onStop();
+    setChoice({ kind: "set", id });
+  }
   const query = searchText(search, p.language);
   const visibleWords = knownWords.filter(
     (word) =>
@@ -302,6 +441,22 @@ export default function LearningHub(p: Props) {
   );
   return (
     <div className="learning-hub">
+      {(p.browse || pausedStarter) && levelControl}
+      {choice && (
+        <StudyChoice
+          choice={choice}
+          currentLevel={currentLevel}
+          language={p.language}
+          state={p.state}
+          saving={p.saving}
+          onClose={() => setChoice(null)}
+          onConfirm={(id) => {
+            if (choice.kind === "level") p.onChangeLevel(id);
+            else p.onStart(id, true);
+            setChoice(null);
+          }}
+        />
+      )}
       {p.browse && (
         <nav className="learning-tabs" aria-label="Learning sections">
           {[
@@ -381,6 +536,7 @@ export default function LearningHub(p: Props) {
           className={`today-session${today.complete ? " daily-complete" : ""}`}
           aria-label="Today’s learning"
         >
+          {levelControl}
           <div className="session-overview">
             <div className="daily-goal">
               <h2>
@@ -547,7 +703,7 @@ export default function LearningHub(p: Props) {
           </div>
           <div className="word-set-grid">
             {downloadedSets.map((set) => (
-              <SetCard key={set.id} set={set} {...p} />
+              <SetCard key={set.id} set={set} {...p} onStart={study} />
             ))}
           </div>
         </section>
@@ -565,7 +721,7 @@ export default function LearningHub(p: Props) {
           )}
           <div className="word-set-grid">
             {ownSets.map((set) => (
-              <SetCard key={set.id} set={set} {...p} />
+              <SetCard key={set.id} set={set} {...p} onStart={study} />
             ))}
           </div>
         </>
@@ -727,6 +883,16 @@ export default function LearningHub(p: Props) {
             );
           })}
         </section>
+      )}
+      {p.browse && (
+        <div id="downloads">
+          <PackManager
+            language={p.language}
+            state={p.state}
+            disabled={p.saving}
+            onStudy={study}
+          />
+        </div>
       )}
     </div>
   );

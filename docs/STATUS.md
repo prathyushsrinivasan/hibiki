@@ -1,5 +1,14 @@
 # Done and remaining
 
+Version 1.8.0 (Android versionCode 24) puts **Change level** on Learn and
+Words. The picker shows all six levels for the current language and offers
+missing audio before switching. Tapping a pack title previews words before
+download and starts or resumes practice after installation. **Study set**
+also works directly in Word packs. Switching from a paused lesson asks for
+confirmation and keeps ratings and recordings. Manual practice uses only
+the chosen set. Daily reviews still span sets. See the
+[pack guide](OPTIONAL_PACKS.md). Physical Android testing is pending.
+
 Version 1.7.1 (Android versionCode 23) measures Report and Help together
 in the browser test so a card resizing between measurements cannot produce
 a false alignment failure. The dialogue catalogue and interface are unchanged.

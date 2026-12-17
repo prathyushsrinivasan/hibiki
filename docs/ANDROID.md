@@ -1,5 +1,10 @@
 # Hibiki for Android
 
+Version 1.8.0 (versionCode 24) adds a level picker on Learn and Words,
+pack previews and direct practice from installed packs. The package ID,
+signing configuration and saved data format are unchanged. See the
+[device checklist](DEVICE_TESTING.md) for pending phone checks.
+
 Version 1.7.1 (versionCode 23) follows the mobile WebKit alignment test fix.
 Use the 1.7.0 device checklist for this build.
 

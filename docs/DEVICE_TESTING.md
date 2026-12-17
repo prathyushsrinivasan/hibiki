@@ -9,6 +9,15 @@ physical microphone behavior.
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
+For 1.8.0, save and exit a Japanese starter lesson. On Learn, tap **Change
+level**, choose Beginner 2 and download it. Press Android Back and check
+that the starter resumes. Return to the picker and confirm **Use Beginner 2**.
+Check the level after restart. In **Browse words → Word packs**, tap
+Intermediate 1 to see sample words. Download it, tap its title and rate a
+card. Install both Japanese collections. In airplane mode, try **Study set**
+on each, cancel one switch and confirm the next. Check that the previous
+rating remains and both collections play sentence audio.
+
 For 1.7.0, study こんにちは in Japanese and tap **Show meaning**. Play the
 sentence, open the first YouTube clip and check that the sentence stops.
 Start the player. Check the scene boundaries against the [clip list](DIALOGUE.md)

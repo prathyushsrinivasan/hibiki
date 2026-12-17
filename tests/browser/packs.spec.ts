@@ -685,6 +685,82 @@ test("pack changes keep the installing screen mounted and refresh downloaded set
   await other.close();
 });
 
+test("change level from Learn and study Intermediate 1 by tapping its title in Words", async ({
+  page,
+  context,
+}, info) => {
+  test.slow();
+  await page.setViewportSize({ width: 320, height: 710 });
+  await setupLegacyLearning(page, "some");
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await page.route("**/*.hibikipack", (route) =>
+    route.fulfill({
+      path: packFile(new URL(route.request().url()).pathname.split("/").pop()!),
+    }),
+  );
+  await button("Start today’s session").click();
+  await button("Save and exit").click();
+  const original = await savedLearning(page);
+  await button("Beginner 1 Change level").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator(".level-options button")).toHaveCount(6);
+  await button("Beginner 2 Download needed").click();
+  await dialog
+    .getByRole("button", { name: "Download Beginner 2", exact: true })
+    .click();
+  await expect(dialog).toContainText("Switching ends");
+  await button("Cancel").click();
+  expect((await savedLearning(page)).active).toEqual(original.active);
+  await button("Beginner 1 Change level").click();
+  await button("Beginner 2 Ready offline").click();
+  await button("Use Beginner 2").click();
+  await expect(page.locator(".session-preview")).toContainText("友達");
+  expect((await savedLearning(page)).onboarding?.paths?.ja).toEqual({
+    packId: "ja-beginner-2",
+    readingSupport: false,
+    placement: "self",
+  });
+  await button("Browse words").click();
+  await button("Word packs").click();
+  const pack = page.getByRole("article", { name: "Intermediate 1 pack" });
+  await pack
+    .getByRole("button", { name: "Intermediate 1", exact: true })
+    .click();
+  await expect(pack).toContainText("Download this pack to study with audio");
+  await button("Download Intermediate 1").click();
+  await expect(pack).toContainText("Available offline");
+  if (info.project.name === "offline") {
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+  }
+  await page.reload();
+  await expect(button("Beginner 2 Change level")).toBeVisible();
+  await page
+    .locator(".word-set-card")
+    .getByRole("button", { name: "Intermediate 1", exact: true })
+    .click();
+  const intermediate = catalogue.packs.find(
+    (p) => p.id === "ja-intermediate-1",
+  )!;
+  await expect(page.locator(".card-word-front h2")).toHaveText(
+    intermediate.entries[0].word.text,
+  );
+  await button("Save and exit").click();
+  await button("Words").click();
+  const paused = (await savedLearning(page)).active;
+  await pack
+    .getByRole("button", { name: "Intermediate 1", exact: true })
+    .click();
+  await expect(page.locator(".lesson")).toBeVisible();
+  expect((await savedLearning(page)).active).toEqual(paused);
+  await button("Words").click();
+  await button("Beginner 2 Change level").click();
+  await button("Beginner 1 Ready offline").click();
+  await button("Use Beginner 1").click();
+  await expect(page.locator(".session-preview")).toContainText("こんにちは");
+});
+
 test("Japanese collections play human phrases offline and distinguish the reading notes", async ({
   page,
   context,
@@ -731,9 +807,19 @@ test("Japanese collections play human phrases offline and distinguish the readin
   await expect(page.locator(".card-word-front h2")).toHaveText("めっちゃ");
   await button("Save and exit").click();
   await button("Words").click();
-  await button("End session").click();
+  const paused = await savedLearning(page);
+  await button("Study set Anime dialogue").click();
+  await expect(page.getByRole("dialog")).toContainText("Gen Z & slang");
+  await button("Cancel").click();
+  expect((await savedLearning(page)).active).toEqual(paused.active);
   await button("Study Anime dialogue").click();
+  await button("Switch and study").click();
   await expect(page.locator(".card-word-front h2")).toHaveText("静かに");
+  expect((await savedLearning(page)).events).toEqual(paused.events);
   await button("Reveal sentence").click();
   await expect(page.locator(".card-example-text")).toHaveText("静かに！");
+  if (await page.evaluate(() => typeof AudioContext !== "undefined")) {
+    await button("Listen to native sentence").click();
+    await expect(button("Stop sentence audio")).toBeVisible();
+  }
 });
