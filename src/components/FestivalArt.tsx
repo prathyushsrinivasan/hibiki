@@ -22,7 +22,10 @@ export function CatArt({ pose }: { pose: CatPose }) {
   );
 }
 
-// Mandarin retains the original calico and its matching portrait.
+// Both portraits follow the inside of the calico's jaw, above the collar.
+const jaw =
+  "M870 402Q879 437 858 477C803 597 687 649 551 626C372 596 244 457 324 319";
+
 export function Calico({ portrait = false }: { portrait?: boolean }) {
   const id = useId();
   const drawing = <image href={cat} width="1216" height="1293" />;
@@ -34,13 +37,14 @@ export function Calico({ portrait = false }: { portrait?: boolean }) {
         viewBox="90 15 1045 655"
       >
         <clipPath id={id}>
-          <path d="M318 323Q267 269 323 212L354 24H868L1125 119V404H878Q880 437 862 471C797 608 671 661 534 629C365 590 248 469 318 323Z" />
+          <path d={`${jaw}Q267 269 323 212L354 24H868L1125 119V406Z`} />
         </clipPath>
         <g clipPath={`url(#${id})`}>{drawing}</g>
         <path
-          d="M870 394Q881 433 858 477C797 608 671 661 534 629C365 590 248 469 318 323"
+          d={jaw}
           stroke="#060d2c"
           strokeWidth="23"
+          strokeLinecap="round"
           fill="none"
         />
         <path

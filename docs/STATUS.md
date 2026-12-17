@@ -1,5 +1,10 @@
 # Done and remaining
 
+Version 1.8.2 (Android versionCode 26) cleans up the Japanese cat's headband,
+paws and festival props, the French cat's beret tip, resting paw and tail,
+and both Mandarin portrait outlines. The [offline gallery](../app-images/)
+shows the same artwork as the app. The daily goals and pose order are unchanged.
+
 Version 1.8.1 (Android versionCode 25) collects the [app images](../app-images/)
 in one folder. Open `app-images/index.html` locally to browse the artwork
 and icons offline. The app still uses its original files and components.

@@ -88,7 +88,7 @@ dialog.modal.festival-dialog {
 .festival-stage[data-paused="false"]
   [data-pose="greeting"]
   :is(.beret, .salute-arm) {
-  transform-origin: 230px 235px;
+  transform-origin: 230px 171px;
   animation: beret-tip 950ms ease-in-out;
 }
 .festival-stage[data-paused="false"] .scarf-ends {

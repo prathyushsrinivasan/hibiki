@@ -1,5 +1,9 @@
 # Hibiki for Android
 
+Version 1.8.2 (versionCode 26) includes the corrected cat artwork for all
+three languages. The separate gallery stays outside the APK. Physical
+phone checks are [pending](DEVICE_TESTING.md).
+
 Version 1.8.1 (versionCode 25) keeps the [image collection](../app-images/)
 outside the APK. The launcher and in-app artwork are unchanged.
 

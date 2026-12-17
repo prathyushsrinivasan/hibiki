@@ -9,6 +9,12 @@ physical microphone behavior.
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
+For 1.8.2, check the Mandarin portrait on setup and Progress for a smooth
+cheek and chin. In the French preview, watch the paw as the beret tips
+and the tail as it curls. In the Japanese preview, check the grip on the
+brush and drumsticks and the paw pads by the star. Rotate the phone and
+check the same poses with animation paused.
+
 For 1.8.0, save and exit a Japanese starter lesson. On Learn, tap **Change
 level**, choose Beginner 2 and download it. Press Android Back and check
 that the starter resumes. Return to the picker and confirm **Use Beginner 2**.

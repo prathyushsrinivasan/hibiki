@@ -7,6 +7,8 @@ const charcoal = "#343342";
 const red = "#ff2438";
 const blue = "#1542ec";
 const wood = "#ffb838";
+const wave =
+  "M-52 0a52 52 0 0 1 104 0M-34 0a34 34 0 0 1 68 0M-16 0a16 16 0 0 1 32 0";
 
 const head = {
   bow: "translate(264 298)",
@@ -31,14 +33,15 @@ export default function JapaneseCat({ pose }: { pose: JapanesePose }) {
       strokeLinejoin="round"
     >
       <defs>
-        <pattern id={id} patternUnits="userSpaceOnUse" width="112" height="56">
-          <rect width="112" height="56" fill={blue} stroke="none" />
-          <path
-            stroke="white"
-            fill="none"
-            strokeWidth="7"
-            d="M-56 56a56 56 0 0 1 112 0a56 56 0 0 1 112 0M-37 56a37 37 0 0 1 74 0M75 56a37 37 0 0 1 74 0M-18 56a18 18 0 0 1 36 0M94 56a18 18 0 0 1 36 0"
-          />
+        <pattern id={id} patternUnits="userSpaceOnUse" width="104" height="64">
+          <rect width="104" height="64" fill={blue} stroke="none" />
+          <g fill={blue} stroke="white" strokeWidth="7">
+            <path d={wave} transform="translate(0 32)" />
+            <path d={wave} transform="translate(104 32)" />
+            <path d={wave} transform="translate(52 64)" />
+            <path d={wave} transform="translate(0 96)" />
+            <path d={wave} transform="translate(104 96)" />
+          </g>
         </pattern>
       </defs>
       {pose === "bow" && <Bow waves={waves} />}
@@ -80,22 +83,21 @@ function MarkedShape({
 function Head({ pose }: { pose: JapanesePose }) {
   return (
     <g transform={head[pose]}>
-      <MarkedShape d="M-144 -46C-146 -90 -129 -174 -97 -174Q-55 -174 -11 -133Q0 -135 12 -133Q62 -181 99 -174Q135 -168 143 -46C165 62 101 128 0 128C-97 128 -163 68 -144 -46Z">
+      <MarkedShape d="M-144 -46C-146 -90 -129 -174 -97 -174Q-55 -174 -15 -136Q0 -139 15 -136Q62 -181 99 -174Q135 -168 143 -46C165 62 101 128 0 128C-97 128 -163 68 -144 -46Z">
         <path
           stroke="none"
           fill={charcoal}
-          d="M-120 -180Q-65 -187 -10 -125Q13 -103 -14 -57L-51 -58Q-68 -138 -109 -169Z"
+          d="M-120 -180H-31Q14 -132 -14 -57H-51Q-68 -138 -109 -169Z"
         />
         <path
           stroke="none"
           fill={orange}
-          d="M13 -128Q39 -175 87 -181L164 -157L162 18C65 66 -13 -23 13 -128Z"
+          d="M13 -137L36 -187H164V18C65 66 -13 -23 13 -137Z"
         />
       </MarkedShape>
-      <path d="M-24 -145L-7 -127M26 -146L9 -127" fill="none" />
       <Headband />
       {pose === "bow" && (
-        <path d="M-99 46Q-73 73 -39 53M39 53Q73 73 99 46" fill="none" />
+        <path d="M-99 37Q-73 64 -39 44M39 44Q73 64 99 37" fill="none" />
       )}
       {(pose === "star" || pose === "calligraphy") && (
         <g fill={ink}>
@@ -132,20 +134,20 @@ function Head({ pose }: { pose: JapanesePose }) {
 function Headband() {
   return (
     <g>
-      <path d="M125 -58C163 -144 192 -146 207 -104Q212 -92 194 -86L149 -64C223 -73 235 -65 210 -26Q200 -9 135 -46Z" />
-      <path
-        fill={red}
-        stroke="none"
-        d="M158 -102L174 -119Q187 -112 186 -89L166 -79Q171 -90 158 -102ZM172 -60L194 -61Q195 -42 183 -31L161 -38Q174 -46 172 -60Z"
-      />
-      <MarkedShape d="M-151 -8C-184 -117 135 -141 151 -42Q159 -11 135 -19C54 -55 -99 -42 -142 2Q-148 7 -151 -8Z">
+      <MarkedShape d="M125 -58C163 -144 192 -146 207 -104Q212 -92 194 -86L149 -64C223 -73 235 -65 210 -26Q200 -9 135 -46Z">
+        <path
+          fill={red}
+          d="M147 -112L163 -132Q194 -120 186 -80L162 -71Q173 -101 147 -112ZM171 -75H195Q198 -36 175 -20L152 -32Q176 -47 171 -75Z"
+        />
+      </MarkedShape>
+      <MarkedShape d="M-151 -8C-184 -117 123 -136 143 -54L134 -20C54 -55 -99 -42 -142 2Q-148 7 -151 -8Z">
         <path
           fill={red}
           stroke="none"
-          d="M-151 0Q-151 -48 -95 -82L-68 -90Q-121 -45 -125 -10ZM-94 -22Q-83 -62 -43 -100L-14 -104Q-57 -64 -68 -28ZM-36 -31Q-22 -71 12 -102L41 -102Q4 -68 -11 -31ZM22 -31Q39 -69 75 -97L104 -91Q65 -64 46 -29ZM78 -27Q95 -59 125 -77L145 -65Q115 -46 102 -21Z"
+          d="M-164 8Q-156 -52 -105 -88L-68 -90Q-121 -45 -125 -10ZM-94 -22Q-83 -62 -43 -100L-14 -104Q-57 -64 -68 -28ZM-36 -31Q-22 -71 12 -102L41 -102Q4 -68 -11 -31ZM22 -31Q39 -69 75 -97L104 -91Q65 -64 46 -29ZM78 -27Q95 -59 125 -77L145 -65Q115 -46 102 -21Z"
         />
       </MarkedShape>
-      <circle cx="134" cy="-50" r="19" />
+      <circle cx="134" cy="-47" r="20" />
     </g>
   );
 }
@@ -170,7 +172,7 @@ function Bow({ waves }: { waves: string }) {
       <Rays position="translate(265 96)" />
       <MarkedShape
         fill={orange}
-        d="M388 447Q430 439 438 396C445 347 513 353 511 410Q508 480 403 511Z"
+        d="M388 447Q430 439 438 396C445 347 513 353 511 410Q507 487 381 515Z"
       >
         <path
           fill={charcoal}
@@ -212,29 +214,29 @@ function Calligraphy({ waves }: { waves: string }) {
         <path
           stroke="white"
           strokeWidth="32"
-          d="M433 314Q472 334 481 389"
+          d="M430 314Q468 339 476 389"
           fill="none"
         />
       </MarkedShape>
-      <path d="M161 328Q98 337 70 423C26 444 44 482 88 478Q133 480 147 447Q260 395 379 440Q405 486 454 476C501 468 485 435 462 423Q465 366 399 324Z" />
+      <MarkedShape d="M161 328Q98 337 70 423C26 444 44 482 88 478Q133 480 147 447Q260 395 379 440Q405 486 454 476C501 468 485 435 462 423Q465 366 399 324Z">
+        <path
+          fill={orange}
+          d="M79 368Q128 451 175 377L120 337ZM369 382Q415 489 464 391L416 346Z"
+        />
+      </MarkedShape>
       <path
         strokeWidth="7"
         fill="none"
         d="M78 475Q75 465 83 457M99 477Q96 466 104 458M446 475Q449 464 441 456M425 476Q428 465 420 457"
       />
       <path
-        stroke="none"
-        fill={orange}
-        d="M97 385Q128 434 166 378L120 350ZM370 377Q407 447 443 393L416 356Z"
-      />
-      <path
         fill={waves}
         d="M217 268Q137 280 94 349Q130 388 216 405L248 362L347 425Q412 422 460 384Q422 308 333 274Z"
       />
-      <path d="M198 284L232 418Q283 405 325 417L350 282Z" />
+      <path d="M202 284L220 405Q279 421 345 424L331 282Z" />
       <path
         fill={blue}
-        d="M157 289Q179 358 223 390L252 360L221 278ZM304 279L347 425L372 420L330 276Z"
+        d="M157 289Q174 358 218 390Q231 347 270 316L221 278ZM268 279L319 422L358 424L310 276Z"
       />
       <path fill={blue} d="M341 280Q427 228 439 292C448 348 375 375 341 328Z" />
     </>
@@ -244,20 +246,26 @@ function Calligraphy({ waves }: { waves: string }) {
 function Brush() {
   return (
     <>
-      <path fill={wood} d="M229 426L411 190C431 164 473 194 454 218L281 453Z" />
-      <path d="M153 535C205 514 191 384 270 423C337 455 246 539 153 535Z" />
+      <path fill={wood} d="M225 429L411 190C431 164 473 194 454 218L277 463Z" />
+      <path fill={ink} d="M228 425L242 407Q275 410 292 439L276 461Z" />
+      <MarkedShape d="M148 542C213 527 190 389 266 427C339 464 240 545 148 542Z">
+        <path
+          fill={ink}
+          d="M137 457Q221 449 204 501Q234 477 226 505Q260 480 246 511L200 559H137Z"
+        />
+      </MarkedShape>
       <path
         stroke="none"
         fill={ink}
-        d="M86 553C60 517 130 493 157 515L127 530Q165 544 203 467Q204 487 198 494C226 468 231 490 219 503Q244 483 239 503L205 537L305 544C186 566 105 576 86 553Z"
+        d="M149 513C63 503 42 574 185 564L203 542C89 548 123 520 149 513Z"
       />
       <path
         className="cat-accent"
         fill={ink}
         stroke="none"
-        d="M206 537Q409 538 537 492L468 524L551 500Q455 551 209 561Z"
+        d="M172 541Q402 542 537 492L468 524L551 500Q438 555 172 564Z"
       />
-      <path d="M217 365Q232 294 279 315C355 352 296 422 217 365ZM406 324C344 328 346 259 390 257Q436 257 406 324Z" />
+      <path d="M208 362Q228 294 279 315C355 352 296 422 208 362ZM403 324C344 328 341 262 385 257C426 252 426 298 403 324Z" />
       <path
         d="M299 369L288 357M286 381L275 369M361 278Q370 274 377 278M361 297Q369 292 377 296"
         fill="none"
@@ -285,24 +293,26 @@ function Star({ waves }: { waves: string }) {
           d="M433 207Q491 168 542 217L508 247L430 236Z"
         />
       </MarkedShape>
-      <path d="M259 454L134 512C62 529 65 416 155 421Z" />
+      <path d="M259 454L134 518C60 535 65 416 155 421Z" />
       <g fill="#ff8188" stroke="none">
-        <circle cx="113" cy="457" r="7" />
-        <circle cx="127" cy="442" r="7" />
-        <circle cx="146" cy="442" r="7" />
-        <ellipse cx="139" cy="469" rx="14" ry="12" />
+        <circle cx="112" cy="457" r="7" />
+        <circle cx="127" cy="443" r="7" />
+        <circle cx="147" cy="449" r="7" />
+        <ellipse cx="137" cy="473" rx="14" ry="12" />
       </g>
-      <path d="M276 443Q349 522 478 439L438 337Z" />
+      <path d="M408 414L427 463C384 509 459 532 475 482L494 407Z" />
+      <path
+        d="M429 504Q426 494 432 486M449 504Q446 495 452 487"
+        fill="none"
+        strokeWidth="7"
+      />
       <path
         fill={waves}
-        d="M280 323C393 151 562 211 556 388L400 473L303 430Z"
+        d="M280 323C393 151 556 211 556 369L400 473L303 430Z"
       />
-      <path d="M500 451C427 436 444 318 548 369Q537 415 555 441C596 518 464 514 500 451Z" />
-      <path
-        fill={orange}
-        stroke="none"
-        d="M493 365Q505 351 541 372L538 408Q496 415 493 365Z"
-      />
+      <MarkedShape d="M500 451C427 436 444 318 556 369Q547 411 561 441C598 518 464 514 500 451Z">
+        <path fill={orange} d="M490 338Q488 425 570 406V338Z" />
+      </MarkedShape>
       <path d="M281 433C225 513 277 550 402 491L374 428Z" />
       <path
         fill="none"
@@ -336,12 +346,12 @@ function Taiko({ waves }: { waves: string }) {
           d="M6 393V290H102V364Q46 345 6 393Z"
         />
       </MarkedShape>
-      <path d="M134 339L60 471C8 491 33 551 105 526Q135 516 142 494Q232 459 280 490C243 540 380 547 354 493L325 382L287 297Z" />
-      <path
-        fill={orange}
-        stroke="none"
-        d="M86 438Q140 488 173 423L109 394ZM276 424Q280 460 333 456L325 414Z"
-      />
+      <MarkedShape d="M134 339L60 471C8 491 33 551 105 526Q135 516 142 494Q232 459 280 490C243 540 380 547 354 493L325 382L287 297Z">
+        <path
+          fill={orange}
+          d="M73 421Q140 500 173 423L109 394ZM266 408Q290 469 360 453L333 404Z"
+        />
+      </MarkedShape>
       <path
         fill="none"
         strokeWidth="7"
@@ -354,7 +364,7 @@ function Taiko({ waves }: { waves: string }) {
       />
       <path
         fill={blue}
-        d="M171 324Q119 347 75 292L135 220L213 266L201 313M232 284L204 439L181 434L201 299ZM308 301L385 323L351 380L308 357Z"
+        d="M171 324Q119 347 75 292L135 220L213 266L201 313M232 284L204 439L181 434L201 299ZM302 304Q370 291 393 350L352 380L303 364Z"
       />
       <path d="M81 290L39 215L88 189L135 242Q120 273 81 290Z" />
       <path
@@ -378,16 +388,16 @@ function Drum() {
         />
         <ellipse rx="109" ry="52" fill="#fff2cb" />
         <path
-          d="M-102 17C-66 65 66 65 102 17"
-          transform="translate(0 12)"
+          d="M-90 43C-49 72 49 72 90 43"
+          pathLength="8.01"
           fill="none"
-          strokeWidth="10"
-          strokeDasharray=".1 27"
+          strokeWidth="9"
+          strokeDasharray=".01 .99"
         />
       </g>
-      <path fill={wood} d="M321 316L457 344C481 349 474 381 451 377L315 349Z" />
-      <path d="M321 306C355 292 400 331 365 359Q351 372 308 351Q303 319 321 306Z" />
-      <path d="M373 345L363 336M359 361L349 350" strokeWidth="7" />
+      <path fill={wood} d="M321 328L457 354C481 359 474 391 451 387L315 361Z" />
+      <path d="M321 318C355 304 400 343 365 371Q351 384 308 363Q303 331 321 318Z" />
+      <path d="M373 357L363 348M359 373L349 362" strokeWidth="7" />
       <path
         fill={wood}
         d="M399 494L376 551H414L435 498ZM504 470L533 551H571L534 452Z"
