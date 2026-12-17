@@ -1,0 +1,25 @@
+<svg width="252" height="110" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 110" aria-label="本当: Heiban · rises, then stays high. L → H → H → H → H. Dashed final point is a following particle.">
+<desc>https://en.wiktionary.org/wiki/本当#Pronunciation</desc>
+<path d="M30,66 L78,24 L126,24 L174,24" fill="none" stroke="#103ae8" stroke-width="3"/>
+<path d="M174,24 L222,24" fill="none" stroke="#103ae8" stroke-width="2" stroke-dasharray="4 5" opacity=".5"/>
+<g opacity="1">
+<circle cx="30" cy="66" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="30" y="99" text-anchor="middle" font-size="16">ほ</text>
+</g>
+<g opacity="1">
+<circle cx="78" cy="24" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="78" y="99" text-anchor="middle" font-size="16">ん</text>
+</g>
+<g opacity="1">
+<circle cx="126" cy="24" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="126" y="99" text-anchor="middle" font-size="16">と</text>
+</g>
+<g opacity="1">
+<circle cx="174" cy="24" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="174" y="99" text-anchor="middle" font-size="16">う</text>
+</g>
+<g opacity="0.55">
+<circle cx="222" cy="24" r="4" fill="none" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="222" y="99" text-anchor="middle" font-size="16">が</text>
+</g>
+</svg>

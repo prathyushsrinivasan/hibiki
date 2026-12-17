@@ -1,0 +1,17 @@
+<svg width="156" height="110" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 110" aria-label="する: Heiban · rises, then stays high. L → H → H. Dashed final point is a following particle.">
+<desc>https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:する</desc>
+<path d="M30,66 L78,24" fill="none" stroke="#103ae8" stroke-width="3"/>
+<path d="M78,24 L126,24" fill="none" stroke="#103ae8" stroke-width="2" stroke-dasharray="4 5" opacity=".5"/>
+<g opacity="1">
+<circle cx="30" cy="66" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="30" y="99" text-anchor="middle" font-size="16">す</text>
+</g>
+<g opacity="1">
+<circle cx="78" cy="24" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="78" y="99" text-anchor="middle" font-size="16">る</text>
+</g>
+<g opacity="0.55">
+<circle cx="126" cy="24" r="4" fill="none" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="126" y="99" text-anchor="middle" font-size="16">が</text>
+</g>
+</svg>

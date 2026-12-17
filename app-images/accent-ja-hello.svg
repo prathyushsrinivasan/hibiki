@@ -1,0 +1,30 @@
+<svg width="300" height="110" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110" aria-label="こんにちは: Odaka · drops after the word. L → H → H → H → H → L. Dashed final point is a following particle.">
+<desc>https://en.wiktionary.org/wiki/今日は#Pronunciation</desc>
+<path d="M30,66 L78,24 L126,24 L174,24 L222,24" fill="none" stroke="#103ae8" stroke-width="3"/>
+<path d="M222,24 L270,66" fill="none" stroke="#103ae8" stroke-width="2" stroke-dasharray="4 5" opacity=".5"/>
+<g opacity="1">
+<circle cx="30" cy="66" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="30" y="99" text-anchor="middle" font-size="16">こ</text>
+</g>
+<g opacity="1">
+<circle cx="78" cy="24" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="78" y="99" text-anchor="middle" font-size="16">ん</text>
+</g>
+<g opacity="1">
+<circle cx="126" cy="24" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="126" y="99" text-anchor="middle" font-size="16">に</text>
+</g>
+<g opacity="1">
+<circle cx="174" cy="24" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="174" y="99" text-anchor="middle" font-size="16">ち</text>
+</g>
+<g opacity="1">
+<circle cx="222" cy="24" r="6" fill="#103ae8" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="222" y="99" text-anchor="middle" font-size="16">は</text>
+</g>
+<g opacity="0.55">
+<circle cx="270" cy="66" r="4" fill="none" stroke="#103ae8" stroke-width="2"/>
+<text fill="#103ae8" font-family="sans-serif" x="270" y="99" text-anchor="middle" font-size="16">が</text>
+</g>
+<text fill="#103ae8" font-family="sans-serif" x="246" y="17" text-anchor="middle" font-size="17">↓</text>
+</svg>

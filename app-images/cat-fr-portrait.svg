@@ -1,0 +1,18 @@
+<svg width="424" height="345" xmlns="http://www.w3.org/2000/svg" class="cat-art french-cat" data-pose="portrait" viewBox="38 0 424 345" fill="#fffaf0" stroke="#080f32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<g>
+<path fill="#ff2438" d="M170 253C151 310 203 334 292 310Q312 345 352 335Q350 315 332 303Q370 309 387 281Q349 258 310 272Z"/>
+<path d="M94 157Q83 101 96 46Q100 25 119 34L188 80Q242 61 310 87L365 50Q384 38 387 61Q393 109 383 152Q383 191 410 182Q405 199 390 204L406 208Q396 225 376 226C327 315 156 309 116 226Q96 225 86 208L102 204Q87 198 82 181Q96 188 94 157Z"/>
+<path fill="#ffb7aa" stroke="none" d="M107 86L112 53L142 71ZM339 96L370 72L369 124Z"/>
+<ellipse cx="192" cy="177" rx="18" ry="23" fill="#080f32" stroke="none"/>
+<circle cx="198" cy="168" r="5" fill="white" stroke="none"/>
+<path d="M286 181Q307 155 331 175" fill="none"/>
+<g>
+<path fill="#080f32" stroke="none" d="M239 196C239 190 261 190 261 196Q260 201 250 207Q240 201 239 196Z"/>
+<path d="M222 211C210 198 199 220 220 222Q237 224 250 209Q263 224 280 222C301 220 290 198 278 211M241 230Q250 238 259 230" fill="none" stroke-width="6"/>
+</g>
+<circle cx="298" cy="294" r="18" fill="#ff2438"/>
+<g class="beret">
+<path fill="#080f32" d="M69 166C46 133 98 57 186 40L177 23Q184 15 198 18L205 36C276 19 348 36 343 78Q342 87 311 94C219 114 151 137 90 174Q76 183 69 166Z"/>
+</g>
+</g>
+</svg>

@@ -1,5 +1,8 @@
 # Hibiki for Android
 
+Version 1.8.1 (versionCode 25) keeps the [image collection](../app-images/)
+outside the APK. The launcher and in-app artwork are unchanged.
+
 Version 1.8.0 (versionCode 24) adds a level picker on Learn and Words,
 pack previews and direct practice from installed packs. The package ID,
 signing configuration and saved data format are unchanged. See the

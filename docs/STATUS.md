@@ -1,5 +1,9 @@
 # Done and remaining
 
+Version 1.8.1 (Android versionCode 25) collects the [app images](../app-images/)
+in one folder. Open `app-images/index.html` locally to browse the artwork
+and icons offline. The app still uses its original files and components.
+
 Version 1.8.0 (Android versionCode 24) puts **Change level** on Learn and
 Words. The picker shows all six levels for the current language and offers
 missing audio before switching. Tapping a pack title previews words before
