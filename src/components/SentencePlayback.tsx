@@ -78,11 +78,15 @@ export default function SentencePlayback({
           graph.getBoundingClientRect().top;
         const bottom = graph.getBoundingClientRect().bottom;
         const viewport = window.visualViewport;
-        const visibleTop = (viewport?.offsetTop ?? 0) + 16;
+        const padding = getComputedStyle(document.documentElement);
+        const visibleTop =
+          (viewport?.offsetTop ?? 0) +
+          (parseFloat(padding.scrollPaddingTop) || 0) +
+          16;
         const visibleBottom =
           (viewport?.offsetTop ?? 0) +
           (viewport?.height ?? innerHeight) -
-          (innerWidth <= 760 ? 84 : 16);
+          ((parseFloat(padding.scrollPaddingBottom) || 0) + 16);
         const delta =
           bottom - top <= visibleBottom - visibleTop
             ? top < visibleTop

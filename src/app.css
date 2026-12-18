@@ -44,6 +44,10 @@
     env(safe-area-inset-top, 0px),
     var(--safe-area-inset-top, 0px)
   );
+  --safe-bottom: max(
+    env(safe-area-inset-bottom, 0px),
+    var(--safe-area-inset-bottom, 0px)
+  );
   scroll-padding-top: var(--safe-top);
 }
 
@@ -90,6 +94,12 @@ html[data-native] .mobile-record-bar {
 }
 
 @media (max-width: 760px) {
+  :root {
+    /* Tab buttons plus the top border and vertical padding. */
+    --nav-height: calc(61px + 3px + 6px + 7px + var(--safe-bottom));
+    --page-height: calc(100dvh - var(--safe-top) - var(--nav-height));
+    scroll-padding-bottom: var(--nav-height);
+  }
   dialog.modal {
     position: fixed;
     inset: calc(var(--dialog-top, 0px) + var(--safe-top)) 0 auto;
@@ -101,7 +111,7 @@ html[data-native] .mobile-record-bar {
     margin: 0;
     border-radius: 0;
     padding-top: 35px;
-    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    padding-bottom: calc(24px + var(--safe-bottom));
   }
   dialog.modal .modal-close {
     top: 12px;

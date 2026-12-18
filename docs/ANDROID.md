@@ -1,5 +1,10 @@
 # Hibiki for Android
 
+Version 1.8.4 (versionCode 28) keeps the mobile tabs fixed during lessons.
+Layout uses the larger of the browser and Capacitor bottom insets to clear
+gesture navigation. Learn and Progress size their first view around the tabs.
+Physical Android checks are [pending](DEVICE_TESTING.md).
+
 Version 1.8.3 (versionCode 27) shortens word set previews to three words.
 The full list opens offline on the same card. See the
 [phone checklist](DEVICE_TESTING.md) for pending checks.

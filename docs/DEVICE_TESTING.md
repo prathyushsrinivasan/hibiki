@@ -9,6 +9,14 @@ physical microphone behavior.
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
+For 1.8.4, start a Mandarin lesson with gesture navigation enabled. Check
+that all three tabs and labels stay above the gesture bar when you open
+a card, reveal its meaning and scroll. Save and exit. **Browse words**
+should be fully visible or entirely below the first screen. On Progress,
+check that the empty Practice journal and **Start learning** fit above
+the tabs. Scroll to **Backup and settings**. Repeat with three-button
+navigation and check that journal filters and recordings remain reachable.
+
 For 1.8.3, open a downloaded 40-word set in airplane mode on Learn and
 in Words. Check that **+37 more** reveals all 40 words, **Show fewer**
 restores the first three and **Study set** still opens the lesson.

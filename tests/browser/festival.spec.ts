@@ -61,6 +61,78 @@ async function openLearn(page: Page, offline: boolean) {
   }
 }
 
+test("phone overviews and card controls clear the tabs and gesture area", async ({
+  page,
+}) => {
+  await setupLegacyLearning(page);
+  await page
+    .getByLabel("Practice language")
+    .selectOption({ label: "Mandarin" });
+  await expect(page.locator(".app-shell")).toHaveAttribute(
+    "data-language",
+    "zh",
+  );
+
+  async function checkScreen(selector: string) {
+    const target = page.locator(selector);
+    await expect(target).toBeVisible();
+    for (const [width, height, top, bottom] of [
+      [410, 908, 49, 24],
+      [390, 844, 48, 34],
+      [360, 800, 36, 24],
+      [320, 640, 24, 16],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const layout = await target.evaluate(
+        async (element, { top, bottom }) => {
+          const root = document.documentElement;
+          root.style.setProperty("--safe-area-inset-top", top + "px");
+          root.style.setProperty("--safe-area-inset-bottom", bottom + "px");
+          await document.fonts.ready;
+          await new Promise(requestAnimationFrame);
+          const nav = document.querySelector(".mobile-nav")!;
+          const tabs = Array.from(nav.querySelectorAll("button"), (button) =>
+            button.getBoundingClientRect(),
+          );
+          const bounds = nav.getBoundingClientRect();
+          const browse = document
+            .querySelector(".browse-link")
+            ?.getBoundingClientRect();
+          return {
+            scroll: window.scrollY,
+            navBottom: bounds.bottom,
+            tabs: tabs.filter(
+              (tab) =>
+                tab.top >= bounds.top && tab.bottom <= innerHeight - bottom,
+            ).length,
+            clearance: bounds.top - element.getBoundingClientRect().bottom,
+            browseFits:
+              !browse ||
+              browse.bottom <= bounds.top ||
+              browse.top >= bounds.top,
+          };
+        },
+        { top, bottom },
+      );
+      expect(layout.scroll).toBe(0);
+      expect(layout.navBottom).toBeCloseTo(height, 0);
+      expect(layout.tabs).toBe(3);
+      expect(layout.clearance, selector + " at " + width).toBeGreaterThan(0);
+      expect(layout.browseFits).toBe(true);
+    }
+  }
+
+  await checkScreen(".next-stack");
+  await page.locator(".today-session .primary").click();
+  await checkScreen(".card-reveal");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator(".app-tools")).toBeInViewport({ ratio: 1 });
+  await page.getByRole("button", { name: "Progress", exact: true }).click();
+  await checkScreen(".history-panel .empty-state");
+  await page.getByRole("button", { name: "Backup and settings" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
 test("Japanese preview plays, pauses and closes without changing the lesson", async ({
   page,
 }, testInfo) => {

@@ -1556,13 +1556,6 @@ export default function App() {
             )}
             {view === "progress" && (
               <>
-                {learning.ready && (
-                  <LearningEvidence
-                    now={learningNow}
-                    state={learning.state}
-                    language={language}
-                  />
-                )}
                 <ProgressView
                   playing={playing}
                   attempts={attempts}
@@ -1577,7 +1570,15 @@ export default function App() {
                   onRetrySave={(a) => void retrySave(a)}
                   onStart={() => setView("learn")}
                   onSettings={() => setModal("settings")}
-                />
+                >
+                  {learning.ready && (
+                    <LearningEvidence
+                      now={learningNow}
+                      state={learning.state}
+                      language={language}
+                    />
+                  )}
+                </ProgressView>
                 {learning.ready && (
                   <RecentSessions state={learning.state} language={language} />
                 )}

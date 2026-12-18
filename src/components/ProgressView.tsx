@@ -8,10 +8,18 @@ import {
   Square,
   Trash2,
 } from "lucide-react";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { Attempt } from "../storage";
 import { attemptPage } from "../storage";
 type Props = {
+  children: ReactNode;
   playing: string;
   attempts: Attempt[];
   onPlay: (a: Attempt) => void;
@@ -112,6 +120,7 @@ function ProgressView(p: Props) {
   return (
     <>
       <section className="history-panel">
+        {p.children}
         <div className="aside-title">
           <h2>Practice journal</h2>
 

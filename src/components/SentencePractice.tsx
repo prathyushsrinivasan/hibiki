@@ -183,9 +183,11 @@ export default function SentencePractice(p: Props) {
                 ? "Cancel microphone request"
                 : recorder.recordState === "analyzing" || importing
                   ? "Comparing…"
-                  : attempt
-                    ? "Repeat again"
-                    : "Try speaking"}
+                  : loading
+                    ? "Preparing…"
+                    : attempt
+                      ? "Repeat again"
+                      : "Try speaking"}
         </button>
         <label
           className="button secondary file-button"
@@ -242,7 +244,11 @@ export default function SentencePractice(p: Props) {
           )}
         </div>
       )}
-      {loading && <p role="status">Preparing the sentence for comparison…</p>}
+      {loading && (
+        <p className="sr-only" role="status">
+          Preparing the sentence for comparison…
+        </p>
+      )}
       {quality && quality.message !== error && (
         <p
           role="status"

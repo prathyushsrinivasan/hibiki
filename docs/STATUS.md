@@ -1,5 +1,12 @@
 # Done and remaining
 
+Version 1.8.4 (Android versionCode 28) keeps Learn, Words and Progress
+above the gesture area on lesson cards. Learn places **Browse words**
+below the first screen on shorter phones. Progress makes room for the
+empty Practice journal by resizing the weekly chart and rearranging the
+counts on small screens. Longer content still scrolls. Physical Android
+testing is pending.
+
 Version 1.8.3 (Android versionCode 27) shows up to three words per card
 in Word sets and Downloaded sets. Tap the remaining count to see the
 rest or **Show fewer** to collapse the list. Study set still uses the
