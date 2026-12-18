@@ -9,6 +9,10 @@ physical microphone behavior.
 | Android / Chrome | Pending | Pending | Pending | Pending | Pending | Pending |
 | Android / Hibiki APK | Pending | Pending | Pending | N/A (APK) | Pending | Pending |
 
+For 1.8.3, open a downloaded 40-word set in airplane mode on Learn and
+in Words. Check that **+37 more** reveals all 40 words, **Show fewer**
+restores the first three and **Study set** still opens the lesson.
+
 For 1.8.2, check the Mandarin portrait on setup and Progress for a smooth
 cheek and chin. In the French preview, watch the paw as the beret tips
 and the tail as it curls. In the Japanese preview, check the grip on the

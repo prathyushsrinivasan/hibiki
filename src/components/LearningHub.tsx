@@ -190,12 +190,20 @@ export function RecentSessions({
   );
 }
 
+const previewLimit = 3;
+
 function SetCard({
   set,
   state,
   saving,
   onStart,
 }: { set: WordSet } & Pick<Props, "state" | "saving" | "onStart">) {
+  const [expanded, setExpanded] = useState(false);
+  const remaining = set.wordIds.length - previewLimit;
+  const toggleLabel = expanded ? "Show fewer" : `+${remaining} more`;
+  const wordChip = (id: string) => (
+    <span key={id}>{wordById.get(id)!.text}</span>
+  );
   const seen = set.wordIds.filter(
     (id) => wordMemory(state.events, id).seen,
   ).length;
@@ -232,9 +240,23 @@ function SetCard({
       </h3>
       <p>{set.description}</p>
       <div className="word-preview" lang={set.language}>
-        {set.wordIds.map((id) => (
-          <span key={id}>{wordById.get(id)!.text}</span>
-        ))}
+        {set.wordIds.slice(0, previewLimit).map(wordChip)}
+        {remaining > 0 && (
+          <button
+            className="learning-link"
+            lang="en"
+            aria-expanded={expanded}
+            aria-label={`${toggleLabel} in ${set.title}`}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {toggleLabel}
+          </button>
+        )}
+        {expanded && (
+          <div className="word-preview-extra">
+            {set.wordIds.slice(previewLimit).map(wordChip)}
+          </div>
+        )}
       </div>
       <div className="set-card-footer">
         <span>

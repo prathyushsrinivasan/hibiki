@@ -60,6 +60,44 @@ const language = async (page: Page, name: string) =>
     .getByRole("combobox", { name: "Practice language", exact: true })
     .selectOption({ label: name });
 
+test("word sets preview three words and expand independently", async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await openPacks(page);
+  if (testInfo.project.name === "offline") {
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await page.context().setOffline(true);
+    await page.reload();
+  }
+  const cards = page.locator(".word-set-card");
+  const starter = cards.filter({ hasText: "Small connections" });
+  await expect(starter.locator(".word-preview span")).toHaveText([
+    "こんにちは",
+    "ありがとう",
+    "本当",
+  ]);
+  await expect(starter.locator(".word-preview button")).toHaveCount(0);
+
+  const card = cards.filter({ hasText: "Frequent words 1–10" });
+  const words = card.locator(".word-preview span");
+  const toggle = card.locator(".word-preview button");
+  await expect(words).toHaveCount(3);
+  await expect(toggle).toHaveText("+7 more");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(words).toHaveCount(10);
+  await expect(
+    cards
+      .filter({ hasText: "Frequent words 11–20" })
+      .locator(".word-preview span"),
+  ).toHaveCount(3);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(words).toHaveCount(3);
+});
+
 test("the cleaner Intermediate 1 sentence and corrected month reading work offline with stable reviews", async ({
   page,
   context,
@@ -649,6 +687,13 @@ test("pack changes keep the installing screen mounted and refresh downloaded set
   ).toBeVisible();
   await other.reload();
   await expect(downloaded).toBeVisible();
+  const preview = downloaded.locator(".word-preview span");
+  const words = pack.entries.map(({ word }) => word.text);
+  await expect(preview).toHaveText(words.slice(0, 3));
+  await downloaded.getByRole("button", { name: /\+37 more/ }).click();
+  await expect(preview).toHaveText(words);
+  await downloaded.getByRole("button", { name: /Show fewer/ }).click();
+  await expect(preview).toHaveCount(3);
   await language(other, "Mandarin");
   await expect(downloaded).toHaveCount(0);
   await language(other, "Japanese");

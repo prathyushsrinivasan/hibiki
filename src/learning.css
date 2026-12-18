@@ -280,11 +280,18 @@
   color: #586b60;
   line-height: 1.8;
 }
-.word-preview {
+.word-preview,
+.word-preview-extra {
   display: flex;
+  align-items: center;
   gap: 7px;
   flex-wrap: wrap;
-  margin: 22px 0;
+}
+.word-preview {
+  margin: 14px 0;
+}
+.word-preview-extra {
+  flex-basis: 100%;
 }
 .word-preview span {
   background: #f3f4ed;

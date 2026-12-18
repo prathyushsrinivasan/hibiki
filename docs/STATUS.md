@@ -1,5 +1,10 @@
 # Done and remaining
 
+Version 1.8.3 (Android versionCode 27) shows up to three words per card
+in Word sets and Downloaded sets. Tap the remaining count to see the
+rest or **Show fewer** to collapse the list. Study set still uses the
+full set. Physical Android testing is pending.
+
 Version 1.8.2 (Android versionCode 26) cleans up the Japanese cat's headband,
 paws and festival props, the French cat's beret tip, resting paw and tail,
 and both Mandarin portrait outlines. The [offline gallery](../app-images/)

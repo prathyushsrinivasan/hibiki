@@ -1,5 +1,9 @@
 # Hibiki for Android
 
+Version 1.8.3 (versionCode 27) shortens word set previews to three words.
+The full list opens offline on the same card. See the
+[phone checklist](DEVICE_TESTING.md) for pending checks.
+
 Version 1.8.2 (versionCode 26) includes the corrected cat artwork for all
 three languages. The separate gallery stays outside the APK. Physical
 phone checks are [pending](DEVICE_TESTING.md).
